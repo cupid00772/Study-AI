@@ -2,14 +2,25 @@ import { marked } from 'marked';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 
+const MAX_MD_CACHE = 80;
+const mdCache = new Map();
+
 export function renderMarkdownWithKatex(content) {
   if (!content) return '';
+  const source = String(content);
+
+  if (mdCache.has(source)) {
+    const cached = mdCache.get(source);
+    mdCache.delete(source);
+    mdCache.set(source, cached);
+    return cached;
+  }
 
   const mathTokens = [];
   const mermaidTokens = [];
 
   // 1. 保護 Mermaid 程式碼區塊
-  let tokenized = content.replace(/```mermaid\s*\r?\n([\s\S]*?)\r?\n```/g, (_match, code) => {
+  let tokenized = source.replace(/```mermaid\s*\r?\n([\s\S]*?)\r?\n```/g, (_match, code) => {
     const id = `%%MERMAID_BLOCK_${mermaidTokens.length}%%`;
     mermaidTokens.push(code.trim());
     return id;
@@ -52,7 +63,7 @@ export function renderMarkdownWithKatex(content) {
   try {
     html = marked.parse(tokenized, { gfm: true, breaks: true });
   } catch {
-    html = `<pre>${content}</pre>`;
+    html = `<pre>${source}</pre>`;
   }
 
   // 5. 還原 KaTeX HTML
@@ -82,6 +93,13 @@ export function renderMarkdownWithKatex(content) {
       </div>
     `;
   });
+
+  // Cache result (LRU)
+  if (mdCache.size >= MAX_MD_CACHE) {
+    const oldestKey = mdCache.keys().next().value;
+    mdCache.delete(oldestKey);
+  }
+  mdCache.set(source, html);
 
   return html;
 }

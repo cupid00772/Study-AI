@@ -1,36 +1,74 @@
-import mermaid from 'mermaid';
+const MAX_SVG_CACHE = 80;
+const RENDER_TIMEOUT_MS = 15000;
 
+let mermaidPromise = null;
 let initialized = false;
+let renderQueue = Promise.resolve();
+const svgCache = new Map(); // rawCode -> svg string
 
-export function ensureMermaidInitialized() {
-  if (initialized) return;
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: 'dark',
-    layout: 'dagre',
-    securityLevel: 'loose',
-    fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    flowchart: {
-      htmlLabels: true,
-      curve: 'basis',
-      useMaxWidth: true,
-    },
-    themeVariables: {
-      darkMode: true,
-      background: '#18191c',
-      primaryColor: '#2563eb',
-      primaryTextColor: '#f8fafc',
-      primaryBorderColor: '#3b82f6',
-      lineColor: '#94a3b8',
-      secondaryColor: '#7c3aed',
-      tertiaryColor: '#059669',
-      mainBkg: '#1e2025',
-      nodeBorder: '#3b82f6',
-      clusterBkg: '#131417',
-      clusterBorder: '#334155',
-    },
-  });
-  initialized = true;
+function getCachedSvg(code) {
+  if (!svgCache.has(code)) return null;
+  const val = svgCache.get(code);
+  // Refresh LRU order
+  svgCache.delete(code);
+  svgCache.set(code, val);
+  return val;
+}
+
+function setCachedSvg(code, svg) {
+  if (!code || !svg) return;
+  if (svgCache.has(code)) svgCache.delete(code);
+  svgCache.set(code, svg);
+  if (svgCache.size > MAX_SVG_CACHE) {
+    const oldestKey = svgCache.keys().next().value;
+    svgCache.delete(oldestKey);
+  }
+}
+
+export function getCachedMermaidSvg(rawCode) {
+  return getCachedSvg(String(rawCode || '').trim());
+}
+
+async function loadMermaid() {
+  if (!mermaidPromise) {
+    mermaidPromise = import('mermaid')
+      .then((mod) => mod.default || mod)
+      .catch((err) => {
+        mermaidPromise = null;
+        throw err;
+      });
+  }
+  const mermaid = await mermaidPromise;
+  if (!initialized) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'dark',
+      layout: 'dagre',
+      securityLevel: 'loose',
+      fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      flowchart: {
+        htmlLabels: true,
+        curve: 'basis',
+        useMaxWidth: true,
+      },
+      themeVariables: {
+        darkMode: true,
+        background: '#18191c',
+        primaryColor: '#2563eb',
+        primaryTextColor: '#f8fafc',
+        primaryBorderColor: '#3b82f6',
+        lineColor: '#94a3b8',
+        secondaryColor: '#7c3aed',
+        tertiaryColor: '#059669',
+        mainBkg: '#1e2025',
+        nodeBorder: '#3b82f6',
+        clusterBkg: '#131417',
+        clusterBorder: '#334155',
+      },
+    });
+    initialized = true;
+  }
+  return mermaid;
 }
 
 export function isModuleImportError(err) {
@@ -63,11 +101,22 @@ export async function clearAppCachesAndReload() {
   window.location.reload();
 }
 
-export async function renderMermaidSafe(uniqueId, rawCode) {
-  ensureMermaidInitialized();
+function withTimeout(promise, ms, label = '圖表繪製逾時') {
+  let timer = null;
+  const timeoutPromise = new Promise((_, reject) => {
+    timer = window.setTimeout(() => {
+      reject(new Error(`${label}（超過 ${Math.round(ms / 1000)} 秒）`));
+    }, ms);
+  });
+  return Promise.race([promise, timeoutPromise]).finally(() => {
+    if (timer !== null) window.clearTimeout(timer);
+  });
+}
 
+async function executeMermaidRender(uniqueId, normalizedCode) {
+  const mermaid = await loadMermaid();
   try {
-    return await mermaid.render(uniqueId, rawCode);
+    return await withTimeout(mermaid.render(uniqueId, normalizedCode), RENDER_TIMEOUT_MS);
   } catch (firstErr) {
     if (!isModuleImportError(firstErr)) {
       throw firstErr;
@@ -75,7 +124,8 @@ export async function renderMermaidSafe(uniqueId, rawCode) {
     // Safari/WebKit transient dynamic-import failure retry (WebKit #242740)
     await new Promise((resolve) => window.setTimeout(resolve, 250));
     try {
-      return await mermaid.render(`${uniqueId}-retry`, rawCode);
+      const retryMermaid = await loadMermaid();
+      return await withTimeout(retryMermaid.render(`${uniqueId}-retry`, normalizedCode), RENDER_TIMEOUT_MS);
     } catch (retryErr) {
       if (retryErr && typeof retryErr === 'object') {
         retryErr.isChunkLoadError = isModuleImportError(retryErr);
@@ -83,6 +133,32 @@ export async function renderMermaidSafe(uniqueId, rawCode) {
       throw retryErr;
     }
   }
+}
+
+export async function renderMermaidSafe(uniqueId, rawCode) {
+  const normalizedCode = String(rawCode || '').trim();
+  const cached = getCachedSvg(normalizedCode);
+  if (cached) {
+    return { svg: cached, bindFunctions: null, fromCache: true };
+  }
+
+  // Serialize Mermaid 12 renders to prevent internal global DOM/config collisions
+  // (e.g. React StrictMode double-effects or multiple diagrams on one page)
+  const task = renderQueue.then(async () => {
+    const again = getCachedSvg(normalizedCode);
+    if (again) {
+      return { svg: again, bindFunctions: null, fromCache: true };
+    }
+    const result = await executeMermaidRender(uniqueId, normalizedCode);
+    if (result?.svg) {
+      setCachedSvg(normalizedCode, result.svg);
+    }
+    return result;
+  });
+
+  // Keep queue alive even if a single diagram errors out
+  renderQueue = task.catch(() => {});
+  return task;
 }
 
 export function renderMermaidErrorInto(container, err, rawCode = '') {

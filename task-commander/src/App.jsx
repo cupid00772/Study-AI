@@ -202,12 +202,22 @@ function readReducedMotionPref() {
   return 'auto';
 }
 
+const EMPTY_ARRAY = [];
+
+function getLayoutTier(isElectron) {
+  if (isElectron || typeof window === 'undefined') return 'desktop';
+  const w = window.innerWidth;
+  if (w < 768) return 'mobile';
+  if (w < 1024) return 'tablet';
+  return 'desktop';
+}
+
 function App() {
   const isElectron = Boolean(window.electronAPI?.isElectron);
 
-  const [viewportWidth, setViewportWidth] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : 1280));
-  const isMobile = !isElectron && viewportWidth < 768;
-  const isTablet = !isElectron && viewportWidth >= 768 && viewportWidth < 1024;
+  const [layoutTier, setLayoutTier] = useState(() => getLayoutTier(isElectron));
+  const isMobile = layoutTier === 'mobile';
+  const isTablet = layoutTier === 'tablet';
 
   const [activeTab, setActiveTabState] = useState(readTabFromHash);
   const [hasMountedArena, setHasMountedArena] = useState(() => readTabFromHash() === 'arena');
@@ -295,6 +305,34 @@ function App() {
 
   // Modals & Overlays
   const [selectedFileForViewer, setSelectedFileForViewer] = useState(null);
+  const [viewerHistory, setViewerHistory] = useState([]);
+
+  const handleOpenFileInViewer = useCallback((file) => {
+    setViewerHistory([]);
+    setSelectedFileForViewer(file || null);
+  }, []);
+
+  const handleNavigateViewerFile = useCallback((nextFile) => {
+    if (!nextFile?.path) return;
+    const current = selectedFileForViewer;
+    if (current && current.path && current.path !== nextFile.path) {
+      setViewerHistory((prev) => [...prev.slice(-19), current]);
+    }
+    setSelectedFileForViewer(nextFile);
+  }, [selectedFileForViewer]);
+
+  const handleViewerBack = useCallback(() => {
+    if (viewerHistory.length === 0) return;
+    const prevFile = viewerHistory[viewerHistory.length - 1];
+    setViewerHistory((hist) => hist.slice(0, -1));
+    setSelectedFileForViewer(prevFile);
+  }, [viewerHistory]);
+
+  const handleCloseViewer = useCallback(() => {
+    setViewerHistory([]);
+    setSelectedFileForViewer(null);
+  }, []);
+
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [settingsInitialTab, setSettingsInitialTab] = useState(null);
   const [isCreditsModalOpen, setIsCreditsModalOpen] = useState(false);
@@ -411,12 +449,16 @@ function App() {
     }
   }, [showToast]);
 
-  // Viewport & platform classes on <html>
+  // Viewport & platform classes on <html> (only re-render when crossing layout breakpoint)
   useEffect(() => {
-    const onResize = () => setViewportWidth(window.innerWidth);
-    window.addEventListener('resize', onResize);
+    if (isElectron) return undefined;
+    const onResize = () => {
+      const next = getLayoutTier(false);
+      setLayoutTier((prev) => (prev === next ? prev : next));
+    };
+    window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
-  }, []);
+  }, [isElectron]);
 
   useEffect(() => {
     const rootEl = document.documentElement;
@@ -436,16 +478,22 @@ function App() {
     try { localStorage.setItem('wt_sidebar_collapsed', String(sidebarCollapsed)); } catch {}
   }, [sidebarCollapsed]);
 
-  // Local persistence for tasks, reminders, study log
+  // Local persistence split per slice so one state change never re-serializes unrelated keys
   useEffect(() => {
-    try {
-      localStorage.setItem('wt_tasks', JSON.stringify(tasks));
-      localStorage.setItem('wt_tasks_deleted', JSON.stringify(deletedTaskIds));
-      localStorage.setItem('wt_reminders', JSON.stringify(reminders));
-      localStorage.setItem('wt_reminder_completions', JSON.stringify(reminderCompletions));
-      localStorage.setItem('wt_study_log', JSON.stringify(studyLog));
-    } catch {}
-  }, [tasks, deletedTaskIds, reminders, reminderCompletions, studyLog]);
+    try { localStorage.setItem('wt_tasks', JSON.stringify(tasks)); } catch {}
+  }, [tasks]);
+  useEffect(() => {
+    try { localStorage.setItem('wt_tasks_deleted', JSON.stringify(deletedTaskIds)); } catch {}
+  }, [deletedTaskIds]);
+  useEffect(() => {
+    try { localStorage.setItem('wt_reminders', JSON.stringify(reminders)); } catch {}
+  }, [reminders]);
+  useEffect(() => {
+    try { localStorage.setItem('wt_reminder_completions', JSON.stringify(reminderCompletions)); } catch {}
+  }, [reminderCompletions]);
+  useEffect(() => {
+    try { localStorage.setItem('wt_study_log', JSON.stringify(studyLog)); } catch {}
+  }, [studyLog]);
 
   // Helper: apply one remote cloud doc (used by Realtime subscription & startup pull)
   const applyRemoteDoc = useCallback((key, payload) => {
@@ -1102,6 +1150,37 @@ function App() {
     setActiveTab('arena');
     setArenaLaunchTarget({ subTab: 'flashcards', action, nonce: Date.now() });
   }, [setActiveTab]);
+
+  const handleOpenAiSettings = useCallback(() => {
+    setSettingsInitialTab('ai');
+    setIsSettingsOpen(true);
+  }, []);
+
+  const handleConsumeLaunchTarget = useCallback(() => {
+    setArenaLaunchTarget(null);
+  }, []);
+
+  const handleNavigateVault = useCallback(() => {
+    setActiveTab('vault');
+  }, [setActiveTab]);
+
+  const handleOpenCredits = useCallback(() => {
+    setIsCreditsModalOpen(true);
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  }, []);
+
+  const handleEditTask = useCallback((task) => {
+    setEditingTask(task);
+    setIsTaskModalOpen(true);
+  }, []);
+
+  const handleOpenNewTask = useCallback(() => {
+    setEditingTask(null);
+    setIsTaskModalOpen(true);
+  }, []);
 
   // Daily task auto-reset at midnight
   useEffect(() => {
@@ -1803,7 +1882,7 @@ function App() {
                 <button
                   type="button"
                   className="sidebar-util-btn"
-                  onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+                  onClick={handleToggleTheme}
                   title={`切換為${theme === 'light' ? '深色' : '淺色'}主題`}
                 >
                   {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
@@ -1933,17 +2012,17 @@ function App() {
               >
                 <Suspense fallback={<ViewSkeleton />}>
                   <ExamArena
-                    onPreviewFile={setSelectedFileForViewer}
+                    onPreviewFile={handleOpenFileInViewer}
                     showToast={showToast}
                     assetManifestVersion={assetManifestVersion}
-                    courses={trackerData?.courses || []}
-                    onOpenAiSettings={() => { setSettingsInitialTab('ai'); setIsSettingsOpen(true); }}
+                    courses={trackerData?.courses || EMPTY_ARRAY}
+                    onOpenAiSettings={handleOpenAiSettings}
                     onRequireUnlock={handleRequireUnlock}
                     flashcardsStore={flashcardsStore}
                     onUpdateFlashcards={handleUpdateFlashcards}
                     onResyncFlashcardsFromMd={handleResyncFlashcardsFromMd}
                     launchTarget={arenaLaunchTarget}
-                    onConsumeLaunchTarget={() => setArenaLaunchTarget(null)}
+                    onConsumeLaunchTarget={handleConsumeLaunchTarget}
                     onSessionActiveChange={setArenaSessionActive}
                   />
                 </Suspense>
@@ -1987,39 +2066,39 @@ function App() {
                 <Suspense fallback={<ViewSkeleton />}>
                   {activeTab === 'assignments' && (
                     <AssignmentsBoard
-                      assignments={trackerData?.assignments || []}
-                      courses={trackerData?.courses || []}
+                      assignments={trackerData?.assignments || EMPTY_ARRAY}
+                      courses={trackerData?.courses || EMPTY_ARRAY}
                       onChangeStatus={handleChangeAssignmentStatus}
                       onDeleteAssignment={handleDeleteAssignment}
                       onAddAssignment={handleAddAssignment}
-                      onPreviewFile={setSelectedFileForViewer}
+                      onPreviewFile={handleOpenFileInViewer}
                       isMobile={isMobile}
                     />
                   )}
 
                   {activeTab === 'exams' && (
                     <ExamsDashboard
-                      exams={trackerData?.exams || []}
-                      calendarEvents={trackerData?.calendar_events || []}
-                      courses={trackerData?.courses || []}
-                      onPreviewFile={setSelectedFileForViewer}
+                      exams={trackerData?.exams || EMPTY_ARRAY}
+                      calendarEvents={trackerData?.calendar_events || EMPTY_ARRAY}
+                      courses={trackerData?.courses || EMPTY_ARRAY}
+                      onPreviewFile={handleOpenFileInViewer}
                       onCompleteExam={handleCompleteExam}
                       onDeleteExam={handleDeleteExam}
                       onAddExam={handleAddExam}
-                      onNavigateVault={() => setActiveTab('vault')}
+                      onNavigateVault={handleNavigateVault}
                     />
                   )}
 
                   {activeTab === 'missions' && (
                     <TaskBoard
                       tasks={tasks}
-                      courses={trackerData?.courses || []}
+                      courses={trackerData?.courses || EMPTY_ARRAY}
                       onComplete={handleCompleteTask}
                       onUncomplete={handleUncompleteTask}
-                      onEdit={(task) => { setEditingTask(task); setIsTaskModalOpen(true); }}
+                      onEdit={handleEditTask}
                       onDelete={handleDeleteTask}
                       onCategoryChange={handleCategoryChange}
-                      onAddNew={() => { setEditingTask(null); setIsTaskModalOpen(true); }}
+                      onAddNew={handleOpenNewTask}
                       onToggleChecklistItem={handleToggleChecklistItem}
                       onResetChecklist={handleResetChecklist}
                       isMobile={isMobile}
@@ -2036,10 +2115,10 @@ function App() {
 
                   {activeTab === 'vault' && (
                     <ArtifactVault
-                      deliverables={trackerData?.deliverables || []}
-                      vaultSubjects={trackerData?.vault_subjects || []}
-                      courses={trackerData?.courses || []}
-                      onPreviewFile={setSelectedFileForViewer}
+                      deliverables={trackerData?.deliverables || EMPTY_ARRAY}
+                      vaultSubjects={trackerData?.vault_subjects || EMPTY_ARRAY}
+                      courses={trackerData?.courses || EMPTY_ARRAY}
+                      onPreviewFile={handleOpenFileInViewer}
                       onSaveDeliverables={handleSaveDeliverables}
                       onAddDeliverable={handleAddDeliverable}
                       onUpdateDeliverable={handleUpdateDeliverable}
@@ -2047,15 +2126,15 @@ function App() {
                       onSaveVaultSubject={handleSaveVaultSubject}
                       onDeleteVaultSubject={handleDeleteVaultSubject}
                       onRequireUnlock={handleRequireUnlock}
-                      onOpenAiSettings={() => { setSettingsInitialTab('ai'); setIsSettingsOpen(true); }}
+                      onOpenAiSettings={handleOpenAiSettings}
                       assetManifestVersion={assetManifestVersion}
                     />
                   )}
 
                   {activeTab === 'courses' && (
                     <CourseSchedule
-                      currentCourses={trackerData?.courses || []}
-                      onOpenGraduationCredits={() => setIsCreditsModalOpen(true)}
+                      currentCourses={trackerData?.courses || EMPTY_ARRAY}
+                      onOpenGraduationCredits={handleOpenCredits}
                     />
                   )}
                 </Suspense>
@@ -2071,7 +2150,7 @@ function App() {
               urgentAssignmentCount={alertSummary.urgentAssignmentCount}
               urgentExamCount={alertSummary.urgentExamCount}
               theme={theme}
-              onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+              onToggleTheme={handleToggleTheme}
               onOpenSettings={() => setIsSettingsOpen(true)}
               onOpenCredits={() => setIsCreditsModalOpen(true)}
               onOpenUnlock={() => setIsUnlockModalOpen(true)}
@@ -2207,11 +2286,11 @@ function App() {
             trackerData={trackerData}
             theme={theme}
             onNavigateTab={setActiveTab}
-            onPreviewFile={setSelectedFileForViewer}
+            onPreviewFile={handleOpenFileInViewer}
             onTriggerSync={handleTriggerSync}
             onTriggerAlertTest={handleTriggerAlertTest}
             onStartFocus={handleStartFocus}
-            onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+            onToggleTheme={handleToggleTheme}
             onOpenSettings={() => setIsSettingsOpen(true)}
             onOpenNewTask={() => { setEditingTask(null); setIsTaskModalOpen(true); }}
             flashcardStats={flashcardStats}
@@ -2223,10 +2302,15 @@ function App() {
           <ArtifactViewerModal
             key={`${selectedFileForViewer.path || selectedFileForViewer.title}-${selectedFileForViewer.startInEditMode ? 'edit' : 'view'}`}
             file={selectedFileForViewer}
+            deliverables={trackerData?.deliverables || EMPTY_ARRAY}
             assetManifestVersion={assetManifestVersion}
+            canGoBack={viewerHistory.length > 0}
+            previousFileTitle={viewerHistory[viewerHistory.length - 1]?.title || ''}
+            onNavigateFile={handleNavigateViewerFile}
+            onNavigateBack={handleViewerBack}
             onContentSaved={handleFileContentSaved}
             onRequireUnlock={handleRequireUnlock}
-            onClose={() => setSelectedFileForViewer(null)}
+            onClose={handleCloseViewer}
           />
         )}
 

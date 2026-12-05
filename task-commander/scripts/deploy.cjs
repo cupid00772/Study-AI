@@ -22,6 +22,33 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+async function removePathWithRetry(targetPath, retries = 5, delayMs = 600) {
+  if (!fs.existsSync(targetPath)) return;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      fs.rmSync(targetPath, { recursive: true, force: true });
+      return;
+    } catch (err) {
+      const transient = err && (err.code === 'EPERM' || err.code === 'EBUSY' || err.code === 'ENOTEMPTY');
+      if (!transient || attempt === retries) {
+        throw err;
+      }
+      await sleep(delayMs);
+    }
+  }
+}
+
+async function cleanupStaleReleaseDirs() {
+  const staleTargets = [
+    path.join(projectDir, 'release', 'win-unpacked.tmp'),
+    path.join(projectDir, 'release', 'win-unpacked.tmp.lock'),
+    unpackedDir,
+  ];
+  for (const target of staleTargets) {
+    await removePathWithRetry(target);
+  }
+}
+
 function stopRunningInstances() {
   for (const exeName of ['Task Commander.exe', 'TaskCommander.exe']) {
     try {
@@ -98,8 +125,27 @@ async function main() {
   console.log('=====================================================\n');
 
   if (!skipBuild) {
+    stopRunningInstances();
+    await sleep(500);
+    await cleanupStaleReleaseDirs();
+
     console.log('[1/4] 建置前端與 Electron 免解壓封裝 (dir)...');
-    run('npm run electron:build', { cwd: projectDir });
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        run('npm run electron:build', { cwd: projectDir });
+        break;
+      } catch (err) {
+        if (attempt >= 2) throw err;
+        console.warn('\n⚠️ 建置發生暫時性檔案鎖定，1.5 秒後清理暫存並重試一次...');
+        await sleep(1500);
+        await cleanupStaleReleaseDirs();
+      }
+    }
+
+    const defaultAppAsar = path.join(unpackedDir, 'resources', 'default_app.asar');
+    if (fs.existsSync(defaultAppAsar)) {
+      fs.rmSync(defaultAppAsar, { force: true });
+    }
   } else {
     console.log('[1/4] 略過建置，直接使用既有 release/win-unpacked...');
   }

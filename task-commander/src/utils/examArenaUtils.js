@@ -12,6 +12,11 @@ export const ARENA_PATHS = {
     計算機概論: 'Review_Dashboard/CS_Review.md',
     英文: 'Review_Dashboard/English_Review.md',
   },
+  QUESTION_BANKS: {
+    微積分: 'Test_Bank/Question_Bank/Transfer/微積分/notability_calculus_bank.json',
+    計算機概論: 'Test_Bank/Question_Bank/Transfer/計算機概論/notability_cs_bank.json',
+    英文: 'Test_Bank/Question_Bank/Transfer/英文/ust_english_bank.json',
+  },
 };
 
 export const SUBJECT_CONFIG = {
@@ -58,6 +63,7 @@ export const MODE_LABELS = {
   micro_drill: '高頻微訓練',
   spaced_recall: '回馬槍專卷',
   mistake_retry: '錯題重練',
+  bank_drill: '題庫樹狀抽題',
 };
 
 export function getTodayISO() {

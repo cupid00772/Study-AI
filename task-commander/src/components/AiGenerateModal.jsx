@@ -22,7 +22,7 @@ import {
 import SlidingContainer from './SlidingContainer';
 import { useModalA11y } from '../hooks/useModalA11y';
 import { renderMarkdownWithKatex } from '../utils/markdownRenderer';
-import { renderMermaidSafe, renderMermaidErrorInto } from '../utils/mermaidRenderer';
+import MarkdownMermaidView from './MarkdownMermaidView';
 import {
   loadAiConfig,
   saveAiConfig,
@@ -349,35 +349,6 @@ export default function AiGenerateModal({
       return `<pre>${text}</pre>`;
     }
   }, [isHtmlOutput, isInteractiveExamOutput, interactiveExamParsed, generatedText, splitParsed, splitPreviewTab]);
-
-  useEffect(() => {
-    if (isGenerating || isHtmlOutput || outputViewMode !== 'preview' || !previewBodyRef.current) return undefined;
-    const cards = previewBodyRef.current.querySelectorAll('.mermaid-diagram-card');
-    if (cards.length === 0) return undefined;
-    let cancelled = false;
-    (async () => {
-      for (let i = 0; i < cards.length; i++) {
-        if (cancelled) break;
-        const card = cards[i];
-        const rawDiv = card.querySelector('.mermaid-raw');
-        const area = card.querySelector('.mermaid-render-area');
-        if (!rawDiv || !area) continue;
-        const code = decodeURIComponent(rawDiv.textContent);
-        try {
-          const { svg, bindFunctions } = await renderMermaidSafe(`ai-mermaid-${Date.now()}-${i}`, code);
-          if (!cancelled && area) {
-            area.innerHTML = svg;
-            if (bindFunctions) bindFunctions(area);
-          }
-        } catch (err) {
-          if (!cancelled && area) {
-            renderMermaidErrorInto(area, err, code);
-          }
-        }
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [isGenerating, isHtmlOutput, outputViewMode, previewMarkdownHtml]);
 
   const handleSaveToVault = async () => {
     if (!generatedText.trim() || isSaving) return;
@@ -1097,10 +1068,12 @@ export default function AiGenerateModal({
                 )
               ) : (
                 <div style={{ padding: '1.25rem 1.5rem' }}>
-                  <div
+                  <MarkdownMermaidView
                     ref={previewBodyRef}
                     className="markdown-body"
-                    dangerouslySetInnerHTML={{ __html: previewMarkdownHtml }}
+                    html={previewMarkdownHtml}
+                    mermaidEnabled={!isGenerating && !isHtmlOutput && outputViewMode === 'preview'}
+                    idPrefix="ai-mermaid"
                   />
                   <div ref={outputEndRef} />
                 </div>

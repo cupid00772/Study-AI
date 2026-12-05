@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react';
+import { memo, Suspense, lazy, useState, useMemo, useCallback } from 'react';
 import {
   Search,
   Sparkles,
@@ -34,14 +34,15 @@ import {
   SlidersHorizontal,
   Wand2,
 } from 'lucide-react';
-import ImportMaterialModal from './ImportMaterialModal';
 import SlidingContainer from './SlidingContainer';
-import VaultSubjectModal from './VaultSubjectModal';
 import { resolveVaultSubjectIcon } from '../utils/vaultSubjectConfig';
-import EditMaterialModal from './EditMaterialModal';
-import CreateNoteModal from './CreateNoteModal';
-import AiGenerateModal from './AiGenerateModal';
 import { isAssetAvailableOnCloud } from '../services/cloudAssetService';
+
+const ImportMaterialModal = lazy(() => import('./ImportMaterialModal'));
+const VaultSubjectModal = lazy(() => import('./VaultSubjectModal'));
+const EditMaterialModal = lazy(() => import('./EditMaterialModal'));
+const CreateNoteModal = lazy(() => import('./CreateNoteModal'));
+const AiGenerateModal = lazy(() => import('./AiGenerateModal'));
 
 const CATEGORY_CONFIG = {
   Study_Materials: {
@@ -112,7 +113,7 @@ function isTextEditableDeliverable(item) {
   return ['md', 'html', 'htm', 'txt', 'json'].includes(ext);
 }
 
-export default function ArtifactVault({
+const ArtifactVault = memo(function ArtifactVault({
   deliverables = [],
   vaultSubjects = [],
   courses = [],
@@ -1341,71 +1342,73 @@ export default function ArtifactVault({
         )}
       </div>
 
-      {/* Modals */}
-      {isImportModalOpen && (
-        <ImportMaterialModal
-          isOpen={isImportModalOpen}
-          onClose={() => setIsImportModalOpen(false)}
-          onImport={handleImportNew}
-          initialCategory={currentCategoryKey || 'Study_Materials'}
-          existingCourses={existingVaultSubjectNames}
-          onRequireUnlock={onRequireUnlock}
-        />
-      )}
+      {/* Modals (lazy-loaded on demand) */}
+      <Suspense fallback={null}>
+        {isImportModalOpen && (
+          <ImportMaterialModal
+            isOpen={isImportModalOpen}
+            onClose={() => setIsImportModalOpen(false)}
+            onImport={handleImportNew}
+            initialCategory={currentCategoryKey || 'Study_Materials'}
+            existingCourses={existingVaultSubjectNames}
+            onRequireUnlock={onRequireUnlock}
+          />
+        )}
 
-      {isSubjectModalOpen && (
-        <VaultSubjectModal
-          isOpen={isSubjectModalOpen}
-          onClose={() => { setIsSubjectModalOpen(false); setEditingSubject(null); }}
-          initialSubject={editingSubject}
-          defaultCategory={currentCategoryKey}
-          existingNames={existingVaultSubjectNames}
-          onSave={handleSaveSubjectAndNavigate}
-          onDelete={(subj) => {
-            onDeleteVaultSubject?.(subj);
-            if (currentCourseKey === subj.name) {
-              setPathSegments(currentCategoryKey ? [currentCategoryKey] : []);
-            }
-          }}
-        />
-      )}
+        {isSubjectModalOpen && (
+          <VaultSubjectModal
+            isOpen={isSubjectModalOpen}
+            onClose={() => { setIsSubjectModalOpen(false); setEditingSubject(null); }}
+            initialSubject={editingSubject}
+            defaultCategory={currentCategoryKey}
+            existingNames={existingVaultSubjectNames}
+            onSave={handleSaveSubjectAndNavigate}
+            onDelete={(subj) => {
+              onDeleteVaultSubject?.(subj);
+              if (currentCourseKey === subj.name) {
+                setPathSegments(currentCategoryKey ? [currentCategoryKey] : []);
+              }
+            }}
+          />
+        )}
 
-      {editingDeliverable && (
-        <EditMaterialModal
-          item={editingDeliverable}
-          existingCourses={existingVaultSubjectNames}
-          onClose={() => setEditingDeliverable(null)}
-          onSave={(updated) => onUpdateDeliverable?.(updated)}
-          onDelete={(item, opts) => onDeleteDeliverable?.(item, opts)}
-        />
-      )}
+        {editingDeliverable && (
+          <EditMaterialModal
+            item={editingDeliverable}
+            existingCourses={existingVaultSubjectNames}
+            onClose={() => setEditingDeliverable(null)}
+            onSave={(updated) => onUpdateDeliverable?.(updated)}
+            onDelete={(item, opts) => onDeleteDeliverable?.(item, opts)}
+          />
+        )}
 
-      {isCreateNoteOpen && (
-        <CreateNoteModal
-          isOpen={isCreateNoteOpen}
-          onClose={() => setIsCreateNoteOpen(false)}
-          onCreated={handleNoteCreated}
-          initialCategory={currentCategoryKey || 'Study_Materials'}
-          initialCourse={currentCourseKey || existingVaultSubjectNames[0] || ''}
-          existingCourses={existingVaultSubjectNames}
-          onRequireUnlock={onRequireUnlock}
-        />
-      )}
+        {isCreateNoteOpen && (
+          <CreateNoteModal
+            isOpen={isCreateNoteOpen}
+            onClose={() => setIsCreateNoteOpen(false)}
+            onCreated={handleNoteCreated}
+            initialCategory={currentCategoryKey || 'Study_Materials'}
+            initialCourse={currentCourseKey || existingVaultSubjectNames[0] || ''}
+            existingCourses={existingVaultSubjectNames}
+            onRequireUnlock={onRequireUnlock}
+          />
+        )}
 
-      {isAiGenOpen && (
-        <AiGenerateModal
-          isOpen={isAiGenOpen}
-          onClose={() => setIsAiGenOpen(false)}
-          deliverables={displayDeliverables}
-          existingCourses={existingVaultSubjectNames}
-          initialCategory={currentCategoryKey}
-          initialCourse={currentCourseKey}
-          onSavedDeliverables={handleAiSavedDeliverables}
-          onPreviewFile={onPreviewFile}
-          onOpenSettings={onOpenAiSettings}
-          onRequireUnlock={onRequireUnlock}
-        />
-      )}
+        {isAiGenOpen && (
+          <AiGenerateModal
+            isOpen={isAiGenOpen}
+            onClose={() => setIsAiGenOpen(false)}
+            deliverables={displayDeliverables}
+            existingCourses={existingVaultSubjectNames}
+            initialCategory={currentCategoryKey}
+            initialCourse={currentCourseKey}
+            onSavedDeliverables={handleAiSavedDeliverables}
+            onPreviewFile={onPreviewFile}
+            onOpenSettings={onOpenAiSettings}
+            onRequireUnlock={onRequireUnlock}
+          />
+        )}
+      </Suspense>
 
       {toastMessage && (
         <div className="explorer-toast">
@@ -1415,4 +1418,6 @@ export default function ArtifactVault({
       )}
     </div>
   );
-}
+});
+
+export default ArtifactVault;

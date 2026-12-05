@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useEffect } from 'react';
+import { memo, useState, useMemo, useRef, useEffect } from 'react';
 import SlidingContainer from './SlidingContainer';
 import PencilStrikeText from './PencilStrikeText';
 import {
@@ -42,7 +42,7 @@ function formatTimer(seconds) {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-export default function DashboardHome({
+const DashboardHome = memo(function DashboardHome({
   trackerData,
   alertConfig,
   tasks = [],
@@ -675,4 +675,6 @@ export default function DashboardHome({
       </section>
     </div>
   );
-}
+});
+
+export default DashboardHome;

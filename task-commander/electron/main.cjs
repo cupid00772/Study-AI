@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, shell, Notification, dialog, Menu, Tray, sc
 const path = require('path');
 const fs = require('fs');
 const { exec, spawn } = require('child_process');
+const { pathToFileURL } = require('url');
 
 // Windows 通知與工作列識別碼（確保 Toast 顯示正確名稱與圖示）
 app.setAppUserModelId('com.cupid.task-commander');
@@ -299,11 +300,36 @@ function attachTransparentWindowGuards(win) {
 
 function attachExternalLinkHandler(win) {
   if (!win || win.isDestroyed()) return;
+  const appIndexPathname = pathToFileURL(path.join(__dirname, '..', 'dist', 'index.html')).pathname.toLowerCase();
+
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (typeof url === 'string' && /^https?:\/\//i.test(url)) {
       shell.openExternal(url);
     }
     return { action: 'deny' };
+  });
+
+  win.webContents.on('will-navigate', (event, targetUrl) => {
+    try {
+      const parsed = new URL(targetUrl);
+      const isAllowedDev = isDev
+        && parsed.origin === 'http://localhost:5173'
+        && (parsed.pathname === '/' || parsed.pathname === '/index.html');
+      const isAllowedProd = !isDev
+        && parsed.protocol === 'file:'
+        && parsed.pathname.toLowerCase() === appIndexPathname;
+      if (isAllowedDev || isAllowedProd) {
+        return;
+      }
+    } catch {
+      // fall through to block invalid URLs
+    }
+
+    event.preventDefault();
+    if (typeof targetUrl === 'string' && /^https?:\/\//i.test(targetUrl) && !targetUrl.startsWith('http://localhost:5173')) {
+      shell.openExternal(targetUrl);
+    }
+    console.warn('[Navigation blocked]', targetUrl);
   });
 }
 
@@ -373,8 +399,8 @@ function createWindow(initiallyHidden = startHidden) {
     minWidth: 960,
     minHeight: 640,
     frame: false,
-    transparent: true,
-    backgroundColor: '#00000000',
+    transparent: false,
+    backgroundColor: '#0f1116',
     hasShadow: false,
     thickFrame: false,
     roundedCorners: false,
@@ -388,7 +414,7 @@ function createWindow(initiallyHidden = startHidden) {
       preload: path.join(__dirname, 'preload.cjs'),
       nodeIntegration: false,
       contextIsolation: true,
-      backgroundThrottling: false,
+      backgroundThrottling: true,
     },
   });
 
@@ -396,14 +422,6 @@ function createWindow(initiallyHidden = startHidden) {
   attachExternalLinkHandler(mainWindow);
 
   mainWindow.webContents.on('page-title-updated', (e) => e.preventDefault());
-
-  const keepTransparent = () => {
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.setBackgroundColor('#00000000');
-    }
-  };
-  mainWindow.on('blur', keepTransparent);
-  mainWindow.on('focus', keepTransparent);
 
   mainWindow.once('ready-to-show', () => {
     if (mainWindow && !mainWindow.isDestroyed()) {
@@ -414,12 +432,34 @@ function createWindow(initiallyHidden = startHidden) {
     }
   });
 
-  mainWindow.on('resize', () => applyWindowShape(mainWindow, 22));
+  let shapeResizeTimer = null;
+  mainWindow.on('resize', () => {
+    if (shapeResizeTimer) clearTimeout(shapeResizeTimer);
+    shapeResizeTimer = setTimeout(() => {
+      shapeResizeTimer = null;
+      applyWindowShape(mainWindow, 22);
+    }, 32);
+  });
+  mainWindow.on('resized', () => {
+    if (shapeResizeTimer) {
+      clearTimeout(shapeResizeTimer);
+      shapeResizeTimer = null;
+    }
+    applyWindowShape(mainWindow, 22);
+  });
   mainWindow.on('maximize', () => {
+    if (shapeResizeTimer) {
+      clearTimeout(shapeResizeTimer);
+      shapeResizeTimer = null;
+    }
     applyWindowShape(mainWindow, 0);
     mainWindow?.webContents.send('window-maximized-changed', true);
   });
   mainWindow.on('unmaximize', () => {
+    if (shapeResizeTimer) {
+      clearTimeout(shapeResizeTimer);
+      shapeResizeTimer = null;
+    }
     applyWindowShape(mainWindow, 22);
     mainWindow?.webContents.send('window-maximized-changed', false);
   });
@@ -2103,7 +2143,15 @@ ipcMain.handle('alert-action', (_event, action = {}) => {
   return true;
 });
 ipcMain.handle('update-study-state', (_event, state = {}) => {
+  const prevFocusActive = Boolean(lastStudyState.isFocusActive);
   lastStudyState = { ...lastStudyState, ...state, updatedAt: new Date().toISOString() };
+  const nextFocusActive = Boolean(lastStudyState.isFocusActive);
+  if (prevFocusActive !== nextFocusActive && mainWindow && !mainWindow.isDestroyed()) {
+    try {
+      // Only disable background throttling while Pomodoro countdown is actively running
+      mainWindow.webContents.setBackgroundThrottling(!nextFocusActive);
+    } catch {}
+  }
   return true;
 });
 ipcMain.handle('alert-shake-pulse', () => pulseAlertWindowShake());

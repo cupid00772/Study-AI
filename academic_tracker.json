@@ -1,65 +1,22 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-11-26T21:49:28.863034+08:00",
+  "last_updated": "2026-12-05T19:54:43.142018+08:00",
   "academic_year": "115",
   "courses": [
     {
-      "id": "course-passport",
-      "code": "MT9999B",
-      "icon": "Award",
-      "name": "管院國際學習護照－資管系*",
-      "color": "#8B5CF6",
-      "credits": 0,
-      "category": "院推護照",
-      "location": "管理學院",
-      "schedule": "自主認證 / 彈性安排",
-      "eeclass_id": "30025",
-      "instructor": "許文錦",
-      "description": "中央大學管理學院國際學習護照：EMI英語優等獎與國際菁英獎自主認證（0 學分）。"
-    },
-    {
-      "id": "course-mentor",
-      "code": "IM001G",
-      "icon": "Users",
-      "name": "資訊管理學系導師班",
-      "color": "#06B6D4",
-      "credits": 0,
-      "category": "系訂輔導",
-      "location": "資管系所",
-      "schedule": "定期導聚 / 自主安排",
-      "eeclass_id": "42869",
-      "instructor": "蘇雅惠",
-      "description": "中央大學資訊管理學系導師輔導、職涯諮詢與班級事務聯絡（0 學分）。"
-    },
-    {
-      "id": "course-sl",
-      "code": "SC0003W",
-      "icon": "HeartHandshake",
-      "name": "服務學習課程",
-      "color": "#34A853",
-      "serial": "08021",
-      "credits": 0,
-      "category": "校共同必修",
-      "location": "管二館 I1-105",
-      "schedule": "週四 12:00 - 13:00 (四Z) / 週五 12:00 - 13:00 (五Z)",
-      "eeclass_id": "42168",
-      "instructor": "蔡志豐",
-      "description": "中央大學全校共同必修服務學習課程（畢業門檻 0 學分）。"
-    },
-    {
-      "id": "course-geo",
-      "code": "GS4110*",
-      "icon": "Globe",
-      "name": "通識地球物理",
-      "color": "#10B981",
-      "serial": "09042",
-      "credits": 2,
-      "category": "通識課程",
-      "location": "通識大樓 O-122",
-      "schedule": "週一 13:00 - 15:00 (一56)",
-      "eeclass_id": "41079",
-      "instructor": "陳洲生",
-      "description": "地球物理原理與校園實地觀測，包含直流電阻率法與暫態電磁法 (TEM) 實習。"
+      "id": "course-econ",
+      "code": "MT1011E",
+      "icon": "TrendingUp",
+      "name": "經濟學",
+      "color": "#D96570",
+      "serial": "94002",
+      "credits": 3,
+      "category": "院訂必修",
+      "location": "志希館 I-204",
+      "schedule": "週一 09:00 - 12:00 (一234)",
+      "eeclass_id": "41725",
+      "instructor": "張李治華",
+      "description": "Mankiw 經濟學原理，涵蓋市場供需、價格彈性、市場福利、租稅無謂損失與國際貿易。"
     },
     {
       "id": "course-stats",
@@ -75,6 +32,21 @@
       "eeclass_id": "41741",
       "instructor": "黃子菱",
       "description": "敘述統計、機率導論、離散與連續隨機變數分配、抽樣分配與區間估計。"
+    },
+    {
+      "id": "course-sl",
+      "code": "SC0003W",
+      "icon": "HeartHandshake",
+      "name": "服務學習課程",
+      "color": "#34A853",
+      "serial": "08021",
+      "credits": 0,
+      "category": "校共同必修",
+      "location": "管二館 I1-105",
+      "schedule": "週四 12:00 - 13:00 (四Z) / 週五 12:00 - 13:00 (五Z)",
+      "eeclass_id": "42168",
+      "instructor": "蔡志豐",
+      "description": "中央大學全校共同必修服務學習課程（畢業門檻 0 學分）。"
     },
     {
       "id": "course-ds",
@@ -107,19 +79,19 @@
       "description": "深入探討程序管理、CPU 排程、記憶體管理、虛擬記憶體與檔案系統架構。"
     },
     {
-      "id": "course-econ",
-      "code": "MT1011E",
-      "icon": "TrendingUp",
-      "name": "經濟學",
-      "color": "#D96570",
-      "serial": "94002",
-      "credits": 3,
-      "category": "院訂必修",
-      "location": "志希館 I-204",
-      "schedule": "週一 09:00 - 12:00 (一234)",
-      "eeclass_id": "41725",
-      "instructor": "張李治華",
-      "description": "Mankiw 經濟學原理，涵蓋市場供需、價格彈性、市場福利、租稅無謂損失與國際貿易。"
+      "id": "course-geo",
+      "code": "GS4110*",
+      "icon": "Globe",
+      "name": "通識地球物理",
+      "color": "#10B981",
+      "serial": "09042",
+      "credits": 2,
+      "category": "通識課程",
+      "location": "通識大樓 O-122",
+      "schedule": "週一 13:00 - 15:00 (一56)",
+      "eeclass_id": "41079",
+      "instructor": "陳洲生",
+      "description": "地球物理原理與校園實地觀測，包含直流電阻率法與暫態電磁法 (TEM) 實習。"
     },
     {
       "id": "course-logic",
@@ -137,6 +109,34 @@
       "description": "邏輯推論形式、論證分析、日常思維謬誤剖析與批判性思考訓練。"
     },
     {
+      "id": "course-passport",
+      "code": "MT9999B",
+      "icon": "Award",
+      "name": "管院國際學習護照－資管系*",
+      "color": "#8B5CF6",
+      "credits": 0,
+      "category": "院推護照",
+      "location": "管理學院",
+      "schedule": "自主認證 / 彈性安排",
+      "eeclass_id": "30025",
+      "instructor": "許文錦",
+      "description": "中央大學管理學院國際學習護照：EMI英語優等獎與國際菁英獎自主認證（0 學分）。"
+    },
+    {
+      "id": "course-mentor",
+      "code": "IM001G",
+      "icon": "Users",
+      "name": "資訊管理學系導師班",
+      "color": "#06B6D4",
+      "credits": 0,
+      "category": "系訂輔導",
+      "location": "資管系所",
+      "schedule": "定期導聚 / 自主安排",
+      "eeclass_id": "42869",
+      "instructor": "蘇雅惠",
+      "description": "中央大學資訊管理學系導師輔導、職涯諮詢與班級事務聯絡（0 學分）。"
+    },
+    {
       "id": "course-transfer",
       "code": "UST_TRANSFER",
       "icon": "Target",
@@ -151,91 +151,6 @@
     }
   ],
   "assignments": [
-    {
-      "id": "hw-41079-72441",
-      "course": "通識地球物理",
-      "title": "地震實習(9/21)心得報告繳交",
-      "dueDate": "2026-09-28",
-      "status": "completed",
-      "grade": "85",
-      "description": "來自 eeclass 之作業任務：地震實習(9/21)心得報告繳交 (成績：85)",
-      "difficulty": "Medium",
-      "xp": 500,
-      "link": "https://ncueeclass.ncu.edu.tw/course/homework/72441",
-      "promptFile": null,
-      "deliverableFile": null
-    },
-    {
-      "id": "hw-41079-73249",
-      "course": "通識地球物理",
-      "title": "地電實習(10/5)心得報告繳交",
-      "dueDate": "2026-10-12",
-      "status": "completed",
-      "grade": "80",
-      "description": "來自 eeclass 之作業任務：地電實習(10/5)心得報告繳交 (成績：80)",
-      "difficulty": "Medium",
-      "xp": 500,
-      "link": "https://ncueeclass.ncu.edu.tw/course/homework/73249",
-      "promptFile": null,
-      "deliverableFile": null
-    },
-    {
-      "id": "hw-41079-73623",
-      "course": "通識地球物理",
-      "title": "地電TEM實習(10/12)心得報告",
-      "dueDate": "2026-10-19",
-      "status": "completed",
-      "grade": "80",
-      "description": "來自 eeclass 之作業任務：地電TEM實習(10/12)心得報告 (成績：80)",
-      "difficulty": "Medium",
-      "xp": 500,
-      "link": "https://ncueeclass.ncu.edu.tw/course/homework/73623",
-      "promptFile": null,
-      "deliverableFile": null
-    },
-    {
-      "id": "hw-41741-73466",
-      "course": "統計學",
-      "title": "Midterm Assignment (Due: Oct. 17, Noon)",
-      "dueDate": "2026-10-17",
-      "status": "completed",
-      "grade": "",
-      "description": "來自 eeclass 之作業任務：Midterm Assignment (Due: Oct. 17, Noon)",
-      "difficulty": "Medium",
-      "xp": 500,
-      "link": "https://ncueeclass.ncu.edu.tw/course/homework/73466",
-      "promptFile": null,
-      "deliverableFile": null
-    },
-    {
-      "id": "hw-41741-73976",
-      "course": "統計學",
-      "title": "Midterm Assignment (Make-up Submission)",
-      "dueDate": "2026-10-31",
-      "status": "completed",
-      "grade": "60",
-      "description": "來自 eeclass 之作業任務：Midterm Assignment (Make-up Submission) (成績：60)",
-      "difficulty": "Medium",
-      "xp": 500,
-      "link": "https://ncueeclass.ncu.edu.tw/course/homework/73976",
-      "promptFile": null,
-      "deliverableFile": null
-    },
-    {
-      "id": "hw-41261-75642",
-      "xp": 500,
-      "link": "https://ncueeclass.ncu.edu.tw/course/homework/75642",
-      "grade": "尚未批改",
-      "title": "程式作業－Parsing 與 Infix to Postfix",
-      "course": "資料與檔案結構",
-      "status": "completed",
-      "dueDate": "2026-11-29",
-      "updatedAt": "2026-11-24T16:33:32.520Z",
-      "difficulty": "Medium",
-      "promptFile": null,
-      "description": "來自 eeclass 之作業任務：程式作業－Parsing 與 Infix to Postfix",
-      "deliverableFile": null
-    },
     {
       "id": "hw-41725-exam-12794",
       "course": "經濟學",
@@ -337,42 +252,170 @@
       "course": "經濟學",
       "title": "作業(CH22)",
       "dueDate": "2026-11-29",
-      "status": "pending",
-      "grade": "",
+      "status": "completed",
+      "grade": "100",
       "description": "eeclass 測驗專區作業（原始分數期限 11/29 23:30；補交至 12/02 21:00）",
       "difficulty": "Medium",
       "xp": 500,
       "link": "https://ncueeclass.ncu.edu.tw/course/exam/13423",
       "promptFile": "Reference/NCU_Classes/經濟學/Homework/作業(CH22).pdf",
-      "deliverableFile": "Test_Bank/Exam_paper/NCU_Economics/CH22_test_Solution.md"
+      "deliverableFile": "Test_Bank/Exam_paper/NCU_Economics/CH22_test_Solution.md",
+      "updatedAt": "2026-11-30T10:44:56.250Z"
     },
     {
       "id": "hw-41725-exam-13424",
       "course": "經濟學",
       "title": "作業(CH12)",
       "dueDate": "2026-11-29",
-      "status": "pending",
-      "grade": "",
+      "status": "completed",
+      "grade": "100",
       "description": "eeclass 測驗專區作業（原始分數期限 11/29 23:30；補交至 12/02 21:00）",
       "difficulty": "Medium",
       "xp": 500,
       "link": "https://ncueeclass.ncu.edu.tw/course/exam/13424",
       "promptFile": "Reference/NCU_Classes/經濟學/Homework/作業(CH12).pdf",
-      "deliverableFile": "Test_Bank/Exam_paper/NCU_Economics/CH12_test_Solution.md"
+      "deliverableFile": "Test_Bank/Exam_paper/NCU_Economics/CH12_test_Solution.md",
+      "updatedAt": "2026-11-30T10:44:56.720Z"
     },
     {
       "id": "hw-41725-exam-13425",
       "course": "經濟學",
       "title": "作業(CH28)",
       "dueDate": "2026-11-29",
-      "status": "pending",
-      "grade": "",
+      "status": "completed",
+      "grade": "100",
       "description": "eeclass 測驗專區作業（原始分數期限 11/29 23:30；補交至 12/02 21:00）",
       "difficulty": "Medium",
       "xp": 500,
       "link": "https://ncueeclass.ncu.edu.tw/course/exam/13425",
       "promptFile": "Reference/NCU_Classes/經濟學/Homework/作業(CH28).pdf",
-      "deliverableFile": "Test_Bank/Exam_paper/NCU_Economics/CH28_test_Solution.md"
+      "deliverableFile": "Test_Bank/Exam_paper/NCU_Economics/CH28_test_Solution.md",
+      "updatedAt": "2026-11-30T10:44:57.119Z"
+    },
+    {
+      "id": "hw-41725-exam-13520",
+      "course": "經濟學",
+      "title": "作業(CH10)",
+      "dueDate": "2026-12-09",
+      "status": "pending",
+      "grade": "",
+      "description": "eeclass 測驗專區作業：作業(CH10)",
+      "link": "https://ncueeclass.ncu.edu.tw/course/exam/13520",
+      "promptFile": null,
+      "deliverableFile": null
+    },
+    {
+      "id": "hw-41725-exam-13521",
+      "course": "經濟學",
+      "title": "作業(CH11)",
+      "dueDate": "2026-12-09",
+      "status": "pending",
+      "grade": "",
+      "description": "eeclass 測驗專區作業：作業(CH11)",
+      "link": "https://ncueeclass.ncu.edu.tw/course/exam/13521",
+      "promptFile": null,
+      "deliverableFile": null,
+      "updatedAt": "2026-12-02T13:09:24.248Z"
+    },
+    {
+      "id": "hw-41741-73466",
+      "course": "統計學",
+      "title": "Midterm Assignment (Due: Oct. 17, Noon)",
+      "dueDate": "2026-10-17",
+      "status": "completed",
+      "grade": "",
+      "description": "來自 eeclass 之作業任務：Midterm Assignment (Due: Oct. 17, Noon)",
+      "difficulty": "Medium",
+      "xp": 500,
+      "link": "https://ncueeclass.ncu.edu.tw/course/homework/73466",
+      "promptFile": null,
+      "deliverableFile": null
+    },
+    {
+      "id": "hw-41741-73976",
+      "course": "統計學",
+      "title": "Midterm Assignment (Make-up Submission)",
+      "dueDate": "2026-10-31",
+      "status": "completed",
+      "grade": "60",
+      "description": "來自 eeclass 之作業任務：Midterm Assignment (Make-up Submission) (成績：60)",
+      "difficulty": "Medium",
+      "xp": 500,
+      "link": "https://ncueeclass.ncu.edu.tw/course/homework/73976",
+      "promptFile": null,
+      "deliverableFile": null
+    },
+    {
+      "id": "hw-41261-75642",
+      "xp": 500,
+      "link": "https://ncueeclass.ncu.edu.tw/course/homework/75642",
+      "grade": "100",
+      "title": "程式作業－Parsing 與 Infix to Postfix",
+      "course": "資料與檔案結構",
+      "status": "completed",
+      "dueDate": "2026-11-29",
+      "updatedAt": "2026-11-24T16:33:32.520Z",
+      "difficulty": "Medium",
+      "promptFile": null,
+      "description": "來自 eeclass 之作業任務：程式作業－Parsing 與 Infix to Postfix",
+      "deliverableFile": null
+    },
+    {
+      "id": "hw-41079-72441",
+      "course": "通識地球物理",
+      "title": "地震實習(9/21)心得報告繳交",
+      "dueDate": "2026-09-28",
+      "status": "completed",
+      "grade": "85",
+      "description": "來自 eeclass 之作業任務：地震實習(9/21)心得報告繳交 (成績：85)",
+      "difficulty": "Medium",
+      "xp": 500,
+      "link": "https://ncueeclass.ncu.edu.tw/course/homework/72441",
+      "promptFile": null,
+      "deliverableFile": null
+    },
+    {
+      "id": "hw-41079-73249",
+      "course": "通識地球物理",
+      "title": "地電實習(10/5)心得報告繳交",
+      "dueDate": "2026-10-12",
+      "status": "completed",
+      "grade": "80",
+      "description": "來自 eeclass 之作業任務：地電實習(10/5)心得報告繳交 (成績：80)",
+      "difficulty": "Medium",
+      "xp": 500,
+      "link": "https://ncueeclass.ncu.edu.tw/course/homework/73249",
+      "promptFile": null,
+      "deliverableFile": null
+    },
+    {
+      "id": "hw-41079-73623",
+      "course": "通識地球物理",
+      "title": "地電TEM實習(10/12)心得報告",
+      "dueDate": "2026-10-19",
+      "status": "completed",
+      "grade": "80",
+      "description": "來自 eeclass 之作業任務：地電TEM實習(10/12)心得報告 (成績：80)",
+      "difficulty": "Medium",
+      "xp": 500,
+      "link": "https://ncueeclass.ncu.edu.tw/course/homework/73623",
+      "promptFile": null,
+      "deliverableFile": null
+    },
+    {
+      "id": "hw-41741-final-assignment",
+      "course": "統計學",
+      "title": "2026 Statistics — Final Assignment (Ch5~Ch7)",
+      "dueDate": "",
+      "status": "in_progress",
+      "grade": "",
+      "description": "115-1 統計學期末作業（共 16 大題，涵蓋 Ch5 離散機率分配、Ch6 連續機率分配、Ch7 抽樣與抽樣分配）。完整詳解已產出並驗算完成，待確認謄寫與繳交。",
+      "difficulty": "Medium",
+      "xp": 500,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175823",
+      "promptFile": "Reference/NCU_Classes/統計學/上學期/2026 Statistics—Final Assignment.pdf",
+      "deliverableFile": "Test_Bank/Exam_paper/NCU_Statistics/Final_Assignment_Solution.md",
+      "updatedAt": "2026-12-01T23:21:00+08:00"
     }
   ],
   "exams": [
@@ -424,6 +467,190 @@
     }
   ],
   "deliverables": [
+    {
+      "id": "del-stats-final-assignment-sol",
+      "title": "統計學 Final Assignment 完整詳解 (Ch5~Ch7 共 16 大題)",
+      "course": "統計學",
+      "category": "Test_Bank",
+      "type": "exam",
+      "path": "Test_Bank/Exam_paper/NCU_Statistics/Final_Assignment_Solution.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-01",
+      "summary": "2026 統計學期末作業全 16 大題（Ch5 離散/二項/卜瓦松/超幾何、Ch6 均勻/常態/指數、Ch7 點估計/抽樣分配/FPC/CLT）英文作答版與中文觀念解析，全數經 Python 驗算（含 Z 表值與精確值對照）。",
+      "tags": [
+        "AI認證",
+        "統計學",
+        "期末作業",
+        "詳解",
+        "Ch5-Ch7"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notability-01",
+      "title": "116 台聯大 A4 計算機概論 Notability 題庫實戰卷 #01 (全 47 份高頻陷阱與錯題本實測)",
+      "course": "計算機概論",
+      "category": "Test_Bank",
+      "type": "exam",
+      "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Notability_Practice_01.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-01",
+      "summary": "精選自全量 47 份 Notability 計概題庫與勘誤（20 題 5 選 1 單選 × 5 分 = 100 分 / 80 分鐘），聚焦 C/C++/OOP、資料結構、演算法、網路原理四大 🔴 高危章節，含 6 題高風險原筆記錯題回馬槍。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "模擬考",
+        "Notability",
+        "台聯大116"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notability-01-ans",
+      "title": "116 台聯大 A4 計算機概論 Notability 題庫實戰卷 #01 — 詳解與錯題剖析",
+      "course": "計算機概論",
+      "category": "Test_Bank",
+      "type": "exam",
+      "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Notability_Practice_01_Answers.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-01",
+      "summary": "Notability 計概實戰卷 #01 全 20 題詳解與原筆記勘誤剖析（含 Python、g++、sqlite3 與 ipaddress 實測驗證）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "詳解",
+        "Notability",
+        "台聯大116"
+      ]
+    },
+    {
+      "id": "del-ust116-calc-notability-02",
+      "title": "116 台聯大 A4 微積分 Notability 題庫實戰卷 #02 (全範圍高頻陷阱混合模擬)",
+      "course": "微積分",
+      "category": "Test_Bank",
+      "type": "exam",
+      "path": "Test_Bank/Exam_paper/Transfer/微積分/Notability_Practice_02.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-01",
+      "summary": "精選自全量 54 份 Notability 微積分題庫 Batch 2（10 填充 + 2 計算/證明，100 分 / 80 分鐘），橫跨極限、導數零點、偶次重根面積、瑕積分、條件收斂邊界、雙限制極值、線性 Jacobian、不可微方向導數與非保守場線積分陷阱，含 4 題間隔複習回馬槍。",
+      "tags": [
+        "AI認證",
+        "微積分",
+        "模擬考",
+        "Notability",
+        "台聯大116"
+      ]
+    },
+    {
+      "id": "del-ust116-calc-notability-02-ans",
+      "title": "116 台聯大 A4 微積分 Notability 題庫實戰卷 #02 — 詳解與考點分析",
+      "course": "微積分",
+      "category": "Test_Bank",
+      "type": "exam",
+      "path": "Test_Bank/Exam_paper/Transfer/微積分/Notability_Practice_02_Answers.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-01",
+      "summary": "Notability 微積分實戰卷 #02 全卷 12 題 SymPy 驗算詳解、定理前提檢核與原筆記錯題警報對照。",
+      "tags": [
+        "AI認證",
+        "微積分",
+        "詳解",
+        "Notability",
+        "台聯大116"
+      ]
+    },
+    {
+      "id": "del-ust116-calc-notability-01",
+      "title": "116 台聯大 A4 微積分 Notability 題庫實戰卷 #01 (🔴 六大高危章節)",
+      "course": "微積分",
+      "category": "Test_Bank",
+      "type": "exam",
+      "path": "Test_Bank/Exam_paper/Transfer/微積分/Notability_Practice_01.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-11-30",
+      "summary": "精選自 Notability 微積分題庫 Batch 1（10 填充 + 2 計算/證明），鎖定微積分 🔴 高危章節與 25% 間隔複習回馬槍。",
+      "tags": [
+        "AI認證",
+        "微積分",
+        "模擬考",
+        "Notability",
+        "台聯大116"
+      ]
+    },
+    {
+      "id": "del-ust116-calc-notability-01-ans",
+      "title": "116 台聯大 A4 微積分 Notability 題庫實戰卷 #01 — 詳解與考點分析",
+      "course": "微積分",
+      "category": "Test_Bank",
+      "type": "exam",
+      "path": "Test_Bank/Exam_paper/Transfer/微積分/Notability_Practice_01_Answers.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-11-30",
+      "summary": "Notability 題庫實戰卷 #01 全題 SymPy 驗算詳解、零容錯檢查點與原筆記易錯陷阱修正。",
+      "tags": [
+        "AI認證",
+        "微積分",
+        "詳解",
+        "Notability",
+        "台聯大116"
+      ]
+    },
+    {
+      "id": "del-econ-ch10",
+      "title": "Chapter 10: Externalities (外部性) 教材",
+      "course": "經濟學",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/經濟學/Chapter_10_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-11-30",
+      "summary": "正負外部性、正外部性雙重福利計算、庇古矯正稅 vs. 可交易許可證 (Figure 4)、寇斯定理與私人協商失靈",
+      "tags": [
+        "AI認證",
+        "經濟學",
+        "教材"
+      ]
+    },
+    {
+      "id": "del-econ-ch11",
+      "title": "Chapter 11: Public Goods and Common Resources (公共財與共有資源) 教材",
+      "course": "經濟學",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/經濟學/Chapter_11_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-11-30",
+      "summary": "排他性與敵對性四大財貨矩陣、搭便車問題與 CBA vs. 多數決公投、共有財悲劇與產權政策對策",
+      "tags": [
+        "AI認證",
+        "經濟學",
+        "教材"
+      ]
+    },
+    {
+      "id": "del-ds-ch5",
+      "title": "Chapter 5: Queues (佇列結構與應用) 教材",
+      "course": "資料與檔案結構",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/資料結構/Chapter_5_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-11-30",
+      "summary": "Queue FIFO 基本操作、Linked Queue 頭節點與單節點刪除懸空指標陷阱、排隊理論與單伺服器模擬 (`start+svc-1`)",
+      "tags": [
+        "AI認證",
+        "資料結構",
+        "教材"
+      ]
+    },
     {
       "id": "del-auto-1795560142575-qon5q",
       "title": "Calculus Learning Status 2026 06",
@@ -2986,7 +3213,7 @@
       "path": "Study_Materials/經濟學/_INDEX.md",
       "format": "md",
       "certified": true,
-      "updatedAt": "2026-11-24",
+      "updatedAt": "2026-11-30",
       "summary": "經濟學 Ch1~Ch9 (期中範圍) 與 Ch12、Ch19、Ch20、Ch22、Ch28 (期末範圍) 共 14 章知識樹總覽與核心考點總目錄。",
       "tags": [
         "章節教材",
@@ -3023,7 +3250,7 @@
       "path": "Study_Materials/資料結構/_INDEX.md",
       "format": "md",
       "certified": true,
-      "updatedAt": "2026-11-17",
+      "updatedAt": "2026-11-30",
       "summary": "資料結構 Ch1~Ch4 (複雜度、陣列鏈結、樹結構、堆疊 ADT) 知識架構圖與章節索引。",
       "tags": [
         "章節教材",
@@ -3347,11 +3574,107 @@
         "中央極限定理",
         "標準誤"
       ]
+    },
+    {
+      "id": "del-ust116-calc-notability-bank",
+      "title": "Notability 微積分完整題庫總表與快取 (全 54 份 PDF / 537 題 SymPy 驗算)",
+      "course": "微積分",
+      "category": "Test_Bank",
+      "type": "notes",
+      "path": "Reference/Transfer/Notability_PDF_微積分/Notability_Calculus_Question_Bank.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-01",
+      "summary": "統整 Google Drive Notability PDF 全量 54 份微積分檔案（408 頁，已過濾非微積分 PDF），收錄 537 題去重題庫（SymPy 全數驗算）與 204 處原筆記手寫勘誤。",
+      "tags": [
+        "AI認證",
+        "微積分",
+        "題庫",
+        "Notability",
+        "台聯大116"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notability-bank",
+      "title": "Notability 計算機概論完整題庫與觀念總表 (全 47 份 PDF / 313 題 / 276 觀念)",
+      "course": "計算機概論",
+      "category": "Test_Bank",
+      "type": "notes",
+      "path": "Reference/Transfer/Notability_PDF_計概/Notability_CS_Question_Bank.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-01",
+      "summary": "統整 Google Drive Notability 44 份計概筆記與本機 3 份分類錯題/考前講義（共 47 份 PDF、360 頁），收錄 313 題 Python/g++/Java/SQL 驗算題庫、276 條紅筆考點與 170 處手寫勘誤總表。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "題庫",
+        "Notability",
+        "台聯大116"
+      ]
+    },
+    {
+      "id": "del-ust116-eng-ust-bank",
+      "title": "台聯大 A4 英文完整題庫總表 (115 實考 50 題＋診斷／模擬 50 題，共 100 題)",
+      "course": "英文",
+      "category": "Test_Bank",
+      "type": "notes",
+      "path": "Reference/Transfer/Notability_PDF_英文/UST_English_Question_Bank.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-01",
+      "summary": "整合 115 台聯大英文實考全卷（50 題）、116 喚醒診斷卷（25 題）與七大題型模擬卷 A（25 題），對應 Learning_Status.md 7 大章節與 8 類題型（共 100 題＋4 處 115 實考高危錯因）。",
+      "tags": [
+        "AI認證",
+        "英文",
+        "題庫",
+        "台聯大116"
+      ]
     }
   ],
   "announcements": [
     {
       "id": "ann-dash-1",
+      "date": "12-03",
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176194",
+      "isHot": true,
+      "title": "程式作業成績與複查公告",
+      "course": "資料與檔案結構"
+    },
+    {
+      "id": "ann-dash-2",
+      "date": "12-02",
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175997",
+      "isHot": true,
+      "title": "第七章講義已上線",
+      "course": "資料與檔案結構"
+    },
+    {
+      "id": "ann-dash-3",
+      "date": "12-02",
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175951",
+      "isHot": true,
+      "title": "期末考將在12/21(13:00-14:00）舉行，請準備應考。",
+      "course": "通識地球物理"
+    },
+    {
+      "id": "ann-dash-4",
+      "date": "12-01",
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175832",
+      "isHot": false,
+      "title": "作業CH10、作業CH11",
+      "course": "經濟學"
+    },
+    {
+      "id": "ann-dash-5",
+      "date": "12-01",
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175823",
+      "isHot": false,
+      "title": "Important Notice: Final Assignment and No In-Person Class Tomorrow (December 2)",
+      "course": "統計學"
+    },
+    {
+      "id": "ann-dash-5",
       "date": "11-25",
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/175300",
       "isHot": false,
@@ -3359,7 +3682,7 @@
       "course": "服務學習課程"
     },
     {
-      "id": "ann-dash-2",
+      "id": "ann-dash-5",
       "date": "11-23",
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/175048",
       "isHot": false,
@@ -3367,7 +3690,7 @@
       "course": "經濟學"
     },
     {
-      "id": "ann-dash-3",
+      "id": "ann-dash-5",
       "date": "11-20",
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/174737",
       "isHot": true,
@@ -3686,81 +4009,63 @@
     "recent_events": [
       {
         "id": "evt-1",
-        "date": "11-29",
-        "icon": "Briefcase",
-        "link": "https://ncueeclass.ncu.edu.tw/course/homework/75642",
-        "type": "homework",
-        "title": "程式作業－Parsing 與 Infix to Postfix",
-        "course": "資料與檔案結構"
+        "date": "12-09",
+        "icon": "CheckSquare",
+        "link": "https://ncueeclass.ncu.edu.tw/course/exam/13520",
+        "type": "quiz",
+        "title": "作業(CH10)",
+        "course": "經濟學"
       },
       {
         "id": "evt-2",
-        "date": "12-02",
+        "date": "12-09",
         "icon": "CheckSquare",
-        "link": "https://ncueeclass.ncu.edu.tw/course/exam/13423",
+        "link": "https://ncueeclass.ncu.edu.tw/course/exam/13521",
         "type": "quiz",
-        "title": "作業(CH22)",
-        "course": "經濟學"
-      },
-      {
-        "id": "evt-3",
-        "date": "12-02",
-        "icon": "CheckSquare",
-        "link": "https://ncueeclass.ncu.edu.tw/course/exam/13424",
-        "type": "quiz",
-        "title": "作業(CH12)",
-        "course": "經濟學"
-      },
-      {
-        "id": "evt-4",
-        "date": "12-02",
-        "icon": "CheckSquare",
-        "link": "https://ncueeclass.ncu.edu.tw/course/exam/13425",
-        "type": "quiz",
-        "title": "作業(CH28)",
+        "title": "作業(CH11)",
         "course": "經濟學"
       }
     ],
     "latest_announcements": [
       {
         "id": "ann-dash-1",
-        "date": "11-25",
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/175300",
-        "isHot": false,
-        "title": "11/26 打掃同學請於中午 12:00 集合",
-        "course": "服務學習課程"
+        "date": "12-03",
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/176194",
+        "isHot": true,
+        "title": "程式作業成績與複查公告",
+        "course": "資料與檔案結構"
       },
       {
         "id": "ann-dash-2",
-        "date": "11-23",
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/175048",
-        "isHot": false,
-        "title": "作業CH12、作業CH22、作業CH28",
-        "course": "經濟學"
+        "date": "12-02",
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/175997",
+        "isHot": true,
+        "title": "第七章講義已上線",
+        "course": "資料與檔案結構"
       },
       {
         "id": "ann-dash-3",
-        "date": "11-20",
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/174737",
+        "date": "12-02",
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/175951",
         "isHot": true,
-        "title": "有關程式作業的補充說明",
-        "course": "資料與檔案結構"
+        "title": "期末考將在12/21(13:00-14:00）舉行，請準備應考。",
+        "course": "通識地球物理"
       },
       {
         "id": "ann-dash-4",
-        "date": "11-19",
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/174596",
-        "isHot": true,
-        "title": "第五章講義已上線",
-        "course": "資料與檔案結構"
+        "date": "12-01",
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/175832",
+        "isHot": false,
+        "title": "作業CH10、作業CH11",
+        "course": "經濟學"
       },
       {
         "id": "ann-dash-5",
-        "date": "11-18",
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/174400",
+        "date": "12-01",
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/175823",
         "isHot": false,
-        "title": "第10組、第11組請於明天（11月19日）中午 12:00 前往資管系系辦",
-        "course": "服務學習課程"
+        "title": "Important Notice: Final Assignment and No In-Person Class Tomorrow (December 2)",
+        "course": "統計學"
       }
     ]
   },

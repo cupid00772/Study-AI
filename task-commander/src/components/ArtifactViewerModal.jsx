@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { memo, useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   X,
   Maximize2,
@@ -16,6 +16,7 @@ import {
   Columns2,
   Check,
   AlertCircle,
+  ArrowLeft,
 } from 'lucide-react';
 import 'katex/dist/katex.min.css';
 import SlidingContainer from './SlidingContainer';
@@ -23,7 +24,14 @@ import ConfirmDialog from './ConfirmDialog';
 import ViewSkeleton from './ViewSkeleton';
 import { useModalA11y } from '../hooks/useModalA11y';
 import { renderMarkdownWithKatex } from '../utils/markdownRenderer';
-import { renderMermaidSafe, renderMermaidErrorInto } from '../utils/mermaidRenderer';
+import MarkdownMermaidView from './MarkdownMermaidView';
+import { openExternalUrl } from '../utils/academicUtils';
+import {
+  resolveMarkdownLink,
+  isExternallyOpenedBinary,
+  buildViewerFileFromPath,
+  normalizeWorkspacePath,
+} from '../utils/markdownLinkUtils';
 import {
   fetchCloudAssetText,
   getCloudAssetUrl,
@@ -43,10 +51,15 @@ const MD_SNIPPETS = [
   { label: '折疊詳解', insert: '\n<details>\n<summary>點擊展開詳解</summary>\n\n在此填寫解答步驟...\n\n</details>\n', title: '插入可折疊解答區塊' },
 ];
 
-export default function ArtifactViewerModal({
+const ArtifactViewerModal = memo(function ArtifactViewerModal({
   file,
+  deliverables = [],
   onClose,
   assetManifestVersion = 0,
+  canGoBack = false,
+  previousFileTitle = '',
+  onNavigateFile,
+  onNavigateBack,
   onContentSaved,
   onRequireUnlock,
 }) {
@@ -297,43 +310,6 @@ export default function ArtifactViewerModal({
     }
   }, [isMd, activeTextForPreview]);
 
-  useEffect(() => {
-    if (!markdownContainerRef.current) return;
-    const cards = markdownContainerRef.current.querySelectorAll('.mermaid-diagram-card');
-    if (cards.length === 0) return;
-
-    let isCancelled = false;
-
-    const renderMermaidDiagrams = async () => {
-      for (let i = 0; i < cards.length; i++) {
-        if (isCancelled) break;
-        const card = cards[i];
-        const rawDiv = card.querySelector('.mermaid-raw');
-        const renderArea = card.querySelector('.mermaid-render-area');
-        if (!rawDiv || !renderArea) continue;
-
-        const rawCode = decodeURIComponent(rawDiv.textContent);
-        const uniqueId = `mermaid-svg-${Date.now()}-${i}`;
-
-        try {
-          const { svg, bindFunctions } = await renderMermaidSafe(uniqueId, rawCode);
-          if (!isCancelled && renderArea) {
-            renderArea.innerHTML = svg;
-            if (bindFunctions) bindFunctions(renderArea);
-          }
-        } catch (err) {
-          console.error('Mermaid render error:', err);
-          if (!isCancelled && renderArea) {
-            renderMermaidErrorInto(renderArea, err, rawCode);
-          }
-        }
-      }
-    };
-
-    renderMermaidDiagrams();
-    return () => { isCancelled = true; };
-  }, [renderedMarkdown, isEditing, editPaneMode]);
-
   const handleInsertSnippet = (snippet) => {
     const el = editorTextareaRef.current;
     if (!el) return;
@@ -360,18 +336,76 @@ export default function ArtifactViewerModal({
     });
   };
 
+  const scrollToAnchor = useCallback((hash, rawHash = '') => {
+    const candidates = Array.from(new Set([hash, rawHash].filter(Boolean)));
+    if (candidates.length === 0) return;
+
+    const root = markdownContainerRef.current;
+    const escapeAttr = (val) => String(val).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+
+    for (const id of candidates) {
+      const escaped = escapeAttr(id);
+      const targetEl = root?.querySelector(`[id="${escaped}"]`)
+        || root?.querySelector(`[name="${escaped}"]`)
+        || document.getElementById(id)
+        || document.querySelector(`[name="${escaped}"]`)
+        || document.querySelector(`a[id="${escaped}"]`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (loading || !isMd || !renderedMarkdown || !file?.initialHash) return undefined;
+    const rafId = window.requestAnimationFrame(() => {
+      scrollToAnchor(file.initialHash);
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [loading, isMd, renderedMarkdown, file?.initialHash, scrollToAnchor]);
+
   const handleContentClick = (e) => {
     const link = e.target.closest('a');
     if (!link) return;
-    const href = link.getAttribute('href');
-    if (href && href.startsWith('#')) {
-      e.preventDefault();
-      const targetId = href.slice(1);
-      const targetEl = document.getElementById(targetId)
-        || document.querySelector(`[name="${targetId}"]`)
-        || document.querySelector(`a[id="${targetId}"]`);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    e.preventDefault();
+
+    const href = link.getAttribute('href') || link.getAttribute('xlink:href');
+    const resolved = resolveMarkdownLink(href, file?.path);
+
+    if (resolved.type === 'anchor') {
+      scrollToAnchor(resolved.hash, resolved.rawHash);
+      return;
+    }
+
+    if (resolved.type === 'external') {
+      openExternalUrl(resolved.url);
+      return;
+    }
+
+    if (resolved.type === 'workspace-file') {
+      if (normalizeWorkspacePath(resolved.path) === normalizeWorkspacePath(file?.path)) {
+        if (resolved.hash) {
+          scrollToAnchor(resolved.hash);
+        }
+        return;
+      }
+
+      if (isExternallyOpenedBinary(resolved.path) && isElectron && window.electronAPI?.openExternalPath) {
+        window.electronAPI.openExternalPath(resolved.path);
+        return;
+      }
+
+      const targetFile = buildViewerFileFromPath(resolved.path, deliverables, file?.course, resolved.hash);
+      if (isDirty) {
+        setDirtyConfirmAction({ type: 'navigate', targetFile });
+        return;
+      }
+
+      if (onNavigateFile) {
+        onNavigateFile(targetFile);
+      } else if (isElectron && window.electronAPI?.openExternalPath) {
+        window.electronAPI.openExternalPath(resolved.path);
       }
     }
   };
@@ -422,6 +456,24 @@ export default function ArtifactViewerModal({
         {/* Modal Toolbar */}
         <div className="viewer-toolbar">
           <div className="viewer-file-info">
+            {canGoBack && onNavigateBack && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-icon-circle"
+                onClick={() => {
+                  if (isDirty) {
+                    setDirtyConfirmAction({ type: 'back' });
+                    return;
+                  }
+                  onNavigateBack();
+                }}
+                title={previousFileTitle ? `返回「${previousFileTitle}」` : '返回上一份文件'}
+                aria-label={previousFileTitle ? `返回「${previousFileTitle}」` : '返回上一份文件'}
+                style={{ width: 32, height: 32, flexShrink: 0 }}
+              >
+                <ArrowLeft size={16} />
+              </button>
+            )}
             <div className="vault-icon-badge" style={{ width: 34, height: 34 }}>
               {isHtml ? <Code size={18} /> : isPdf ? <BookOpen size={18} /> : isImage ? <ImageIcon size={18} /> : <FileText size={18} />}
             </div>
@@ -661,11 +713,12 @@ export default function ArtifactViewerModal({
                       sandbox="allow-scripts allow-same-origin"
                     />
                   ) : isMd ? (
-                    <div
+                    <MarkdownMermaidView
                       ref={markdownContainerRef}
                       className="markdown-body"
                       onClick={handleContentClick}
-                      dangerouslySetInnerHTML={{ __html: renderedMarkdown }}
+                      html={renderedMarkdown}
+                      idPrefix="viewer-edit-mermaid"
                     />
                   ) : (
                     <pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all', fontFamily: 'inherit', margin: 0 }}>
@@ -688,11 +741,12 @@ export default function ArtifactViewerModal({
                   sandbox="allow-scripts allow-same-origin"
                 />
               ) : isMd ? (
-                <div
+                <MarkdownMermaidView
                   ref={markdownContainerRef}
                   className="markdown-body"
                   onClick={handleContentClick}
-                  dangerouslySetInnerHTML={{ __html: renderedMarkdown }}
+                  html={renderedMarkdown}
+                  idPrefix="viewer-mermaid"
                 />
               ) : isImage ? (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
@@ -767,7 +821,13 @@ export default function ArtifactViewerModal({
 
       <ConfirmDialog
         isOpen={Boolean(dirtyConfirmAction)}
-        title={dirtyConfirmAction === 'close' ? '放棄未儲存的編輯並關閉？' : '放棄未儲存的修改並退出編輯？'}
+        title={
+          dirtyConfirmAction === 'close'
+            ? '放棄未儲存的編輯並關閉？'
+            : dirtyConfirmAction === 'exit-edit'
+              ? '放棄未儲存的修改並退出編輯？'
+              : '放棄未儲存的修改並切換文件？'
+        }
         message="目前文件尚有未儲存的變更，繼續操作將會遺失這些修改。"
         confirmLabel="放棄變更"
         cancelLabel="繼續編輯"
@@ -778,13 +838,19 @@ export default function ArtifactViewerModal({
           setDirtyConfirmAction(null);
           if (action === 'close') {
             onClose();
-          } else {
+          } else if (action === 'exit-edit') {
             setEditDraft(rawContent);
             setSaveError('');
             setIsEditing(false);
+          } else if (action?.type === 'back') {
+            onNavigateBack?.();
+          } else if (action?.type === 'navigate' && action?.targetFile) {
+            onNavigateFile?.(action.targetFile);
           }
         }}
       />
     </div>
   );
-}
+});
+
+export default ArtifactViewerModal;

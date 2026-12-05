@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { memo, Suspense, lazy, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   Crosshair,
   BookOpen,
@@ -39,11 +39,15 @@ import {
   X,
   ArrowRight,
   Wand2,
+  GitBranch,
 } from 'lucide-react';
-import ExamGeneratorModal from './ExamGeneratorModal';
 import { useModalA11y } from '../hooks/useModalA11y';
-import FlashcardHub from './FlashcardHub';
+import ViewSkeleton from './ViewSkeleton';
 import { renderMarkdownWithKatex } from '../utils/markdownRenderer';
+
+const ExamGeneratorModal = lazy(() => import('./ExamGeneratorModal'));
+const QuestionBankMindmap = lazy(() => import('./QuestionBankMindmap'));
+const FlashcardHub = lazy(() => import('./FlashcardHub'));
 import {
   getAssetManifest,
   fetchCloudAssetText,
@@ -118,17 +122,17 @@ function formatAnswerForMathPreview(raw) {
   return s;
 }
 
-function MarkdownBlock({ content, className = '' }) {
-  const html = useMemo(() => renderMarkdownWithKatex(content || ''), [content]);
+const MarkdownBlock = memo(function MarkdownBlock({ content, className = '' }) {
+  const markup = useMemo(() => ({ __html: renderMarkdownWithKatex(content || '') }), [content]);
   return (
     <div
       className={`arena-markdown markdown-body ${className}`}
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={markup}
     />
   );
-}
+});
 
-export default function ExamArena({
+const ExamArena = memo(function ExamArena({
   onPreviewFile,
   showToast,
   assetManifestVersion = 0,
@@ -151,6 +155,12 @@ export default function ExamArena({
   const [exams, setExams] = useState([]);
   const [isLoadingExams, setIsLoadingExams] = useState(false);
   const [examLoadError, setExamLoadError] = useState('');
+  const [questionBanks, setQuestionBanks] = useState({
+    微積分: null,
+    計算機概論: null,
+    英文: null,
+  });
+  const [isLoadingBanks, setIsLoadingBanks] = useState(false);
 
   const [history, setHistory] = useState(() => readLocalJson(LOCAL_HISTORY_KEY, []));
   const [mistakeBank, setMistakeBank] = useState(() => readLocalJson(LOCAL_MISTAKES_KEY, []));
@@ -343,25 +353,79 @@ export default function ExamArena({
     }
   }, []);
 
+  const loadQuestionBanks = useCallback(async () => {
+    const bankPaths = ARENA_PATHS.QUESTION_BANKS || {};
+    const subjects = Object.keys(bankPaths);
+    if (subjects.length === 0) return;
+    setIsLoadingBanks(true);
+    try {
+      const manifest = !isElectron ? getAssetManifest() : null;
+      const manifestFiles = manifest?.files || {};
+      const entries = await Promise.all(
+        subjects.map(async (subj) => {
+          const relPath = bankPaths[subj];
+          try {
+            if (isElectron && window.electronAPI?.readFileContent) {
+              const res = await window.electronAPI.readFileContent(relPath);
+              if (res?.success && res.content) {
+                return [subj, JSON.parse(res.content)];
+              }
+            } else {
+              if (manifestFiles[relPath]) {
+                const res = await fetchCloudAssetText(relPath);
+                if (res?.success && res.content) {
+                  return [subj, JSON.parse(res.content)];
+                }
+              }
+              if (import.meta.env.DEV) {
+                const resp = await fetch(`/__workspace/${relPath}`);
+                if (resp.ok) {
+                  const data = await resp.json();
+                  return [subj, data];
+                }
+              }
+            }
+          } catch {
+            // ignore individual bank parse/fetch errors
+          }
+          return [subj, null];
+        })
+      );
+      setQuestionBanks((prev) => {
+        const next = { ...prev };
+        for (const [subj, data] of entries) {
+          if (data) next[subj] = data;
+        }
+        return next;
+      });
+    } finally {
+      setIsLoadingBanks(false);
+    }
+  }, [isElectron]);
+
   const loadWorkspaceArenaData = useCallback(async () => {
     setIsLoadingExams(true);
     try {
-      const payload = await fetchWorkspaceArenaPayload();
+      const [payload] = await Promise.all([
+        fetchWorkspaceArenaPayload(),
+        loadQuestionBanks(),
+      ]);
       applyWorkspaceArenaPayload(payload);
     } finally {
       setIsLoadingExams(false);
     }
-  }, [fetchWorkspaceArenaPayload, applyWorkspaceArenaPayload]);
+  }, [fetchWorkspaceArenaPayload, applyWorkspaceArenaPayload, loadQuestionBanks]);
 
   useEffect(() => {
     let cancelled = false;
     fetchWorkspaceArenaPayload().then((payload) => {
       if (!cancelled) applyWorkspaceArenaPayload(payload);
     });
+    loadQuestionBanks();
     return () => {
       cancelled = true;
     };
-  }, [fetchWorkspaceArenaPayload, applyWorkspaceArenaPayload, assetManifestVersion]);
+  }, [fetchWorkspaceArenaPayload, applyWorkspaceArenaPayload, loadQuestionBanks, assetManifestVersion]);
 
   // Live auto-refresh when Electron detects a new/modified .exam.json in Test_Bank
   useEffect(() => {
@@ -2311,6 +2375,18 @@ export default function ExamArena({
           </button>
           <button
             type="button"
+            className={`arena-subtab ${subTab === 'mindmap' ? 'active' : ''}`}
+            onClick={() => setSubTab('mindmap')}
+          >
+            <GitBranch size={15} /> 題庫知識樹 (
+            {Object.values(questionBanks).reduce(
+              (acc, b) => acc + (b?.problems?.length || 0),
+              0
+            )}
+            )
+          </button>
+          <button
+            type="button"
             className={`arena-subtab ${subTab === 'flashcards' ? 'active' : ''}`}
             onClick={() => setSubTab('flashcards')}
           >
@@ -2390,6 +2466,23 @@ export default function ExamArena({
           />
         </div>
       </div>
+      )}
+
+      {/* ================= SUBTAB: QUESTION BANK MINDMAP ================= */}
+      {subTab === 'mindmap' && (
+        <Suspense fallback={<ViewSkeleton />}>
+          <QuestionBankMindmap
+            questionBanks={questionBanks}
+            isLoadingBanks={isLoadingBanks}
+            decayRows={decayRows}
+            mistakeBank={mistakeBank}
+            history={history}
+            initialSubject={subjectFilter !== 'ALL' ? subjectFilter : '微積分'}
+            onStartCustomDrill={(customExam) => startExamSession(customExam, '')}
+            onReloadBanks={loadQuestionBanks}
+            showToast={showToast}
+          />
+        </Suspense>
       )}
 
       {/* ================= SUBTAB 1: LIBRARY ================= */}
@@ -2528,21 +2621,23 @@ export default function ExamArena({
 
       {/* ================= SUBTAB 1.5: ACTIVE RECALL FLASHCARDS ================= */}
       {subTab === 'flashcards' && (
-        <FlashcardHub
-          store={flashcardsStore}
-          subjectFilter={subjectFilter}
-          courses={courses}
-          decayRows={decayRows}
-          mistakeBank={mistakeBank}
-          onUpdateStore={onUpdateFlashcards}
-          onResyncFromMd={onResyncFlashcardsFromMd}
-          onPreviewFile={onPreviewFile}
-          onOpenAiSettings={onOpenAiSettings}
-          showToast={showToast}
-          pendingAction={pendingFlashcardAction}
-          onConsumePendingAction={() => setPendingFlashcardAction(null)}
-          onStudyActiveChange={setIsFlashcardStudying}
-        />
+        <Suspense fallback={<ViewSkeleton />}>
+          <FlashcardHub
+            store={flashcardsStore}
+            subjectFilter={subjectFilter}
+            courses={courses}
+            decayRows={decayRows}
+            mistakeBank={mistakeBank}
+            onUpdateStore={onUpdateFlashcards}
+            onResyncFromMd={onResyncFlashcardsFromMd}
+            onPreviewFile={onPreviewFile}
+            onOpenAiSettings={onOpenAiSettings}
+            showToast={showToast}
+            pendingAction={pendingFlashcardAction}
+            onConsumePendingAction={() => setPendingFlashcardAction(null)}
+            onStudyActiveChange={setIsFlashcardStudying}
+          />
+        </Suspense>
       )}
 
       {/* ================= SUBTAB 2: MISTAKE BANK ================= */}
@@ -2766,21 +2861,27 @@ export default function ExamArena({
         );
       })()}
 
-      {/* AI Exam Generator Modal */}
-      <ExamGeneratorModal
-        isOpen={isGenModalOpen}
-        onClose={() => setIsGenModalOpen(false)}
-        initialSubject={subjectFilter === 'ALL' ? '微積分' : subjectFilter}
-        availableCourses={courses}
-        decayRows={decayRows}
-        mistakeBank={mistakeBank}
-        leechFlashcards={leechFlashcards}
-        onExamSaved={handleExamGeneratedAndSaved}
-        onStartExam={(examData, relPath) => startExamSession(examData, relPath)}
-        onOpenSettings={onOpenAiSettings}
-        onRequireUnlock={onRequireUnlock}
-        showToast={showToast}
-      />
+      {/* AI Exam Generator Modal (lazy-mounted only when opened) */}
+      {isGenModalOpen && (
+        <Suspense fallback={null}>
+          <ExamGeneratorModal
+            isOpen={isGenModalOpen}
+            onClose={() => setIsGenModalOpen(false)}
+            initialSubject={subjectFilter === 'ALL' ? '微積分' : subjectFilter}
+            availableCourses={courses}
+            decayRows={decayRows}
+            mistakeBank={mistakeBank}
+            leechFlashcards={leechFlashcards}
+            onExamSaved={handleExamGeneratedAndSaved}
+            onStartExam={(examData, relPath) => startExamSession(examData, relPath)}
+            onOpenSettings={onOpenAiSettings}
+            onRequireUnlock={onRequireUnlock}
+            showToast={showToast}
+          />
+        </Suspense>
+      )}
     </div>
   );
-}
+});
+
+export default ExamArena;
