@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-05T19:54:43.142018+08:00",
+  "last_updated": "2026-12-07T21:45:40.417285+08:00",
   "academic_year": "115",
   "courses": [
     {
@@ -297,25 +297,26 @@
       "course": "經濟學",
       "title": "作業(CH10)",
       "dueDate": "2026-12-09",
-      "status": "pending",
-      "grade": "",
-      "description": "eeclass 測驗專區作業：作業(CH10)",
+      "status": "completed",
+      "grade": "100",
+      "description": "eeclass 測驗專區作業（原始分數期限 12/06 23:30；補交至 12/09 21:00，80% 計分）",
       "link": "https://ncueeclass.ncu.edu.tw/course/exam/13520",
-      "promptFile": null,
-      "deliverableFile": null
+      "promptFile": "Reference/NCU_Classes/經濟學/Homework/作業(CH10).pdf",
+      "deliverableFile": "Test_Bank/Exam_paper/NCU_Economics/CH10_test_Solution.md",
+      "updatedAt": "2026-12-06T17:54:14.000Z"
     },
     {
       "id": "hw-41725-exam-13521",
       "course": "經濟學",
       "title": "作業(CH11)",
       "dueDate": "2026-12-09",
-      "status": "pending",
-      "grade": "",
-      "description": "eeclass 測驗專區作業：作業(CH11)",
+      "status": "completed",
+      "grade": "100",
+      "description": "eeclass 測驗專區作業（原始分數期限 12/06 23:30；補交至 12/09 21:00，80% 計分）",
       "link": "https://ncueeclass.ncu.edu.tw/course/exam/13521",
-      "promptFile": null,
-      "deliverableFile": null,
-      "updatedAt": "2026-12-02T13:09:24.248Z"
+      "promptFile": "Reference/NCU_Classes/經濟學/Homework/作業(CH11).pdf",
+      "deliverableFile": "Test_Bank/Exam_paper/NCU_Economics/CH11_test_Solution.md",
+      "updatedAt": "2026-12-06T17:54:14.000Z"
     },
     {
       "id": "hw-41741-73466",
@@ -407,7 +408,7 @@
       "course": "統計學",
       "title": "2026 Statistics — Final Assignment (Ch5~Ch7)",
       "dueDate": "",
-      "status": "in_progress",
+      "status": "completed",
       "grade": "",
       "description": "115-1 統計學期末作業（共 16 大題，涵蓋 Ch5 離散機率分配、Ch6 連續機率分配、Ch7 抽樣與抽樣分配）。完整詳解已產出並驗算完成，待確認謄寫與繳交。",
       "difficulty": "Medium",
@@ -415,7 +416,7 @@
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/175823",
       "promptFile": "Reference/NCU_Classes/統計學/上學期/2026 Statistics—Final Assignment.pdf",
       "deliverableFile": "Test_Bank/Exam_paper/NCU_Statistics/Final_Assignment_Solution.md",
-      "updatedAt": "2026-12-01T23:21:00+08:00"
+      "updatedAt": "2026-12-07T10:51:11.276Z"
     }
   ],
   "exams": [
@@ -467,6 +468,91 @@
     }
   ],
   "deliverables": [
+    {
+      "id": "del-ds-ch7",
+      "title": "Chapter 7: Introduction to Trees (樹導論與霍夫曼編碼) 教材",
+      "course": "資料與檔案結構",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/資料結構/Chapter_7_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-07",
+      "summary": "樹術語與 Degree (In+Out)、二元樹高度邊界與平衡因子、講義版 Complete vs. Nearly Complete、DFS/BFS 走訪、運算式樹、LCRS 一般樹轉換與霍夫曼編碼 (WPL)",
+      "tags": [
+        "AI認證",
+        "資料結構",
+        "教材"
+      ]
+    },
+    {
+      "id": "del-econ-ch13",
+      "title": "Chapter 13: The Costs of Production (生產成本) 教材",
+      "course": "經濟學",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/經濟學/Chapter_13_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-07",
+      "summary": "外顯/隱含成本與經濟利潤、邊際產出遞減與 MC=w/MPL、FC/VC/TC/AFC/AVC/ATC/MC 七大成本曲線、有效率規模、定額稅 vs. 從量稅位移與長期規模經濟",
+      "tags": [
+        "AI認證",
+        "經濟學",
+        "教材"
+      ]
+    },
+    {
+      "id": "del-econ-ch21",
+      "title": "Chapter 21: The Theory of Consumer Choice (消費者選擇理論) 教材",
+      "course": "經濟學",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/經濟學/Chapter_21_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-07",
+      "summary": "預算限制線與相對價格、無異曲線四大性質與完全替代/互補、MRS=Px/Py 消費者均衡、替代效果與所得效果分解、季芬財、後彎勞動供給曲線與利率儲蓄決策",
+      "tags": [
+        "AI認證",
+        "經濟學",
+        "教材"
+      ]
+    },
+    {
+      "id": "del-auto-1796579639218-74cdy",
+      "title": "CH10 test Solution",
+      "course": "NCU_Economics",
+      "category": "Test_Bank",
+      "type": "exam",
+      "path": "Test_Bank/Exam_paper/NCU_Economics/CH10_test_Solution.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-07",
+      "summary": "自動偵測並收錄自 Test_Bank/Exam_paper/NCU_Economics/CH10_test_Solution.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "NCU_Economics",
+        "自動收錄"
+      ]
+    },
+    {
+      "id": "del-auto-1796579639218-a61g1",
+      "title": "CH11 test Solution",
+      "course": "NCU_Economics",
+      "category": "Test_Bank",
+      "type": "exam",
+      "path": "Test_Bank/Exam_paper/NCU_Economics/CH11_test_Solution.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-07",
+      "summary": "自動偵測並收錄自 Test_Bank/Exam_paper/NCU_Economics/CH11_test_Solution.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "NCU_Economics",
+        "自動收錄"
+      ]
+    },
     {
       "id": "del-stats-final-assignment-sol",
       "title": "統計學 Final Assignment 完整詳解 (Ch5~Ch7 共 16 大題)",
@@ -3336,15 +3422,15 @@
     },
     {
       "id": "del-econ-final-master-sol",
-      "title": "經濟學期末範圍作業詳解總合輯 (CH12 / CH22 / CH28 Master)",
+      "title": "經濟學期末範圍作業詳解總合輯 (CH10 / CH11 / CH12 / CH22 / CH28)",
       "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/ECON_Final_HW_Master_Solution.md",
       "format": "md",
       "certified": true,
-      "updatedAt": "2026-11-24",
-      "summary": "彙整 2026-11-23 公告之 CH12、CH22、CH28 三份作業 30 題快速填答總表、高頻易錯陷阱與各章詳解專頁導航。",
+      "updatedAt": "2026-12-07",
+      "summary": "整合期末範圍 5 份經濟學作業（CH10、CH11、CH12、CH22、CH28，共 50 題）快速填答表與易錯陷阱提醒。",
       "tags": [
         "AI認證",
         "經濟學",

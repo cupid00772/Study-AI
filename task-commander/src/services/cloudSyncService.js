@@ -15,6 +15,7 @@ export const SYNC_KEYS = {
   TASKS: 'user_tasks',
   REMINDERS: 'user_reminders',
   STUDY_LOG: 'user_study_log',
+  NUKE_LOG: 'user_nuke_log',
   STICKY_NOTES: 'user_sticky_notes',
   GRADUATION_CREDITS: 'user_graduation_credits',
   FLASHCARDS: 'user_flashcards',
@@ -291,6 +292,55 @@ export function mergeStudyLogs(localLog = {}, remoteLog = {}) {
     merged[k] = Math.max(lv, rv);
   }
   return merged;
+}
+
+export function mergeNukeStats(localStats = null, remoteStats = null) {
+  const local = localStats && typeof localStats === 'object' ? localStats : {};
+  const remote = remoteStats && typeof remoteStats === 'object' ? remoteStats : {};
+
+  const dailyCounts = mergeStudyLogs(local.dailyCounts || {}, remote.dailyCounts || {});
+  const dailyDetails = {};
+  const detailDates = new Set([
+    ...Object.keys(local.dailyDetails || {}),
+    ...Object.keys(remote.dailyDetails || {}),
+  ]);
+  for (const date of detailDates) {
+    const seen = new Set();
+    const mergedList = [];
+    for (const item of [...(local.dailyDetails?.[date] || []), ...(remote.dailyDetails?.[date] || [])]) {
+      if (!item || typeof item !== 'object') continue;
+      const sig = `${item.time || ''}_${item.totalNukes || ''}_${item.vehicle || ''}`;
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      mergedList.push(item);
+    }
+    mergedList.sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+    if (mergedList.length > 0) dailyDetails[date] = mergedList;
+  }
+
+  const totalNukes = Math.max(Number(local.totalNukes) || 0, Number(remote.totalNukes) || 0);
+  const lastNukeTimestamp = [local.lastNukeTimestamp, remote.lastNukeTimestamp]
+    .filter(Boolean)
+    .sort()
+    .pop() || null;
+  const dayKey = [local.dayKey, remote.dayKey].filter(Boolean).sort().pop() || null;
+  const now = new Date();
+  const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const todayNukes = Number(dailyCounts[todayKey]) || 0;
+  const recordCount = Object.values(dailyCounts).reduce((sum, n) => sum + (Number(n) || 0), 0);
+
+  return {
+    available: Boolean(local.available || remote.available || recordCount > 0 || totalNukes > 0),
+    dir: local.dir || remote.dir || '',
+    dailyCounts,
+    dailyDetails,
+    totalNukes,
+    todayNukes,
+    dayKey,
+    lastNukeTimestamp,
+    recordCount,
+    updatedAt: [local.updatedAt, remote.updatedAt].filter(Boolean).sort().pop() || new Date().toISOString(),
+  };
 }
 
 export function mergeRemindersPayload(localPayload = {}, remotePayload = {}) {

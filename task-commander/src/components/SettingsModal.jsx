@@ -79,6 +79,7 @@ export default function SettingsModal({
     autoSyncEnabled: appConfig?.autoSyncEnabled ?? true,
     autoSyncIntervalHours: appConfig?.autoSyncIntervalHours ?? 4,
     autoWatchDeliverables: appConfig?.autoWatchDeliverables ?? true,
+    nukeCounterDir: appConfig?.nukeCounterDir || '',
     alerts: {
       enabled: appConfig?.alerts?.enabled ?? true,
       assignmentLeadDays: appConfig?.alerts?.assignmentLeadDays ?? 3,
@@ -321,6 +322,17 @@ export default function SettingsModal({
   const handlePickWorkspace = async () => {
     const res = await window.electronAPI?.selectWorkspaceDir?.();
     if (res?.success) {
+      const info = await window.electronAPI?.getWorkspaceInfo?.();
+      if (info) setWorkspaceInfo(info);
+    }
+  };
+
+  const handlePickNukeCounterDir = async () => {
+    const res = await window.electronAPI?.selectNukeCounterDir?.();
+    if (res?.success) {
+      if (res.dir) {
+        setDraft((prev) => ({ ...prev, nukeCounterDir: res.dir }));
+      }
       const info = await window.electronAPI?.getWorkspaceInfo?.();
       if (info) setWorkspaceInfo(info);
     }
@@ -1063,17 +1075,36 @@ export default function SettingsModal({
               </div>
 
               {workspaceInfo && (
-                <div className="setting-box" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div className="setting-label" style={{ marginBottom: '2px' }}>Study-space 工作區路徑</div>
-                    <code className="workspace-path-code" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {workspaceInfo.workspaceRoot}
-                    </code>
+                <>
+                  <div className="setting-box" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div className="setting-label" style={{ marginBottom: '2px' }}>Study-space 工作區路徑</div>
+                      <code className="workspace-path-code" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {workspaceInfo.workspaceRoot}
+                      </code>
+                    </div>
+                    <button type="button" className="btn btn-secondary btn-sm" style={{ flexShrink: 0 }} onClick={handlePickWorkspace}>
+                      <FolderOpen size={14} /> 變更
+                    </button>
                   </div>
-                  <button type="button" className="btn btn-secondary btn-sm" style={{ flexShrink: 0 }} onClick={handlePickWorkspace}>
-                    <FolderOpen size={14} /> 變更
-                  </button>
-                </div>
+
+                  <div className="setting-box" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div className="setting-label" style={{ marginBottom: '2px' }}>
+                        Counter_obs 核彈紀錄資料夾
+                        <span style={{ marginLeft: '6px', fontSize: '0.7rem', color: workspaceInfo.nukeCounterExists ? 'var(--accent-emerald)' : 'var(--accent-amber)' }}>
+                          {workspaceInfo.nukeCounterExists ? '● 已連線' : '○ 未偵測到紀錄檔'}
+                        </span>
+                      </div>
+                      <code className="workspace-path-code" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {workspaceInfo.nukeCounterDir || '尚未設定'}
+                      </code>
+                    </div>
+                    <button type="button" className="btn btn-secondary btn-sm" style={{ flexShrink: 0 }} onClick={handlePickNukeCounterDir}>
+                      <FolderOpen size={14} /> 變更
+                    </button>
+                  </div>
+                </>
               )}
             </>
           )}

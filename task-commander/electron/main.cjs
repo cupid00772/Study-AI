@@ -10,6 +10,13 @@ app.setAppUserModelId('com.cupid.task-commander');
 // 允許背景自動彈出的警告視窗直接播放簡短警告音效（不受瀏覽器自動播放手勢限制）
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
+// 防止 Windows 11 / Chromium 誤判遮蔽或將 Renderer 降級為 Idle (Priority 4) / EcoQoS 造成捲動與 UI 嚴重卡頓
+// （與 VS Code / Antigravity / Discord 相同之 Electron 桌面端關鍵旗標）
+app.commandLine.appendSwitch(
+  'disable-features',
+  'CalculateNativeWinOcclusion,UseEcoQoSForBackgroundProcess,DropInputEventsWhilePaintHolding'
+);
+
 // 徹底關閉原生選單列，防止 Windows 在無邊框模式下產生空白白色橫條
 Menu.setApplicationMenu(null);
 
@@ -33,6 +40,8 @@ let isQuitting = false;
 const stickyWindows = new Map(); // noteId -> BrowserWindow
 
 let trackerWatcher = null;
+let nukeCounterWatcher = null;
+let nukeWatcherDebounceTimer = null;
 let deliverablesWatchers = [];
 let watcherDebounceTimer = null;
 let deliverablesDebounceTimer = null;
@@ -171,6 +180,7 @@ const DEFAULT_APP_CONFIG = {
   autoSyncEnabled: true,
   autoSyncIntervalHours: 4,
   autoWatchDeliverables: true,
+  nukeCounterDir: '',
   alerts: {
     enabled: true,
     assignmentLeadDays: 3,
@@ -223,10 +233,15 @@ function mergeConfig(saved) {
 let appConfig = mergeConfig(readJsonSafe(getUserDataFile('app-config.json'), {}));
 
 function saveAppConfig(nextConfig) {
-  appConfig = mergeConfig(nextConfig);
+  const mergedInput = nextConfig && typeof nextConfig === 'object' ? { ...nextConfig } : {};
+  if (mergedInput.nukeCounterDir === undefined && appConfig?.nukeCounterDir) {
+    mergedInput.nukeCounterDir = appConfig.nukeCounterDir;
+  }
+  appConfig = mergeConfig(mergedInput);
   writeJsonSafe(getUserDataFile('app-config.json'), appConfig);
   setupAutoSyncTimer();
   setupDeliverablesWatcher();
+  setupNukeCounterWatcher();
   refreshTrayMenu();
   return appConfig;
 }
@@ -399,12 +414,12 @@ function createWindow(initiallyHidden = startHidden) {
     minWidth: 960,
     minHeight: 640,
     frame: false,
+    titleBarStyle: 'hidden',
     transparent: false,
     backgroundColor: '#0f1116',
-    hasShadow: false,
-    thickFrame: false,
-    roundedCorners: false,
-    backgroundMaterial: 'none',
+    hasShadow: true,
+    thickFrame: true,
+    roundedCorners: true,
     autoHideMenuBar: true,
     title: 'Task Commander',
     show: false,
@@ -414,7 +429,7 @@ function createWindow(initiallyHidden = startHidden) {
       preload: path.join(__dirname, 'preload.cjs'),
       nodeIntegration: false,
       contextIsolation: true,
-      backgroundThrottling: true,
+      backgroundThrottling: false,
     },
   });
 
@@ -423,44 +438,36 @@ function createWindow(initiallyHidden = startHidden) {
 
   mainWindow.webContents.on('page-title-updated', (e) => e.preventDefault());
 
+  const syncMainBackgroundThrottling = () => {
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    const isHiddenOrMinimized = !mainWindow.isVisible() || mainWindow.isMinimized();
+    const shouldThrottle = isHiddenOrMinimized && !lastStudyState.isFocusActive;
+    try {
+      mainWindow.webContents.setBackgroundThrottling(shouldThrottle);
+    } catch {}
+  };
+
+  // Use native Windows 11 DWM GPU rounded corners instead of Win32 SetWindowRgn (win.setShape),
+  // which disables DirectComposition flip-model presentation and causes sluggish UI/GDI clipping.
   mainWindow.once('ready-to-show', () => {
     if (mainWindow && !mainWindow.isDestroyed()) {
-      applyWindowShape(mainWindow, 22);
       if (!initiallyHidden) {
         mainWindow.show();
       }
+      syncMainBackgroundThrottling();
     }
   });
 
-  let shapeResizeTimer = null;
-  mainWindow.on('resize', () => {
-    if (shapeResizeTimer) clearTimeout(shapeResizeTimer);
-    shapeResizeTimer = setTimeout(() => {
-      shapeResizeTimer = null;
-      applyWindowShape(mainWindow, 22);
-    }, 32);
-  });
-  mainWindow.on('resized', () => {
-    if (shapeResizeTimer) {
-      clearTimeout(shapeResizeTimer);
-      shapeResizeTimer = null;
-    }
-    applyWindowShape(mainWindow, 22);
-  });
+  mainWindow.on('show', syncMainBackgroundThrottling);
+  mainWindow.on('focus', syncMainBackgroundThrottling);
+  mainWindow.on('restore', syncMainBackgroundThrottling);
+  mainWindow.on('hide', syncMainBackgroundThrottling);
+  mainWindow.on('minimize', syncMainBackgroundThrottling);
+
   mainWindow.on('maximize', () => {
-    if (shapeResizeTimer) {
-      clearTimeout(shapeResizeTimer);
-      shapeResizeTimer = null;
-    }
-    applyWindowShape(mainWindow, 0);
     mainWindow?.webContents.send('window-maximized-changed', true);
   });
   mainWindow.on('unmaximize', () => {
-    if (shapeResizeTimer) {
-      clearTimeout(shapeResizeTimer);
-      shapeResizeTimer = null;
-    }
-    applyWindowShape(mainWindow, 22);
     mainWindow?.webContents.send('window-maximized-changed', false);
   });
 
@@ -526,6 +533,7 @@ function createWindow(initiallyHidden = startHidden) {
 
   setupTrackerWatcher();
   setupDeliverablesWatcher();
+  setupNukeCounterWatcher();
 }
 
 // ==========================================
@@ -1080,6 +1088,175 @@ function setupTrackerWatcher() {
     });
   } catch (err) {
     console.error('Error setting up tracker file watcher:', err);
+  }
+}
+
+// ==========================================
+// 8.5 War Thunder Counter_obs 核彈紀錄讀取與監聽
+// ==========================================
+function resolveNukeCounterDir() {
+  const candidates = [];
+  if (appConfig?.nukeCounterDir && typeof appConfig.nukeCounterDir === 'string') {
+    candidates.push(path.resolve(appConfig.nukeCounterDir));
+  }
+  try {
+    candidates.push(path.join(app.getPath('downloads'), 'ThunderOverlay', 'Counter_obs'));
+  } catch {}
+  candidates.push(path.resolve(workspaceRoot, '..', 'ThunderOverlay', 'Counter_obs'));
+  try {
+    candidates.push(path.join(app.getPath('home'), 'Downloads', 'ThunderOverlay', 'Counter_obs'));
+  } catch {}
+
+  const uniqueCandidates = [...new Set(candidates.filter(Boolean))];
+  for (const cand of uniqueCandidates) {
+    if (
+      fs.existsSync(path.join(cand, 'nuke_records.json'))
+      || fs.existsSync(path.join(cand, 'state.json'))
+      || fs.existsSync(path.join(cand, 'logs', 'nukes.log'))
+    ) {
+      return cand;
+    }
+  }
+  for (const cand of uniqueCandidates) {
+    if (fs.existsSync(cand)) return cand;
+  }
+  return uniqueCandidates[0] || '';
+}
+
+function extractVehicleFromNukeMsg(msg) {
+  const raw = String(msg || '');
+  const m = raw.match(/\(([^)]+)\)\s+used nuclear weapons/i) || raw.match(/\(([^)]+)\)/);
+  return m ? m[1].trim() : '';
+}
+
+function parseNukesLogFallback(logPath) {
+  const out = [];
+  if (!logPath || !fs.existsSync(logPath)) return out;
+  try {
+    const text = fs.readFileSync(logPath, 'utf-8');
+    for (const line of text.split(/\r?\n/)) {
+      const m = line.match(/^\[(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2})\].*?\(NUKE\s*#(\d+).*?\)\s*\|\s*(.*)$/i);
+      if (m) {
+        out.push({
+          timestamp: `${m[1]} ${m[2]}`,
+          date: m[1],
+          time: m[2],
+          totalNukes: Number(m[3]) || 0,
+          msg: m[4] || '',
+        });
+      }
+    }
+  } catch (err) {
+    console.error('Error parsing nukes.log:', err.message);
+  }
+  return out;
+}
+
+function readNukeStatsFromDisk(overrideDir = null) {
+  const dir = overrideDir ? path.resolve(overrideDir) : resolveNukeCounterDir();
+  const recordsPath = dir ? path.join(dir, 'nuke_records.json') : '';
+  const statePath = dir ? path.join(dir, 'state.json') : '';
+  const logPath = dir ? path.join(dir, 'logs', 'nukes.log') : '';
+
+  const hasRecords = Boolean(recordsPath && fs.existsSync(recordsPath));
+  const hasState = Boolean(statePath && fs.existsSync(statePath));
+  const hasLog = Boolean(logPath && fs.existsSync(logPath));
+
+  if (!dir || (!hasRecords && !hasState && !hasLog)) {
+    return {
+      available: false,
+      dir,
+      dailyCounts: {},
+      dailyDetails: {},
+      totalNukes: 0,
+      todayNukes: 0,
+      dayKey: null,
+      lastNukeTimestamp: null,
+      recordCount: 0,
+      updatedAt: new Date().toISOString(),
+    };
+  }
+
+  let records = hasRecords ? readJsonSafe(recordsPath, []) : [];
+  if (!Array.isArray(records) || records.length === 0) {
+    records = parseNukesLogFallback(logPath);
+  }
+  const state = hasState ? readJsonSafe(statePath, {}) : {};
+
+  const dailyCounts = {};
+  const dailyDetails = {};
+  let maxTotalFromRecords = 0;
+  let lastRecordTimestamp = null;
+
+  for (const entry of records) {
+    if (!entry || typeof entry !== 'object') continue;
+    const rawDate = typeof entry.date === 'string' && /^\d{4}-\d{2}-\d{2}/.test(entry.date)
+      ? entry.date.slice(0, 10)
+      : (typeof entry.timestamp === 'string' && /^\d{4}-\d{2}-\d{2}/.test(entry.timestamp) ? entry.timestamp.slice(0, 10) : null);
+    if (!rawDate) continue;
+
+    dailyCounts[rawDate] = (dailyCounts[rawDate] || 0) + 1;
+    if (!dailyDetails[rawDate]) dailyDetails[rawDate] = [];
+    const totalNum = Number(entry.totalNukes) || 0;
+    if (totalNum > maxTotalFromRecords) maxTotalFromRecords = totalNum;
+    if (entry.timestamp && (!lastRecordTimestamp || String(entry.timestamp) > String(lastRecordTimestamp))) {
+      lastRecordTimestamp = String(entry.timestamp);
+    }
+
+    dailyDetails[rawDate].push({
+      time: typeof entry.time === 'string' ? entry.time : (typeof entry.timestamp === 'string' ? entry.timestamp.slice(11, 19) : ''),
+      vehicle: extractVehicleFromNukeMsg(entry.msg),
+      totalNukes: totalNum || null,
+    });
+  }
+
+  const dayKey = typeof state?.dayKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(state.dayKey) ? state.dayKey : null;
+  const stateTodayNukes = Number(state?.todayNukes) || 0;
+  if (dayKey && stateTodayNukes > 0) {
+    dailyCounts[dayKey] = Math.max(dailyCounts[dayKey] || 0, stateTodayNukes);
+  }
+
+  const todayKey = getLocalDateKey();
+  const todayNukes = Number(dailyCounts[todayKey]) || 0;
+  const totalNukes = Math.max(Number(state?.totalNukes) || 0, maxTotalFromRecords, records.length);
+  const lastNukeTimestamp = state?.lastNukeTimestamp || lastRecordTimestamp || null;
+
+  return {
+    available: true,
+    dir,
+    dailyCounts,
+    dailyDetails,
+    totalNukes,
+    todayNukes,
+    dayKey,
+    lastNukeTimestamp,
+    recordCount: records.length,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function setupNukeCounterWatcher() {
+  if (nukeCounterWatcher) {
+    try { nukeCounterWatcher.close(); } catch {}
+    nukeCounterWatcher = null;
+  }
+  const dir = resolveNukeCounterDir();
+  if (!dir || !fs.existsSync(dir)) return;
+
+  try {
+    nukeCounterWatcher = fs.watch(dir, (_eventType, filename) => {
+      const name = String(filename || '').toLowerCase();
+      if (name && name !== 'nuke_records.json' && name !== 'state.json') return;
+      clearTimeout(nukeWatcherDebounceTimer);
+      nukeWatcherDebounceTimer = setTimeout(() => {
+        const stats = readNukeStatsFromDisk(dir);
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('nuke-stats-updated', stats);
+        }
+      }, 400);
+    });
+  } catch (err) {
+    console.error('Error setting up Counter_obs watcher:', err.message);
   }
 }
 
@@ -1732,9 +1909,36 @@ ipcMain.handle('get-workspace-info', async () => ({
   workspaceRoot,
   trackerPath,
   trackerExists: fs.existsSync(trackerPath),
+  nukeCounterDir: resolveNukeCounterDir(),
+  nukeCounterExists: readNukeStatsFromDisk().available,
   isPackaged: app.isPackaged,
   exePath: app.getPath('exe'),
 }));
+
+ipcMain.handle('get-nuke-stats', async () => readNukeStatsFromDisk());
+
+ipcMain.handle('select-nuke-counter-dir', async () => {
+  try {
+    const currentDir = resolveNukeCounterDir();
+    const result = await dialog.showOpenDialog(mainWindow, {
+      title: '選擇 Counter_obs 核彈計數資料夾（含 nuke_records.json / state.json）',
+      defaultPath: fs.existsSync(currentDir) ? currentDir : workspaceRoot,
+      properties: ['openDirectory'],
+    });
+    if (!result.canceled && result.filePaths.length > 0) {
+      const picked = path.resolve(result.filePaths[0]);
+      saveAppConfig({ ...appConfig, nukeCounterDir: picked });
+      const stats = readNukeStatsFromDisk(picked);
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('nuke-stats-updated', stats);
+      }
+      return { success: true, dir: picked, stats };
+    }
+    return { success: false, canceled: true };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+});
 
 ipcMain.handle('select-workspace-dir', async () => {
   try {
@@ -2148,8 +2352,8 @@ ipcMain.handle('update-study-state', (_event, state = {}) => {
   const nextFocusActive = Boolean(lastStudyState.isFocusActive);
   if (prevFocusActive !== nextFocusActive && mainWindow && !mainWindow.isDestroyed()) {
     try {
-      // Only disable background throttling while Pomodoro countdown is actively running
-      mainWindow.webContents.setBackgroundThrottling(!nextFocusActive);
+      const isHiddenOrMinimized = !mainWindow.isVisible() || mainWindow.isMinimized();
+      mainWindow.webContents.setBackgroundThrottling(isHiddenOrMinimized && !nextFocusActive);
     } catch {}
   }
   return true;
@@ -2268,10 +2472,7 @@ ipcMain.handle('window-toggle-pin', () => {
   return isPinned;
 });
 ipcMain.handle('window-get-pinned', () => (mainWindow ? mainWindow.isAlwaysOnTop() : false));
-ipcMain.handle('window-update-shape', (_event, radius) => {
-  applyWindowShape(mainWindow, radius);
-  return true;
-});
+ipcMain.handle('window-update-shape', () => true);
 
 // Sticky & Daily Windows IPC
 ipcMain.handle('create-sticky-window', (_event, noteId) => {
@@ -2555,6 +2756,9 @@ app.on('before-quit', () => {
   if (autoSyncInterval) clearInterval(autoSyncInterval);
   if (trackerWatcher) {
     try { trackerWatcher.close(); } catch {}
+  }
+  if (nukeCounterWatcher) {
+    try { nukeCounterWatcher.close(); } catch {}
   }
   for (const w of deliverablesWatchers) {
     try { w.close(); } catch {}

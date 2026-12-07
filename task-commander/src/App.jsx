@@ -47,6 +47,7 @@ import {
   getCachedCloudDocs,
   assembleTrackerFromBuckets,
   mergeStudyLogs,
+  mergeNukeStats,
   mergeRemindersPayload,
   mergeKeyedItems,
   flushPendingWrites,
@@ -116,6 +117,7 @@ const DEFAULT_APP_CONFIG = {
   autoSyncEnabled: true,
   autoSyncIntervalHours: 4,
   autoWatchDeliverables: true,
+  nukeCounterDir: '',
   alerts: {
     enabled: true,
     assignmentLeadDays: 3,
@@ -270,9 +272,10 @@ function App() {
     return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
   });
 
-  // Study Focus Timer & Daily Log
+  // Study Focus Timer & Daily Log + War Thunder Counter_obs Nuke Log
   const todayIso = getLocalDateKey();
   const [studyLog, setStudyLog] = useState(() => readStorage('wt_study_log', {}));
+  const [nukeStats, setNukeStats] = useState(() => readStorage('wt_nuke_stats', null));
   const studyMinutesToday = Number(studyLog[todayIso] || 0);
   const [focusState, setFocusState] = useState({
     presetMinutes: 25,
@@ -356,6 +359,7 @@ function App() {
   const remindersRef = useRef(reminders);
   const reminderCompletionsRef = useRef(reminderCompletions);
   const studyLogRef = useRef(studyLog);
+  const nukeStatsRef = useRef(nukeStats);
   const flashcardsStoreRef = useRef(flashcardsStore);
   const hasPromptedUnlockRef = useRef(false);
 
@@ -365,6 +369,7 @@ function App() {
   useEffect(() => { remindersRef.current = reminders; }, [reminders]);
   useEffect(() => { reminderCompletionsRef.current = reminderCompletions; }, [reminderCompletions]);
   useEffect(() => { studyLogRef.current = studyLog; }, [studyLog]);
+  useEffect(() => { nukeStatsRef.current = nukeStats; }, [nukeStats]);
   useEffect(() => { flashcardsStoreRef.current = flashcardsStore; }, [flashcardsStore]);
   useEffect(() => { focusStateRef.current = focusState; }, [focusState]);
   useEffect(() => { appConfigRef.current = appConfig; }, [appConfig]);
@@ -494,6 +499,10 @@ function App() {
   useEffect(() => {
     try { localStorage.setItem('wt_study_log', JSON.stringify(studyLog)); } catch {}
   }, [studyLog]);
+  useEffect(() => {
+    if (!nukeStats) return;
+    try { localStorage.setItem('wt_nuke_stats', JSON.stringify(nukeStats)); } catch {}
+  }, [nukeStats]);
 
   // Helper: apply one remote cloud doc (used by Realtime subscription & startup pull)
   const applyRemoteDoc = useCallback((key, payload) => {
@@ -539,6 +548,13 @@ function App() {
     if (key === SYNC_KEYS.STUDY_LOG) {
       const merged = mergeStudyLogs(studyLogRef.current, payload.log || payload);
       setStudyLog(merged);
+      return;
+    }
+
+    if (key === SYNC_KEYS.NUKE_LOG) {
+      const merged = mergeNukeStats(nukeStatsRef.current, payload);
+      nukeStatsRef.current = merged;
+      setNukeStats(merged);
       return;
     }
 
@@ -629,6 +645,7 @@ function App() {
     if (docs[SYNC_KEYS.TASKS]) applyRemoteDoc(SYNC_KEYS.TASKS, docs[SYNC_KEYS.TASKS]);
     if (docs[SYNC_KEYS.REMINDERS]) applyRemoteDoc(SYNC_KEYS.REMINDERS, docs[SYNC_KEYS.REMINDERS]);
     if (docs[SYNC_KEYS.STUDY_LOG]) applyRemoteDoc(SYNC_KEYS.STUDY_LOG, docs[SYNC_KEYS.STUDY_LOG]);
+    if (docs[SYNC_KEYS.NUKE_LOG]) applyRemoteDoc(SYNC_KEYS.NUKE_LOG, docs[SYNC_KEYS.NUKE_LOG]);
     if (docs[SYNC_KEYS.STICKY_NOTES]) applyRemoteDoc(SYNC_KEYS.STICKY_NOTES, docs[SYNC_KEYS.STICKY_NOTES]);
     if (docs[SYNC_KEYS.GRADUATION_CREDITS]) applyRemoteDoc(SYNC_KEYS.GRADUATION_CREDITS, docs[SYNC_KEYS.GRADUATION_CREDITS]);
     if (docs[SYNC_KEYS.FLASHCARDS]) applyRemoteDoc(SYNC_KEYS.FLASHCARDS, docs[SYNC_KEYS.FLASHCARDS]);
@@ -645,6 +662,13 @@ function App() {
       }
       if (!docs[SYNC_KEYS.STUDY_LOG] && Object.keys(studyLogRef.current || {}).length > 0) {
         await pushCloudDoc(SYNC_KEYS.STUDY_LOG, { log: studyLogRef.current, updatedAt: new Date().toISOString() }, { immediate: true });
+      }
+      if (nukeStatsRef.current?.available) {
+        const { dir: _ignoredLocalDir, ...cloudNukePayload } = nukeStatsRef.current;
+        await pushCloudDoc(SYNC_KEYS.NUKE_LOG, {
+          ...cloudNukePayload,
+          updatedAt: new Date().toISOString(),
+        }, { immediate: true });
       }
       const localStickies = readStorage('wt_sticky_notes', null);
       if (!docs[SYNC_KEYS.STICKY_NOTES] && Array.isArray(localStickies)) {
@@ -1016,6 +1040,28 @@ function App() {
         const ids = await window.electronAPI.getActiveStickyIds();
         if (Array.isArray(ids)) setActiveStickyCount(ids.length);
       }
+      if (window.electronAPI?.getNukeStats) {
+        const freshNukes = await window.electronAPI.getNukeStats();
+        if (freshNukes) {
+          const mergedNukes = mergeNukeStats(freshNukes, nukeStatsRef.current);
+          mergedNukes.dir = freshNukes.dir || mergedNukes.dir;
+          mergedNukes.available = Boolean(freshNukes.available || mergedNukes.available);
+          nukeStatsRef.current = mergedNukes;
+          setNukeStats(mergedNukes);
+        }
+      } else if (import.meta.env.DEV) {
+        try {
+          const r = await fetch('/__local/nuke-stats');
+          if (r.ok) {
+            const devNukes = await r.json();
+            if (devNukes?.available) {
+              const mergedNukes = mergeNukeStats(devNukes, nukeStatsRef.current);
+              nukeStatsRef.current = mergedNukes;
+              setNukeStats(mergedNukes);
+            }
+          }
+        } catch {}
+      }
 
       // 載入本機閃卡庫與 Active_Recall_Flashcards.md（在雲端合併前先取得本機狀態）
       const hydrated = await hydrateFlashcardsFromWorkspace({
@@ -1082,6 +1128,23 @@ function App() {
     if (window.electronAPI?.onCloudAssetAutoSynced) {
       unsubs.push(window.electronAPI.onCloudAssetAutoSynced(({ count }) => {
         if (count > 0) showToast(`已自動增量同步 ${count} 份教材變更至雲端`);
+      }));
+    }
+    if (window.electronAPI?.onNukeStatsUpdated) {
+      unsubs.push(window.electronAPI.onNukeStatsUpdated((freshNukes) => {
+        if (!freshNukes) return;
+        const mergedNukes = mergeNukeStats(freshNukes, nukeStatsRef.current);
+        mergedNukes.dir = freshNukes.dir || mergedNukes.dir;
+        mergedNukes.available = Boolean(freshNukes.available || mergedNukes.available);
+        nukeStatsRef.current = mergedNukes;
+        setNukeStats(mergedNukes);
+        if (mergedNukes.available) {
+          const { dir: _ignoredLocalDir, ...cloudNukePayload } = mergedNukes;
+          pushCloudDoc(SYNC_KEYS.NUKE_LOG, {
+            ...cloudNukePayload,
+            updatedAt: new Date().toISOString(),
+          });
+        }
       }));
     }
     return () => {
@@ -1271,25 +1334,110 @@ function App() {
   }, [trackerData, persistTracker, showToast]);
 
   const handleDeleteAssignment = useCallback(async (assignmentId) => {
-    if (!trackerData?.assignments) return;
-    const target = trackerData.assignments.find((a) => a.id === assignmentId);
-    const updatedAssignments = trackerData.assignments.filter((a) => a.id !== assignmentId);
-    const prevIgnoredIds = Array.isArray(trackerData.ignored_assignment_ids) ? trackerData.ignored_assignment_ids : [];
-    const prevIgnoredKeys = Array.isArray(trackerData.ignored_assignment_keys) ? trackerData.ignored_assignment_keys : [];
-    const nextIgnoredIds = prevIgnoredIds.includes(assignmentId) ? prevIgnoredIds : [...prevIgnoredIds, assignmentId];
-    const targetKey = target ? `${target.course}_${target.title}` : null;
-    const nextIgnoredKeys = targetKey && !prevIgnoredKeys.includes(targetKey)
-      ? [...prevIgnoredKeys, targetKey]
-      : prevIgnoredKeys;
+    const curTracker = trackerRef.current;
+    if (!curTracker?.assignments) return;
+    const target = curTracker.assignments.find((a) => a.id === assignmentId);
+    if (!target) return;
+    const updatedAssignments = curTracker.assignments.filter((a) => a.id !== assignmentId);
+    const prevIgnoredIds = Array.isArray(curTracker.ignored_assignment_ids) ? curTracker.ignored_assignment_ids : [];
+    const prevIgnoredKeys = Array.isArray(curTracker.ignored_assignment_keys) ? curTracker.ignored_assignment_keys : [];
+    const addedId = !prevIgnoredIds.includes(assignmentId);
+    const nextIgnoredIds = addedId ? [...prevIgnoredIds, assignmentId] : prevIgnoredIds;
+    const targetKey = `${target.course}_${target.title}`;
+    const addedKey = Boolean(targetKey) && !prevIgnoredKeys.includes(targetKey);
+    const nextIgnoredKeys = addedKey ? [...prevIgnoredKeys, targetKey] : prevIgnoredKeys;
 
     await persistTracker({
-      ...trackerData,
+      ...curTracker,
       assignments: updatedAssignments,
       ignored_assignment_ids: nextIgnoredIds,
       ignored_assignment_keys: nextIgnoredKeys,
     }, SYNC_KEYS.ASSIGNMENTS);
-    showToast('已移除作業並加入忽略清單（下次同步不再出現）');
-  }, [trackerData, persistTracker, showToast]);
+    showToast(`已移除作業「${target.title}」並加入忽略清單`, {
+      actionLabel: '復原',
+      onAction: async () => {
+        const latest = trackerRef.current;
+        const exists = (latest?.assignments || []).some((a) => a.id === target.id);
+        const restoredAssignments = exists ? latest.assignments : [target, ...(latest?.assignments || [])];
+        const restoredIgnoredIds = addedId
+          ? (latest?.ignored_assignment_ids || []).filter((id) => id !== assignmentId)
+          : (latest?.ignored_assignment_ids || []);
+        const restoredIgnoredKeys = addedKey
+          ? (latest?.ignored_assignment_keys || []).filter((k) => k !== targetKey)
+          : (latest?.ignored_assignment_keys || []);
+        await persistTracker({
+          ...latest,
+          assignments: restoredAssignments,
+          ignored_assignment_ids: restoredIgnoredIds,
+          ignored_assignment_keys: restoredIgnoredKeys,
+        }, SYNC_KEYS.ASSIGNMENTS);
+        showToast(`已復原作業「${target.title}」`, { tone: 'success' });
+      },
+    });
+  }, [persistTracker, showToast]);
+
+  const handleDeleteAllAssignments = useCallback(async (assignmentIds = null) => {
+    const curTracker = trackerRef.current;
+    if (!curTracker?.assignments || curTracker.assignments.length === 0) return;
+
+    const idSet = Array.isArray(assignmentIds)
+      ? new Set(assignmentIds)
+      : new Set(curTracker.assignments.map((a) => a.id));
+    const removedItems = curTracker.assignments.filter((a) => idSet.has(a.id));
+    if (removedItems.length === 0) return;
+
+    const updatedAssignments = curTracker.assignments.filter((a) => !idSet.has(a.id));
+    const prevIgnoredIds = Array.isArray(curTracker.ignored_assignment_ids) ? curTracker.ignored_assignment_ids : [];
+    const prevIgnoredKeys = Array.isArray(curTracker.ignored_assignment_keys) ? curTracker.ignored_assignment_keys : [];
+    const prevIdSet = new Set(prevIgnoredIds);
+    const prevKeySet = new Set(prevIgnoredKeys);
+
+    const addedIds = [];
+    const addedKeys = [];
+    for (const item of removedItems) {
+      if (item.id && !prevIdSet.has(item.id)) {
+        prevIdSet.add(item.id);
+        addedIds.push(item.id);
+      }
+      const key = `${item.course}_${item.title}`;
+      if (key && !prevKeySet.has(key)) {
+        prevKeySet.add(key);
+        addedKeys.push(key);
+      }
+    }
+
+    const nextIgnoredIds = [...prevIgnoredIds, ...addedIds];
+    const nextIgnoredKeys = [...prevIgnoredKeys, ...addedKeys];
+
+    await persistTracker({
+      ...curTracker,
+      assignments: updatedAssignments,
+      ignored_assignment_ids: nextIgnoredIds,
+      ignored_assignment_keys: nextIgnoredKeys,
+    }, SYNC_KEYS.ASSIGNMENTS);
+
+    const addedIdSet = new Set(addedIds);
+    const addedKeySet = new Set(addedKeys);
+    showToast(`已一次移除 ${removedItems.length} 項作業並加入忽略清單`, {
+      actionLabel: '復原',
+      durationMs: 6500,
+      onAction: async () => {
+        const latest = trackerRef.current;
+        const existingIds = new Set((latest?.assignments || []).map((a) => a.id));
+        const toRestore = removedItems.filter((a) => !existingIds.has(a.id));
+        const restoredAssignments = [...toRestore, ...(latest?.assignments || [])];
+        const restoredIgnoredIds = (latest?.ignored_assignment_ids || []).filter((id) => !addedIdSet.has(id));
+        const restoredIgnoredKeys = (latest?.ignored_assignment_keys || []).filter((k) => !addedKeySet.has(k));
+        await persistTracker({
+          ...latest,
+          assignments: restoredAssignments,
+          ignored_assignment_ids: restoredIgnoredIds,
+          ignored_assignment_keys: restoredIgnoredKeys,
+        }, SYNC_KEYS.ASSIGNMENTS);
+        showToast(`已復原 ${removedItems.length} 項作業`, { tone: 'success' });
+      },
+    });
+  }, [persistTracker, showToast]);
 
   // Exam Handlers
   const handleCompleteExam = useCallback(async (examId) => {
@@ -1649,6 +1797,68 @@ function App() {
     const auth = await getCloudAuthState();
     setCloudAuth(auth);
     showToast('已鎖定寫入權限，切換回公開唯讀模式');
+  }, [showToast]);
+
+  const handleRefreshNukeStats = useCallback(async () => {
+    if (window.electronAPI?.getNukeStats) {
+      const freshNukes = await window.electronAPI.getNukeStats();
+      if (freshNukes) {
+        const mergedNukes = mergeNukeStats(freshNukes, nukeStatsRef.current);
+        mergedNukes.dir = freshNukes.dir || mergedNukes.dir;
+        mergedNukes.available = Boolean(freshNukes.available || mergedNukes.available);
+        nukeStatsRef.current = mergedNukes;
+        setNukeStats(mergedNukes);
+        if (mergedNukes.available) {
+          const { dir: _ignoredLocalDir, ...cloudNukePayload } = mergedNukes;
+          await pushCloudDoc(SYNC_KEYS.NUKE_LOG, {
+            ...cloudNukePayload,
+            updatedAt: new Date().toISOString(),
+          }, { immediate: true });
+          showToast(`已更新核彈紀錄（累計 #${mergedNukes.totalNukes}）`, { tone: 'success' });
+        } else {
+          showToast('找不到 Counter_obs 資料夾，請點擊設定圖示選擇路徑');
+        }
+      }
+      return;
+    }
+    if (import.meta.env.DEV) {
+      try {
+        const r = await fetch('/__local/nuke-stats');
+        if (r.ok) {
+          const devNukes = await r.json();
+          if (devNukes?.available) {
+            const mergedNukes = mergeNukeStats(devNukes, nukeStatsRef.current);
+            nukeStatsRef.current = mergedNukes;
+            setNukeStats(mergedNukes);
+            showToast(`已更新核彈紀錄（累計 #${mergedNukes.totalNukes}）`, { tone: 'success' });
+            return;
+          }
+        }
+      } catch {}
+    }
+    await syncFromCloud({ manual: true });
+  }, [showToast, syncFromCloud]);
+
+  const handleSelectNukeCounterDir = useCallback(async () => {
+    if (!window.electronAPI?.selectNukeCounterDir) return;
+    const res = await window.electronAPI.selectNukeCounterDir();
+    if (res?.success && res.stats) {
+      const mergedNukes = mergeNukeStats(res.stats, nukeStatsRef.current);
+      mergedNukes.dir = res.dir || res.stats.dir || mergedNukes.dir;
+      mergedNukes.available = Boolean(res.stats.available);
+      nukeStatsRef.current = mergedNukes;
+      setNukeStats(mergedNukes);
+      if (mergedNukes.available) {
+        const { dir: _ignoredLocalDir, ...cloudNukePayload } = mergedNukes;
+        await pushCloudDoc(SYNC_KEYS.NUKE_LOG, {
+          ...cloudNukePayload,
+          updatedAt: new Date().toISOString(),
+        }, { immediate: true });
+        showToast(`已連結 Counter_obs 資料夾（累計 #${mergedNukes.totalNukes}）`, { tone: 'success' });
+      } else {
+        showToast('所選資料夾內未偵測到 nuke_records.json 或 state.json');
+      }
+    }
   }, [showToast]);
 
   // Window Controls
@@ -2057,6 +2267,11 @@ function App() {
                     onTestFocusAlarm={handleTestFocusAlarm}
                     studyMinutesToday={studyMinutesToday}
                     dailyStudyGoalMinutes={appConfig?.alerts?.dailyStudyGoalMinutes || 60}
+                    todayIso={todayIso}
+                    studyLog={studyLog}
+                    nukeStats={nukeStats}
+                    onRefreshNukeStats={handleRefreshNukeStats}
+                    onSelectNukeCounterDir={handleSelectNukeCounterDir}
                     flashcardStats={flashcardStats}
                     onOpenFlashcards={handleOpenFlashcards}
                     reducedMotion={isReducedMotion}
@@ -2070,6 +2285,7 @@ function App() {
                       courses={trackerData?.courses || EMPTY_ARRAY}
                       onChangeStatus={handleChangeAssignmentStatus}
                       onDeleteAssignment={handleDeleteAssignment}
+                      onDeleteAllAssignments={handleDeleteAllAssignments}
                       onAddAssignment={handleAddAssignment}
                       onPreviewFile={handleOpenFileInViewer}
                       isMobile={isMobile}

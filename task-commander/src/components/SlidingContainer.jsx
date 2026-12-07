@@ -68,15 +68,16 @@ export default function SlidingContainer({
   }, [activeSelector]);
 
   const depsSignature = deps.map((d) => String(d)).join('|');
+  const prevDepsRef = useRef(depsSignature);
 
   useLayoutEffect(() => {
     measure();
-    // Second pass after layout/transition frames (e.g. sidebar collapse width transition)
-    const t1 = window.setTimeout(measure, 60);
-    const t2 = window.setTimeout(measure, 230);
+    // Only schedule follow-up measurements when layout deps (e.g. sidebar collapse width transition) change
+    if (prevDepsRef.current === depsSignature) return undefined;
+    prevDepsRef.current = depsSignature;
+    const t1 = window.setTimeout(measure, 220);
     return () => {
       window.clearTimeout(t1);
-      window.clearTimeout(t2);
     };
   }, [activeKey, depsSignature, measure]);
 
@@ -101,24 +102,33 @@ export default function SlidingContainer({
     const container = containerRef.current;
     if (!container) return undefined;
 
+    let rafId = 0;
+    const scheduleMeasure = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        measure();
+      });
+    };
+
     let ro = null;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(() => measure());
+      ro = new ResizeObserver(scheduleMeasure);
       ro.observe(container);
       const activeEl = container.querySelector(activeSelector);
       if (activeEl) ro.observe(activeEl);
     }
 
-    const onResize = () => measure();
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
 
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => measure()).catch(() => {});
+    if (document.fonts && document.fonts.status !== 'loaded') {
+      document.fonts.ready.then(scheduleMeasure).catch(() => {});
     }
 
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       if (ro) ro.disconnect();
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', scheduleMeasure);
     };
   }, [activeKey, activeSelector, depsSignature, measure]);
 

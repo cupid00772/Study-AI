@@ -1,6 +1,7 @@
 import { memo, useState, useMemo, useRef, useEffect } from 'react';
 import SlidingContainer from './SlidingContainer';
 import PencilStrikeText from './PencilStrikeText';
+import ActivityHeatmaps from './ActivityHeatmaps';
 import {
   AlertTriangle,
   Flame,
@@ -68,6 +69,11 @@ const DashboardHome = memo(function DashboardHome({
   onTestFocusAlarm,
   studyMinutesToday,
   dailyStudyGoalMinutes,
+  todayIso = '',
+  studyLog = {},
+  nukeStats = null,
+  onRefreshNukeStats,
+  onSelectNukeCounterDir,
   flashcardStats = null,
   onOpenFlashcards,
   reducedMotion = false,
@@ -604,6 +610,17 @@ const DashboardHome = memo(function DashboardHome({
           </div>
         </section>
       )}
+
+      {/* ===== 3.5 每日讀書時間 & 核彈紀錄年度熱力圖（GitHub 風格）===== */}
+      <ActivityHeatmaps
+        studyLog={studyLog}
+        studyMinutesToday={studyMinutesToday}
+        dailyStudyGoalMinutes={dailyStudyGoalMinutes}
+        todayIso={todayIso}
+        nukeStats={nukeStats}
+        onRefreshNukeStats={onRefreshNukeStats}
+        onSelectNukeCounterDir={onSelectNukeCounterDir}
+      />
 
       {/* ===== 4. 中央大學 eeclass 動態雙欄 ===== */}
       <section className="bento-card">

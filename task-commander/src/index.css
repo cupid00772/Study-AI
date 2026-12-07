@@ -230,8 +230,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 }
 
 @keyframes tabViewEnter {
-  from { opacity: 0; transform: translateY(8px) scale(0.995); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes modalBackdropIn {
@@ -245,7 +245,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 }
 
 .tab-view-stage {
-  animation: tabViewEnter 0.24s var(--ease-smooth) both;
+  animation: tabViewEnter 0.14s var(--ease-smooth) backwards;
 }
 
 /* ==========================================================================
@@ -559,8 +559,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
   height: 100vh;
   display: flex;
   background: var(--bg-app);
-  border: 1px solid var(--border-color);
-  border-radius: 22px;
+  border: none;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -6442,6 +6442,18 @@ html.is-web .sidebar-brand {
   color: #ffffff;
 }
 
+.btn-danger-outline {
+  background: rgba(225, 29, 72, 0.08);
+  border: 1px solid rgba(225, 29, 72, 0.34);
+  color: var(--accent-danger);
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+  background: rgba(225, 29, 72, 0.16);
+  border-color: var(--accent-danger);
+  color: var(--accent-danger);
+}
+
 .confirm-dialog-box {
   max-width: 440px;
   padding: 20px 22px;
@@ -9377,5 +9389,511 @@ html.is-web .sidebar-brand {
   .qb-drawer {
     height: auto;
     max-height: 640px;
+  }
+}
+
+/* ==========================================================================
+   Activity Heatmaps (GitHub-Style Dual Yearly Contribution Calendars)
+   ========================================================================== */
+
+:root {
+  --hm-frame-bg: #f8fafc;
+  --hm-frame-border: rgba(15, 23, 42, 0.085);
+  --hm-cell-border: rgba(15, 23, 42, 0.06);
+
+  /* Green Palette (Study Time — GitHub Light) */
+  --hm-green-0: #e8ecf0;
+  --hm-green-1: #9be9a8;
+  --hm-green-2: #40c463;
+  --hm-green-3: #30a14e;
+  --hm-green-4: #216e39;
+
+  /* Red / Crimson Palette (War Thunder Nukes — Light) */
+  --hm-red-0: #ece9ea;
+  --hm-red-1: #fecdd3;
+  --hm-red-2: #fb7185;
+  --hm-red-3: #e11d48;
+  --hm-red-4: #9f1239;
+}
+
+[data-theme="dark"] {
+  --hm-frame-bg: #0d1117;
+  --hm-frame-border: rgba(255, 255, 255, 0.09);
+  --hm-cell-border: rgba(255, 255, 255, 0.045);
+
+  /* Green Palette (Study Time — GitHub Dark) */
+  --hm-green-0: #161b22;
+  --hm-green-1: #0e4429;
+  --hm-green-2: #006d32;
+  --hm-green-3: #26a641;
+  --hm-green-4: #39d353;
+
+  /* Red / Crimson Palette (War Thunder Nukes — matching GitHub-style red heatmap) */
+  --hm-red-0: #1d1619;
+  --hm-red-1: #5a222a;
+  --hm-red-2: #94303c;
+  --hm-red-3: #d3424f;
+  --hm-red-4: #ff5c6c;
+}
+
+.activity-heatmaps-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 1920px) {
+  .activity-heatmaps-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.heatmap-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heatmap-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.heatmap-panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.heatmap-icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.heatmap-icon-badge.is-green {
+  background: rgba(5, 150, 105, 0.14);
+  color: var(--accent-emerald);
+}
+
+.heatmap-icon-badge.is-red {
+  background: rgba(225, 29, 72, 0.14);
+  color: var(--accent-danger);
+}
+
+.heatmap-headline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.heatmap-subline {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.heatmap-sub-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.71rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.heatmap-sub-badge.is-green {
+  background: rgba(5, 150, 105, 0.14);
+  color: var(--accent-emerald);
+}
+
+.heatmap-sub-badge.is-red {
+  background: rgba(225, 29, 72, 0.14);
+  color: var(--accent-danger);
+}
+
+.heatmap-sub-badge.is-neutral {
+  background: var(--bg-input);
+  color: var(--text-muted);
+}
+
+.heatmap-head-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.heatmap-meta-pill {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-variant-numeric: tabular-nums;
+}
+
+.heatmap-frame {
+  background: var(--hm-frame-bg);
+  border: 1px solid var(--hm-frame-border);
+  border-radius: 12px;
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hm-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.hm-canvas {
+  width: 100%;
+  min-width: calc(var(--hm-weeks, 53) * 14px + 38px);
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hm-months-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 15px;
+}
+
+.hm-day-axis-spacer {
+  width: 30px;
+  flex-shrink: 0;
+}
+
+.hm-months-track {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--hm-weeks, 53), minmax(11px, 1fr));
+  gap: 3px;
+}
+
+.hm-month-slot {
+  position: relative;
+  height: 14px;
+  overflow: visible;
+}
+
+.hm-month-label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  line-height: 1;
+  user-select: none;
+}
+
+.hm-body-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.hm-day-axis {
+  width: 30px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1;
+  user-select: none;
+}
+
+.hm-weeks-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--hm-weeks, 53), minmax(11px, 1fr));
+  gap: 3px;
+}
+
+.hm-week-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hm-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  margin: 0;
+  border-radius: 3px;
+  border: 1px solid var(--hm-cell-border);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.12s ease, outline-color 0.12s ease;
+  outline: none;
+}
+
+.hm-cell.is-future {
+  background: transparent !important;
+  border-color: transparent !important;
+  cursor: default;
+  pointer-events: none;
+}
+
+.hm-cell:not(.is-future):hover,
+.hm-cell:not(.is-future):focus-visible {
+  transform: scale(1.18);
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 0 0 1.5px var(--text-main);
+}
+
+.hm-cell.is-today {
+  box-shadow: inset 0 0 0 1.5px rgba(99, 102, 241, 0.85);
+}
+
+.hm-cell.is-selected {
+  box-shadow: 0 0 0 2px var(--accent-primary);
+  z-index: 3;
+  position: relative;
+}
+
+/* Green levels */
+.hm-green-l0 { background-color: var(--hm-green-0); }
+.hm-green-l1 { background-color: var(--hm-green-1); }
+.hm-green-l2 { background-color: var(--hm-green-2); }
+.hm-green-l3 { background-color: var(--hm-green-3); }
+.hm-green-l4 { background-color: var(--hm-green-4); }
+
+[data-theme="dark"] .hm-green-l4 {
+  box-shadow: 0 0 6px rgba(57, 211, 83, 0.32);
+}
+
+/* Red / Crimson levels */
+.hm-red-l0 { background-color: var(--hm-red-0); }
+.hm-red-l1 { background-color: var(--hm-red-1); }
+.hm-red-l2 { background-color: var(--hm-red-2); }
+.hm-red-l3 { background-color: var(--hm-red-3); }
+.hm-red-l4 { background-color: var(--hm-red-4); }
+
+[data-theme="dark"] .hm-red-l4 {
+  box-shadow: 0 0 7px rgba(255, 92, 108, 0.4);
+}
+
+.heatmap-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  padding-top: 2px;
+}
+
+.heatmap-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.heatmap-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-size: 0.73rem;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.heatmap-selected-chip.is-green {
+  background: rgba(5, 150, 105, 0.13);
+  color: var(--text-main);
+}
+
+.heatmap-selected-chip.is-red {
+  background: rgba(225, 29, 72, 0.13);
+  color: var(--text-main);
+}
+
+.heatmap-selected-vehicles {
+  color: var(--text-muted);
+  font-size: 0.71rem;
+}
+
+.heatmap-chip-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(148, 163, 184, 0.22);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+}
+
+.heatmap-chip-clear:hover {
+  background: rgba(148, 163, 184, 0.4);
+  color: var(--text-main);
+}
+
+.heatmap-disconnected-hint {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-amber);
+}
+
+.heatmap-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.hm-legend-cell {
+  width: 11px;
+  height: 11px;
+  border-radius: 2.5px;
+  border: 1px solid var(--hm-cell-border);
+  display: inline-block;
+}
+
+/* Floating Portal Tooltip */
+.hm-tooltip-portal {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  z-index: var(--z-toast);
+  pointer-events: none;
+  background: #111827;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  padding: 7px 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  min-width: 168px;
+  max-width: 260px;
+}
+
+.hm-tooltip-portal.is-below {
+  transform: translate(-50%, 0);
+}
+
+.hm-tooltip-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-tooltip-today {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.28);
+  color: #c7d2fe;
+  font-weight: 700;
+  font-size: 0.65rem;
+}
+
+.hm-tooltip-value {
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.hm-tooltip-value.is-green {
+  color: #4ade80;
+}
+
+.hm-tooltip-value.is-red {
+  color: #fb7185;
+}
+
+.hm-tooltip-details {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hm-tooltip-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #e2e8f0;
+}
+
+.hm-tooltip-time {
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.hm-tooltip-vehicle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hm-tooltip-num {
+  color: #fda4af;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.hm-tooltip-more {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  margin-top: 1px;
+}
+
+@media (max-width: 767px) {
+  .heatmap-frame {
+    padding: 11px 10px 10px;
+  }
+  .heatmap-headline {
+    font-size: 0.88rem;
   }
 }

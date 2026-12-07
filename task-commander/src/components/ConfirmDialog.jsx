@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertTriangle, HelpCircle, X } from 'lucide-react';
 import { useModalA11y } from '../hooks/useModalA11y';
 
@@ -18,7 +19,7 @@ export default function ConfirmDialog({
 
   if (!isOpen) return null;
 
-  return (
+  const dialogContent = (
     <div
       className="modal-overlay is-confirm-layer"
       onClick={onCancel}
@@ -72,5 +73,10 @@ export default function ConfirmDialog({
       </div>
     </div>
   );
+
+  if (typeof document !== 'undefined' && document.body) {
+    return createPortal(dialogContent, document.body);
+  }
+  return dialogContent;
 }
 

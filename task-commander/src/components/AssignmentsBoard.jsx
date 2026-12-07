@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import SlidingContainer from './SlidingContainer';
 import ConfirmDialog from './ConfirmDialog';
 import { useModalA11y } from '../hooks/useModalA11y';
@@ -23,6 +24,7 @@ export default function AssignmentsBoard({
   courses = [],
   onChangeStatus,
   onDeleteAssignment,
+  onDeleteAllAssignments,
   onAddAssignment,
   onPreviewFile,
   isMobile = false,
@@ -33,6 +35,7 @@ export default function AssignmentsBoard({
   const [dragOverCol, setDragOverCol] = useState(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [pendingDeleteHw, setPendingDeleteHw] = useState(null);
+  const [pendingDeleteBulk, setPendingDeleteBulk] = useState(null);
 
   const { dialogRef: addModalRef } = useModalA11y({
     isOpen: isAddModalOpen,
@@ -113,6 +116,29 @@ export default function AssignmentsBoard({
       return <span className="badge-chip badge-amber"><Clock size={12} /> 倒數 {diffDays} 天</span>;
     }
     return <span className="badge-chip badge-blue"><Clock size={12} /> 剩 {diffDays} 天</span>;
+  };
+
+  const hasActiveFilter = selectedCourse !== 'ALL' || Boolean(searchQuery.trim());
+  const bulkTargetItems = hasActiveFilter ? filteredAssignments : cleanAssignments;
+
+  const handleRequestBulkDelete = () => {
+    if (bulkTargetItems.length === 0) return;
+    let pendingCount = 0;
+    let inProgressCount = 0;
+    let completedCount = 0;
+    for (const item of bulkTargetItems) {
+      if (item.status === 'completed') completedCount++;
+      else if (item.status === 'in_progress') inProgressCount++;
+      else pendingCount++;
+    }
+    setPendingDeleteBulk({
+      ids: bulkTargetItems.map((item) => item.id).filter(Boolean),
+      count: bulkTargetItems.length,
+      isFiltered: hasActiveFilter,
+      pendingCount,
+      inProgressCount,
+      completedCount,
+    });
   };
 
   const handleDeleteItem = (e, hw) => {
@@ -275,9 +301,12 @@ export default function AssignmentsBoard({
           <div style={{ position: 'relative' }}>
             <Search size={14} style={{ position: 'absolute', left: '11px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
             <input
+              id="hw-search-input"
+              name="hw-search"
               type="text"
               className="form-control"
               placeholder="搜尋作業名稱或科目..."
+              aria-label="搜尋作業名稱或科目"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{ paddingLeft: '32px', height: '36px', width: '210px', borderRadius: 'var(--radius-pill)', fontSize: '0.84rem' }}
@@ -329,6 +358,19 @@ export default function AssignmentsBoard({
               清單
             </button>
           </SlidingContainer>
+
+          {cleanAssignments.length > 0 && (
+            <button
+              type="button"
+              className="btn btn-danger-outline btn-sm"
+              onClick={handleRequestBulkDelete}
+              disabled={bulkTargetItems.length === 0}
+              title={hasActiveFilter ? `移除目前篩選的 ${bulkTargetItems.length} 項作業` : `一次移除全部 ${cleanAssignments.length} 項作業`}
+            >
+              <Trash2 size={14} />
+              {hasActiveFilter ? `移除篩選 (${bulkTargetItems.length})` : `移除全部 (${cleanAssignments.length})`}
+            </button>
+          )}
 
           <button type="button" className="btn btn-primary btn-sm" onClick={() => setIsAddModalOpen(true)}>
             <Plus size={15} /> 新增作業
@@ -456,9 +498,9 @@ export default function AssignmentsBoard({
         </div>
       )}
 
-      {/* 新增作業彈窗 */}
-      {isAddModalOpen && (
-        <div className="modal-overlay">
+      {/* 新增作業彈窗（Portal 至 document.body 確保始終於視窗正中央） */}
+      {isAddModalOpen && typeof document !== 'undefined' && createPortal(
+        <div className="modal-overlay" onClick={() => setIsAddModalOpen(false)}>
           <div
             ref={addModalRef}
             role="dialog"
@@ -467,6 +509,7 @@ export default function AssignmentsBoard({
             tabIndex={-1}
             className="modal-content"
             style={{ maxWidth: '500px' }}
+            onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.15rem' }}>
               <h2 id="add-assignment-title" className="modal-title" style={{ margin: 0 }}>新增作業任務</h2>
@@ -507,7 +550,8 @@ export default function AssignmentsBoard({
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       <ConfirmDialog
@@ -521,6 +565,26 @@ export default function AssignmentsBoard({
           const id = pendingDeleteHw?.id;
           setPendingDeleteHw(null);
           if (id) onDeleteAssignment?.(id);
+        }}
+      />
+
+      <ConfirmDialog
+        isOpen={Boolean(pendingDeleteBulk)}
+        title={pendingDeleteBulk?.isFiltered ? `移除目前篩選的 ${pendingDeleteBulk.count} 項作業？` : `一次移除全部 ${pendingDeleteBulk?.count || 0} 項作業？`}
+        message={
+          pendingDeleteBulk
+            ? `確定要一次移除這 ${pendingDeleteBulk.count} 項作業嗎？（待開始 ${pendingDeleteBulk.pendingCount}、進行中 ${pendingDeleteBulk.inProgressCount}、已完成 ${pendingDeleteBulk.completedCount}）\n移除後將全部加入忽略清單，下次同步 eeclass 不會再復活；移除後可於底部提示點擊「復原」。`
+            : ''
+        }
+        confirmLabel={pendingDeleteBulk?.isFiltered ? `確認移除 (${pendingDeleteBulk.count})` : '確認全部移除'}
+        danger
+        onCancel={() => setPendingDeleteBulk(null)}
+        onConfirm={() => {
+          const ids = pendingDeleteBulk?.ids || [];
+          setPendingDeleteBulk(null);
+          if (ids.length > 0) {
+            onDeleteAllAssignments?.(ids);
+          }
         }}
       />
     </div>

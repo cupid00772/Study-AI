@@ -24,6 +24,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   listArenaReferenceFiles: () => ipcRenderer.invoke('list-arena-reference-files'),
   getWorkspaceInfo: () => ipcRenderer.invoke('get-workspace-info'),
   selectWorkspaceDir: () => ipcRenderer.invoke('select-workspace-dir'),
+  getNukeStats: () => ipcRenderer.invoke('get-nuke-stats'),
+  selectNukeCounterDir: () => ipcRenderer.invoke('select-nuke-counter-dir'),
 
   // Notifications & Alerts
   sendNotification: (payload) => ipcRenderer.invoke('send-notification', payload),
@@ -90,4 +92,5 @@ contextBridge.exposeInMainWorld('electronAPI', {
   onWindowMaximizedChanged: (cb) => subscribe('window-maximized-changed', cb),
   onAutoDeliverablesAdded: (cb) => subscribe('auto-deliverables-added', cb),
   onExamPapersUpdated: (cb) => subscribe('exam-papers-updated', cb),
+  onNukeStatsUpdated: (cb) => subscribe('nuke-stats-updated', cb),
 });
