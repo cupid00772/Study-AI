@@ -59,6 +59,10 @@ import {
   persistFlashcardsStore,
 } from './services/flashcardStorageService';
 import {
+  applyRemoteReadingPositions,
+  getReadingPositionsPayload,
+} from './services/readingPositionService';
+import {
   computeFlashcardStats,
   mergeFlashcardsPayload,
 } from './utils/flashcardUtils';
@@ -602,6 +606,11 @@ function App() {
       return;
     }
 
+    if (key === SYNC_KEYS.READING_POSITIONS) {
+      applyRemoteReadingPositions(payload);
+      return;
+    }
+
     if (key === SYNC_KEYS.ASSET_MANIFEST) {
       setAssetManifestVersion((v) => v + 1);
     }
@@ -649,6 +658,11 @@ function App() {
     if (docs[SYNC_KEYS.STICKY_NOTES]) applyRemoteDoc(SYNC_KEYS.STICKY_NOTES, docs[SYNC_KEYS.STICKY_NOTES]);
     if (docs[SYNC_KEYS.GRADUATION_CREDITS]) applyRemoteDoc(SYNC_KEYS.GRADUATION_CREDITS, docs[SYNC_KEYS.GRADUATION_CREDITS]);
     if (docs[SYNC_KEYS.FLASHCARDS]) applyRemoteDoc(SYNC_KEYS.FLASHCARDS, docs[SYNC_KEYS.FLASHCARDS]);
+    let readingLocalHasNewer = false;
+    if (docs[SYNC_KEYS.READING_POSITIONS]) {
+      const mergedReading = applyRemoteReadingPositions(docs[SYNC_KEYS.READING_POSITIONS]);
+      readingLocalHasNewer = Boolean(mergedReading?.localHasNewer);
+    }
     if (docs[SYNC_KEYS.ASSET_MANIFEST]) setAssetManifestVersion((v) => v + 1);
 
     // 3. On Electron with write permission: push back merged local data (initial seed or newer AI/crawler updates)
@@ -684,6 +698,11 @@ function App() {
     }
 
     if (auth.canWrite) {
+      const localReadingPayload = getReadingPositionsPayload();
+      const hasLocalReading = Object.keys(localReadingPayload.positions || {}).length > 0;
+      if (hasLocalReading && (!docs[SYNC_KEYS.READING_POSITIONS] || readingLocalHasNewer)) {
+        await pushCloudDoc(SYNC_KEYS.READING_POSITIONS, localReadingPayload, { immediate: true });
+      }
       await flushPendingWrites();
     }
 

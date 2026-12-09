@@ -17,6 +17,8 @@ import {
   Check,
   AlertCircle,
   ArrowLeft,
+  Bookmark,
+  ArrowUpToLine,
 } from 'lucide-react';
 import 'katex/dist/katex.min.css';
 import SlidingContainer from './SlidingContainer';
@@ -40,6 +42,158 @@ import {
 } from '../services/cloudAssetService';
 import { pushCloudDoc, SYNC_KEYS } from '../services/cloudSyncService';
 import { getResolvedCloudConfig } from '../services/supabaseClient';
+import {
+  getReadingPosition,
+  saveReadingPosition,
+} from '../services/readingPositionService';
+
+function getRelativeOffsetTop(el, container) {
+  const elRect = el.getBoundingClientRect();
+  const containerRect = container.getBoundingClientRect();
+  return elRect.top - containerRect.top + container.scrollTop;
+}
+
+function captureContainerScrollSnapshot(container, mdRoot) {
+  if (!container) return null;
+  const scrollTop = Math.max(0, container.scrollTop || 0);
+  const scrollHeight = Math.max(0, container.scrollHeight || 0);
+  const clientHeight = Math.max(0, container.clientHeight || 0);
+  const viewportWidth = Math.max(0, container.clientWidth || 0);
+  const maxScroll = Math.max(0, scrollHeight - clientHeight);
+  const scrollRatio = maxScroll > 0 ? scrollTop / maxScroll : 0;
+
+  const snapshot = {
+    scrollTop,
+    scrollRatio,
+    scrollHeight,
+    viewportWidth,
+  };
+
+  if (mdRoot) {
+    const threshold = scrollTop + 28;
+    const anchorCandidates = mdRoot.querySelectorAll('h1[id], h2[id], h3[id], h4[id], a[id], [id^="sec-"], [id^="q-"], [id^="ans-"]');
+    let bestAnchor = null;
+    let bestAnchorTop = -Infinity;
+    for (const el of anchorCandidates) {
+      if (!el.id) continue;
+      const top = getRelativeOffsetTop(el, container);
+      if (top <= threshold && top >= bestAnchorTop) {
+        bestAnchor = el;
+        bestAnchorTop = top;
+      }
+    }
+    if (bestAnchor) {
+      snapshot.anchorId = bestAnchor.id;
+      snapshot.anchorOffset = Math.round(scrollTop - bestAnchorTop);
+    }
+
+    const headings = mdRoot.querySelectorAll('h1, h2, h3, h4');
+    let bestHeadingIdx = -1;
+    let bestHeadingTop = -Infinity;
+    headings.forEach((h, idx) => {
+      const top = getRelativeOffsetTop(h, container);
+      if (top <= threshold && top >= bestHeadingTop) {
+        bestHeadingIdx = idx;
+        bestHeadingTop = top;
+      }
+    });
+    if (bestHeadingIdx >= 0) {
+      snapshot.headingIndex = bestHeadingIdx;
+      snapshot.headingOffset = Math.round(scrollTop - bestHeadingTop);
+    }
+  }
+
+  return snapshot;
+}
+
+function computeTargetScrollTop(container, mdRoot, saved) {
+  if (!container || !saved) return 0;
+  const scrollHeight = Math.max(0, container.scrollHeight || 0);
+  const clientHeight = Math.max(0, container.clientHeight || 0);
+  const maxScroll = Math.max(0, scrollHeight - clientHeight);
+  if (maxScroll <= 0) return 0;
+  if ((saved.scrollTop || 0) <= 0 && (saved.scrollRatio || 0) <= 0) return 0;
+
+  const sameWidth = saved.viewportWidth > 0 && Math.abs((container.clientWidth || 0) - saved.viewportWidth) <= 80;
+  const similarHeight = saved.scrollHeight > 0 && Math.abs(scrollHeight - saved.scrollHeight) <= 120;
+  if (sameWidth && similarHeight) {
+    return Math.min(maxScroll, Math.max(0, Math.round(saved.scrollTop)));
+  }
+
+  if (mdRoot && saved.anchorId) {
+    const escaped = String(saved.anchorId).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    const anchorEl = mdRoot.querySelector(`[id="${escaped}"]`);
+    if (anchorEl) {
+      const top = getRelativeOffsetTop(anchorEl, container);
+      return Math.min(maxScroll, Math.max(0, Math.round(top + (saved.anchorOffset || 0))));
+    }
+  }
+
+  if (mdRoot && Number.isInteger(saved.headingIndex) && saved.headingIndex >= 0) {
+    const headings = mdRoot.querySelectorAll('h1, h2, h3, h4');
+    const targetHeading = headings[saved.headingIndex];
+    if (targetHeading) {
+      const top = getRelativeOffsetTop(targetHeading, container);
+      return Math.min(maxScroll, Math.max(0, Math.round(top + (saved.headingOffset || 0))));
+    }
+  }
+
+  if (Number.isFinite(saved.scrollRatio) && saved.scrollRatio > 0) {
+    return Math.min(maxScroll, Math.max(0, Math.round(saved.scrollRatio * maxScroll)));
+  }
+
+  return Math.min(maxScroll, Math.max(0, Math.round(saved.scrollTop || 0)));
+}
+
+function captureIframeScrollSnapshot(iframe) {
+  if (!iframe) return null;
+  try {
+    const win = iframe.contentWindow;
+    const doc = iframe.contentDocument;
+    if (!win || !doc) return null;
+    const se = doc.scrollingElement || doc.documentElement || doc.body;
+    if (!se) return null;
+    const scrollTop = Math.max(0, win.scrollY ?? se.scrollTop ?? 0);
+    const scrollHeight = Math.max(0, se.scrollHeight || 0);
+    const clientHeight = Math.max(0, win.innerHeight || se.clientHeight || 0);
+    const viewportWidth = Math.max(0, win.innerWidth || se.clientWidth || 0);
+    const maxScroll = Math.max(0, scrollHeight - clientHeight);
+    return {
+      scrollTop,
+      scrollRatio: maxScroll > 0 ? scrollTop / maxScroll : 0,
+      scrollHeight,
+      viewportWidth,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function computeIframeTargetScrollTop(iframe, saved) {
+  if (!iframe || !saved) return 0;
+  try {
+    const win = iframe.contentWindow;
+    const doc = iframe.contentDocument;
+    const se = doc?.scrollingElement || doc?.documentElement || doc?.body;
+    if (!win || !se) return 0;
+    const scrollHeight = Math.max(0, se.scrollHeight || 0);
+    const clientHeight = Math.max(0, win.innerHeight || se.clientHeight || 0);
+    const maxScroll = Math.max(0, scrollHeight - clientHeight);
+    if (maxScroll <= 0) return 0;
+    if ((saved.scrollTop || 0) <= 0 && (saved.scrollRatio || 0) <= 0) return 0;
+    const sameWidth = saved.viewportWidth > 0 && Math.abs((win.innerWidth || se.clientWidth || 0) - saved.viewportWidth) <= 80;
+    const similarHeight = saved.scrollHeight > 0 && Math.abs(scrollHeight - saved.scrollHeight) <= 120;
+    if (sameWidth && similarHeight) {
+      return Math.min(maxScroll, Math.max(0, Math.round(saved.scrollTop)));
+    }
+    if (Number.isFinite(saved.scrollRatio) && saved.scrollRatio > 0) {
+      return Math.min(maxScroll, Math.max(0, Math.round(saved.scrollRatio * maxScroll)));
+    }
+    return Math.min(maxScroll, Math.max(0, Math.round(saved.scrollTop || 0)));
+  } catch {
+    return 0;
+  }
+}
 
 const MD_SNIPPETS = [
   { label: 'H2', insert: '\n## 章節標題\n', title: '插入二級標題' },
@@ -69,11 +223,22 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
   const [desktopOnlyNotice, setDesktopOnlyNotice] = useState(false);
   const [loading, setLoading] = useState(!file?.initialContent);
   const [error, setError] = useState(null);
+  const [restoredProgressPct, setRestoredProgressPct] = useState(null);
+  const contentBodyRef = useRef(null);
+  const htmlIframeRef = useRef(null);
+  const iframeCleanupRef = useRef(null);
   const markdownContainerRef = useRef(null);
   const editorTextareaRef = useRef(null);
+  const hasRestoredScrollRef = useRef(false);
+  const isRestoringScrollRef = useRef(false);
+  const initialHashConsumedRef = useRef(false);
+  const latestScrollSnapshotRef = useRef(null);
+  const scrollSaveTimerRef = useRef(null);
+  const restoredBadgeTimerRef = useRef(null);
 
   // Edit mode state
-  const lowerPath = String(file?.path || '').toLowerCase();
+  const filePath = file?.path || '';
+  const lowerPath = String(filePath).toLowerCase();
   const isHtml = lowerPath.endsWith('.html') || lowerPath.endsWith('.htm');
   const isMd = lowerPath.endsWith('.md');
   const isPdf = lowerPath.endsWith('.pdf');
@@ -99,11 +264,68 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
     return getCloudAssetUrl(file.path);
   }, [file.path, assetManifestVersion]);
 
+  const captureLiveScrollSnapshot = useCallback(() => {
+    if (isEditing || isPdf || isImage) return null;
+    const snap = isHtml
+      ? captureIframeScrollSnapshot(htmlIframeRef.current)
+      : captureContainerScrollSnapshot(contentBodyRef.current, isMd ? markdownContainerRef.current : null);
+    if (snap) {
+      latestScrollSnapshotRef.current = snap;
+    }
+    return snap;
+  }, [isEditing, isPdf, isImage, isHtml, isMd]);
+
+  const persistCurrentScrollPosition = useCallback((immediateCloud = true) => {
+    if (!filePath || !hasRestoredScrollRef.current) return;
+    if (scrollSaveTimerRef.current) {
+      window.clearTimeout(scrollSaveTimerRef.current);
+      scrollSaveTimerRef.current = null;
+    }
+    const snap = captureLiveScrollSnapshot() || latestScrollSnapshotRef.current;
+    if (snap) {
+      saveReadingPosition(filePath, snap, { immediateCloud });
+    }
+  }, [filePath, captureLiveScrollSnapshot]);
+
+  const showRestoredIndicator = useCallback((ratio) => {
+    if (restoredBadgeTimerRef.current) {
+      window.clearTimeout(restoredBadgeTimerRef.current);
+    }
+    const pct = Math.min(100, Math.max(1, Math.round((Number(ratio) || 0) * 100)));
+    setRestoredProgressPct(pct);
+    restoredBadgeTimerRef.current = window.setTimeout(() => {
+      setRestoredProgressPct(null);
+      restoredBadgeTimerRef.current = null;
+    }, 4200);
+  }, []);
+
+  const handleScrollToTop = useCallback(() => {
+    setRestoredProgressPct(null);
+    if (isHtml && htmlIframeRef.current?.contentWindow) {
+      try {
+        htmlIframeRef.current.contentWindow.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch {}
+    } else if (contentBodyRef.current) {
+      contentBodyRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    const zeroSnap = {
+      scrollTop: 0,
+      scrollRatio: 0,
+      scrollHeight: contentBodyRef.current?.scrollHeight || latestScrollSnapshotRef.current?.scrollHeight || 0,
+      viewportWidth: contentBodyRef.current?.clientWidth || latestScrollSnapshotRef.current?.viewportWidth || 0,
+    };
+    latestScrollSnapshotRef.current = zeroSnap;
+    if (filePath) {
+      saveReadingPosition(filePath, zeroSnap, { immediateCloud: true });
+    }
+  }, [isHtml, filePath]);
+
   const handleRequestClose = () => {
     if (isDirty) {
       setDirtyConfirmAction('close');
       return;
     }
+    persistCurrentScrollPosition(true);
     onClose();
   };
 
@@ -358,12 +580,237 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
   }, []);
 
   useEffect(() => {
-    if (loading || !isMd || !renderedMarkdown || !file?.initialHash) return undefined;
+    if (loading || !isMd || !renderedMarkdown || !file?.initialHash || initialHashConsumedRef.current) return undefined;
+    initialHashConsumedRef.current = true;
+    hasRestoredScrollRef.current = true;
     const rafId = window.requestAnimationFrame(() => {
       scrollToAnchor(file.initialHash);
     });
     return () => window.cancelAnimationFrame(rafId);
   }, [loading, isMd, renderedMarkdown, file?.initialHash, scrollToAnchor]);
+
+  // Restore saved reading scroll position for Markdown & plain-text files (with Mermaid layout stabilization)
+  useEffect(() => {
+    if (loading || desktopOnlyNotice || error || isEditing || isHtml || isPdf || isImage) return undefined;
+    if (file?.initialHash && !initialHashConsumedRef.current) return undefined;
+
+    const container = contentBodyRef.current;
+    if (!container || !filePath) {
+      hasRestoredScrollRef.current = true;
+      return undefined;
+    }
+
+    const saved = getReadingPosition(filePath);
+    if (!saved || ((saved.scrollTop || 0) <= 0 && (saved.scrollRatio || 0) <= 0)) {
+      hasRestoredScrollRef.current = true;
+      return undefined;
+    }
+
+    let cancelled = false;
+    let userInteracted = false;
+    let resizeObserver = null;
+    isRestoringScrollRef.current = true;
+
+    const stopStabilizing = () => {
+      userInteracted = true;
+      isRestoringScrollRef.current = false;
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+    };
+
+    const applySavedPosition = (emitIndicator = false) => {
+      if (cancelled || userInteracted || !contentBodyRef.current) return;
+      const el = contentBodyRef.current;
+      const mdRoot = isMd ? markdownContainerRef.current : null;
+      const target = computeTargetScrollTop(el, mdRoot, saved);
+      isRestoringScrollRef.current = true;
+      el.scrollTop = target;
+      const snap = captureContainerScrollSnapshot(el, mdRoot);
+      if (snap) latestScrollSnapshotRef.current = snap;
+      hasRestoredScrollRef.current = true;
+      if (emitIndicator && target > 40) {
+        showRestoredIndicator(snap?.scrollRatio ?? saved.scrollRatio);
+      }
+      window.requestAnimationFrame(() => {
+        if (!cancelled) isRestoringScrollRef.current = false;
+      });
+    };
+
+    container.addEventListener('wheel', stopStabilizing, { passive: true });
+    container.addEventListener('touchstart', stopStabilizing, { passive: true });
+    container.addEventListener('pointerdown', stopStabilizing, { passive: true });
+    window.addEventListener('keydown', stopStabilizing, { passive: true });
+
+    let raf2 = null;
+    const raf1 = window.requestAnimationFrame(() => {
+      if (cancelled) return;
+      applySavedPosition(true);
+      raf2 = window.requestAnimationFrame(() => {
+        applySavedPosition(false);
+      });
+    });
+
+    // Keep restored section stable while async Mermaid SVGs / images expand document height
+    if (typeof ResizeObserver !== 'undefined' && isMd && markdownContainerRef.current) {
+      resizeObserver = new ResizeObserver(() => {
+        if (!cancelled && !userInteracted) {
+          applySavedPosition(false);
+        }
+      });
+      resizeObserver.observe(markdownContainerRef.current);
+    }
+
+    const settleTimer = window.setTimeout(() => {
+      isRestoringScrollRef.current = false;
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+    }, 1800);
+
+    return () => {
+      cancelled = true;
+      isRestoringScrollRef.current = false;
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+      window.clearTimeout(settleTimer);
+      if (resizeObserver) resizeObserver.disconnect();
+      container.removeEventListener('wheel', stopStabilizing);
+      container.removeEventListener('touchstart', stopStabilizing);
+      container.removeEventListener('pointerdown', stopStabilizing);
+      window.removeEventListener('keydown', stopStabilizing);
+    };
+  }, [loading, desktopOnlyNotice, error, isEditing, isHtml, isPdf, isImage, isMd, filePath, file?.initialHash, renderedMarkdown, showRestoredIndicator]);
+
+  // Passive scroll tracking for Markdown & plain-text container
+  useEffect(() => {
+    if (loading || desktopOnlyNotice || error || isEditing || isHtml || isPdf || isImage) return undefined;
+    const container = contentBodyRef.current;
+    if (!container || !filePath) return undefined;
+
+    const handleScroll = () => {
+      if (isRestoringScrollRef.current || !hasRestoredScrollRef.current) return;
+      const snap = captureContainerScrollSnapshot(container, isMd ? markdownContainerRef.current : null);
+      if (!snap) return;
+      latestScrollSnapshotRef.current = snap;
+      if (scrollSaveTimerRef.current) window.clearTimeout(scrollSaveTimerRef.current);
+      scrollSaveTimerRef.current = window.setTimeout(() => {
+        scrollSaveTimerRef.current = null;
+        saveReadingPosition(filePath, snap, { immediateCloud: false });
+      }, 280);
+    };
+
+    container.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      container.removeEventListener('scroll', handleScroll);
+    };
+  }, [loading, desktopOnlyNotice, error, isEditing, isHtml, isPdf, isImage, isMd, filePath]);
+
+  // Save reading position on browser tab hide/unload and component unmount
+  useEffect(() => {
+    const handleBeforeUnload = () => {
+      persistCurrentScrollPosition(true);
+    };
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        persistCurrentScrollPosition(true);
+      }
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('pagehide', handleBeforeUnload);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('pagehide', handleBeforeUnload);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (restoredBadgeTimerRef.current) {
+        window.clearTimeout(restoredBadgeTimerRef.current);
+      }
+      if (iframeCleanupRef.current) {
+        iframeCleanupRef.current();
+        iframeCleanupRef.current = null;
+      }
+      persistCurrentScrollPosition(true);
+    };
+  }, [persistCurrentScrollPosition]);
+
+  // Restore & track scroll position for same-origin HTML srcDoc iframes
+  const handleHtmlIframeLoad = useCallback(() => {
+    if (iframeCleanupRef.current) {
+      iframeCleanupRef.current();
+      iframeCleanupRef.current = null;
+    }
+    const iframe = htmlIframeRef.current;
+    if (!iframe || !filePath) {
+      hasRestoredScrollRef.current = true;
+      return;
+    }
+
+    try {
+      const win = iframe.contentWindow;
+      if (!win) {
+        hasRestoredScrollRef.current = true;
+        return;
+      }
+
+      const saved = getReadingPosition(filePath);
+      if (saved && ((saved.scrollTop || 0) > 0 || (saved.scrollRatio || 0) > 0)) {
+        isRestoringScrollRef.current = true;
+        const applyIframeRestore = (emitIndicator = false) => {
+          const target = computeIframeTargetScrollTop(iframe, saved);
+          win.scrollTo(0, target);
+          const snap = captureIframeScrollSnapshot(iframe);
+          if (snap) latestScrollSnapshotRef.current = snap;
+          hasRestoredScrollRef.current = true;
+          if (emitIndicator && target > 40) {
+            showRestoredIndicator(snap?.scrollRatio ?? saved.scrollRatio);
+          }
+          window.requestAnimationFrame(() => {
+            isRestoringScrollRef.current = false;
+          });
+        };
+        window.requestAnimationFrame(() => applyIframeRestore(true));
+        const settleId = window.setTimeout(() => {
+          if (htmlIframeRef.current === iframe) {
+            const cur = captureIframeScrollSnapshot(iframe);
+            if (cur && Math.abs(cur.scrollTop - computeIframeTargetScrollTop(iframe, saved)) > 40) {
+              applyIframeRestore(false);
+            }
+          }
+        }, 180);
+        iframe._tcSettleId = settleId;
+      } else {
+        hasRestoredScrollRef.current = true;
+      }
+
+      const onIframeScroll = () => {
+        if (isRestoringScrollRef.current || !hasRestoredScrollRef.current) return;
+        const snap = captureIframeScrollSnapshot(iframe);
+        if (!snap) return;
+        latestScrollSnapshotRef.current = snap;
+        if (scrollSaveTimerRef.current) window.clearTimeout(scrollSaveTimerRef.current);
+        scrollSaveTimerRef.current = window.setTimeout(() => {
+          scrollSaveTimerRef.current = null;
+          saveReadingPosition(filePath, snap, { immediateCloud: false });
+        }, 280);
+      };
+
+      win.addEventListener('scroll', onIframeScroll, { passive: true });
+      iframeCleanupRef.current = () => {
+        if (iframe._tcSettleId) {
+          window.clearTimeout(iframe._tcSettleId);
+          iframe._tcSettleId = null;
+        }
+        try {
+          win.removeEventListener('scroll', onIframeScroll);
+        } catch {}
+      };
+    } catch {
+      hasRestoredScrollRef.current = true;
+    }
+  }, [filePath, showRestoredIndicator]);
 
   const handleContentClick = (e) => {
     const link = e.target.closest('a');
@@ -403,6 +850,7 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
       }
 
       if (onNavigateFile) {
+        persistCurrentScrollPosition(true);
         onNavigateFile(targetFile);
       } else if (isElectron && window.electronAPI?.openExternalPath) {
         window.electronAPI.openExternalPath(resolved.path);
@@ -425,6 +873,9 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
   };
 
   const handleEnterEdit = () => {
+    persistCurrentScrollPosition(true);
+    hasRestoredScrollRef.current = false;
+    setRestoredProgressPct(null);
     setEditDraft(rawContent);
     setSaveError('');
     setSaveFeedback('');
@@ -465,6 +916,7 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
                     setDirtyConfirmAction({ type: 'back' });
                     return;
                   }
+                  persistCurrentScrollPosition(true);
                   onNavigateBack();
                 }}
                 title={previousFileTitle ? `返回「${previousFileTitle}」` : '返回上一份文件'}
@@ -486,6 +938,35 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
                 {saveFeedback && (
                   <span className="badge-chip badge-green" style={{ fontSize: '0.68rem' }}>
                     <Check size={11} /> {saveFeedback}
+                  </span>
+                )}
+                {restoredProgressPct !== null && !isEditing && (
+                  <span
+                    className="badge-chip badge-blue"
+                    style={{ fontSize: '0.68rem', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+                    title="已自動還原至上次關閉時的閱讀位置"
+                  >
+                    <Bookmark size={11} /> 續讀 {restoredProgressPct}%
+                    <button
+                      type="button"
+                      onClick={handleScrollToTop}
+                      style={{
+                        background: 'transparent',
+                        border: 'none',
+                        color: 'inherit',
+                        cursor: 'pointer',
+                        padding: '0 2px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '2px',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        textDecoration: 'underline',
+                      }}
+                      title="回到檔案頂部"
+                    >
+                      <ArrowUpToLine size={11} /> 頂部
+                    </button>
                   </span>
                 )}
               </div>
@@ -648,6 +1129,7 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
 
         {/* Modal Content Body */}
         <div
+          ref={contentBodyRef}
           className="viewer-content-body"
           style={{
             padding: (isEditing || isHtml || (isPdf && !isElectron && cloudUrl)) ? 0 : undefined,
@@ -735,9 +1217,11 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
             <>
               {isHtml ? (
                 <iframe
+                  ref={htmlIframeRef}
                   title={file.title}
                   className="viewer-iframe"
                   srcDoc={rawContent}
+                  onLoad={handleHtmlIframeLoad}
                   sandbox="allow-scripts allow-same-origin"
                 />
               ) : isMd ? (
@@ -837,14 +1321,17 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
           const action = dirtyConfirmAction;
           setDirtyConfirmAction(null);
           if (action === 'close') {
+            persistCurrentScrollPosition(true);
             onClose();
           } else if (action === 'exit-edit') {
             setEditDraft(rawContent);
             setSaveError('');
             setIsEditing(false);
           } else if (action?.type === 'back') {
+            persistCurrentScrollPosition(true);
             onNavigateBack?.();
           } else if (action?.type === 'navigate' && action?.targetFile) {
+            persistCurrentScrollPosition(true);
             onNavigateFile?.(action.targetFile);
           }
         }}

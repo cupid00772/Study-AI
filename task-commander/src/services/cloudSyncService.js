@@ -19,6 +19,7 @@ export const SYNC_KEYS = {
   STICKY_NOTES: 'user_sticky_notes',
   GRADUATION_CREDITS: 'user_graduation_credits',
   FLASHCARDS: 'user_flashcards',
+  READING_POSITIONS: 'user_reading_positions',
   ASSET_MANIFEST: 'asset_manifest',
 };
 
@@ -360,6 +361,62 @@ export function mergeRemindersPayload(localPayload = {}, remotePayload = {}) {
     reminders,
     completions,
     updatedAt: new Date(Math.max(tLocal, tRemote, Date.now())).toISOString(),
+  };
+}
+
+export function mergeReadingPositionsPayload(localPayload = {}, remotePayload = {}, maxEntries = 400) {
+  const localMap = localPayload?.positions && typeof localPayload.positions === 'object' ? localPayload.positions : {};
+  const remoteMap = remotePayload?.positions && typeof remotePayload.positions === 'object' ? remotePayload.positions : {};
+
+  const mergedEntries = new Map();
+  let localHasNewer = false;
+
+  const ingest = (sourceMap, isRemote) => {
+    for (const [rawKey, entry] of Object.entries(sourceMap)) {
+      const normKey = normalizeAssetPath(rawKey);
+      if (!normKey || !entry || typeof entry !== 'object') continue;
+      const existing = mergedEntries.get(normKey);
+      if (!existing) {
+        mergedEntries.set(normKey, entry);
+        if (!isRemote && !(normKey in remoteMap) && !(rawKey in remoteMap)) {
+          localHasNewer = true;
+        }
+      } else {
+        const tNew = parseTimeMs(entry.updatedAt);
+        const tOld = parseTimeMs(existing.updatedAt);
+        if (isRemote) {
+          if (tNew >= tOld) {
+            mergedEntries.set(normKey, entry);
+          } else {
+            localHasNewer = true;
+          }
+        } else if (tNew > tOld) {
+          mergedEntries.set(normKey, entry);
+          localHasNewer = true;
+        }
+      }
+    }
+  };
+
+  ingest(localMap, false);
+  ingest(remoteMap, true);
+
+  const sorted = Array.from(mergedEntries.entries())
+    .sort((a, b) => parseTimeMs(b[1]?.updatedAt) - parseTimeMs(a[1]?.updatedAt))
+    .slice(0, maxEntries);
+
+  const positions = {};
+  let latestMs = Math.max(parseTimeMs(localPayload?.updatedAt), parseTimeMs(remotePayload?.updatedAt));
+  for (const [k, v] of sorted) {
+    positions[k] = v;
+    const ms = parseTimeMs(v?.updatedAt);
+    if (ms > latestMs) latestMs = ms;
+  }
+
+  return {
+    positions,
+    updatedAt: latestMs > 0 ? new Date(latestMs).toISOString() : new Date().toISOString(),
+    localHasNewer,
   };
 }
 
