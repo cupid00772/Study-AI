@@ -18,11 +18,24 @@ export function renderMarkdownWithKatex(content) {
 
   const mathTokens = [];
   const mermaidTokens = [];
+  const codeTokens = [];
 
   // 1. 保護 Mermaid 程式碼區塊
   let tokenized = source.replace(/```mermaid\s*\r?\n([\s\S]*?)\r?\n```/g, (_match, code) => {
     const id = `%%MERMAID_BLOCK_${mermaidTokens.length}%%`;
     mermaidTokens.push(code.trim());
+    return id;
+  });
+
+  // 1.5 暫時保護一般程式碼區塊與行內程式碼，避免 `$` 貨幣符號被誤判為 KaTeX 公式
+  tokenized = tokenized.replace(/(```|~~~)[\s\S]*?\1/g, (match) => {
+    const id = `%%CODE_TMP_${codeTokens.length}%%`;
+    codeTokens.push(match);
+    return id;
+  });
+  tokenized = tokenized.replace(/(`+)([^\r\n]+?)\1/g, (match) => {
+    const id = `%%CODE_TMP_${codeTokens.length}%%`;
+    codeTokens.push(match);
     return id;
   });
 
@@ -56,6 +69,11 @@ export function renderMarkdownWithKatex(content) {
     } catch {
       return match;
     }
+  });
+
+  // 3.5 在交給 marked 解析前還原程式碼區塊與行內程式碼（保留原樣 Markdown 解析與表格跳脫）
+  tokenized = tokenized.replace(/%%CODE_TMP_(\d+)%%/g, (_, idx) => {
+    return codeTokens[Number(idx)] ?? '';
   });
 
   // 4. Marked 解析
