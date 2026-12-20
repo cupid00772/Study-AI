@@ -63,6 +63,10 @@ import {
   getReadingPositionsPayload,
 } from './services/readingPositionService';
 import {
+  applyRemoteHtmlStates,
+  getHtmlStatesPayload,
+} from './services/htmlStateService';
+import {
   computeFlashcardStats,
   mergeFlashcardsPayload,
 } from './utils/flashcardUtils';
@@ -611,6 +615,11 @@ function App() {
       return;
     }
 
+    if (key === SYNC_KEYS.HTML_STATES) {
+      applyRemoteHtmlStates(payload);
+      return;
+    }
+
     if (key === SYNC_KEYS.ASSET_MANIFEST) {
       setAssetManifestVersion((v) => v + 1);
     }
@@ -663,6 +672,11 @@ function App() {
       const mergedReading = applyRemoteReadingPositions(docs[SYNC_KEYS.READING_POSITIONS]);
       readingLocalHasNewer = Boolean(mergedReading?.localHasNewer);
     }
+    let htmlLocalHasNewer = false;
+    if (docs[SYNC_KEYS.HTML_STATES]) {
+      const mergedHtml = applyRemoteHtmlStates(docs[SYNC_KEYS.HTML_STATES]);
+      htmlLocalHasNewer = Boolean(mergedHtml?.localHasNewer);
+    }
     if (docs[SYNC_KEYS.ASSET_MANIFEST]) setAssetManifestVersion((v) => v + 1);
 
     // 3. On Electron with write permission: push back merged local data (initial seed or newer AI/crawler updates)
@@ -702,6 +716,11 @@ function App() {
       const hasLocalReading = Object.keys(localReadingPayload.positions || {}).length > 0;
       if (hasLocalReading && (!docs[SYNC_KEYS.READING_POSITIONS] || readingLocalHasNewer)) {
         await pushCloudDoc(SYNC_KEYS.READING_POSITIONS, localReadingPayload, { immediate: true });
+      }
+      const localHtmlPayload = getHtmlStatesPayload();
+      const hasLocalHtml = Object.keys(localHtmlPayload.states || {}).length > 0;
+      if (hasLocalHtml && (!docs[SYNC_KEYS.HTML_STATES] || htmlLocalHasNewer)) {
+        await pushCloudDoc(SYNC_KEYS.HTML_STATES, localHtmlPayload, { immediate: true });
       }
       await flushPendingWrites();
     }

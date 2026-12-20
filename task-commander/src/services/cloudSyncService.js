@@ -20,6 +20,7 @@ export const SYNC_KEYS = {
   GRADUATION_CREDITS: 'user_graduation_credits',
   FLASHCARDS: 'user_flashcards',
   READING_POSITIONS: 'user_reading_positions',
+  HTML_STATES: 'user_html_states',
   ASSET_MANIFEST: 'asset_manifest',
 };
 
@@ -415,6 +416,93 @@ export function mergeReadingPositionsPayload(localPayload = {}, remotePayload = 
 
   return {
     positions,
+    updatedAt: latestMs > 0 ? new Date(latestMs).toISOString() : new Date().toISOString(),
+    localHasNewer,
+  };
+}
+
+export function isReservedStorageKey(key) {
+  return /^(tc_|sb-|wt_|supabase\.|__tc_)/i.test(String(key || ''));
+}
+
+export function sanitizeHtmlEntries(rawEntries = {}) {
+  const clean = {};
+  if (!rawEntries || typeof rawEntries !== 'object' || Array.isArray(rawEntries)) {
+    return clean;
+  }
+  for (const [k, v] of Object.entries(rawEntries)) {
+    if (!k || isReservedStorageKey(k)) continue;
+    if (typeof v !== 'string') continue;
+    clean[k] = v;
+  }
+  return clean;
+}
+
+export function mergeHtmlStatesPayload(localPayload = {}, remotePayload = {}, maxFiles = 200) {
+  const localMap = localPayload?.states && typeof localPayload.states === 'object' ? localPayload.states : {};
+  const remoteMap = remotePayload?.states && typeof remotePayload.states === 'object' ? remotePayload.states : {};
+
+  const remoteNormKeys = new Set(
+    Object.keys(remoteMap).map((k) => normalizeAssetPath(k)).filter(Boolean)
+  );
+  const mergedEntries = new Map();
+  let localHasNewer = false;
+
+  const normalizeRecord = (rec) => {
+    if (!rec || typeof rec !== 'object') return null;
+    const entries = sanitizeHtmlEntries(rec.entries);
+    const updatedAt = rec.updatedAt && parseTimeMs(rec.updatedAt) > 0
+      ? new Date(parseTimeMs(rec.updatedAt)).toISOString()
+      : '';
+    return { entries, updatedAt };
+  };
+
+  const ingest = (sourceMap, isRemote) => {
+    for (const [rawKey, rawRec] of Object.entries(sourceMap)) {
+      const normKey = normalizeAssetPath(rawKey);
+      if (!normKey) continue;
+      const rec = normalizeRecord(rawRec);
+      if (!rec) continue;
+      const existing = mergedEntries.get(normKey);
+      if (!existing) {
+        mergedEntries.set(normKey, rec);
+        if (!isRemote && !remoteNormKeys.has(normKey)) {
+          localHasNewer = true;
+        }
+      } else {
+        const tNew = parseTimeMs(rec.updatedAt);
+        const tOld = parseTimeMs(existing.updatedAt);
+        if (isRemote) {
+          if (tNew >= tOld) {
+            mergedEntries.set(normKey, rec);
+          } else {
+            localHasNewer = true;
+          }
+        } else if (tNew > tOld) {
+          mergedEntries.set(normKey, rec);
+          localHasNewer = true;
+        }
+      }
+    }
+  };
+
+  ingest(localMap, false);
+  ingest(remoteMap, true);
+
+  const sorted = Array.from(mergedEntries.entries())
+    .sort((a, b) => parseTimeMs(b[1]?.updatedAt) - parseTimeMs(a[1]?.updatedAt))
+    .slice(0, maxFiles);
+
+  const states = {};
+  let latestMs = Math.max(parseTimeMs(localPayload?.updatedAt), parseTimeMs(remotePayload?.updatedAt));
+  for (const [k, v] of sorted) {
+    states[k] = v;
+    const ms = parseTimeMs(v?.updatedAt);
+    if (ms > latestMs) latestMs = ms;
+  }
+
+  return {
+    states,
     updatedAt: latestMs > 0 ? new Date(latestMs).toISOString() : new Date().toISOString(),
     localHasNewer,
   };

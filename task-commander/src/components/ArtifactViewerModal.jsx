@@ -46,6 +46,18 @@ import {
   getReadingPosition,
   saveReadingPosition,
 } from '../services/readingPositionService';
+import {
+  canonicalizeHtmlEntries,
+  flushHtmlStatesToCloud,
+  getHtmlStateRecord,
+  normalizeHtmlStateKey,
+  saveHtmlState,
+  subscribeHtmlStateUpdates,
+} from '../services/htmlStateService';
+import {
+  createHtmlBridgeToken,
+  injectHtmlStateBridge,
+} from '../utils/htmlStateBridge';
 
 function getRelativeOffsetTop(el, container) {
   const elRect = el.getBoundingClientRect();
@@ -235,16 +247,35 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
   const latestScrollSnapshotRef = useRef(null);
   const scrollSaveTimerRef = useRef(null);
   const restoredBadgeTimerRef = useRef(null);
+  const [htmlBridgeToken] = useState(() => createHtmlBridgeToken());
+  const pendingRemoteScrollRef = useRef(null);
+  const htmlSyncBadgeTimerRef = useRef(null);
+  const htmlSyncBadgeSeqRef = useRef(0);
 
   // Edit mode state
   const filePath = file?.path || '';
   const lowerPath = String(filePath).toLowerCase();
+  const normalizedHtmlKey = normalizeHtmlStateKey(filePath);
   const isHtml = lowerPath.endsWith('.html') || lowerPath.endsWith('.htm');
   const isMd = lowerPath.endsWith('.md');
   const isPdf = lowerPath.endsWith('.pdf');
   const isImage = /\.(png|jpe?g|webp|svg|gif)$/.test(lowerPath);
   const isEditableText = isMd || isHtml || lowerPath.endsWith('.txt') || lowerPath.endsWith('.json');
   const isElectron = Boolean(window.electronAPI?.isElectron);
+
+  const [htmlBridgeSeed, setHtmlBridgeSeed] = useState(() => {
+    if (!isHtml || !filePath) {
+      return { revision: 0, entries: {}, hasRecord: false };
+    }
+    const rec = getHtmlStateRecord(filePath);
+    return {
+      revision: 0,
+      entries: rec?.entries || {},
+      hasRecord: Boolean(rec),
+    };
+  });
+  const lastIframeEntriesJsonRef = useRef(canonicalizeHtmlEntries(htmlBridgeSeed.entries));
+  const [htmlSyncBadge, setHtmlSyncBadge] = useState(null);
 
   const [isEditing, setIsEditing] = useState(() => Boolean(file?.startInEditMode && isEditableText));
   const [editPaneMode, setEditPaneMode] = useState(() =>
@@ -275,7 +306,24 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
     return snap;
   }, [isEditing, isPdf, isImage, isHtml, isMd]);
 
+  const showHtmlSyncBadge = useCallback((badge, autoHideMs = 0) => {
+    if (htmlSyncBadgeTimerRef.current) {
+      window.clearTimeout(htmlSyncBadgeTimerRef.current);
+      htmlSyncBadgeTimerRef.current = null;
+    }
+    setHtmlSyncBadge(badge);
+    if (badge && autoHideMs > 0) {
+      htmlSyncBadgeTimerRef.current = window.setTimeout(() => {
+        setHtmlSyncBadge(null);
+        htmlSyncBadgeTimerRef.current = null;
+      }, autoHideMs);
+    }
+  }, []);
+
   const persistCurrentScrollPosition = useCallback((immediateCloud = true) => {
+    if (isHtml && immediateCloud) {
+      flushHtmlStatesToCloud();
+    }
     if (!filePath || !hasRestoredScrollRef.current) return;
     if (scrollSaveTimerRef.current) {
       window.clearTimeout(scrollSaveTimerRef.current);
@@ -285,7 +333,7 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
     if (snap) {
       saveReadingPosition(filePath, snap, { immediateCloud });
     }
-  }, [filePath, captureLiveScrollSnapshot]);
+  }, [isHtml, filePath, captureLiveScrollSnapshot]);
 
   const showRestoredIndicator = useCallback((ratio) => {
     if (restoredBadgeTimerRef.current) {
@@ -708,6 +756,88 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
     };
   }, [loading, desktopOnlyNotice, error, isEditing, isHtml, isPdf, isImage, isMd, filePath]);
 
+  const bridgedHtmlSrcDoc = useMemo(() => {
+    if (!isHtml || !rawContent) return '';
+    if (!normalizedHtmlKey) return rawContent;
+    return injectHtmlStateBridge(rawContent, {
+      fileKey: normalizedHtmlKey,
+      channelToken: htmlBridgeToken,
+      initialEntries: htmlBridgeSeed.entries,
+      hasPersistedRecord: htmlBridgeSeed.hasRecord,
+    });
+  }, [isHtml, rawContent, normalizedHtmlKey, htmlBridgeToken, htmlBridgeSeed]);
+
+  // Receive interactive state changes from the sandboxed HTML iframe via postMessage
+  useEffect(() => {
+    if (!isHtml || !normalizedHtmlKey) return undefined;
+
+    const handleMessage = (ev) => {
+      const iframeWin = htmlIframeRef.current?.contentWindow;
+      if (!iframeWin || ev.source !== iframeWin) return;
+      const data = ev.data;
+      if (!data || data.type !== 'tc-html-state-change') return;
+      if (data.token !== htmlBridgeToken) return;
+      if (normalizeHtmlStateKey(data.fileKey) !== normalizedHtmlKey) return;
+
+      lastIframeEntriesJsonRef.current = canonicalizeHtmlEntries(data.entries);
+      const res = saveHtmlState(filePath, data.entries, { immediateCloud: false });
+      if (!res.saved) {
+        showHtmlSyncBadge({ tone: 'pink', text: res.error || '互動紀錄保存失敗' }, 4500);
+        return;
+      }
+      if (res.promise) {
+        const seq = ++htmlSyncBadgeSeqRef.current;
+        showHtmlSyncBadge({ tone: 'blue', text: '進度已存，同步中…' });
+        res.promise.then((cloudRes) => {
+          if (htmlSyncBadgeSeqRef.current !== seq) return;
+          if (cloudRes?.success) {
+            showHtmlSyncBadge({ tone: 'green', text: '進度已同步雲端' }, 2600);
+          } else if (cloudRes?.authRequired) {
+            showHtmlSyncBadge({ tone: 'amber', text: '本機已存 · 解鎖雲端同步', clickable: true });
+          } else if (cloudRes?.offline) {
+            showHtmlSyncBadge({ tone: 'amber', text: '本機已存 · 離線待同步' });
+          } else if (cloudRes?.unconfigured) {
+            showHtmlSyncBadge({ tone: 'green', text: '進度已儲存本機' }, 2600);
+          } else if (cloudRes?.error) {
+            showHtmlSyncBadge({ tone: 'amber', text: '本機已存 · 雲端同步失敗' }, 4500);
+          } else {
+            showHtmlSyncBadge(null);
+          }
+        });
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [isHtml, normalizedHtmlKey, htmlBridgeToken, filePath, showHtmlSyncBadge]);
+
+  // Apply newer interactive HTML state pushed from other devices / startup cloud pull
+  useEffect(() => {
+    if (!isHtml || !normalizedHtmlKey) return undefined;
+
+    return subscribeHtmlStateUpdates((updatedKeys) => {
+      if (!updatedKeys.includes(normalizedHtmlKey)) return;
+      const remoteRec = getHtmlStateRecord(filePath);
+      const remoteEntries = remoteRec?.entries || {};
+      const nextJson = canonicalizeHtmlEntries(remoteEntries);
+      if (nextJson === lastIframeEntriesJsonRef.current) return;
+
+      lastIframeEntriesJsonRef.current = nextJson;
+      if (!isEditing && htmlIframeRef.current) {
+        const snap = captureIframeScrollSnapshot(htmlIframeRef.current);
+        if (snap) pendingRemoteScrollRef.current = snap;
+      }
+      setHtmlBridgeSeed((prev) => ({
+        revision: prev.revision + 1,
+        entries: remoteEntries,
+        hasRecord: Boolean(remoteRec),
+      }));
+      if (!isEditing) {
+        showHtmlSyncBadge({ tone: 'blue', text: '已同步雲端作答進度' }, 3600);
+      }
+    });
+  }, [isHtml, normalizedHtmlKey, filePath, isEditing, showHtmlSyncBadge]);
+
   // Save reading position on browser tab hide/unload and component unmount
   useEffect(() => {
     const handleBeforeUnload = () => {
@@ -727,6 +857,9 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (restoredBadgeTimerRef.current) {
         window.clearTimeout(restoredBadgeTimerRef.current);
+      }
+      if (htmlSyncBadgeTimerRef.current) {
+        window.clearTimeout(htmlSyncBadgeTimerRef.current);
       }
       if (iframeCleanupRef.current) {
         iframeCleanupRef.current();
@@ -755,7 +888,9 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
         return;
       }
 
-      const saved = getReadingPosition(filePath);
+      const remoteReloadScroll = pendingRemoteScrollRef.current;
+      pendingRemoteScrollRef.current = null;
+      const saved = remoteReloadScroll || getReadingPosition(filePath);
       if (saved && ((saved.scrollTop || 0) > 0 || (saved.scrollRatio || 0) > 0)) {
         isRestoringScrollRef.current = true;
         const applyIframeRestore = (emitIndicator = false) => {
@@ -771,7 +906,7 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
             isRestoringScrollRef.current = false;
           });
         };
-        window.requestAnimationFrame(() => applyIframeRestore(true));
+        window.requestAnimationFrame(() => applyIframeRestore(!remoteReloadScroll));
         const settleId = window.setTimeout(() => {
           if (htmlIframeRef.current === iframe) {
             const cur = captureIframeScrollSnapshot(iframe);
@@ -882,11 +1017,23 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
     setIsEditing(true);
   };
 
+  const refreshHtmlBridgeSeed = useCallback(() => {
+    if (!isHtml || !normalizedHtmlKey) return;
+    const rec = getHtmlStateRecord(filePath);
+    lastIframeEntriesJsonRef.current = canonicalizeHtmlEntries(rec?.entries || {});
+    setHtmlBridgeSeed((prev) => ({
+      revision: prev.revision + 1,
+      entries: rec?.entries || {},
+      hasRecord: Boolean(rec),
+    }));
+  }, [isHtml, normalizedHtmlKey, filePath]);
+
   const handleExitEdit = () => {
     if (isDirty) {
       setDirtyConfirmAction('exit-edit');
       return;
     }
+    refreshHtmlBridgeSeed();
     setEditDraft(rawContent);
     setSaveError('');
     setIsEditing(false);
@@ -939,6 +1086,23 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
                   <span className="badge-chip badge-green" style={{ fontSize: '0.68rem' }}>
                     <Check size={11} /> {saveFeedback}
                   </span>
+                )}
+                {htmlSyncBadge && !isEditing && (
+                  htmlSyncBadge.clickable ? (
+                    <button
+                      type="button"
+                      className={`badge-chip badge-${htmlSyncBadge.tone}`}
+                      style={{ fontSize: '0.68rem', border: 'none', cursor: 'pointer' }}
+                      onClick={() => onRequireUnlock?.()}
+                      title="點擊輸入密碼解鎖跨裝置雲端同步"
+                    >
+                      {htmlSyncBadge.text}
+                    </button>
+                  ) : (
+                    <span className={`badge-chip badge-${htmlSyncBadge.tone}`} style={{ fontSize: '0.68rem' }}>
+                      {htmlSyncBadge.text}
+                    </span>
+                  )
                 )}
                 {restoredProgressPct !== null && !isEditing && (
                   <span
@@ -1217,10 +1381,11 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
             <>
               {isHtml ? (
                 <iframe
+                  key={`${normalizedHtmlKey || filePath}-${htmlBridgeSeed.revision}`}
                   ref={htmlIframeRef}
                   title={file.title}
                   className="viewer-iframe"
-                  srcDoc={rawContent}
+                  srcDoc={bridgedHtmlSrcDoc}
                   onLoad={handleHtmlIframeLoad}
                   sandbox="allow-scripts allow-same-origin"
                 />
@@ -1324,6 +1489,7 @@ const ArtifactViewerModal = memo(function ArtifactViewerModal({
             persistCurrentScrollPosition(true);
             onClose();
           } else if (action === 'exit-edit') {
+            refreshHtmlBridgeSeed();
             setEditDraft(rawContent);
             setSaveError('');
             setIsEditing(false);
