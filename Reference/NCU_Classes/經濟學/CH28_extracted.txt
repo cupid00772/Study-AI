@@ -1,0 +1,232 @@
+=== Page 1 ===
+National Central University
+經濟學
+UnemploymentCHAPTER1
+
+=== Page 2 ===
+Look for the answers to these questions:• How is unemployment measured?• What is the “natural rate of unemployment” (自然失業率) ?  • Why are there always some people unemployed?• How is unemployment affected by unions and minimum wage laws?• What is the theory of efficiency wages, and how does it help explain unemployment?2
+
+=== Page 3 ===
+Labor Force Statistics• Produced by Bureau of Labor Statistics (BLS;美國勞工統計局), in the U.S. Dept. of Labor  – Based on regular survey of 60,000 households– Based on “adult population” (16 yrsor older)3
+
+=== Page 4 ===
+Labor Force Statistics• BLS divides population into 3 groups:– Employed:  paid employees, self-employed, and unpaid workers in a family business– Unemployed:  people not working who have looked for work in the past 4 weeks– Not in the labor force:  everyone else• Labor force = Employed + Unemployed– The total # of workers4
+
+=== Page 5 ===
+Labor Force Statistics• Unemployment rate (“u-rate”;失業率):  – % of the labor force that is unemployedu−rate = 100 ×# of unemployedLabor force• Labor-force participation rate (勞動力參與率)– % of the adult population that is in the labor force Labor−force participation rate = 100×Labor forceAdult population5
+
+=== Page 6 ===
+Active Learning 1Calculate labor force statisticsCompute the labor force, u-rate, adult population, and labor force participation rate using this data:
+6
+Adult population of the U.S.by group, June 2016# of employed 151.1 million# of unemployed 7.8 millionnot in labor force 94.5 million
+
+=== Page 7 ===
+Active Learning 1AnswersLabor force =  employed + unemployed ==  151.1 + 7.8 = 158.9 millionU-rate = 100 x (unemployed)/(labor force) = =  100 x 7.8/158.9 = 4.9%Population=  labor force + not in labor force=  158.9 + 94.5 =  253.4 millionLF partic. Rate =  100 x (labor force)/(population)=  100 x 158.9/253.4 =  62.7%7
+
+=== Page 8 ===
+Appendix (Question 1)• In June 2009, at the trough of the Great Recession, the Bureau of Labor Statistics announced that of all adult Americans, 140,196,000 were employed, 14,729,000 were unemployed, and 80,729,000 were not in the labor force. Use this information to calculate:– a. the adult population– b. the labor force– c. the labor-force participation rate– d. the unemployment rate8
+
+=== Page 9 ===
+Labor Force Statistics for Different Groups• The BLS publishes these statistics for demographic groups within the population. – These data reveal widely different labor market experiences for different groups. 9
+
+=== Page 10 ===
+Labor Force Statistics for Whites & Blacks, June 2016Adults(20 yrs & older)u-rate LF part. rateWhite, male 4.0% 71.9%White, female 4.0 57.6Black, male 8.2 67.8Black, female 7.3 60.910
+
+=== Page 11 ===
+Labor Force Statistics for Whites & Blacks,June 2016Teens(16–19 yrs)u-rate LF part. rateWhite 14.1% 37.0%Black 31.2 29.211
+
+=== Page 12 ===
+Labor Force Statistics for Other Groups,June 2016All agesu-rate LF part. rateAsian 3.5% 63.2%Hispanic 5.8 65.612
+
+=== Page 13 ===
+Labor Force Statistics by Education Level, June 2016Adults(25 yrs & older)u-rate LF part. rateless than h.s. 7.5% 45.2%h.s. diploma 5 57.2some college or assoc degree4.2 66.0bachelor’s degree or more2.5 74.413
+
+=== Page 14 ===
+LF Participation Rates by Sex, 1948–2016
+14
+femalemale
+percent
+
+=== Page 15 ===
+Active Learning 2Limitations of the u-rateIn each of the following, what happens to the u-rate? Does the u-rate give an accurate impression of what’s happening in the labor market?A.Sue lost her job and begins looking for a new one. B.John, a steelworker who has been out of work since his mill closed last year, becomes discouraged and gives up looking for work.  C.Sam, the sole earner in his family of 5, just lost his $80,000 job as a research scientist.  Immediately, he takes a part-time job at McDonald’s until he can find another job in his field. 15
+
+=== Page 16 ===
+Active Learning 2AnswersA.Sue lost her job and begins looking for a new one. u-rate risesA rising u-rate gives the impression that the labor market is worsening, and it is. 16
+
+=== Page 17 ===
+Active Learning 2AnswersB.John has been out of work since last year, becomes discouraged, stops looking for work. Discouraged workers would like to work but have given up looking for jobs -classified as “not in the labor force” rather than “unemployed”U-rate falls because John is no longer counted as unemployed.  A falling u-rate gives the impression that the labor market is improving, but it is not.17
+
+=== Page 18 ===
+Active Learning 2AnswersC.Sam lost his $80,000 job, and takes a part-time job at McDonald’s until he finds a better one. U-rate unchanged because a person is “employed” whether they work full or part time. Things are worse, but the u-rate fails to show it. 18
+
+=== Page 19 ===
+What Does the U-Rate Really Measure?• The u-rate: – Not a perfect indicator of joblessness or the health of the labor market•It excludes discouraged workers.•It does not distinguish between full-time and part-time work, or people working part time because full-time jobs not available.•Some people misreport their work status – Still a very useful barometer of the labor market & economy.19
+
+=== Page 20 ===
+Appendix (Question 2)• Explain whether each of the following events increases, decreases, or has no effect on the unemployment rate and the labor-force participation rate
+20
+
+=== Page 21 ===
+Appendix (Question 2)• a. After a long search, Jon finds a job.• b. Tyrion, a full-time college student, graduates and is immediately employed• c. After an unsuccessful job search, Arya gives up looking and retires (失業中放棄求職)•d.Daenerys quits her job to become a stay-at-home mom (在職中放棄求職)• e. Sansa has a birthday, becomes an adult, but has no interest in working•f.Jaime has a birthday, becomes an adult, and starts looking for a job• g. Cersei dies while enjoying retirement•h. Jorah dies working long hours at the office21
+
+=== Page 22 ===
+The Duration of Unemployment• Most spells of unemployment are short:– The data come from the BLS, the employment situation survey.  – Typically 1/3 of the unemployed have been unemployed under 5 weeks, 2/3 have been unemployed under 14 weeks.– Only 20% have been unemployed over 6 months. 22
+
+=== Page 23 ===
+The Duration of Unemployment• Yet, most observed unemployment is long term.– The small group of long-term unemployed persons has fairly little turnover, so it accounts for most of the unemployment observed over time.• Knowing these facts helps policymakers design better policies to help the unemployed. 23
+
+=== Page 24 ===
+Example• You meet a total of 55 unemployed people over the course of a year• 52 of them (that is, 52/55=95%) are unemployed for one week• Whenever you walk into the unemployment office, three of the four (that is, 75%) people you meet will be unemployed for the entire year• Even though 95% of unemployment spells end in one week, 75% of the unemployment observed at any moment is attributable to those individual who are unemployed for a full year.24
+
+=== Page 25 ===
+Explaining the Natural Rate:  An OverviewEven when the economy is doing well, there is always some unemployment, including:• Frictional unemployment摩擦性失業– Occurs when workers spend time searching for the jobs that best suit their skills and tastes–Short-termfor most workers25
+
+=== Page 26 ===
+Explaining the Natural Rate:  An OverviewEven when the economy is doing well, there is always some unemployment, including:• Structural unemployment結構性失業– Occurs when there are fewer jobs than workers– Usually longer-term
+26
+
+=== Page 27 ===
+Appendix (Question 9)• Structural unemployment is sometimes said to result from a mismatchbetween the job skills that employers want and the job skills that workers have. • To explore this idea, consider an economy with two industries: auto manufacturing and aircraft manufacturing.27
+
+=== Page 28 ===
+Appendix (Question 9)• If workers in these two industries require similar amounts of training, and if workers at the beginning of their careers can choose which industry to train for, what would you expect to happen to the wages in these two industries?  28
+
+=== Page 29 ===
+Appendix (Question 9)• Suppose that one day the economy opens itself to international trade and, as a result, starts importing autos and exporting aircraft. What would happen to the demand for labor in these two industries? 29
+
+=== Page 30 ===
+Appendix (Question 9)• Suppose that workers in one industry cannot be quickly retrained for the other.• How would these shifts in demand affect equilibrium wages both in the short run and in the long run?• If for some reason wages fail to adjust to the new equilibrium levels, what would occur?30
+
+=== Page 31 ===
+Cyclical Unemploymentvs. the Natural RateThere’s always some unemployment, though the u-rate fluctuates from year to year.  • Natural rate of unemployment (充分就業下的失業率or 自然失業率)– Natural rate of unemployment = Frictional unemployment + Structural unemployment– Normal rate of unemployment around which the actual unemployment rate (實際失業率) fluctuates • Cyclical unemployment週期性失業– Deviation of unemployment from its natural rate– Associated with business cycles(景氣循環), which we’ll study in later chapters31
+
+=== Page 32 ===
+U.S. Unemployment, 1960–2016
+32
+Natural rate of unemploymentActual unemployment rate
+percentage of labor force
+
+=== Page 33 ===
+Appendix•Natural Rate of Unemployment自然失業率– unemployment rate consistent with full employment = frictional rate + structural rate = u*•Cyclical Unemployment週期性失業– actual rate of unemployment - natural rate of unemployment = u - u*. – The cyclical rate of unemployment is the unemployment created by recessions and booms. – During recessions, u - u* > 0; during booms, u - u* < 0.• Actual Unemployment Rate實際失業率– natural rate + cyclical rate = u = u* + (u - u*).33
+
+=== Page 34 ===
+Job Search(Frictional unemployment摩擦性失業的主要原因)Workers have different tastes & skills, and jobs have different requirements.  • Job search– Process of matching workers with appropriate jobs• Sectoral shifts (部門移轉)– Changes in the composition of demand across industries or regions of the country. – Displace some workers, who must search for new jobs appropriate for their skills & tastes. 34
+
+=== Page 35 ===
+slide 35
+Sectoral shifts•example:   Technological change increases demand for computer repair persons, decreases demand for typewriter repair persons•example:   A new international trade agreement causes greater demand for workers in the export sectors and less demand for workers in import-competing sectors.• It takes time for workers to change sectors, so sectoral shifts cause frictional unemployment.• In our dynamic economy, smaller (though still significant) sectoral shifts occur frequently, contributing to frictional unemployment.
+
+=== Page 36 ===
+Public Policy and Job Search• Government employment agencies  – Provide information about job vacancies to speed up the matching of workers with jobs.• Public training programs  – Aim to equip workers displaced from declining industries with the skills needed in growing industries. 36
+
+=== Page 37 ===
+37
+
+=== Page 38 ===
+38
+
+=== Page 39 ===
+Appendix (Question 6)• Are the following workers more likely to experience short-term or long-term unemployment? Explain.– a. a construction worker who is laid off because of bad weather– b. a manufacturing worker who loses his job at a plant in an isolated area– c. a stagecoach-industry worker who is laid off because of competition from railroads– d. a short-order cook who loses his job when a new restaurant opens across the street– e. an expert welder with little formal education who loses his job when the company installs automatic welding machinery39
+
+=== Page 40 ===
+Unemployment Insurance• Unemployment insurance (UI):  – A government program that partially protects workers’ incomes when they become unemployed – Increases frictional unemployment. •People respond to incentives. •UI benefits end when a worker takes a job, so workers have less incentive to search or take jobs while eligible to receive benefits. 40
+
+=== Page 41 ===
+41
+
+=== Page 42 ===
+Unemployment Insurance• Benefits of UI:– Reduces uncertainty over incomes– Gives the unemployed more time to search, resulting in better job matches and thus higher productivity 42「人盡其才，地盡其利，物盡其用，貨暢其流」
+
+=== Page 43 ===
+Explaining Structural UnemploymentStructural unemployment occurs when there are not enough jobs to go around. Occurs when wageis kept above equilibrium. There are three reasons for this…
+W
+LDSWE actual wageW1unemp-loyment
+43
+
+=== Page 44 ===
+1.  Minimum-Wage Laws• The minimum wage – May exceed the equilibrium wage for the least skilled or experienced workers, causing structural unemployment.  – But this group is a small part of the labor force, so the min. wage can’t explain most unemployment. 44
+
+=== Page 45 ===
+2.  Unions• Union:  – Worker association that bargains with employers over wages, benefits, and working conditions  – Exert their market power to negotiate higher wages for workers.  – The typical union worker earns about 10%~20%higher wages and gets more benefits than a nonunion worker for the same type of work. 45
+
+=== Page 46 ===
+2.  Unions• Unions raise the wage above equilibrium:– Quantity of labor demanded falls and unemployment results.  – “Insiders” – workers who remain employed, are better off.– “Outsiders” – workers who lose their jobs, are worse off.•Some outsiders go to non-unionized labor markets, which increases labor supply and reduces wages in those markets. 46
+
+=== Page 47 ===
+Appendix (Question 8)• Consider an economy with two labor markets –one for manufacturing workers and one for service workers. Suppose initially that neither is unionized.• A. If manufacturing workers formed a union, what impact would your predict on the wages and employment in manufacturing?• B. How would these changes in the manufacturing labor market affect the supply of labor in the market for service workers? What would happen to the equilibrium wage and employment in this labor market?47
+
+=== Page 48 ===
+Reference
+48
+
+=== Page 49 ===
+2.  UnionsAre unions good or bad?  Economists disagree. • Critics:  – Unions are cartels.  – They raise wages above equilibrium, which causes unemployment and/or depresses wages in non-union labor markets.  • Advocates:  – Unions counter the market power of large firms, make firms more responsive to workers’ concerns. 49
+
+=== Page 50 ===
+3.  Efficiency Wages• The theory of efficiency wages:  – Firms voluntarily pay above-equilibrium wages to boost worker productivity. Different versions of efficiency wage theory suggest different reasons why firms pay high wages.50
+
+=== Page 51 ===
+Four reasons why firms might pay efficiency wages:1.Worker health–In less developed countries, poor nutrition is a common problem.  –Paying higher wages allows workers to eat better, makes them healthier, more productive.  51
+
+=== Page 52 ===
+Four reasons why firms might pay efficiency wages:2.Worker turnover–Hiring & training new workers is costly.–Paying high wages gives workers more incentive to stay, reduces turnover. 3.Worker quality–Offering higher wages attracts better job applicants, increases quality of the firm’s workforce. 52
+
+=== Page 53 ===
+Four reasons why firms might pay efficiency wages:4.Worker effort–Workers can work hard or shirk.  Shirkers are fired if caught.  –Is being fired a good deterrent? •Depends on how hard it is to find another job.  •If market wage is above equilibrium wage, there aren’t enough jobs to go around, so workers have more incentive to work not shirk.53
+
+=== Page 54 ===
+Active Learning 3Applying the conceptsWhich of the following would be most likely to reduce frictional unemployment?A.The government eliminates the minimum wage.B.The government increases unemployment insurance benefits. C.A new law bans labor unions. D.More workers post their resumes at LinkedIn.com, and more employers use LinkedIn.com to find suitable workers to hire.E.Sectoral shifts become more frequent. 54
+
+=== Page 55 ===
+Active Learning 3AnswersA.The government eliminates the minimum wage.C.A new law bans labor unions. These are likely to reduce structuralunemployment, not frictional unemployment.55
+
+=== Page 56 ===
+Active Learning 3AnswersB.The government increases unemployment insurance benefits. E.Sectoral shifts become more frequent.These are likely to increase frictional unemployment, not reduce it.56
+
+=== Page 57 ===
+Active Learning 3AnswersD.More workers post their resumes at LinkedIn.com, and more employers use LinkedIn.com to find suitable workers to hire.Likely to speed up the process of matching workers & jobs, which would reduce frictional unemployment.57
+
+=== Page 58 ===
+Explaining the Natural Rate of Unemployment:  A SummaryThe natural rate of unemployment consists of: – Frictional unemployment: it takes time to search for the right jobs •Even if there are enough jobs to go around– Structural unemployment: when wage is above equilibrium, not enough jobs •Min. wages, labor unions, efficiency wagesIn later chapters, we will learn about cyclical unemployment, the short-term fluctuations in unemployment associated with business cycles.58
+
+=== Page 59 ===
+Summary •The unemployment rate is the percentage of those who would like to work who do not have jobs.•Unemployment and labor force participation vary widely across demographic groups.•The natural rate of unemployment is the normal rate of unemployment around which the actual rate fluctuates.  Cyclical unemployment (週期性失業) is the deviation of unemployment from its natural rate and is connected to short-term economic fluctuations. 59
+
+=== Page 60 ===
+Summary •The natural rate includes frictional unemployment and structural unemployment.•Frictional unemployment occurs when workers take time to search for the right jobs.•Structural unemployment occurs when above- equilibrium wages result in a surplus of labor.  •Three reasons for above-equilibrium wages include minimum wage laws, unions, and efficiency wages.60
+
+=== Page 61 ===
+Are We Back at Full Employment?
+61
+
+=== Page 62 ===
+Eye on Full Employment (1 of 3)Are We Back at Full Employment?• The Atlanta Fed (亞特蘭大聯邦儲備銀行)suggests using Z-Pop ratio: the percentage of the working-age population (工作年齡人口)that is fully utilized. • The fully utilized are the people working full-time, working part-time for a noneconomic reason, and who say they don’t want a job.
+
+=== Page 63 ===
+Z-Pop ratio
+63
+
+=== Page 64 ===
+Eye on Full Employment (2 of 3)Are We Back at Full Employment?Before the 2008-2009 recession, 95.2 percent of the population was fully utilized by this definition.The number fell and then slowly climbed to 94.5 percent of the population.
+
+=== Page 65 ===
+Eye on Full Employment (3 of 3)Are We Back at Full Employment?So the Z-Pop ratio gives almost the same answer as that by comparing the unemployment rate with the natural unemployment rate, but not quite.The Z-Pop ratio shows a small amount of underused laborremaining in 2016.
+
+=== Page 66 ===
+期末考模擬試題• Suppose that an anti-smoking campaign in Moscow, Russia, is successful so that Muscovites smoke less and chew gum more. Tobacco companies lay off workers, while chewing gum manufacturers employ more workers. This is an example of– a. frictional unemployment created by efficiency wages.– b. frictional unemployment created by sectoral shifts– c. structural unemployment created by efficiency wages.– d. structural unemployment created by sectoral shifts.66
+
+=== Page 67 ===
+Appendix (Question 10)• Suppose that Congress passes a law requiring employers to provide employees some benefit (such as healthcare) that raises the cost of an employee by $4 per hour. 67
+
+=== Page 68 ===
+Appendix (Question 10)• (a) What effect does this employer mandate have on the demand for labor?• (b) If employees place a value on this benefit exactly equal to its cost, what effect does this employer mandate have on the supply of labor?68
+
+=== Page 69 ===
+Appendix (Question 10)• (c) If the wage can freely adjust to balance supply and demand, how does this law affect the wage and the level of employment? • Are employers better or worse off? Are employees better or worse off?69
+
+=== Page 70 ===
+Appendix (Question 10)• (d) Suppose that, before the mandate, the wage in this market was $3above the minimum wage. • In this case, how does the employer mandate affect the wage, the level of employment, and the level of unemployment?70
+
+=== Page 71 ===
+Appendix (Question 10)• (e) Now suppose that workers do not value the mandated benefit at all. How does this alternative assumption change your answers to parts (b) and (c)?71
+• (b) the supply of labor?• (c) the level of employment? the employers/employees better or worse off?

@@ -26,13 +26,13 @@
 
 ```mermaid
 graph TD
-    classDef ch1 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
-    classDef ch2 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef ch3 fill:#fff3e0,stroke:#e65100,stroke-width:2px;
-    classDef ch4 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px;
-    classDef ch5 fill:#fce4ec,stroke:#c2185b,stroke-width:2px;
-    classDef ch6 fill:#e0f2f1,stroke:#00695c,stroke-width:2px;
-    classDef ch7 fill:#ede7f6,stroke:#4527a0,stroke-width:2px;
+    classDef ch1 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0f172a;
+    classDef ch2 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#0f172a;
+    classDef ch3 fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#0f172a;
+    classDef ch4 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#0f172a;
+    classDef ch5 fill:#fce4ec,stroke:#c2185b,stroke-width:2px,color:#0f172a;
+    classDef ch6 fill:#e0f2f1,stroke:#00695c,stroke-width:2px,color:#0f172a;
+    classDef ch7 fill:#ede7f6,stroke:#4527a0,stroke-width:2px,color:#0f172a;
 
     subgraph CH1["Chapter 1: 基礎資料結構與尺度"]
         D1["資料與尺度 (Scales)<br>Nominal / Ordinal / Interval / Ratio"]:::ch1
@@ -88,7 +88,7 @@ graph TD
     G2 -->|直方圖偏度 Skewness| N1
     G3 -->|散佈圖線性趨勢| N4
     D3 -->|點估計量原理| N1
-    D3 -->|自由度 n-1 修正| N2
+    D3 -->|"自由度 n-1 修正"| N2
     N3 -->|z 分數標準化| P2
     P2 -->|條件機率與分割| P4
     P3 -->|聯合機率乘法| P4
@@ -98,34 +98,54 @@ graph TD
     N1 -->|理論化為期望值| R2
     N2 -->|理論化為變異數| R2
     N4 -->|延伸至隨機變數關聯| R3
-    P1 -->|組合數公式 C(n, x)| R4
+    P1 -->|"組合數公式 C(n, x)"| R4
     P1 -->|雙重組合數選樣| R6
     P3 -->|試驗獨立性前提| R4
     P3 -->|時空區間獨立性| R5
     R4 -->|無放回修正為超幾何| R6
-    R6 -->|n/N ≤ 0.05 時逼近| R4
+    R6 -->|"n/N ≤ 0.05 時逼近"| R4
 
     %% Chapter 5 & 3 to Chapter 6 connections
     R1 -->|連續變數延伸| C1
     N3 -->|經驗法則與 z-Score| C3
-    R5 -->|對偶互為倒數 μ=1/λ| C4
+    R5 -->|"對偶互為倒數 μ=1/λ"| C4
 
     %% Chapter 6 & 5 to Chapter 7 connections
     D3 -->|統計推論與母體一致| S1
     C2 -->|RAND 亂數抽樣| S1
     C3 -->|Z 表計算抽樣誤差機率| S2
     C3 -->|常態逼近計算比例誤差| S3
-    R6 -->|5% 門檻與 FPC 校正| S2
+    R6 -->|"5% 門檻與 FPC 校正"| S2
     R4 -->|二項轉比例標準誤| S3
 
     %% 章節節點點擊跳轉事件
-    click CH1 href "./Chapter_1_教材.md" "👉 開啟 Chapter 1 教材"
-    click CH2 href "./Chapter_2_教材.md" "👉 開啟 Chapter 2 教材"
-    click CH3 href "./Chapter_3_教材.md" "👉 開啟 Chapter 3 教材"
-    click CH4 href "./Chapter_4_教材.md" "👉 開啟 Chapter 4 教材"
-    click CH5 href "./Chapter_5_教材.md" "👉 開啟 Chapter 5 教材"
-    click CH6 href "./Chapter_6_教材.md" "👉 開啟 Chapter 6 教材"
-    click CH7 href "./Chapter_7_教材.md" "👉 開啟 Chapter 7 教材"
+    click D1 href "./Chapter_1_教材.md" "👉 開啟 Chapter 1 教材"
+    click D2 href "./Chapter_1_教材.md" "👉 開啟 Chapter 1 教材"
+    click D3 href "./Chapter_1_教材.md" "👉 開啟 Chapter 1 教材"
+    click G1 href "./Chapter_2_教材.md" "👉 開啟 Chapter 2 教材"
+    click G2 href "./Chapter_2_教材.md" "👉 開啟 Chapter 2 教材"
+    click G3 href "./Chapter_2_教材.md" "👉 開啟 Chapter 2 教材"
+    click N1 href "./Chapter_3_教材.md" "👉 開啟 Chapter 3 教材"
+    click N2 href "./Chapter_3_教材.md" "👉 開啟 Chapter 3 教材"
+    click N3 href "./Chapter_3_教材.md" "👉 開啟 Chapter 3 教材"
+    click N4 href "./Chapter_3_教材.md" "👉 開啟 Chapter 3 教材"
+    click P1 href "./Chapter_4_教材.md" "👉 開啟 Chapter 4 教材"
+    click P2 href "./Chapter_4_教材.md" "👉 開啟 Chapter 4 教材"
+    click P3 href "./Chapter_4_教材.md" "👉 開啟 Chapter 4 教材"
+    click P4 href "./Chapter_4_教材.md" "👉 開啟 Chapter 4 教材"
+    click R1 href "./Chapter_5_教材.md" "👉 開啟 Chapter 5 教材"
+    click R2 href "./Chapter_5_教材.md" "👉 開啟 Chapter 5 教材"
+    click R3 href "./Chapter_5_教材.md" "👉 開啟 Chapter 5 教材"
+    click R4 href "./Chapter_5_教材.md" "👉 開啟 Chapter 5 教材"
+    click R5 href "./Chapter_5_教材.md" "👉 開啟 Chapter 5 教材"
+    click R6 href "./Chapter_5_教材.md" "👉 開啟 Chapter 5 教材"
+    click C1 href "./Chapter_6_教材.md" "👉 開啟 Chapter 6 教材"
+    click C2 href "./Chapter_6_教材.md" "👉 開啟 Chapter 6 教材"
+    click C3 href "./Chapter_6_教材.md" "👉 開啟 Chapter 6 教材"
+    click C4 href "./Chapter_6_教材.md" "👉 開啟 Chapter 6 教材"
+    click S1 href "./Chapter_7_教材.md" "👉 開啟 Chapter 7 教材"
+    click S2 href "./Chapter_7_教材.md" "👉 開啟 Chapter 7 教材"
+    click S3 href "./Chapter_7_教材.md" "👉 開啟 Chapter 7 教材"
 ```
 
 ---

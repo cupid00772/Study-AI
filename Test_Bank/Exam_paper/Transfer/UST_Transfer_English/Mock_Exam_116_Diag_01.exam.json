@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ust-116-eng-diag-01",
+  "title": "116 台聯大 A4 英文盲區喚醒診斷卷 #01 (高頻學術單字＋核心文法＋學術閱讀)",
+  "subject": "英文",
+  "track": "UST_A4_NTHU_CS",
+  "mode": "diagnostic",
+  "createdAt": "2026-11-25",
+  "timeLimitMinutes": 35,
+  "totalPoints": 100,
+  "targetScore": 92,
+  "examWeight": 1,
+  "sourceMarkdown": "Test_Bank/Exam_paper/Transfer/UST_Transfer_English/Mock_Exam_116_Diag_01.md",
+  "answerMarkdown": "Test_Bank/Exam_paper/Transfer/UST_Transfer_English/Answers_116_Diag_01.md",
+  "instructions": "專為你 115 英文 80 → 92+ 設計：集中打擊佔你失分 70% 的 GRE/TOEFL 學術單字與形近詞（12 題）、10 大核心文法陷阱（8 題）與 1 篇學術閱讀（5 題）。每題 4 分，答錯不倒扣，務必填寫信心標籤。",
+  "passages": [
+    {
+      "id": "eng-p1",
+      "title": "Reading Passage: Algorithmic Transparency and Black-Box AI",
+      "content": "As artificial intelligence systems increasingly influence high-stakes decisions in healthcare, criminal justice, and financial lending, scholars have called for greater algorithmic transparency. Proponents argue that when automated models determine loan eligibility or medical diagnoses, affected individuals have a right to understand the rationale behind those outcomes. Without interpretable mechanisms, systematic biases embedded in historical training data may remain concealed, inadvertently perpetuating social inequities.\n\nYet computer scientists caution that interpretability and predictive accuracy are frequently in tension. Deep neural networks often achieve superior empirical performance precisely because they capture intricate, non-linear interactions across millions of parameters—patterns that resist lucid human explanation. Mandating strict transparency in every domain, critics contend, could stifle technological innovation or expose proprietary architectures to adversarial exploitation.\n\nConsequently, a growing consensus suggests that accuracy and accountability should not be treated as mutually exclusive goals. Rather than imposing a rigid one-size-fits-all mandate, regulators increasingly favor risk-tiered governance: mission-critical applications require rigorous explainability and external auditing, whereas lower-risk commercial tools may rely on periodic performance benchmarks. Balancing technical feasibility with public trust remains the defining challenge of modern AI policy."
+    }
+  ],
+  "sections": [
+    {
+      "id": "eng-sec-1",
+      "title": "Part I: High-Frequency Academic Vocabulary & Confusing Pairs (Q1–Q12)",
+      "description": "直擊台聯大 GRE/TOEFL 學術核心字彙與正負態度反義詞組。"
+    },
+    {
+      "id": "eng-sec-2",
+      "title": "Part II: Core Grammar Traps (Q13–Q20)",
+      "description": "集中檢核假設語氣原形動詞、倒裝句、分詞構句與時態／主詞動詞一致。"
+    },
+    {
+      "id": "eng-sec-3",
+      "title": "Part III: Academic Reading Comprehension (Q21–Q25)",
+      "description": "依據右側（或上方）文章回答主旨、詞組語境、推論與作者態度題。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "eng-q1",
+      "number": 1,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "1. 學術核心單字與正負態度反義 (Academic Vocabulary)",
+      "subtopic": "impervious vs susceptible（115 Q1 回馬槍）",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "Unlike earlier alloys that corroded rapidly in saltwater, the newly engineered coating proved completely ______ to marine oxidation.",
+      "options": [
+        {
+          "key": "A",
+          "text": "susceptible"
+        },
+        {
+          "key": "B",
+          "text": "vulnerable"
+        },
+        {
+          "key": "C",
+          "text": "impervious"
+        },
+        {
+          "key": "D",
+          "text": "conducive"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "句首 `Unlike earlier alloys that corroded rapidly` 構成強烈反差，故新塗層應「完全不受海洋氧化影響」→ 選 **`impervious` (不受影響的、無法穿透的)**。\n- (A) `susceptible` 與 (B) `vulnerable` 皆為「易受影響的」（同義互刪且句意相反）；(D) `conducive to` 為「有助於」。",
+      "coreFormula": "`impervious to`（不受影響）$\\leftrightarrow$ `susceptible / vulnerable to`（易受影響）。",
+      "pitfall": "115 Q1 曾將 `susceptible` 與 `impervious` 正負向搞反！",
+      "mnemonic": "im-否定 + pervious 穿透 = impervious 不受影響；susceptible 是容易中招。"
+    },
+    {
+      "id": "eng-q2",
+      "number": 2,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "1. 學術核心單字與正負態度反義 (Academic Vocabulary)",
+      "subtopic": "exacerbate vs mitigate（115 Q19 回馬槍）",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "Urban planners warned that expanding highways without investing in public transit would only ______ traffic congestion rather than relieve it.",
+      "options": [
+        {
+          "key": "A",
+          "text": "mitigate"
+        },
+        {
+          "key": "B",
+          "text": "alleviate"
+        },
+        {
+          "key": "C",
+          "text": "exacerbate"
+        },
+        {
+          "key": "D",
+          "text": "rectify"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "後半句 `rather than relieve it`（而非緩解塞車）提示空格必須填負向動詞「加劇、惡化」→ 選 **`exacerbate`**。\n- (A) `mitigate` 與 (B) `alleviate` 皆表「緩解」（同義且方向相反）；(D) `rectify` 為「糾正」。",
+      "coreFormula": "`exacerbate / aggravate`（惡化）$\\leftrightarrow$ `mitigate / alleviate`（緩解）。",
+      "pitfall": "115 Q19 曾在此組反義詞誤判正負向。",
+      "mnemonic": "exacerbate 讓災情加重惡化；mitigate 讓傷害溫和減輕。"
+    },
+    {
+      "id": "eng-q3",
+      "number": 3,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "1. 學術核心單字與正負態度反義 (Academic Vocabulary)",
+      "subtopic": "unequivocal vs ambiguous（115 Q3 回馬槍）",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "Because the contract's phrasing was ______, the court ruled that neither party could claim an alternative interpretation.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ambiguous"
+        },
+        {
+          "key": "B",
+          "text": "obscure"
+        },
+        {
+          "key": "C",
+          "text": "unequivocal"
+        },
+        {
+          "key": "D",
+          "text": "arbitrary"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "法院裁定「任何一方都不能主張其他解讀」，說明合約措辭「明確無疑」→ 選 **`unequivocal`**。\n- (A) `ambiguous`（模稜兩可）與 (B) `obscure`（晦澀難懂）皆與句意相反；(D) `arbitrary` 為「武斷任意的」。",
+      "coreFormula": "`unequivocal / lucid / explicit`（明確清晰）$\\leftrightarrow$ `ambiguous / obscure / vague`（含糊晦澀）。",
+      "pitfall": "115 Q3 曾把 `unequivocal` 當成「不明確」而錯選！記住 `un-` + `equivocal`（含糊）= 雙重否定變「絕對明確」。",
+      "mnemonic": "equivocal 雙聲含糊，加上 un- 就是 unequivocal 毫不含糊、明確無疑。"
+    },
+    {
+      "id": "eng-q4",
+      "number": 4,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "1. 學術核心單字與正負態度反義 (Academic Vocabulary)",
+      "subtopic": "negligible vs representative（115 Q6 回馬槍）",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "Although the new compression algorithm requires slightly more RAM, its impact on total battery consumption is statistically ______.",
+      "options": [
+        {
+          "key": "A",
+          "text": "negligible"
+        },
+        {
+          "key": "B",
+          "text": "representative"
+        },
+        {
+          "key": "C",
+          "text": "profound"
+        },
+        {
+          "key": "D",
+          "text": "intrinsic"
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "`Although` 帶出讓步轉折：雖然多吃一點記憶體，但對電池總耗電的影響在統計上「微不足道、可忽略」→ 選 **`negligible`**。\n- (B) `representative` 為「具代表性的」；(C) `profound` 為「深遠的」；(D) `intrinsic` 為「固有的」。",
+      "coreFormula": "`negligible`（源自 `neglect`，可忽略的）vs `representative`（具代表性的）。",
+      "pitfall": "115 Q6 曾誤把 `negligible` 選入樣本代表性句中。",
+      "mnemonic": "neglect 忽略 → negligible 小到可以忽略不計。"
+    },
+    {
+      "id": "eng-q5",
+      "number": 5,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "2. 形近詞與高頻學術片語 (Confusing Words & Idioms)",
+      "subtopic": "compelling vs competing（115 Q22 回馬槍）",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "The epidemiologist presented ______ clinical data that ultimately convinced the board to revise its vaccination guidelines.",
+      "options": [
+        {
+          "key": "A",
+          "text": "competing"
+        },
+        {
+          "key": "B",
+          "text": "compelling"
+        },
+        {
+          "key": "C",
+          "text": "complacent"
+        },
+        {
+          "key": "D",
+          "text": "complying"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "後方 `ultimately convinced the board`（最終說服了委員會）直接對應 **`compelling`（令人信服的、極具說服力的）**。\n- (A) `competing` 為「相互競爭的」；(C) `complacent` 為「自滿的」；(D) `complying` 為「遵從的」。",
+      "coreFormula": "`compelling argument / evidence / data` = 具說服力的論據。",
+      "pitfall": "115 Q22 真實字形混淆（`competing` vs `compelling`）。",
+      "mnemonic": "compel 迫使信服 → compelling 有說服力；compete 競爭 → competing 競爭的。"
+    },
+    {
+      "id": "eng-q6",
+      "number": 6,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "1. 學術核心單字與正負態度反義 (Academic Vocabulary)",
+      "subtopic": "empirical 學術核心詞（115 Q24 回馬槍）",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "Speculative hypotheses in physics must eventually be validated by ______ observation rather than purely mathematical elegance.",
+      "options": [
+        {
+          "key": "A",
+          "text": "superficial"
+        },
+        {
+          "key": "B",
+          "text": "empirical"
+        },
+        {
+          "key": "C",
+          "text": "ancillary"
+        },
+        {
+          "key": "D",
+          "text": "ephemeral"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "與 `Speculative hypotheses`（臆測假說）和 `purely mathematical` 相對的是「實證的、基於實驗觀察的」→ 選 **`empirical`**。\n- (A) `superficial` 表面的；(C) `ancillary` 輔助的；(D) `ephemeral` 短暫的。",
+      "coreFormula": "`empirical evidence / observation / study` = 實證研究／觀察。",
+      "pitfall": "115 Q24 曾因不熟 `empirical` 而錯選 `visual`。",
+      "mnemonic": "empirical = 實驗實證的（不是帝國 imperial，別看錯拼字！）。"
+    },
+    {
+      "id": "eng-q7",
+      "number": 7,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "1. 學術核心單字與正負態度反義 (Academic Vocabulary)",
+      "subtopic": "conceal vs resolve / superficial fix（115 Q5 延伸）",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Auditors noted that the accounting maneuver merely ______ the firm's structural deficit rather than resolving it.",
+      "options": [
+        {
+          "key": "A",
+          "text": "concealed"
+        },
+        {
+          "key": "B",
+          "text": "bolstered"
+        },
+        {
+          "key": "C",
+          "text": "expedited"
+        },
+        {
+          "key": "D",
+          "text": "corroborated"
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "會計手法「只是掩蓋而非解決結構性赤字」→ 選 **`concealed`（掩蓋、隱藏）**。\n- (B) `bolstered` 支撐強化；(C) `expedited` 加速；(D) `corroborated` 佐證證實。",
+      "coreFormula": "`merely conceal rather than resolve/solve` = 只是掩蓋而非根本解決。",
+      "pitfall": "看到否定語境中的「只是…而非解決」，應挑選「掩蓋/拖延」而非中性詞。",
+      "mnemonic": "conceal 蓋起來掩飾（遮瑕膏叫 concealer）。"
+    },
+    {
+      "id": "eng-q8",
+      "number": 8,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "2. 形近詞與高頻學術片語 (Confusing Words & Idioms)",
+      "subtopic": "impose / expose / dispose / compose 形近動詞組",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "To curb carbon emissions, the ministry decided to ______ steep tariffs on high-emission industrial imports.",
+      "options": [
+        {
+          "key": "A",
+          "text": "compose"
+        },
+        {
+          "key": "B",
+          "text": "dispose"
+        },
+        {
+          "key": "C",
+          "text": "impose"
+        },
+        {
+          "key": "D",
+          "text": "expose"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "課徵關稅／實施法規的固定搭配為 **`impose ... on ...`**（強加、課徵）。\n- `compose` 組成/創作；`dispose of` 處理掉；`expose ... to` 暴露於。",
+      "coreFormula": "`impose regulations / tariffs / sanctions on`。",
+      "pitfall": "`-pose` 詞根四兄弟（impose/expose/dispose/compose）是台聯大極愛考的同根選項組。",
+      "mnemonic": "im-往裡面壓 = impose 強加課徵；ex-往外 = expose 暴露。"
+    },
+    {
+      "id": "eng-q9",
+      "number": 9,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "1. 學術核心單字與正負態度反義 (Academic Vocabulary)",
+      "subtopic": "prudent vs reckless / bolster vs erode",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "In light of volatile interest rates, the treasury chief advised taking a ______ approach to capital expansion.",
+      "options": [
+        {
+          "key": "A",
+          "text": "reckless"
+        },
+        {
+          "key": "B",
+          "text": "prudent"
+        },
+        {
+          "key": "C",
+          "text": "trivial"
+        },
+        {
+          "key": "D",
+          "text": "redundant"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "面對劇烈波動的利率，財政主管建議採取「審慎穩健的」擴張方針 → 選 **`prudent`（謹慎的、深謀遠慮的）**。\n- (A) `reckless` 魯莽的；(C) `trivial` 瑣碎的；(D) `redundant` 多餘的。",
+      "coreFormula": "`prudent`（謹慎的）$\\leftrightarrow$ `reckless / rash / imprudent`（魯莽的）。",
+      "pitfall": "易與 `proud` 混淆；注意 `prudent` 與 `prudence` 皆指審慎。",
+      "mnemonic": "prudent 是有遠見的謹慎（源自 provident）。"
+    },
+    {
+      "id": "eng-q10",
+      "number": 10,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "1. 學術核心單字與正負態度反義 (Academic Vocabulary)",
+      "subtopic": "conflate / proliferate / disseminate 學術高頻動詞",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Statistical analysts warned readers not to ______ correlation with causation when interpreting observational datasets.",
+      "options": [
+        {
+          "key": "A",
+          "text": "isolate"
+        },
+        {
+          "key": "B",
+          "text": "relinquish"
+        },
+        {
+          "key": "C",
+          "text": "conflate"
+        },
+        {
+          "key": "D",
+          "text": "bolster"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "統計學名言「切勿把相關性與因果性**混為一談**」→ 選 **`conflate A with B`（將兩者混淆合併）**（115 Passage 3 原文高頻詞！）。\n- (A) `isolate` 獨立分離；(B) `relinquish` 放棄；(D) `bolster` 加強。",
+      "coreFormula": "`conflate A with B` = 把 A 與 B 混為一談。",
+      "pitfall": "不認識 `conflate` 時容易誤猜 `isolate`。",
+      "mnemonic": "con-一起 + flate 吹氣 = 把兩件事吹混在一起 (conflate 混為一談)。"
+    },
+    {
+      "id": "eng-q11",
+      "number": 11,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "1. 學術核心單字與正負態度反義 (Academic Vocabulary)",
+      "subtopic": "stifle / erode / impede 負向動詞群",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Critics argue that overly restrictive patent laws could ______ innovation by discouraging small startups from entering the market.",
+      "options": [
+        {
+          "key": "A",
+          "text": "stifle"
+        },
+        {
+          "key": "B",
+          "text": "foster"
+        },
+        {
+          "key": "C",
+          "text": "stimulate"
+        },
+        {
+          "key": "D",
+          "text": "facilitate"
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "過於嚴苛的專利法會「扼殺／壓抑」創新 → 選 **`stifle`**（壓抑、扼殺）。\n- (B) `foster`、(C) `stimulate`、(D) `facilitate` 全是正向「促進」，三者同向可直接刪去。",
+      "coreFormula": "三正一負排除法：`stifle / impede / constrain / undermine`（阻礙扼殺）。",
+      "pitfall": "遇到不熟單字時善用「正負態度三同刪去法」能大幅提升準確率。",
+      "mnemonic": "stifle 悶死扼殺；foster/stimulate/facilitate 全是正向促進。"
+    },
+    {
+      "id": "eng-q12",
+      "number": 12,
+      "sectionId": "eng-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "1. 學術核心單字與正負態度反義 (Academic Vocabulary)",
+      "subtopic": "cogent / succinct / coherent 正向論述形容詞",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Despite the complexity of the legal dispute, the judge delivered a remarkably ______ summary that clarified every point in under two pages.",
+      "options": [
+        {
+          "key": "A",
+          "text": "verbose"
+        },
+        {
+          "key": "B",
+          "text": "succinct"
+        },
+        {
+          "key": "C",
+          "text": "ambiguous"
+        },
+        {
+          "key": "D",
+          "text": "skeptical"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "`in under two pages` 且 `clarified every point` 提示「言簡意賅、簡明扼要」→ 選 **`succinct`**。\n- (A) `verbose` 冗長的（反義）；(C) `ambiguous` 含糊的；(D) `skeptical` 懷疑的。",
+      "coreFormula": "`succinct / concise`（簡明扼要）$\\leftrightarrow$ `verbose / wordy`（冗長囉嗦）。",
+      "pitfall": "115 Q8 曾出現 `succinct` 作為干擾選項，必須確實背熟。",
+      "mnemonic": "succinct 簡潔精準（under two pages 關鍵線索）。"
+    },
+    {
+      "id": "eng-q13",
+      "number": 13,
+      "sectionId": "eng-sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "3. 核心文法：假設語氣與倒裝 (Subjunctive & Inversion)",
+      "subtopic": "It is essential / imperative that + S + V原（115 Q28 回馬槍！）",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "It is imperative that every researcher ______ all potential conflicts of interest prior to manuscript submission.",
+      "options": [
+        {
+          "key": "A",
+          "text": "discloses"
+        },
+        {
+          "key": "B",
+          "text": "disclosed"
+        },
+        {
+          "key": "C",
+          "text": "disclose"
+        },
+        {
+          "key": "D",
+          "text": "disclosing"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "`It is imperative / essential / vital / crucial that + S + (should) + V原` 為表必要性的假設語氣，不管主詞 `every researcher` 是單數，動詞**一律用原形 `disclose`**！",
+      "coreFormula": "`It is essential / imperative / vital / crucial that + S + (should) V原`。",
+      "pitfall": "115 Q28 真實失分！千萬別被單數主詞 `every researcher` 騙去加 `-s`。",
+      "mnemonic": "看到 essential / imperative / require / suggest + that，後面一律填原形動詞絕不加 s！"
+    },
+    {
+      "id": "eng-q14",
+      "number": 14,
+      "sectionId": "eng-sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "4. 核心文法：時態一致與主詞動詞一致 (Tense & S-V Agreement)",
+      "subtopic": "過去時態一致與學術複數名詞 data（115 Q29 回馬槍！）",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "The experimental data ______ independently verified by two laboratories before the final report was published.",
+      "options": [
+        {
+          "key": "A",
+          "text": "has been"
+        },
+        {
+          "key": "B",
+          "text": "have been"
+        },
+        {
+          "key": "C",
+          "text": "were"
+        },
+        {
+          "key": "D",
+          "text": "are"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. 時間副詞子句 `before the final report was published` 為**過去式**，動作發生在過去時間點之前或同屬過去事件，故不可用現在完成式 `has been / have been` 或現在式 `are`。\n2. 正式學術英文中 `data`（單數 `datum`）採複數動詞 **`were`**。",
+      "coreFormula": "主從子句時態一致（`before ... was published` → 過去式或過去完成式）＋ 學術複數 `data / criteria / phenomena` 配複數動詞。",
+      "pitfall": "115 Q29 曾誤選現在完成式 `has been`，忘記核對後半句 `were drawn` 的過去時態！",
+      "mnemonic": "看到 before + 過去式，主句絕不選現在完成式；學術 data 配複數 were。"
+    },
+    {
+      "id": "eng-q15",
+      "number": 15,
+      "sectionId": "eng-sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "3. 核心文法：假設語氣與倒裝 (Subjunctive & Inversion)",
+      "subtopic": "與過去事實相反假設語氣省略 if 倒裝",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "______ the memory leak earlier, the server cluster would not have crashed during peak traffic.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Had the engineers detected"
+        },
+        {
+          "key": "B",
+          "text": "If the engineers detected"
+        },
+        {
+          "key": "C",
+          "text": "Did the engineers detect"
+        },
+        {
+          "key": "D",
+          "text": "Were the engineers to detect"
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "主句為 `would not have crashed`（與過去事實相反），條件句原為 `If the engineers had detected...`，省略 `If` 後將 `Had` 移至句首倒裝 → **`Had the engineers detected`**。",
+      "coreFormula": "`Had + S + p.p., S + would/could have + p.p.`。",
+      "pitfall": "誤把 `Were ... to V`（與未來相反）與 `Had ... p.p.`（與過去相反）混用。",
+      "mnemonic": "看到後面 would have p.p.，前面倒裝一定選 Had + S + p.p.。"
+    },
+    {
+      "id": "eng-q16",
+      "number": 16,
+      "sectionId": "eng-sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "3. 核心文法：假設語氣與倒裝 (Subjunctive & Inversion)",
+      "subtopic": "Only + 副詞子句/片語置首倒裝",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Only after the peer-review committee completed its second audit ______.",
+      "options": [
+        {
+          "key": "A",
+          "text": "the findings were released to the public"
+        },
+        {
+          "key": "B",
+          "text": "released were the findings to the public"
+        },
+        {
+          "key": "C",
+          "text": "were the findings released to the public"
+        },
+        {
+          "key": "D",
+          "text": "did the findings released to the public"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "`Only after + 副詞子句` 置於句首修飾主句時，**主句必須部分倒裝**（助動詞/be 動詞移到主詞前）：**`were the findings released`**。\n- (D) 錯：`did` 後不能接被動過去分詞 `released`。",
+      "coreFormula": "`Only + 副詞/介系詞片語/副詞子句` 放句首 → 主句必倒裝（`be/助動詞 + S + V`）。",
+      "pitfall": "在 (A) 忘記倒裝，或在 (D) 誤用 `did` 搭被動語態。",
+      "mnemonic": "Only 帶時間條件站句首，後面主句強制把 be 或助動詞提前！"
+    },
+    {
+      "id": "eng-q17",
+      "number": 17,
+      "sectionId": "eng-sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "4. 核心文法：時態一致與主詞動詞一致 (Tense & S-V Agreement)",
+      "subtopic": "along with / as well as 主詞動詞一致",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "The lead algorithm, along with several auxiliary preprocessing modules, ______ scheduled for deployment next Monday.",
+      "options": [
+        {
+          "key": "A",
+          "text": "are"
+        },
+        {
+          "key": "B",
+          "text": "were"
+        },
+        {
+          "key": "C",
+          "text": "is"
+        },
+        {
+          "key": "D",
+          "text": "have been"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "`A, along with / together with / as well as B` 的真正主詞為前面的 `A`（單數 `The lead algorithm`），且時間為 `next Monday`，故動詞選單數 **`is`**。",
+      "coreFormula": "`A, together with / along with / as well as B, + V(依 A 決定單複數)`。",
+      "pitfall": "被逗號內複數名詞 `modules` 干擾而誤選 `are`。",
+      "mnemonic": "along with / together with 逗號夾心全遮住，動詞只看最前面主詞 A。"
+    },
+    {
+      "id": "eng-q18",
+      "number": 18,
+      "sectionId": "eng-sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "3. 核心文法：假設語氣與倒裝 (Subjunctive & Inversion)",
+      "subtopic": "被動式建議假設語氣 (suggest that ... be + p.p.)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "The ethics board recommended that the outdated consent protocol ______ immediately.",
+      "options": [
+        {
+          "key": "A",
+          "text": "is replaced"
+        },
+        {
+          "key": "B",
+          "text": "was replaced"
+        },
+        {
+          "key": "C",
+          "text": "be replaced"
+        },
+        {
+          "key": "D",
+          "text": "replacing"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "`recommend that + S + (should) be + p.p.`：協議是被取代，故用原形被動 **`be replaced`**。",
+      "coreFormula": "建議/要求動詞 (`recommend / suggest / require / mandate`) + `that S (should) be + p.p.`。",
+      "pitfall": "受過去式 `recommended` 影響而誤選 `was replaced`。",
+      "mnemonic": "意志動詞 that 子句遇被動，永遠寫 be + p.p.！"
+    },
+    {
+      "id": "eng-q19",
+      "number": 19,
+      "sectionId": "eng-sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "4. 核心文法：時態一致與主詞動詞一致 (Tense & S-V Agreement)",
+      "subtopic": "分詞構句與虛受詞 it (making it difficult to...)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "The telemetry logs were heavily corrupted, ______ impossible to reconstruct the exact failure sequence.",
+      "options": [
+        {
+          "key": "A",
+          "text": "which make it"
+        },
+        {
+          "key": "B",
+          "text": "made it"
+        },
+        {
+          "key": "C",
+          "text": "making it"
+        },
+        {
+          "key": "D",
+          "text": "it made"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "原句為非限定關代 `, which made it impossible to...`，簡化為分詞構句表結果 → **`making it`**。(A) `which` 指代整件事應為單數 `makes`（且時態不合）；(B)(D) 缺乏連接詞形成 Run-on sentence。",
+      "coreFormula": "完整子句 + `, making it + adj. + to V`（分詞構句表附帶結果）。",
+      "pitfall": "漏看逗號後沒有連接詞，誤選限定動詞 `made it`。",
+      "mnemonic": "逗號隔開兩動詞沒連接詞，果斷改分詞 making it + adj. + to V。"
+    },
+    {
+      "id": "eng-q20",
+      "number": 20,
+      "sectionId": "eng-sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 4,
+      "chapter": "4. 核心文法：時態一致與主詞動詞一致 (Tense & S-V Agreement)",
+      "subtopic": "未來完成進行式 (By next year ... for X years)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "By the end of next semester, the research team ______ on this quantum compiler for nearly four years.",
+      "options": [
+        {
+          "key": "A",
+          "text": "will have been working"
+        },
+        {
+          "key": "B",
+          "text": "has been working"
+        },
+        {
+          "key": "C",
+          "text": "worked"
+        },
+        {
+          "key": "D",
+          "text": "is working"
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "`By + 未來時間點` 搭配 `for + 一段時間` 為**未來完成（進行）式**標準訊號 → **`will have been working`**。",
+      "coreFormula": "`By + Future Time, S + will have (been) + p.p./V-ing`。",
+      "pitfall": "忽略 `By next...` 的未來截止點而誤選現在完成進行式 `has been working`。",
+      "mnemonic": "看到 By + 未來時間配 for 多久，鎖定 will have been V-ing。"
+    },
+    {
+      "id": "eng-q21",
+      "number": 21,
+      "sectionId": "eng-sec-3",
+      "passageId": "eng-p1",
+      "type": "mcq",
+      "points": 4,
+      "chapter": "7. 學術閱讀理解與推論 (Reading Comprehension)",
+      "subtopic": "主旨題 (Primary Purpose)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "What is the primary purpose of the passage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To argue that deep neural networks should be banned from medical settings"
+        },
+        {
+          "key": "B",
+          "text": "To examine the tension between AI transparency and performance, and discuss balanced governance"
+        },
+        {
+          "key": "C",
+          "text": "To prove that proprietary software always outperforms open-source models"
+        },
+        {
+          "key": "D",
+          "text": "To trace the early mathematical history of neural networks"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "第一段提出演算法透明的必要性，第二段指出可解釋性與準確度的張力，第三段提出風險分級治理（risk-tiered governance）的平衡方案，故選 **(B)**。",
+      "coreFormula": "主旨題看三段結構：正方需求 $\\to$ 技術張力 $\\to$ 平衡解方。",
+      "pitfall": "115 Q44 曾在主旨題粗心失分；主旨選項若有極端詞（`banned`, `always`）通常直接淘汰。",
+      "mnemonic": "主旨題看末段收斂句，避開 only / always / banned 等極端選項。"
+    },
+    {
+      "id": "eng-q22",
+      "number": 22,
+      "sectionId": "eng-sec-3",
+      "passageId": "eng-p1",
+      "type": "mcq",
+      "points": 4,
+      "chapter": "2. 形近詞與高頻學術片語 (Confusing Words & Idioms)",
+      "subtopic": "詞組語境題：mutually exclusive（115 Q34 回馬槍！）",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "In the first sentence of the third paragraph, the phrase **\"mutually exclusive\"** is closest in meaning to:",
+      "options": [
+        {
+          "key": "A",
+          "text": "equally indispensable"
+        },
+        {
+          "key": "B",
+          "text": "financially unsustainable"
+        },
+        {
+          "key": "C",
+          "text": "impossible to combine or coexist"
+        },
+        {
+          "key": "D",
+          "text": "statistically identical"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "`mutually exclusive` 即數學與邏輯中的「互斥」— 兩者無法同時成立或共存結合 (**`impossible to combine or coexist`**)。",
+      "coreFormula": "`mutually exclusive` = 互斥的、不相容的 (incompatible / impossible to combine)。",
+      "pitfall": "115 Q34 曾誤選 `Equally important`！用機率論「互斥事件 $A \\cap B = \\emptyset$」聯想就永遠不會忘。",
+      "mnemonic": "mutually exclusive 就是機率論的互斥事件：有你沒我、無法共存！"
+    },
+    {
+      "id": "eng-q23",
+      "number": 23,
+      "sectionId": "eng-sec-3",
+      "passageId": "eng-p1",
+      "type": "mcq",
+      "points": 4,
+      "chapter": "7. 學術閱讀理解與推論 (Reading Comprehension)",
+      "subtopic": "細節定位題 (Detail)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "According to the second paragraph, why do deep neural networks often resist simple human explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They rely on outdated historical census data."
+        },
+        {
+          "key": "B",
+          "text": "They capture complex, non-linear interactions across millions of parameters."
+        },
+        {
+          "key": "C",
+          "text": "They lack empirical validation in real-world benchmarks."
+        },
+        {
+          "key": "D",
+          "text": "Regulators prohibit developers from documenting their code."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "第二段第二句明言：`precisely because they capture intricate, non-linear interactions across millions of parameters`，對應 **(B)**。",
+      "coreFormula": "細節題回文精準定位 `precisely because` 因果句。",
+      "pitfall": "留意 `intricate` 換字改寫為 `complex`。",
+      "mnemonic": "細節題找因果關鍵詞 (because / precisely because)，核對同義替換。"
+    },
+    {
+      "id": "eng-q24",
+      "number": 24,
+      "sectionId": "eng-sec-3",
+      "passageId": "eng-p1",
+      "type": "mcq",
+      "points": 4,
+      "chapter": "7. 學術閱讀理解與推論 (Reading Comprehension)",
+      "subtopic": "推論題 (Inference)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which regulatory approach would the author most likely endorse based on the final paragraph?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Enforcing identical explainability rules on every commercial and medical AI tool"
+        },
+        {
+          "key": "B",
+          "text": "Applying stricter transparency and auditing standards to high-risk domains while keeping lighter oversight for low-risk tools"
+        },
+        {
+          "key": "C",
+          "text": "Eliminating all external auditing to maximize predictive accuracy"
+        },
+        {
+          "key": "D",
+          "text": "Replacing machine learning models with manual human review in all sectors"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "末段提出 `risk-tiered governance`（風險分級治理）：高風險關鍵應用要求嚴格可解釋性與外部稽核，低風險商業工具則可採定期基準測試，完全對應 **(B)**。",
+      "coreFormula": "`risk-tiered governance` = 依風險等級分層監管（反對 `one-size-fits-all` 一刀切）。",
+      "pitfall": "(A) 正好與 `Rather than imposing a rigid one-size-fits-all mandate` 相反。",
+      "mnemonic": "看到 Rather than X，任何主張 X 的選項直接刪除。"
+    },
+    {
+      "id": "eng-q25",
+      "number": 25,
+      "sectionId": "eng-sec-3",
+      "passageId": "eng-p1",
+      "type": "mcq",
+      "points": 4,
+      "chapter": "7. 學術閱讀理解與推論 (Reading Comprehension)",
+      "subtopic": "作者態度題 (Author's Tone)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "How would you best describe the author's tone throughout the passage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alarmist and hostile toward AI research"
+        },
+        {
+          "key": "B",
+          "text": "Dismissive of regulatory concerns"
+        },
+        {
+          "key": "C",
+          "text": "Balanced and analytical"
+        },
+        {
+          "key": "D",
+          "text": "Sarcastic and informal"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "文章客觀並列支持透明派與重視效能派論點，最後以務實的分級治理收尾，屬於典型的學術 **`Balanced and analytical`** 語氣。",
+      "coreFormula": "台聯大英文學術文章多採客觀分析平衡語氣 (`Balanced / Analytical / Objective`)。",
+      "pitfall": "避開情緒化字眼 (`alarmist`, `hostile`, `dismissive`, `sarcastic`)。",
+      "mnemonic": "學術評析文章並列正反觀點，態度題首選 Balanced / Analytical。"
+    }
+  ]
+}

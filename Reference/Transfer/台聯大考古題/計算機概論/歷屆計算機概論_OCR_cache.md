@@ -1,6 +1,206 @@
 # 國立台灣聯合大學系統 歷屆計算機概論 考古題 OCR 辨識結果
 
-> **說明**：本檔案由 GOT-OCR-2.0 模型自動提取原始 PDF 考卷內容。
+> **說明**：105–114 年由 GOT-OCR-2.0 模型提取；115 年由原始試卷精校補齊（110 年疫情停辦筆試改書審）。
+
+## 【115計算機概論.pdf（精校版）】
+
+```text
+台灣聯合大學系統 115 學年度學士班轉學生考試試題
+科目：計算機概論   類組別：A4   共 6 頁
+單選題，共 20 題，每題 5 分（答錯不倒扣）
+
+1. Convert the decimal number -6.5 into IEEE-754 single-precision floating-point format. What are its sign bit, exponent field, and the first 4 bits of the fraction field, respectively? Assume that the fraction field does not include the hidden leading 1.
+(A) 0, 10000001, 1010
+(B) 1, 10000010, 1010
+(C) 1, 10000001, 1010
+(D) 1, 10000001, 1101
+(E) 1, 01111110, 1010
+
+2. Which of the following Boolean expressions is equivalent to (A + B) * (A + C)? Here, + denotes OR, and * denotes AND.
+(A) A + B + C
+(B) A + B * C
+(C) A * B + C
+(D) A * B * C
+(E) A * (B + C)
+
+3. A byte-addressable computer stores an integer array A, where each integer occupies 4 bytes. The cache line size is 16 bytes, and A[0] starts exactly at the beginning of a cache line. The program accesses the elements in the following order: A[0], A[1], A[2], A[3], A[4]. Assume the cache is initially empty, the cache is large enough, and no cache line is evicted during these accesses. Which hit/miss pattern is expected? Use M for a miss and H for a hit.
+(A) M, M, M, M, M
+(B) M, H, H, M, H
+(C) H, H, H, H, H
+(D) M, H, M, H, M
+(E) M, H, H, H, M
+
+4. A computer system is byte-addressable and has a maximum addressable memory space of 16 GB. If each byte requires a distinct address, how many address bits are needed at a minimum?
+(A) 30 bits
+(B) 32 bits
+(C) 33 bits
+(D) 34 bits
+(E) 36 bits
+
+5. A process is currently running on the CPU. It then issues a disk I/O request and must wait until the I/O operation completes before it can continue. When the I/O operation completes, which state does the process usually enter first?
+(A) Running
+(B) Ready
+(C) Waiting
+(D) Terminated
+(E) Suspended
+
+6. An operating system requires that if a process needs multiple resources, it must request all of them before execution begins. If it cannot obtain all required resources at once, it will not hold any partial set of resources. Which necessary condition for deadlock does this design mainly break?
+(A) Mutual exclusion
+(B) No preemption
+(C) Hold and wait
+(D) Circular wait
+(E) Starvation
+
+7. An Ethernet frame transmitted on the wire begins with a 7-byte preamble (alternating bits 10101010...) followed by a 1-byte start frame delimiter. What is the primary purpose of the preamble?
+(A) It allows the receiving adapter to synchronize its clock with the incoming bit stream before the actual frame content arrives
+(B) It carries the destination MAC address so that switches can begin forwarding the frame earlier
+(C) It provides error detection for the whole frame, similar to a checksum
+(D) It encrypts the MAC addresses in the header to protect them from eavesdropping
+(E) It pads the frame so that it reaches the minimum frame size of 64 bytes
+
+8. A linked list is currently:
+A -> B -> D -> NULL
+Pointer p points to node B, and pointer newNode points to a new node C. Which instruction sequence correctly inserts C between B and D?
+(A) p = newNode;  newNode -> next = p -> next
+(B) p -> next = newNode;  newNode -> next = p -> next
+(C) newNode -> next = p -> next;  p -> next = newNode
+(D) newNode = p -> next;  p -> next = newNode
+(E) p -> next = p;  newNode -> next = NULL
+
+9. A hash table has 7 slots, indexed 0 to 6. It uses the hash function h(k) = k mod 7 and resolves collisions by linear probing, i.e., if a slot is occupied, the table tries (index + 1) mod 7, (index + 2) mod 7, and so on, until an empty slot is found. Starting from an empty table, the keys 12, 19, 28, 33, 26 are inserted in this order. In which slot is the key 26 finally stored?
+(A) 5
+(B) 2
+(C) 6
+(D) 0
+(E) 1
+
+10. A data set is already almost sorted in ascending order, except that only a few adjacent elements are out of order. If we want to use a simple comparison-based sorting algorithm that usually performs close to linear time in such an "almost sorted" case, which algorithm is most suitable?
+(A) Insertion Sort
+(B) Heap Sort
+(C) Selection Sort
+(D) Quick Sort when the worst pivot is chosen every time
+(E) Counting Sort for arbitrary integer data with an unbounded range
+
+11. Insert the following numbers into a binary search tree in the given order:
+30, 20, 40, 10, 25, 35, 50
+Assume that when a node with two children is deleted, it is replaced by its inorder successor. After deleting node 20, what is the preorder traversal of the resulting BST?
+(A) 30, 10, 25, 40, 35, 50
+(B) 25, 10, 30, 35, 40, 50
+(C) 30, 25, 40, 10, 35, 50
+(D) 30, 25, 10, 40, 35, 50
+(E) 25, 30, 10, 40, 35, 50
+
+12. A system uses 32-bit virtual addresses, byte-addressable memory, and 8 KB pages. Each page-table entry occupies 4 bytes. What is the size of a single-level page table covering the entire virtual address space?
+(A) 512 KB
+(B) 1 MB
+(C) 2 MB
+(D) 4 MB
+(E) 8 MB
+
+13. What is the output of the following C program?
+#include <stdio.h>
+int update(int *p) {
+    int x = *p;
+    *(p + 1) += x;
+    p++;
+    *p += *(p + 1);
+    return *p;
+}
+int main() {
+    int a[4] = {2, 3, 4, 5};
+    int r = update(a + 1);
+    printf("%d %d %d %d %d", a[0], a[1], a[2], a[3], r);
+    return 0;
+}
+(A) 2 3 7 5 7
+(B) 2 3 12 5 12
+(C) 2 6 9 5 9
+(D) 2 3 7 12 12
+(E) 2 3 4 5 3
+
+14. A system currently has two types of resources, R1 and R2. Each ordered pair (a, b) denotes a units of R1 and b units of R2. The available resource vector is Available = (2, 1). The Allocation and Max matrices for three processes are shown below:
+    | Allocation | Max
+P0  | (1, 0)     | (3, 2)
+P1  | (2, 1)     | (4, 2)
+P2  | (1, 1)     | (2, 3)
+Which of the following is a valid safe sequence?
+(A) P0, P1, P2
+(B) P2, P0, P1
+(C) P0, P2, P1
+(D) P1, P0, P2
+(E) This state is unsafe, and no safe sequence exists
+
+15. Consider the following recursive procedure. Assuming that n is a power of 2, what is the asymptotic time complexity of F(n)?
+procedure F(n):
+    if n <= 1:
+        return
+    end if
+    for i = 1 to n:
+        j = 1
+        while j <= n:
+            perform one constant-time operation
+            j = 2 * j
+        end while
+    end for
+    F(n / 2)
+    F(n / 2)
+(A) \Theta(n)
+(B) \Theta(n log n)
+(C) \Theta(n^2)
+(D) \Theta(log^2 n)
+(E) \Theta(n log^2 n)
+
+16. Given the table Orders(customer, amount):
+customer | amount
+Ann      | 60
+Bob      | 120
+Ann      | 50
+Cara     | 70
+Bob      | 10
+Dora     | 200
+Cara     | 40
+What is the result of executing the following SQL query?
+SELECT customer
+FROM Orders
+GROUP BY customer
+HAVING COUNT(*) >= 2 AND SUM(amount) > 100
+ORDER BY customer;
+(A) Ann, Bob
+(B) Bob, Cara
+(C) Ann, Bob, Cara
+(D) Ann, Cara, Dora
+(E) Dora
+
+17. Alice wants to send a large confidential file to Bob, and she wants only Bob to be able to decrypt it. Which of the following hybrid encryption procedures is the most appropriate?
+(A) Randomly generate a session key, encrypt the file using symmetric encryption, and then encrypt the session key using Bob's public key
+(B) Encrypt the file using Alice's public key, and then send Alice's private key to Bob
+(C) Directly encrypt the entire file using Bob's private key
+(D) Use a hash function to encrypt the file, and then send the hash value to Bob
+(E) Use Bob's public key to generate a digital signature, and then use the signature to decrypt the file
+
+18. An internal host 192.168.1.10:5000 connects to an external server 198.51.100.20:443 through NAT. The NAT device maps this connection to the public address and port 203.0.113.8:40001. For the packet sent across the Internet toward the server, which source and destination are the most reasonable?
+(A) source = 192.168.1.10:5000, destination = 198.51.100.20:443
+(B) source = 198.51.100.20:443, destination = 203.0.113.8:40001
+(C) source = 203.0.113.8:443, destination = 192.168.1.10:5000
+(D) source = 192.168.1.10:40001, destination = 203.0.113.8:443
+(E) source = 203.0.113.8:40001, destination = 198.51.100.20:443
+
+19. Which of the following statements about the complexity classes P and NP is correct?
+(A) NP stands for "non-polynomial," meaning such problems cannot be solved in polynomial time
+(B) Every problem in P is also in NP
+(C) NP-complete problems cannot be solved by any algorithm
+(D) If a problem is in NP, solving it must take exponential time
+(E) P and NP are disjoint sets of problems
+
+20. For which of the following applications is UDP generally more suitable than TCP?
+(A) Downloading a software update, where the file must arrive completely intact
+(B) Sending an e-mail with attachments
+(C) On-line banking transactions
+(D) Transferring a file using FTP
+(E) Real-time live video streaming, where low latency matters and occasional packet loss is acceptable
+```
+
+---
 
 ## 【114計算機概論.pdf】
 

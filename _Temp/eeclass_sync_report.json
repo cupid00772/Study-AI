@@ -1,0 +1,383 @@
+{
+  "syncedAt": "2026-12-23T23:43:28.079728+08:00",
+  "academicYear": "115",
+  "coursesCount": 10,
+  "newAnnouncementsCount": 0,
+  "newAnnouncements": [],
+  "recentAnnouncements": [
+    {
+      "id": "ann-dash-1",
+      "bulletinId": "178745",
+      "date": "12-23",
+      "fullDate": "2026-12-23",
+      "course": "統計學",
+      "title": "Important Notice：Statistics Final Grades Now Available",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178745",
+      "author": "邱鼎超",
+      "content": "各位同學好:\n統計學期末作業與期末考成績已調整完畢，總成績也已更新。\n請至「成績計算」中的「統計學總成績」欄位查看。\n（最後 總成績請以「統計學總成績」欄位為準 ，並非「總成績」欄位）\n若對成績有疑問，請留言與助教聯繫，謝謝！\nDear students,\nThe Statistics final assignment and final exam scores have been adjusted, and the overall grades have been updated.\nPlease check your grade in the \"統計學總成績\" (Statistics Overall Grade) column under \"成績計算\" (Grade Calculation).\n(Your final overall grade is the one shown in the \"統計學總成績\" column , not the \"總成績\" (Overall Grade) column.)\nIf you have any questions about your grade, please leave a message for the TA. Thank you!",
+      "attachments": []
+    },
+    {
+      "id": "ann-dash-2",
+      "bulletinId": "178727",
+      "date": "12-23",
+      "fullDate": "2026-12-23",
+      "course": "通識地球物理",
+      "title": "補充說明:公布於eeclass之總成績即為通識地球物理最終學期成績，請同學查閱。",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178727",
+      "author": "陳洲生",
+      "content": "通識地球物理學期成績之計算包括:\n實習報告(地震與地電共3次60%)+期中(20%)+期末(20%)\n已明示於開課第一天之講義；公布於eeclass之總成績即為最終之學期成績。\n有關期末點名僅供學期成績不及格者可否調整之參考。\n若成績分數有疑問者請於12/28(星期一)前於eeclass私人留言\n陳老師",
+      "attachments": []
+    },
+    {
+      "id": "ann-dash-3",
+      "bulletinId": "178658",
+      "date": "12-23",
+      "fullDate": "2026-12-23",
+      "course": "經濟學",
+      "title": "學期總成績公告",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
+      "author": "何明哲",
+      "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
+      "attachments": [
+        "學期成績.pdf"
+      ]
+    },
+    {
+      "id": "ann-dash-4",
+      "bulletinId": "178560",
+      "date": "12-22",
+      "fullDate": "2026-12-22",
+      "course": "通識地球物理",
+      "title": "通識地球物理學期成績公布於eeclass之總成績，請同學查閱。",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178560",
+      "author": "陳洲生",
+      "content": "成績分數之計算: 實習報告(地震與地電共3次 6 0 % )+ 期中( 20% )+ 期末( 20% )\n成績分數有疑問者 請於12/28(星期一)前 eeclass 私人留言\n陳老師",
+      "attachments": []
+    },
+    {
+      "id": "ann-dash-5",
+      "bulletinId": "178496",
+      "date": "12-22",
+      "fullDate": "2026-12-22",
+      "course": "統計學",
+      "title": "Important Notice: Final Assignment and Final Exam Grades",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178496",
+      "author": "邱鼎超",
+      "content": "各位同學好：\n期末作業與期末考的成績已經公布，請儘速查看。\n若對成績有疑問，請於 12/23（三）下午 1:30–5:00 至 志希館 314 查閱試卷。\n期末作業若是寫在自己的筆記本上，想領回的同學也請於同一時段前來領取。\n祝大家期末順利，謝謝！\nDear students,\nGrades for the final assignment and the final exam have been released. Please check them as soon as possible.\nIf you have any questions about your grades, please come to Room 314, Zhixi Hall (志希館) on Wednesday, December 23, between 1:30 and 5:00 p.m. to review your papers.\nIf you wrote your final assignment in your own notebook and would like it back, you may pick it up during the same time slot.\nGood luck with the rest of your finals, and thank you!",
+      "attachments": []
+    },
+    {
+      "id": "ann-41079-178117",
+      "bulletinId": "178117",
+      "date": "12-18",
+      "fullDate": "2026-12-18",
+      "course": "通識地球物理",
+      "title": "通識地球物理-期末考考前提醒",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178117",
+      "author": "陳品瑞",
+      "content": "各位同學，您好:\n2026/12/21 13:00-14:00(UTC+8)\n將進行通識地球物理學 期末考\n使用ee-class線上測驗\n考試題目 每題5分 ， 全對才給分\n助教 強烈建議 各位同學\n一定要試做 模擬考題 ， 熟悉如何操作\n模擬考題是讓各位熟悉如何操作，裡面答案不一定正確\n考試當天操作系統 不能接受任何切換視窗 (包含 LINE訊息彈出也會直接中斷考試 )\n強烈不建議使用單機雙螢幕考試 ，按到螢幕外會被記切換視窗 直接中斷考試\n當天 13:50會發email 提醒尚未繳交同學交卷\n當天助教會在上課教室，如果考試當天有任何問題\n可以到上課教室 綜教館122\n聯絡信箱: perry720851@gmail.com",
+      "attachments": []
+    },
+    {
+      "id": "ann-41725-177941",
+      "bulletinId": "177941",
+      "date": "12-17",
+      "fullDate": "2026-12-17",
+      "course": "經濟學",
+      "title": "經濟學期末考注意事項",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177941",
+      "author": "何明哲",
+      "content": "本次期末考之教室分配名單已附於附件，請務必先行確認\n考試當天將於各教室公告座位表，請依規定入座\n考試時間：\n12/21(一) 9:00～11:50\n考試注意事項如下：\n請攜帶 學生證 及 書寫工具\n除上述物品外，其餘物品請於考試前放置於講台\n手機請調整為 靜音模式 ，並不得使用\n本次考試 教室 為：\n- 志希館 I_204\n- 管理二館 I1_105\n請同學遵守考場規定，預祝考試順利\n若有疑問歡迎隨時詢問\n1.\n2.",
+      "attachments": [
+        "I1-105學生名單.pdf",
+        "I-204學生名單.pdf"
+      ]
+    },
+    {
+      "id": "ann-41725-177482",
+      "bulletinId": "177482",
+      "date": "12-15",
+      "fullDate": "2026-12-15",
+      "course": "經濟學",
+      "title": "CH13 練習題",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177482",
+      "author": "何明哲",
+      "content": "本份習題供同學們練習，無須繳交。",
+      "attachments": [
+        "CH13練習題.pdf"
+      ]
+    },
+    {
+      "id": "ann-41725-177211",
+      "bulletinId": "177211",
+      "date": "12-13",
+      "fullDate": "2026-12-13",
+      "course": "經濟學",
+      "title": "期末考試範圍",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177211",
+      "author": "張李治華",
+      "content": "Ch10~13 , Ch19~22, Ch28\n惟通用全書的概念會重複出現, 並不在此限",
+      "attachments": []
+    },
+    {
+      "id": "ann-41261-177076",
+      "bulletinId": "177076",
+      "date": "12-11",
+      "fullDate": "2026-12-11",
+      "course": "資料與檔案結構",
+      "title": "【修正版】期末考時程及考試範圍公告",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177076",
+      "author": "羅泓勛",
+      "content": "【修正版】期末考時程及考試範圍公告\n考試開始時間：12/18（五）09:00，建議提前到達試場查看當天考試座位\n期末考考試範圍為第三章自 3-4（含）以後，以及第四章、第五章、第七章。\n第六章不列入考試範圍。\n考試地點：\n(1) 管二館I1-017 教室：學號108403204～114403060\n(2) 管二館I1-006 教室：學號114403061～115423085\n教室分配如附件所示，請自行確認\n詳細座位表會於考試當天公布至教室前方\n考試開始30分鐘後可以提早繳卷離場，且不再允許入場考試\n座位表考試當天公布，請提前到教室查閱，依座位表就坐9點準時開始考試\n請勿使用翻譯機、字典，也不可攜帶計算機，並請將手機關機\n為維持考場秩序，避免誤會，到達試場後請將包包、課本、隨身物放置教室前集中\n考試期間離場後不得再入場，故考前請記得先上洗手間\n考慮考試公平性，本次考試需事先請假，並持醫院之住院證明，始得補考\n作答嚴禁參考其他同學的答案，被發現者將收回其考卷，該科學期成績以0分計算\n繳卷時，請將「題目卷」及「答案卷」一起繳回，若有違反，以0分計算\n不可以使用鉛筆作答\n教室分配： https://docs.google.com/spreadsheets/d/1bQ33NZRfX44pshKbaqRQA0KIMO53SaWw_tmWaCqsJVo/edit?usp=sharing\n祝考試順利！\n助教",
+      "attachments": []
+    },
+    {
+      "id": "ann-41261-177068",
+      "bulletinId": "177068",
+      "date": "12-11",
+      "fullDate": "2026-12-11",
+      "course": "資料與檔案結構",
+      "title": "期末考公告更正",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177068",
+      "author": "黃毓芳",
+      "content": "同學們好，\n剛剛發佈的期末考公告範圍跟座位分配連結有誤！\n已更新並重新寄信通知，請同學務必以新的公告為準。\n助教",
+      "attachments": []
+    },
+    {
+      "id": "ann-41261-176969",
+      "bulletinId": "176969",
+      "date": "12-10",
+      "fullDate": "2026-12-10",
+      "course": "資料與檔案結構",
+      "title": "第六章講義已上線",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176969",
+      "author": "蘇坤良",
+      "content": "第六章講義已上線，預習複習兩相宜，請多加利用。 下載",
+      "attachments": []
+    },
+    {
+      "id": "ann-41741-176822",
+      "bulletinId": "176822",
+      "date": "12-09",
+      "fullDate": "2026-12-09",
+      "course": "統計學",
+      "title": "Important Notice: Final Exam on December 16 and Flexible Week (December 23)",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176822",
+      "author": "謝嘉盈",
+      "content": "各位同學好：\n期末考與後續安排如下：\n下週三（12/16）：期末考。 請記得攜帶計算機。\n作業補交： 未能在今日上課前繳交作業者，仍有補交機會，繳交的成績以原得分的 60% 計算。需補交者， 請在 12/16 當天交給助教。\n第 16 週（12/23）：彈性週。 當天不用到教室上課。對成績有疑問的同學，請在下午 1:30–5:00 到志希館 314 討論。\n祝大家考試順利，加油！\nDear Students,\nPlease note the following arrangements for the final exam and the remainder of the semester:\nNext Wednesday (December 16): Final exam. Please remember to bring a calculator.\nLate assignment submissions: If you were unable to submit the final assignment before today's class, you may still submit it late. Late submissions will receive 60% of the original score. Please hand your assignment to the TA on December 16.\nWeek 16 (December 23): Flexible discussion week. There will be no class. If you have any questions about your grades, please come to Room I314, Zhi-Xi Building, between 1:30 PM and 5:00 PM.\nGood luck on your exam!",
+      "attachments": [
+        "I204_統計學期末考座位表.pdf"
+      ]
+    }
+  ],
+  "pendingAssignments": [],
+  "upcomingExams": [
+    {
+      "id": "exam-41741-final-2026-12-16",
+      "course": "統計學",
+      "title": "統計學期末考試",
+      "date": "2026-12-16",
+      "time": "09:00 - 12:00",
+      "daysLeft": -7,
+      "scope": "Ch5 ~ Ch7；需攜帶工程用計算機；附 I204 座位表（I204_統計學期末考座位表.pdf）"
+    },
+    {
+      "id": "exam-custom-1797063796949",
+      "course": "資料與檔案結構",
+      "title": "資料結構期末考試",
+      "date": "2026-12-18",
+      "time": "9:00",
+      "daysLeft": -5,
+      "scope": "Ch3 (3-4~3-6, Slide 68~115 / PDF P.34~58)、Ch4 (4-1~4-5, Slide 1~84 / PDF P.1~42)、Ch5 (5-1~5-4, Slide 1~80 / PDF P.1~40)、Ch7 (7-1~7-6, Slide 1~76 / PDF P.1~38)；不含 Ch6；不可攜帶計算機／字典，不可使用鉛筆作答"
+    },
+    {
+      "id": "exam-custom-1797527610619",
+      "course": "經濟學",
+      "title": "經濟學期末考",
+      "date": "2026-12-21",
+      "time": "9:00～11:50",
+      "daysLeft": -2,
+      "scope": "Ch10~13 , Ch19~22, Ch28  惟通用全書的概念會重複出現, 並不在此限"
+    },
+    {
+      "id": "exam-41079-final-2026-12-21",
+      "course": "通識地球物理",
+      "title": "通識地球物理期末考試",
+      "date": "2026-12-21",
+      "time": "13:00 - 14:00",
+      "daysLeft": -2,
+      "scope": "eeclass 公告：12/21 (一) 13:00 - 14:00 舉行期末考"
+    },
+    {
+      "id": "exam-custom-1796865084968",
+      "course": "作業系統",
+      "title": "作業系統期末考",
+      "date": "2026-12-24",
+      "time": "9:10~?",
+      "daysLeft": 1,
+      "scope": "Ch6~Ch8"
+    }
+  ],
+  "newlyDetectedExams": [],
+  "downloads": {
+    "newCount": 0,
+    "skippedCount": 0,
+    "failedCount": 0,
+    "newItems": [],
+    "failed": []
+  },
+  "unorganizedMaterials": [
+    {
+      "course": "經濟學",
+      "filename": "I-204學生名單.pdf",
+      "path": "Reference/NCU_Classes/經濟學/I-204學生名單.pdf",
+      "hasStudyDir": true
+    },
+    {
+      "course": "經濟學",
+      "filename": "I1-105學生名單.pdf",
+      "path": "Reference/NCU_Classes/經濟學/I1-105學生名單.pdf",
+      "hasStudyDir": true
+    },
+    {
+      "course": "資料結構",
+      "filename": "DS_Ch6.pdf",
+      "path": "Reference/NCU_Classes/資料結構/DS_Ch6.pdf",
+      "hasStudyDir": true
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "4-地球的重力課堂PPT.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/4-地球的重力課堂PPT.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "5-地磁課文.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/5-地磁課文.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "7-地熱課堂PPT.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/地熱/7-地熱課堂PPT.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "7-地熱課文.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/地熱/7-地熱課文.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "8-地球的年齡課堂PPT.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/地球的年齡/8-地球的年齡課堂PPT.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "8-定年學課文.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/地球的年齡/8-定年學課文.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "5-地球的磁場課堂PPT.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/地球的磁場/5-地球的磁場課堂PPT.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "2026.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/地球的重力/2026.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "4-重力課文.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/地球的重力/4-重力課文.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "第三章地震學與地球構造.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/地震學與地球構造/第三章地震學與地球構造.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "第二章地球的起源與演化.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/地震學與地球構造/地球的起源與演化/第二章地球的起源與演化.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "起源與演化(Review).pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/地震學與地球構造/地球的起源與演化/起源與演化(Review).pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "9-岩石圈地物課文.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/板塊學說/9-岩石圈地物課文.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "9-板塊學說課堂PPT.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/板塊學說/9-板塊學說課堂PPT.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "1-室內TEM實驗.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/校園實習/校園地電實習/1-室內TEM實驗.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "2-電磁波法實習.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/校園實習/校園地電實習/2-電磁波法實習.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "6-地電課堂PPT.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/校園實習/校園地電實習/6-地電課堂PPT.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "6-地電課文.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/校園實習/校園地電實習/6-地電課文.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "地電阻測勘.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/校園實習/校園地電實習/地電阻測勘.pdf",
+      "hasStudyDir": false
+    },
+    {
+      "course": "通識地球物理",
+      "filename": "課堂地震2021.pdf",
+      "path": "Reference/NCU_Classes/通識地球物理/校園實習/校園地震波實習/課堂地震2021.pdf",
+      "hasStudyDir": false
+    }
+  ]
+}

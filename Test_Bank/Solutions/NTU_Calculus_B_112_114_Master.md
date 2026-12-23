@@ -7,6 +7,7 @@
 ---
 
 ## 快速導航目錄
+
 - [👉 前往 114 學年度台大微積分(B) 試題詳解](#part-114)
 - [👉 前往 113 學年度台大微積分(B) 試題詳解](#part-113)
 - [👉 前往 112 學年度台大微積分(B) 試題詳解](#part-112)
@@ -267,7 +268,6 @@ $$ \oint_{C} \mathbf{F}\cdot d\mathbf{r} = 0 - \frac{\pi}{4}\cos^2 b + 0 + \frac
 $$ \frac{\pi}{4} \left( \frac{1+\cos 2a}{2} - \frac{1+\cos 2b}{2} \right) = \mathbf{\frac{\pi}{8} (\cos 2a - \cos 2b)} $$
 **結論：** 線積分結果等於曲面積分結果，成功驗證了 Stokes' Theorem。
 
-
 ---
 
 <div id="part-113"></div>
@@ -499,7 +499,6 @@ $$ \Delta f \approx \lambda(0) + \mu(\epsilon) = \mu \epsilon $$
 由 (b) 小題結論可知最大值的增量 $\Delta f \approx \mu \epsilon = \frac{1}{4} \cdot 0.02 = 0.005$。
 新的最大值估計為：
 $$ f_{\text{max}} \approx \frac{5}{3} + 0.005 = \frac{5}{3} + \frac{1}{200} = \frac{1000}{600} + \frac{3}{600} = \frac{1003}{600} $$
-
 
 ---
 

@@ -1,7 +1,63 @@
 # 國立臺灣聯合大學系統 歷屆微積分 考古題 OCR 辨識結果
 
-> **說明**：本檔案由 GOT-OCR-2.0 模型自動提取原始 PDF 考卷內容。
+> **說明**：105–113 年由 GOT-OCR-2.0 自動提取；114、115 年由高解析度原始試卷人工核對精校補齊（110 年疫情停辦筆試改書審）。
 
+## 【115微積分A3A4A6.jpg（精校版）】
+
+甲、填充題：共 10 題，每題 8 分，共 80 分。
+請注意：甲部（填充題）答案依題號順序填寫於答案卷首頁，勿同時陳列出計算過程，答案與計算混寫者不予評分。乙部（計算題）作答由首頁剩餘空位或第二頁開始。
+
+1. Find the equations of all lines that are simultaneously tangent to both parabolas:
+   $$f(x) = x^2 \quad \text{and} \quad g(x) = \frac{1}{2}x^2 - 2x + 7.$$
+2. The expression $x^2 y + \sin(\pi x y) = y^3 + 3$ defines $y$ implicitly as a function of $x$. Find $\frac{dy}{dx}$ at the point $(2, 1)$.
+3. If $P(x) = x^{27} + 3x^{26} - x^2 + 23$, find $\lim_{x \to \infty} \left( P(x)^{\frac{1}{27}} - x \right)$.
+4. Evaluate the integral $\int_0^1 \frac{1}{1 + e^x} \, dx$.
+5. Let $f(x)$, $x > 0$ be the function for which $\tan^{-1} x = \int_0^{x^2} \frac{f(t)}{t^3} \, dt$. Find $f(4)$.
+6. Find $(f^{-1})'(0)$ where $f(x) = x + \sin x$.
+7. Determine all real values of the parameter $x$ for which the following infinite series converges:
+   $$\sum_{n=1}^{\infty} \frac{(\ln x)^n}{n \cdot 2^n}.$$
+8. Evaluate the following iterated double integral:
+   $$\int_0^4 \int_{\sqrt{x}}^{2} \frac{x}{y^5 + 1} \, dy \, dx.$$
+9. Consider the function $f(x, y) = x^3 - 3x + xy^2$. Find and classify (i.e., say that they are local minimum, maximum or saddle points) all its critical points.
+10. A magnetic field whose strength at any point $M$ in space is modeled by the function $M(x, y, z) = x y z^2$ is present on the surface of a spherical asteroid given by the equation $x^2 + y^2 + z^2 = 4$. Find the points on the asteroid's surface where the magnetic field is strongest.
+
+乙、計算題：共 2 題，每題 10 分，共 20 分。須詳細寫出計算過程，否則不予計分。
+
+I. Evaluate the double integral
+$$I = \iint_{\mathcal{R}} (x + y) e^{x^2 - y^2} \, dA,$$
+where $\mathcal{R}$ is the region in the $xy$-plane bounded by the four lines
+$$x + y = 1, \quad x + y = 3, \quad x - y = 0, \quad \text{and} \quad x - y = 1.$$
+
+II. Find the **absolute maximum** and **absolute minimum** values of the function:
+$$f(x, y) = x^2 + 2y^2 - y$$
+on the closed set $D$, which is the upper half-disk of radius 1 centered at the origin:
+$$D = \{ (x, y) \in \mathbb{R}^2 \mid x^2 + y^2 \le 1, \; y \ge 0 \}.$$
+
+---
+## 【114微積分A3A4A6.pdf（精校版）】
+
+甲、填充題：共 10 題，每題 8 分，共 80 分。請在答案卷上列出題號依序作答。
+請注意：本（甲）部分，共 10 題，命題型態為填充題，請依題號順序獨立列出，勿同時陳列出計算過程。倘若答案被包含在演算過程，將被視為試算流程，不另行挑出計分。
+
+1. Evaluate the limit $\lim_{x \to 0} \frac{\sqrt{1 + \tan 3x} - \sqrt{1 + \sin 3x}}{x^3}$.
+2. If $f(x) = \int_0^{g(x)} \frac{1}{\sqrt{1 + t^3}} \, dt$, where $g(x) = \int_0^{\cos 2x} \left[1 + \sin(t^2)\right] dt$, find $f'(\pi/4)$.
+3. Find the volume of the solid obtained by rotating about the $x$-axis the region enclosed by the curves $y = \frac{4}{x^2 + 4}$, $y = 0$, $x = 0$, and $x = 2$.
+4. Find the absolute maximum value of $f(x, y) = e^{-x^2 - y^2}(x^2 + 2y^2)$ on the set $D$, where $D$ is the disk $x^2 + y^2 \le 4$.
+5. Suppose $z = f(x, y)$, where $x = g(s, t)$, $y = h(s, t)$, $g(1, 2) = 3$, $g_s(1, 2) = -1$, $g_t(1, 2) = 4$, $h(1, 2) = 6$, $h_s(1, 2) = -5$, $h_t(1, 2) = 10$, $f_x(3, 6) = 7$, and $f_y(3, 6) = 8$. Find $\partial z / \partial s$ when $s = 1$ and $t = 2$.
+6. Find the directional derivative of the function $f(x, y) = \frac{x}{x^2 + y^2}$ at the point $P(1, 2)$ in the direction of $\mathbf{v} = \langle 3, 4 \rangle$.
+7. Evaluate the integral $\iint_R \left(1 + \frac{y}{x}\right) dA$, where $R$ is the region enclosed by the lines $x + y = 1$, $x + y = 3$, $y = 2x$, and $y = x/2$.
+8. Find the average value of the function $f(x) = \int_x^2 \cos(t^2) \, dt$ on the interval $[0, 2]$.
+9. Evaluate the integral $\int_{-2}^{2} \int_{0}^{\sqrt{4 - y^2}} \int_{-\sqrt{4 - x^2 - y^2}}^{\sqrt{4 - x^2 - y^2}} y^2 \sqrt{x^2 + y^2 + z^2} \, dz \, dx \, dy$.
+10. Evaluate $\int_C \mathbf{F} \cdot d\mathbf{r}$, where $\mathbf{F}(x, y) = \langle \sqrt{x^2 + 1}, \tan^{-1} x \rangle$ and $C$ is the triangle from $(0, 0)$ to $(1, 1)$ to $(0, 1)$ to $(0, 0)$.
+
+乙、計算、證明題：共 2 題，每題 10 分，共 20 分。須詳細寫出計算及證明過程，否則不予計分。
+
+1. (a) (5 分) Use the **integral test** to determine whether the series $\sum_{n=2}^{\infty} \frac{1}{n\sqrt{\ln n}}$ is convergent or divergent.
+   (b) (5 分) Find the interval of convergence of the series $\sum_{n=1}^{\infty} \frac{(x + 2)^n}{n 4^n}$.
+2. (a) (5 分) Evaluate the integral $\int_1^{\infty} \frac{1}{x + x^3} \, dx$.
+   (b) (5 分) Evaluate the integral $\int_1^{\infty} \frac{\tan^{-1} x}{x^2} \, dx$.
+
+---
 ## 【113微積分A3A4A6.pdf】
 
 甲、填充題：共 8 題，每題 8 分，共 64 分。請在答案卷上列出題箋依序作答。

@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ncu-stats-115-1-final-mock-01",
+  "title": "NCU 115-1 統計學期末全真擴充模擬考卷 #01 (Ch5–Ch7 作業＋講義延伸完整版)",
+  "subject": "統計學",
+  "track": "GENERAL_COURSEWORK",
+  "mode": "mock",
+  "createdAt": "2026-12-15",
+  "timeLimitMinutes": 120,
+  "totalPoints": 100,
+  "targetScore": 90,
+  "examWeight": 1,
+  "sourceMarkdown": "Test_Bank/Exam_paper/NCU_Statistics/Mock_Exam_Final_01.md",
+  "answerMarkdown": "Test_Bank/Exam_paper/NCU_Statistics/Answers_Final_01.md",
+  "instructions": "對齊 2026 Statistics Final Assignment 16 大題核心題型，並擴充 Ch5–Ch7 講義 PPT 未出在作業的高頻考點（共 20 題，100 分）。請自備工程用計算機並搭配標準常態 Z 表作答；交卷前每題務必標註信心狀態（會寫 / 靠猜 / 忘記公式）。",
+  "passages": [],
+  "sections": [
+    {
+      "id": "stats-f01-sec-1",
+      "title": "Part I: Conceptual Multiple-Choice Questions（共 5 題，每題 3 分，共 15 分）",
+      "description": "單選題（零容錯自動批改）：鎖定 Ch5–Ch7 講義 PPT 核心觀念、分配參數恆等式、經驗法則與抽樣理論。"
+    },
+    {
+      "id": "stats-f01-sec-2",
+      "title": "Part II: Problems and Applications（共 15 大題，共 85 分）",
+      "description": "綜合計算與實務應用大題：請於作答欄或草稿紙完整寫出分配前提檢驗（Rationale）、標準化 z 值（取 2 位小數）與機率結果（取 4 位小數），交卷後對照詳解進行步驟自評。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "stats-f01-q1",
+      "number": 1,
+      "sectionId": "stats-f01-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 3,
+      "chapter": "Ch6.1–6.2 連續機率密度與均勻分配 (Uniform)",
+      "subtopic": "離散 vs. 連續隨機變數與 PMF/PDF 公理性質",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "Which of the following statements regarding random variables, discrete probability functions, and continuous probability density functions is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A discrete random variable can only assume a finite number of integer values, whereas any random variable whose values contain decimal points is continuous."
+        },
+        {
+          "key": "B",
+          "text": "For a continuous random variable $x$, $P(x = c) = 0$ for any single exact value $c$, $P(a < x < b) = P(a \\le x \\le b)$, and its probability density function $f(x)$ may exceed $1$ over a narrow interval as long as $f(x) \\ge 0$ and the total area under the curve equals $1$."
+        },
+        {
+          "key": "C",
+          "text": "For any valid discrete probability distribution, the expected value $E(x)$ must always be one of the possible values that the random variable $x$ can assume."
+        },
+        {
+          "key": "D",
+          "text": "For a continuous random variable $x$, evaluating the probability density function $f(x_0)$ directly gives the probability that the random variable assumes a value less than or equal to $x_0$."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **(A) False**: 離散隨機變數可為無窮可數序列（如 $0, 1, 2, \\dots$），且含小數點的孤立值（如鞋碼）仍為離散。\n2. **(B) True**: 連續型單點面積為 $0$（$P(x=c)=0$），端點包含與否機率相同；PDF $f(x)$ 表密度高度而非機率本身，只要 $f(x)\\ge 0$ 且總面積 $=1$，在窄區間上可大於 $1$（如 $U(0,0.5)$ 之 $f(x)=2$）。\n3. **(C) False**: 期望值不必是實際可能取值之一（Ch5 PPT P.20）。\n4. **(D) False**: 累積機率須代 CDF $F(x_0)$ 而非 PDF $f(x_0)$。",
+      "coreFormula": "連續 PDF 合法條件：$f(x) \\ge 0$ 且 $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$；單點機率 $P(x = c) = 0$。",
+      "pitfall": "誤把離散 PMF 的 $0 \\le f(x) \\le 1$ 套用到連續 PDF，誤以為 $f(x)$ 不能大於 1。",
+      "mnemonic": "離散 f(x) 是點機率不破 1；連續 f(x) 是密度高度可破 1，單點機率恆為 0。"
+    },
+    {
+      "id": "stats-f01-q2",
+      "number": 2,
+      "sectionId": "stats-f01-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 3,
+      "chapter": "Ch6.5–6.6 指數分配與卜瓦松對偶關係 (Exponential & Duality)",
+      "subtopic": "二項、卜瓦松、超幾何與指數分配核心參數特徵",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following statements comparing the properties of common discrete and continuous probability distributions is **CORRECT**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In a Poisson distribution, the mean and standard deviation are always equal, whereas in an exponential distribution, the mean and variance are always equal."
+        },
+        {
+          "key": "B",
+          "text": "When sampling without replacement from a finite population of size $N$ (hypergeometric distribution), successive trials are statistically independent and the variance exceeds $np(1 - p)$ for $n > 1$."
+        },
+        {
+          "key": "C",
+          "text": "An exponential probability distribution is always skewed to the right with a skewness measure equal to $2$, and its mean is equal to its standard deviation."
+        },
+        {
+          "key": "D",
+          "text": "For a fixed number of trials $n$ in a binomial experiment, the variance of the number of successes reaches its theoretical maximum as $p$ approaches $1.0$."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **(A) False**: 顛倒了！卜瓦松是「平均數＝變異數」（$\\mu = \\sigma^2$），指數才是「平均數＝標準差」（$\\mu = \\sigma$）。\n2. **(B) False**: 超幾何不放回抽樣各次試驗非獨立，且因 $\\frac{N-n}{N-1} < 1$（$n>1$），變異數小於二項變異數。\n3. **(C) Correct**: 完全對應 Ch6 PPT Slide 36 原文（$E(x)=\\sigma=\\mu$、右偏、偏度恆為 $2$）。\n4. **(D) False**: 二項變異數 $np(1-p)$ 在 $p = 0.50$ 時最大。",
+      "coreFormula": "Poisson: $E(x) = \\text{Var}(x) = \\mu$；Exponential: $E(x) = \\sigma = \\mu,\\; \\text{Skewness} = 2$。",
+      "pitfall": "最容易把卜瓦松的 $\\mu = \\sigma^2$ 與指數分配的 $\\mu = \\sigma$ 記反！",
+      "mnemonic": "卜瓦松均值等於變異數；指數均值等於標準差、右偏偏度永遠是 2。"
+    },
+    {
+      "id": "stats-f01-q3",
+      "number": 3,
+      "sectionId": "stats-f01-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 3,
+      "chapter": "Ch6.3–6.4 常態分配、經驗法則與逆向臨界值 (Normal)",
+      "subtopic": "常態曲線幾何意義與經驗法則 (Empirical Rule)",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "Battery pack assembly times at an electric-vehicle plant follow a normal distribution with a mean of $\\mu = 75$ minutes and a standard deviation of $\\sigma = 8$ minutes. Using **only** the Empirical Rule ($68.26\\%$, $95.44\\%$, $99.72\\%$) and symmetry of the normal curve (without consulting a Z-table), approximately what percentage of assembly times fall between $67$ minutes and $91$ minutes—and how would the normal curve change if process improvements reduced $\\sigma$ from $8$ minutes to $4$ minutes while keeping $\\mu = 75$ minutes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$81.85\\%$; the normal curve becomes narrower and taller while the total area under the curve remains $1$."
+        },
+        {
+          "key": "B",
+          "text": "$81.85\\%$; the normal curve becomes wider and flatter while the total area under the curve decreases by half."
+        },
+        {
+          "key": "C",
+          "text": "$83.85\\%$; the normal curve becomes narrower and taller while shifting its center to the left."
+        },
+        {
+          "key": "D",
+          "text": "$95.44\\%$; the normal curve's height and width remain unchanged because $\\mu$ did not change."
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "1. $67 = 75 - 1(8) = \\mu - 1\\sigma \\implies$ 左半段面積為 $68.26\\% / 2 = 34.13\\%$。\n2. $91 = 75 + 2(8) = \\mu + 2\\sigma \\implies$ 右半段面積為 $95.44\\% / 2 = 47.72\\%$。\n3. 合計 $= 34.13\\% + 47.72\\% = 81.85\\%$。當 $\\sigma$ 減半時，曲線變窄且峰值變高，但曲線下總面積恆為 $1$。",
+      "coreFormula": "Empirical Rule: $\\mu \\pm 1\\sigma \\approx 68.26\\%$, $\\mu \\pm 2\\sigma \\approx 95.44\\%$, $\\mu \\pm 3\\sigma \\approx 99.72\\%$。",
+      "pitfall": "非對稱區間必須以 $\\mu$ 為界「左右各自拆半再相加」，不可直接拿 $95.44\\% - 68.26\\%$。",
+      "mnemonic": "經驗法則非對稱區間：左半段加右半段；σ 變小曲線瘦高、總面積永遠是 1。"
+    },
+    {
+      "id": "stats-f01-q4",
+      "number": 4,
+      "sectionId": "stats-f01-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 3,
+      "chapter": "Ch7.1–7.2 抽樣方法、點估計與母體一致性 (Sampling & Point Estimation)",
+      "subtopic": "有限 vs. 無限母體抽樣、點估計量與母體一致性",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following statements about sampling methods and point estimation is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When sampling from an infinite population generated by an ongoing production process, the analyst must first compile a complete frame of all population elements and sort them using Excel's `RAND()` function."
+        },
+        {
+          "key": "B",
+          "text": "Selecting a valid random sample from an infinite population requires that each element comes from the same population and each element is selected independently; furthermore, the sampled population should be in close agreement with the target population."
+        },
+        {
+          "key": "C",
+          "text": "In point estimation, a numerical value such as $\\bar{x} = 85.0$ computed from a specific sample is called the *point estimator*, whereas the formula $\\bar{x} = \\frac{\\sum x_i}{n}$ is called the *population parameter*."
+        },
+        {
+          "key": "D",
+          "text": "If the sampled population differs substantially from the target population, increasing the sample size from $n = 100$ to $n = 5{,}000$ will eliminate this systematic coverage bias."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **(A) False**: 無限母體（持續流程）無法建立清冊（Frame）。\n2. **(B) True**: 對應 Ch7 PPT P.12–13（無限母體隨機樣本兩條件：同母體＋獨立選取）與 P.20（抽樣母體須與目標母體高度一致）。\n3. **(C) False**: 公式 $\\bar{x}$ 是點估計量（Estimator），數值 $85.0$ 是點估計值（Estimate），$\\mu$ 才是母體參數。\n4. **(D) False**: 增加樣本數只能降低隨機抽樣誤差，無法消除抽樣清冊偏誤。",
+      "coreFormula": "無限母體隨機抽樣條件：(1) Same population, (2) Selected independently；Estimator（公式）vs. Estimate（數值）。",
+      "pitfall": "混淆 Point Estimator（估計量公式）與 Point Estimate（估計值數字），或誤以為大樣本能治好母體錯置偏誤。",
+      "mnemonic": "無限母體無清冊，同源獨立是鐵則；公式叫 Estimator，算出數字叫 Estimate。"
+    },
+    {
+      "id": "stats-f01-q5",
+      "number": 5,
+      "sectionId": "stats-f01-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 3,
+      "chapter": "Ch7.3–7.5 樣本平均數 x̄ 抽樣分配、FPC 與 CLT",
+      "subtopic": "三種標準差、CLT 樣本數門檻與 √n 精確度法則",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following statements regarding standard error, sample size, and sampling distributions is **CORRECT**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increasing the sample size $n$ from $25$ to $100$ when sampling from an infinite population cuts the population standard deviation $\\sigma$ in half."
+        },
+        {
+          "key": "B",
+          "text": "By the Central Limit Theorem, the sampling distribution of the sample proportion $\\bar{p}$ can always be approximated by a normal distribution whenever $n \\ge 30$, regardless of the value of $p$."
+        },
+        {
+          "key": "C",
+          "text": "When sampling from a non-normal population, the sampling distribution of $\\bar{x}$ can generally be approximated by a normal distribution for $n \\ge 30$ (with $n \\ge 50$ recommended if the population is highly skewed or has outliers), and quadrupling $n$ for an infinite population cuts the standard error $\\sigma_{\\bar{x}}$ in half while leaving $E(\\bar{x}) = \\mu$ unchanged."
+        },
+        {
+          "key": "D",
+          "text": "When sampling without replacement from a finite population with $n/N > 0.05$, multiplying by the finite population correction factor makes $\\sigma_{\\bar{x}}$ larger than $\\sigma / \\sqrt{n}$."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **(A) False**: 母體標準差 $\\sigma$ 為固定常數，減半的是標準誤 $\\sigma_{\\bar{x}}$。\n2. **(B) False**: $\\bar{p}$ 的常態逼近條件是 $np \\ge 5$ 且 $n(1-p) \\ge 5$，而非 $n \\ge 30$。\n3. **(C) Correct**: 對應 Ch7 PPT P.29（一般非常態 $n\\ge 30$、極偏或極端值 $n\\ge 50$）及 P.39–41（$n$ 變 4 倍則 $\\sigma_{\\bar{x}}$ 減半，$E(\\bar{x})=\\mu$ 不變）。\n4. **(D) False**: FPC $< 1$，乘上後標準誤會變小。",
+      "coreFormula": "$\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}$；CLT 門檻：一般 $n \\ge 30$（極偏 $n \\ge 50$）；比例門檻：$np \\ge 5,\\; n(1-p) \\ge 5$。",
+      "pitfall": "誤把 $\\bar{x}$ 的 $n \\ge 30$ 套用到樣本比例 $\\bar{p}$，或誤以為增加 $n$ 會縮小母體 $\\sigma$。",
+      "mnemonic": "母體 σ 不動如山，樣本 4 倍標準誤減半；x̄ 看 30/50，p̄ 看 np 與 n(1-p) 雙過 5。"
+    },
+    {
+      "id": "stats-f01-q6",
+      "number": 6,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 6,
+      "chapter": "Ch5.1–5.3 隨機變數、離散機率分配與期望變異",
+      "subtopic": "經驗離散分配公理、期望變異、條件期望值與線性轉換",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "**Household Streaming Subscriptions**\n\nA random sample of $800$ households reported the number of paid video-streaming services $x$ ($x = 4$ represents $4$ or more): $x=0$: $200$, $x=1$: $260$, $x=2$: $180$, $x=3$: $100$, $x=4$: $60$.\n\n1) Develop $f(x)$ and verify the two required conditions for a discrete probability function. *(2 pts)*\n2) Compute $E(x)$, $\\text{Var}(x)$, and $\\sigma$. *(2 pts)*\n3) For households with **at least one** subscription ($y \\in \\{1,2,3,4\\}$), compute $E(y)$. Also, across all $800$ households, if monthly cost is $C = 12x + 5$, compute $E(C)$ and $\\text{Var}(C)$. *(2 pts)*",
+      "options": [],
+      "answer": "1) f(x)={0.250, 0.325, 0.225, 0.125, 0.075} >= 0, sum=1; 2) E(x)=1.45, Var(x)=1.4475, SD=1.2031; 3) E(y)=1.9333, E(C)=$22.40, Var(C)=208.44",
+      "acceptableAnswers": [
+        "E(x)=1.45, Var(x)=1.4475, E(y)=1.9333, Var(C)=208.44"
+      ],
+      "solution": "1. $f(0)=0.250,\\; f(1)=0.325,\\; f(2)=0.225,\\; f(3)=0.125,\\; f(4)=0.075$。每一項皆 $\\ge 0$ 且總和 $= 1.000$，滿足兩大公理。\n2. $E(x) = \\frac{0(200)+1(260)+2(180)+3(100)+4(60)}{800} = \\frac{1160}{800} = 1.45$；$E(x^2) = \\frac{2840}{800} = 3.55$；$\\text{Var}(x) = 3.55 - (1.45)^2 = 1.4475$；$\\sigma = \\sqrt{1.4475} \\approx 1.2031$。\n3. 條件群體共 $800-200=600$ 戶，$E(y) = \\frac{1160}{600} = \\frac{29}{15} \\approx 1.9333$。線性成本 $E(C) = 12(1.45)+5 = \\$22.40$，$\\text{Var}(C) = 12^2 \\times 1.4475 = 144 \\times 1.4475 = 208.44$。",
+      "coreFormula": "$E(x)=\\sum xf(x)$, $\\text{Var}(x)=E(x^2)-[E(x)]^2$, $E(aX+b)=aE(X)+b$, $\\text{Var}(aX+b)=a^2\\text{Var}(X)$。",
+      "pitfall": "求條件期望值 $E(y)$ 時分母須縮小為 $600$；求 $\\text{Var}(12x+5)$ 時常數 $+5$ 歸零且係數 $12$ 必須平方為 $144$！",
+      "mnemonic": "條件期望重算分母；線性變異去常數、乘數必平方。"
+    },
+    {
+      "id": "stats-f01-q7",
+      "number": 7,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 6,
+      "chapter": "Ch5.4 二元機率分配、共變異數與投資組合",
+      "subtopic": "相關係數與雙資產投資組合風險分散效應",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "**ETF Portfolio Construction and Diversification**\n\nLet $x$ = percent return for Equity ETF A ($E(x) = 10.0\\%$, $\\text{Var}(x) = 36$) and $y$ = percent return for Bond ETF B ($E(y) = 4.0\\%$, $\\text{Var}(y) = 9$), with covariance $\\sigma_{xy} = -9$.\n\n1) Using standard deviation as risk, which ETF is riskier? Compute $\\rho_{xy}$ and interpret it. *(2 pts)*\n2) For a $50\\%$–$50\\%$ portfolio $R_p = 0.5x + 0.5y$, compute $E(R_p)$, $\\text{Var}(R_p)$, and $\\sigma_p$, and compare $\\sigma_p$ with $0.5\\sigma_x + 0.5\\sigma_y$. *(4 pts)*",
+      "options": [],
+      "answer": "1) ETF A (6% > 3%), rho = -0.50; 2) E(Rp) = 7.0%, Var(Rp) = 6.75, SD(Rp) = 2.5981% (< 4.50%)",
+      "acceptableAnswers": [
+        "rho=-0.50, E(Rp)=7.0%, Var(Rp)=6.75, SD=2.5981%"
+      ],
+      "solution": "1. $\\sigma_x = \\sqrt{36} = 6.0\\% > \\sigma_y = \\sqrt{9} = 3.0\\%$，故 **Equity ETF A** 風險較高。$\\rho_{xy} = \\frac{-9}{6 \\times 3} = -0.50$（中度負線性相關）。\n2. $E(R_p) = 0.5(10\\%) + 0.5(4\\%) = 7.0\\%$；$\\text{Var}(R_p) = (0.5)^2(36) + (0.5)^2(9) + 2(0.5)(0.5)(-9) = 9 + 2.25 - 4.50 = 6.75$；$\\sigma_p = \\sqrt{6.75} \\approx 2.5981\\%$，顯著低於個別標準差加權平均 $4.50\\%$（甚至低於單買公債 ETF B 的 $3.0\\%$），展現負相關資產的風險分散效果。",
+      "coreFormula": "$\\rho_{xy} = \\frac{\\sigma_{xy}}{\\sigma_x \\sigma_y}$；$\\text{Var}(w_1 x + w_2 y) = w_1^2\\sigma_x^2 + w_2^2\\sigma_y^2 + 2w_1 w_2 \\sigma_{xy}$。",
+      "pitfall": "算 $\\rho_{xy}$ 分母勿誤代變異數 $36 \\times 9$；算組合變異數交叉項勿漏乘 $2$！",
+      "mnemonic": "相關係數除標準差乘積；組合變異別忘 2 倍權重乘共變。"
+    },
+    {
+      "id": "stats-f01-q8",
+      "number": 8,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 6,
+      "chapter": "Ch5.5 二項機率分配 (Binomial)",
+      "subtopic": "二項實驗四大性質、PMF 機率與期望變異計算",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "**E-Commerce Warranty Replacements**\n\n$20\\%$ of smartwatches submitted under warranty require a full unit replacement ($p = 0.20$). Suppose $8$ independent claims are selected.\n\n1) State the four properties of a binomial experiment and compute the probability that **exactly $2$** claims require replacement. *(2 pts)*\n2) What is the probability that **at least $2$** claims require replacement? *(2 pts)*\n3) For a batch of $45$ claims, compute the expected number, variance, and standard deviation of replacements. *(2 pts)*",
+      "options": [],
+      "answer": "1) 4 properties + 0.2936; 2) 0.4967; 3) E(x)=9.0, Var(x)=7.20, SD=2.6833",
+      "acceptableAnswers": [
+        "0.2936, 0.4967, E=9, Var=7.2, SD=2.6833"
+      ],
+      "solution": "1. 四性質：固定 $n$ 次相同試驗、每次二元結果、成功機率 $p$ 恆定、各次試驗獨立。$f(2) = \\binom{8}{2}(0.2)^2(0.8)^6 = 28(0.04)(0.262144) \\approx 0.2936$。\n2. $f(0) = (0.8)^8 \\approx 0.1678$，$f(1) = 8(0.2)(0.8)^7 \\approx 0.3355$；$P(x \\ge 2) = 1 - (0.167772 + 0.335544) \\approx 0.4967$。\n3. 當 $n=45$：$E(x) = 45(0.2) = 9.0$，$\\text{Var}(x) = 45(0.2)(0.8) = 7.20$，$\\sigma = \\sqrt{7.20} \\approx 2.6833$。",
+      "coreFormula": "$f(x) = \\binom{n}{x}p^x(1-p)^{n-x}$，$E(x)=np$，$\\text{Var}(x)=np(1-p)$。",
+      "pitfall": "計算 $P(x \\ge 2) = 1 - P(x \\le 1)$ 時，切記必須同時扣掉 $f(0)$ 與 $f(1)$。",
+      "mnemonic": "二項四性：定 n、二分、定 p、獨立；至少兩次用 1 減 0 與 1。"
+    },
+    {
+      "id": "stats-f01-q9",
+      "number": 9,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 5,
+      "chapter": "Ch5.6 卜瓦松機率分配 (Poisson)",
+      "subtopic": "卜瓦松跨時間區間尺度縮放與均值等於變異數性質",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "**Automated Highway Toll Plaza Arrivals**\n\nCommercial trucks arrive randomly and independently at a mean rate of **$16$ trucks per hour**.\n\n1) What is the probability that **exactly $4$ trucks** arrive during a **$15$-minute** period? *(2 pts)*\n2) What is the probability that **at least $3$ trucks** arrive during a **$15$-minute** period? *(2 pts)*\n3) What are the **expected value** and **variance** of truck arrivals during a **$45$-minute** period? *(1 pt)*",
+      "options": [],
+      "answer": "1) 0.1954; 2) 0.7619; 3) E(x) = 12.0, Var(x) = 12.0",
+      "acceptableAnswers": [
+        "0.1954, 0.7619, 12, 12"
+      ],
+      "solution": "1. 先縮放區間：$15$ 分鐘平均數 $\\mu_{15} = 16 \\times \\frac{15}{60} = 4.0$。$f(4) = \\frac{4^4 e^{-4}}{4!} = \\frac{256 e^{-4}}{24} \\approx 0.1954$。\n2. $P(x \\ge 3) = 1 - [f(0)+f(1)+f(2)] = 1 - (1 + 4 + 8)e^{-4} = 1 - 13e^{-4} \\approx 1 - 0.2381 = 0.7619$。\n3. $45$ 分鐘平均數 $\\mu_{45} = 16 \\times \\frac{45}{60} = 12.0$，由卜瓦松性質知 $E(x) = \\text{Var}(x) = 12.0$。",
+      "coreFormula": "$\\mu_t = \\lambda t$，$f(x) = \\frac{\\mu^x e^{-\\mu}}{x!}$，$E(x) = \\text{Var}(x) = \\mu$。",
+      "pitfall": "未先將每小時速率 $16$ 縮放至 $15$ 分鐘（$\\mu=4$）與 $45$ 分鐘（$\\mu=12$）就直接代公式。",
+      "mnemonic": "卜瓦松第一步永遠對齊時間區間長度！"
+    },
+    {
+      "id": "stats-f01-q10",
+      "number": 10,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 6,
+      "chapter": "Ch5.7 超幾何機率分配與二項逼近 (Hypergeometric)",
+      "subtopic": "超幾何機率、含 FPC 變異數與二項逼近門檻檢驗",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "**Industrial Lithium Module Inspection**\n\nA crate contains $N = 15$ battery modules, $r = 5$ of which are defective. An engineer selects $n = 4$ modules **without replacement**.\n\n1) What is the probability that **exactly $2$** selected modules are defective? *(2 pts)*\n2) What is the probability that **at least $1$** selected module is defective? *(2 pts)*\n3) Compute $E(x)$ and $\\text{Var}(x)$, and explain whether the binomial approximation is appropriate here. *(2 pts)*",
+      "options": [],
+      "answer": "1) 0.3297 (30/91); 2) 0.8462 (11/13); 3) E(x)=1.3333, Var(x)=0.6984; No (n/N = 4/15 = 26.67% > 5%)",
+      "acceptableAnswers": [
+        "0.3297, 0.8462, 1.3333, 0.6984, No"
+      ],
+      "solution": "1. $\\binom{15}{4} = 1{,}365$；$f(2) = \\frac{\\binom{5}{2}\\binom{10}{2}}{1365} = \\frac{10 \\times 45}{1365} = \\frac{30}{91} \\approx 0.3297$。\n2. $f(0) = \\frac{\\binom{5}{0}\\binom{10}{4}}{1365} = \\frac{210}{1365} = \\frac{2}{13} \\approx 0.1538$；$P(x \\ge 1) = 1 - \\frac{2}{13} = \\frac{11}{13} \\approx 0.8462$。\n3. $p = \\frac{5}{15} = \\frac{1}{3}$，$E(x) = 4(\\frac{1}{3}) \\approx 1.3333$；$\\text{Var}(x) = 4(\\frac{1}{3})(\\frac{2}{3})(\\frac{15-4}{15-1}) = \\frac{8}{9}\\times\\frac{11}{14} = \\frac{44}{63} \\approx 0.6984$。因 $\\frac{n}{N} = \\frac{4}{15} \\approx 0.2667 > 0.05$，**不可**使用二項逼近。",
+      "coreFormula": "$f(x)=\\frac{\\binom{r}{x}\\binom{N-r}{n-x}}{\\binom{N}{n}}$，$\\text{Var}(x)=np(1-p)\\left(\\frac{N-n}{N-1}\\right)$；二項逼近需 $\\frac{n}{N} \\le 0.05$。",
+      "pitfall": "超幾何『變異數』的校正因子是 $\\frac{N-n}{N-1}$（無根號），別跟第 7 章標準誤的 $\\sqrt{\\frac{N-n}{N-1}}$ 混用！",
+      "mnemonic": "有限不放回用超幾何；抽樣超過 5% 必留校正項 (N-n)/(N-1)。"
+    },
+    {
+      "id": "stats-f01-q11",
+      "number": 11,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 5,
+      "chapter": "Ch6.1–6.2 連續機率密度與均勻分配 (Uniform)",
+      "subtopic": "連續均勻分配表定時間延誤基準、單點零機率與變異數",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "**High-Speed Rail Express Travel Time**\n\nScheduled travel time is **$1$ hour, $35$ minutes** ($95$ min), while actual travel times follow a continuous uniform distribution between **$1$ hour, $30$ minutes** ($90$ min) and **$1$ hour, $55$ minutes** ($115$ min).\n\n1) Write the PDF $f(x)$, find the probability of arriving **no more than $5$ minutes late**, and state $P(x = 100)$. *(2 pts)*\n2) What is the probability of arriving **more than $12$ minutes late**? *(1 pt)*\n3) Compute $E(x)$, $\\text{Var}(x)$, and $\\sigma$ (in minutes). *(2 pts)*",
+      "options": [],
+      "answer": "1) f(x)=1/25=0.04 (90<=x<=115), P(x<=100)=0.4000, P(x=100)=0; 2) 0.3200; 3) E(x)=102.5, Var(x)=52.0833, SD=7.2169",
+      "acceptableAnswers": [
+        "0.40, 0, 0.32, 102.5, 52.0833, 7.2169"
+      ],
+      "solution": "1. $x \\sim U(90, 115)$，$f(x) = \\frac{1}{115-90} = 0.04$（$90 \\le x \\le 115$）。表定 $95$ 分鐘，遲到不超過 $5$ 分鐘即 $x \\le 100 \\implies P(90 \\le x \\le 100) = \\frac{100-90}{25} = 0.4000$；連續單點機率 $P(x=100) = 0$。\n2. 遲到超過 $12$ 分鐘即 $x > 95+12 = 107 \\implies P(107 < x \\le 115) = \\frac{115-107}{25} = 0.3200$。\n3. $E(x) = \\frac{90+115}{2} = 102.5\\text{ min}$，$\\text{Var}(x) = \\frac{(115-90)^2}{12} = \\frac{625}{12} \\approx 52.0833$，$\\sigma = \\sqrt{52.0833} \\approx 7.2169\\text{ min}$。",
+      "coreFormula": "$f(x)=\\frac{1}{b-a}$，$E(x)=\\frac{a+b}{2}$，$\\text{Var}(x)=\\frac{(b-a)^2}{12}$，$P(x=c)=0$。",
+      "pitfall": "遲到基準是表定 $95$ 分鐘而非下界 $90$ 分鐘；且單點機率 $P(x=100)=0$ 而非 $0.04$！",
+      "mnemonic": "遲到看表定基準、單點機率恆為 0、均勻變異除以 12。"
+    },
+    {
+      "id": "stats-f01-q12",
+      "number": 12,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 6,
+      "chapter": "Ch6.3–6.4 常態分配、經驗法則與逆向臨界值 (Normal)",
+      "subtopic": "常態缺貨機率與 Pep Zone 再訂購點無條件進位",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "**Automotive Coolant Lead-Time Demand & Reorder Point**\n\nLead-time demand follows a normal distribution with a median of $180$ liters and a standard deviation of $24$ liters.\n\n1) With a reorder point of $210$ liters, what is the probability of a **stockout** ($x > 210$)? *(2 pts)*\n2) What is the probability that demand is between $150$ and $174$ liters? *(2 pts)*\n3) To keep the stockout probability **no more than $5\\%$**, what **integer** reorder point (in liters) should be set, and why round in that direction? *(2 pts)*",
+      "options": [],
+      "answer": "1) 0.1056; 2) 0.2957; 3) 220 liters (round up from 219.48 so stockout <= 5%)",
+      "acceptableAnswers": [
+        "0.1056, 0.2957, 220"
+      ],
+      "solution": "1. 常態對稱故 $\\mu = \\text{median} = 180, \\sigma = 24$。$z = \\frac{210-180}{24} = 1.25 \\implies P(x > 210) = 1 - \\Phi(1.25) = 1 - 0.8944 = 0.1056$。\n2. $z_1 = \\frac{150-180}{24} = -1.25$，$z_2 = \\frac{174-180}{24} = -0.25$；$P(150 \\le x \\le 174) = \\Phi(-0.25) - \\Phi(-1.25) = 0.4013 - 0.1056 = 0.2957$。\n3. 要求右尾 $\\le 0.05 \\implies z_{0.05} = 1.645$（或 $1.65$），$R = 180 + 1.645(24) = 219.48$（取 $1.65$ 則為 $219.60$）。為確保缺貨率**不超過** $5\\%$，必須**無條件進位（Round Up）至 $220$ liters**（對應 Ch6 PPT Slide 32 Pep Zone）。",
+      "coreFormula": "$z = \\frac{x - \\mu}{\\sigma}$，$R = \\mu + z_{\\alpha}\\sigma$（控制缺貨率上限須 Round Up）。",
+      "pitfall": "若將 $219.48$ 四捨五入往下取 $219$，實際缺貨率會變成 $5.21\\% > 5\\%$，違反管理上限！",
+      "mnemonic": "再訂購點防缺貨超標：算出來有小數一律無條件進位！"
+    },
+    {
+      "id": "stats-f01-q13",
+      "number": 13,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 5,
+      "chapter": "Ch6.3–6.4 常態分配、經驗法則與逆向臨界值 (Normal)",
+      "subtopic": "雙群體成績常態百分比、極端 Z 值與 Top 10% 門檻反求",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "**Professional Certification Examination Scores**\n\nBootcamp-prepared candidates' scores follow $N(\\mu = 76.0,\\; \\sigma^2 = 5.0^2)$.\n\n1) Scoring $\\ge 84$ earns *Distinction*, and scoring between $69$ and $80$ earns *Standard Pass*. What **percentage** of prepared candidates earn each? *(3 pts)*\n2) Unprepared candidates' scores follow $N(44.0,\\; 5.0^2)$; what is the probability an unprepared candidate scores $\\ge 70$? Also, what minimum score is required for the **top $10\\%$** scholarship among prepared candidates? *(2 pts)*",
+      "options": [],
+      "answer": "1) Distinction: 5.48%, Standard Pass: 70.73%; 2) Unprepared P(y>=70) ≈ 0 (z=5.20), Top 10% cutoff = 82.40",
+      "acceptableAnswers": [
+        "5.48%, 70.73%, 0, 82.40"
+      ],
+      "solution": "1. Distinction: $z = \\frac{84-76}{5} = 1.60 \\implies 1 - 0.9452 = 0.0548 = 5.48\\%$。Standard Pass: $z_1 = \\frac{69-76}{5} = -1.40, z_2 = \\frac{80-76}{5} = 0.80 \\implies 0.7881 - 0.0808 = 0.7073 = 70.73\\%$。\n2. Unprepared: $z = \\frac{70-44}{5} = 5.20 > 3.09 \\implies P(y \\ge 70) \\approx 0$（精確 $9.96 \\times 10^{-8}$）。Top $10\\%$（左尾 $0.90 \\implies z = 1.28$）：$x = 76.0 + 1.28(5.0) = 82.40$（精確 $82.41$）。",
+      "coreFormula": "$P(a \\le X \\le b) = \\Phi(z_2) - \\Phi(z_1)$；第 $90$ 百分位數 $x_{0.90} = \\mu + 1.28\\sigma$。",
+      "pitfall": "題目問 What percentage 時務必乘上 $100\\%$ 寫成百分比（`5.48%`、`70.73%`）。",
+      "mnemonic": "問 Percentage 必加 %；Z 破 5 直接寫 virtually 0。"
+    },
+    {
+      "id": "stats-f01-q14",
+      "number": 14,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 6,
+      "chapter": "Ch6.5–6.6 指數分配與卜瓦松對偶關係 (Exponential & Duality)",
+      "subtopic": "指數分配 PDF/CDF、單位換算與無記憶性條件機率",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "**Airport Automated e-Gate Clearance Time**\n\nClearance time $x$ follows an exponential distribution with a mean of **$40$ seconds**.\n\n1) Write the PDF $f(x)$ and state the **standard deviation** and **skewness** of $x$. *(2 pts)*\n2) Find the probability that clearance time is **between $20$ and $50$ seconds**. *(2 pts)*\n3) Find the probability that clearance takes **more than $2$ minutes**; and given $30$ seconds have already elapsed without finishing, find the conditional probability that **total** clearance time exceeds $70$ seconds. *(2 pts)*",
+      "options": [],
+      "answer": "1) f(x)=(1/40)e^(-x/40) (x>=0), SD=40 sec, Skewness=2; 2) 0.3200; 3) P(x>120)=0.0498, P(x>70|x>30)=0.3679",
+      "acceptableAnswers": [
+        "40, 2, 0.3200, 0.0498, 0.3679"
+      ],
+      "solution": "1. $f(x) = \\frac{1}{40}e^{-x/40}\\;(x \\ge 0)$；指數分配標準差 $\\sigma = \\mu = 40$ 秒，偏度恆為 $2$。\n2. $P(20 \\le x \\le 50) = F(50) - F(20) = e^{-20/40} - e^{-50/40} = e^{-0.5} - e^{-1.25} \\approx 0.6065 - 0.2865 = 0.3200$。\n3. $2$ 分鐘 $= 120$ 秒：$P(x > 120) = e^{-120/40} = e^{-3} \\approx 0.0498$。無記憶性：$P(x > 70 \\mid x > 30) = P(x > 70 - 30) = P(x > 40) = e^{-40/40} = e^{-1} \\approx 0.3679$。",
+      "coreFormula": "$F(x) = 1 - e^{-x/\\mu}$，$P(x > t) = e^{-t/\\mu}$，無記憶性 $P(x > s+t \\mid x > s) = P(x > t)$。",
+      "pitfall": "$2$ 分鐘必先換成 $120$ 秒以匹配 $\\mu=40$ 秒；切勿把 PDF $f(x)$ 當成累積機率代入！",
+      "mnemonic": "指數區間用 e^(-小/μ) 減 e^(-大/μ)；無記憶性只看還要再等多久。"
+    },
+    {
+      "id": "stats-f01-q15",
+      "number": 15,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 6,
+      "chapter": "Ch6.5–6.6 指數分配與卜瓦松對偶關係 (Exponential & Duality)",
+      "subtopic": "卜瓦松到達過程與指數間隔時間對偶轉換",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "**EV Fast-Charging Station: Poisson–Exponential Duality**\n\nElectric vehicles arrive according to a Poisson process at an average rate of **$15$ cars per hour**.\n\n1) Using the Poisson distribution, find the probability that **no cars** arrive during a **$12$-minute** interval. *(2 pts)*\n2) Let $t$ be the time (in **minutes**) between two consecutive arrivals. State the distribution of $t$, its mean $\\mu_t$ (in minutes), and its PDF $f(t)$. *(2 pts)*\n3) Compute $P(t \\le 12)$ and explain how $P(t > 12)$ connects to part 1). *(2 pts)*",
+      "options": [],
+      "answer": "1) 0.0498 (e^-3); 2) Exponential, mean = 4.0 min, f(t)=(1/4)e^(-t/4) (t>=0); 3) P(t<=12)=0.9502, P(t>12)=P(x=0)=0.0498",
+      "acceptableAnswers": [
+        "0.0498, 4, 0.9502"
+      ],
+      "solution": "1. $12$ 分鐘平均到達數 $\\mu_{12} = 15 \\times \\frac{12}{60} = 3.0$ 輛；$P(x = 0) = \\frac{3^0 e^{-3}}{0!} = e^{-3} \\approx 0.0498$。\n2. 每分鐘到達率 $\\lambda = \\frac{15}{60} = 0.25$ 輛/分，故相鄰到達間隔時間 $t$ 服從**指數分配**，平均間隔 $\\mu_t = \\frac{1}{0.25} = 4.0$ 分鐘，$f(t) = \\frac{1}{4}e^{-t/4}\\;(t \\ge 0)$。\n3. $P(t \\le 12) = 1 - e^{-12/4} = 1 - e^{-3} \\approx 0.9502$。因「間隔超過 $12$ 分鐘（$t > 12$）」完全等價於「$12$ 分鐘內 $0$ 輛車到達（$x = 0$）」，故 $P(t > 12) = e^{-3} = P(x = 0)$。",
+      "coreFormula": "若單位時間卜瓦松速率為 $\\lambda$，則間隔時間 $T \\sim \\text{Exp}(\\mu_T = 1/\\lambda)$，且 $P(T > t) = P(N_t = 0) = e^{-\\lambda t}$。",
+      "pitfall": "未先將「$15$ 輛/小時」換算為分鐘單位，誤把 $\\mu_t$ 寫成 $\\frac{1}{15}$ 分鐘或 $15$ 分鐘！",
+      "mnemonic": "卜瓦松轉指數：先換同時間單位再取倒數（60 分 ÷ 15 輛 = 4 分鐘/輛）。"
+    },
+    {
+      "id": "stats-f01-q16",
+      "number": 16,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 5,
+      "chapter": "Ch7.1–7.2 抽樣方法、點估計與母體一致性 (Sampling & Point Estimation)",
+      "subtopic": "由原始樣本數據計算 μ, σ, p 三大點估計值",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "**Specialty Coffee Cupping Ratings**\n\nBatches scoring **$85$ or higher** qualify as *Specialty Premier Grade*. Ten randomly selected batches scored:\n`88, 84, 91, 79, 86, 82, 90, 76, 85, 89`\n\n1) Develop a point estimate of the population mean score ($\\mu$). *(2 pts)*\n2) Develop a point estimate of the population standard deviation ($\\sigma$). *(2 pts)*\n3) Develop a point estimate of the population proportion ($p$) of batches qualifying as *Specialty Premier Grade*. *(1 pt)*",
+      "options": [],
+      "answer": "1) xbar = 85.0; 2) s = 4.8762 (s^2 = 214/9 = 23.7778); 3) pbar = 0.60 (6/10)",
+      "acceptableAnswers": [
+        "85, 4.8762, 0.60",
+        "85.0, 4.88, 0.6"
+      ],
+      "solution": "1. $\\bar{x} = \\frac{850}{10} = 85.0$。\n2. $\\sum (x_i - 85)^2 = 9+1+36+36+1+9+25+81+0+16 = 214$；$s^2 = \\frac{214}{10 - 1} = \\frac{214}{9} \\approx 23.7778 \\implies s = \\sqrt{23.7778} \\approx 4.8762$（或 $4.88$）。\n3. 分數 $\\ge 85$ 共 `{88, 91, 86, 90, 85, 89}` 計 $6$ 批，故 $\\bar{p} = \\frac{6}{10} = 0.60$。",
+      "coreFormula": "$\\bar{x} = \\frac{\\sum x_i}{n}$，$s = \\sqrt{\\frac{\\sum(x_i - \\bar{x})^2}{n - 1}}$，$\\bar{p} = \\frac{x}{n}$。",
+      "pitfall": "樣本標準差 $s$ 的分母必須除以 $n - 1 = 9$ 而非 $10$；計算 $\\ge 85$ 時勿漏算剛好 $85$ 分的那一批。",
+      "mnemonic": "點估計三劍客：x̄ 估 μ、p̄ 估 p、樣本標準差 s 分母必減 1。"
+    },
+    {
+      "id": "stats-f01-q17",
+      "number": 17,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 6,
+      "chapter": "Ch7.3–7.5 樣本平均數 x̄ 抽樣分配、FPC 與 CLT",
+      "subtopic": "有限母體 N=900 下樣本擴大觸發 FPC 切換與精確度提升",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "**Corporate Accounts Receivable Audit & Sample Size Effect**\n\nFor a finite population of **$N = 900$ corporate accounts** with $\\sigma = \\$45$:\n\n1) For a simple random sample of **$n = 36$ accounts** without replacement, check whether FPC is needed, compute $\\sigma_{\\bar{x}}$, and find $P(|\\bar{x} - \\mu| \\le 12)$. *(3 pts)*\n2) If the sample is expanded to **$n = 100$ accounts**, re-evaluate FPC, compute the new $\\sigma_{\\bar{x}}$, find the new $P(|\\bar{x} - \\mu| \\le 12)$, and explain the effect of increasing $n$. *(3 pts)*",
+      "options": [],
+      "answer": "1) n=36: No FPC (0.04<=0.05), SE=$7.50, P=0.8904; 2) n=100: Use FPC (0.1111>0.05), SE=$4.2450, P=0.9954",
+      "acceptableAnswers": [
+        "7.50, 0.8904, 4.2450, 0.9954"
+      ],
+      "solution": "1. $n=36$：$\\frac{36}{900} = 0.04 \\le 0.05$（**免 FPC**），$\\sigma_{\\bar{x}} = \\frac{45}{\\sqrt{36}} = 7.50$；$z = \\pm\\frac{12}{7.50} = \\pm 1.60 \\implies P = 0.9452 - 0.0548 = 0.8904$。\n2. $n=100$：$\\frac{100}{900} \\approx 0.1111 > 0.05$（**必須乘 FPC**）！$\\sigma_{\\bar{x}} = \\sqrt{\\frac{900-100}{900-1}}\\left(\\frac{45}{\\sqrt{100}}\\right) \\approx 0.943333 \\times 4.50 \\approx 4.2450$；$z = \\pm\\frac{12}{4.2450} \\approx \\pm 2.83 \\implies P = 0.9977 - 0.0023 = 0.9954$（精確 $0.9953$）。增加 $n$ 使標準誤大幅縮小，分配更集中於 $\\mu$。",
+      "coreFormula": "若 $\\frac{n}{N} > 0.05$，$\\sigma_{\\bar{x}} = \\sqrt{\\frac{N - n}{N - 1}}\\left(\\frac{\\sigma}{\\sqrt{n}}\\right)$；否則 $\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}$。",
+      "pitfall": "同一母體 $N=900$ 在 $n=36$ 時免 FPC，但擴大到 $n=100$ 時跨越 $5\\%$ 門檻必須立刻啟動 FPC！",
+      "mnemonic": "每次換 n 都要重算 n/N 是否破 5%，破 5% 必乘根號 FPC！"
+    },
+    {
+      "id": "stats-f01-q18",
+      "number": 18,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 6,
+      "chapter": "Ch7.3–7.5 樣本平均數 x̄ 抽樣分配、FPC 與 CLT",
+      "subtopic": "單一觀察值 X vs. 樣本平均數 x̄、極偏母體 CLT 與反求最低樣本數 n",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "**Smart-Home Electricity Usage: Individual vs. Sample Mean**\n\nMonthly electricity consumption has $\\mu = 320\\text{ kWh}$ and $\\sigma = 40\\text{ kWh}$.\n\n1) Assuming normal individual usage, find the probability that **a single household** consumes **more than $330\\text{ kWh}$**. *(2 pts)*\n2) In a district where usage is **highly skewed to the right** ($\\mu=320, \\sigma=40$), a sample of **$n = 64$ households** is taken. Justify normality, find $P(\\bar{x} > 330)$, and explain why it differs from part 1). *(2 pts)*\n3) For an infinite population ($\\sigma = 40$), find the **minimum integer sample size $n$** so that $P(|\\bar{x} - \\mu| \\le 8) \\ge 0.95$. *(2 pts)*",
+      "options": [],
+      "answer": "1) 0.4013 (z=0.25); 2) 0.0228 (n=64>=50 CLT, SE=5, z=2.00); 3) n = 97 (round up from 96.04)",
+      "acceptableAnswers": [
+        "0.4013, 0.0228, 97"
+      ],
+      "solution": "1. 單一住戶除以 $\\sigma = 40$：$z = \\frac{330-320}{40} = 0.25 \\implies P(x > 330) = 1 - 0.5987 = 0.4013$。\n2. 極偏母體下 $n = 64 \\ge 50$ 滿足 CLT 常態逼近門檻！$\\sigma_{\\bar{x}} = \\frac{40}{\\sqrt{64}} = 5.0$，$z = \\frac{330-320}{5.0} = 2.00 \\implies P(\\bar{x} > 330) = 1 - 0.9772 = 0.0228$（平均抵銷了個別極端波動）。\n3. 雙尾 $95\\%$ 對應 $z_{0.025} = 1.96$：$\\frac{1.96 \\times 40}{\\sqrt{n}} \\le 8 \\implies \\sqrt{n} \\ge 9.8 \\implies n \\ge 96.04$，無條件進位得 **$n = 97$**。",
+      "coreFormula": "單一個體 $z = \\frac{x-\\mu}{\\sigma}$；樣本平均 $z = \\frac{\\bar{x}-\\mu}{\\sigma/\\sqrt{n}}$；最低樣本數 $n = \\lceil (z_{\\alpha/2}\\sigma / E)^2 \\rceil$。",
+      "pitfall": "把單一住戶誤除以 $\\sqrt{n}$ 或把樣本平均忘記除以 $\\sqrt{n}$；$n \\ge 96.04$ 若四捨五入寫 $96$ 會使信心機率跌破 $95\\%$！",
+      "mnemonic": "抽 1 個除 σ、抽 n 個平均除 σ/√n；求最低樣本數一律無條件進位。"
+    },
+    {
+      "id": "stats-f01-q19",
+      "number": 19,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 6,
+      "chapter": "Ch7.6 樣本比例 p̄ 抽樣分配與常態逼近",
+      "subtopic": "樣本比例抽樣分配、雙側誤差區間與樣本計數轉比例單尾機率",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "**Small-Business Supply-Chain Delay Survey**\n\nNationwide, **$36\\%$** of small manufacturing firms experienced shipping delays ($p = 0.36$). A random sample of **$n = 225$** firms is surveyed.\n\n1) Describe the sampling distribution of $\\bar{p}$ (verify normal approximation conditions and compute $E(\\bar{p})$ and $\\sigma_{\\bar{p}}$). *(2 pts)*\n2) Find the probability that $\\bar{p}$ will be within **$\\pm 0.048$** of $p$. *(2 pts)*\n3) Find the probability that **at least $72$ firms** in the sample report delays. *(2 pts)*",
+      "options": [],
+      "answer": "1) Approx. normal (np=81>=5, n(1-p)=144>=5), E(pbar)=0.36, SE=0.0320; 2) 0.8664; 3) 0.8944",
+      "acceptableAnswers": [
+        "0.36, 0.0320, 0.8664, 0.8944"
+      ],
+      "solution": "1. $np = 225(0.36) = 81 \\ge 5$ 且 $n(1-p) = 225(0.64) = 144 \\ge 5$，故近似常態分配；$E(\\bar{p}) = 0.36$，$\\sigma_{\\bar{p}} = \\sqrt{\\frac{0.36 \\times 0.64}{225}} = 0.0320$。\n2. $z = \\frac{\\pm 0.048}{0.0320} = \\pm 1.50 \\implies P = 0.9332 - 0.0668 = 0.8664$。\n3. 至少 $72$ 家即 $\\bar{p} \\ge \\frac{72}{225} = 0.32$；$z = \\frac{0.32 - 0.36}{0.0320} = -1.25 \\implies P(\\bar{p} \\ge 0.32) = 1 - \\Phi(-1.25) = 1 - 0.1056 = 0.8944$。",
+      "coreFormula": "$E(\\bar{p}) = p$，$\\sigma_{\\bar{p}} = \\sqrt{\\frac{p(1-p)}{n}}$，$z = \\frac{\\bar{p} - p}{\\sigma_{\\bar{p}}}$。",
+      "pitfall": "第 (3) 小題看到人數/家數（$72$ 家）須先除以 $n=225$ 轉為樣本比例 $0.32$；且 $z=-1.25$ 求右尾（at least）答案必大於 $0.5$！",
+      "mnemonic": "看到至少 k 人先除以 n 變 p̄；負 z 求右尾面積大於半。"
+    },
+    {
+      "id": "stats-f01-q20",
+      "number": 20,
+      "sectionId": "stats-f01-sec-2",
+      "passageId": null,
+      "type": "calculation",
+      "points": 5,
+      "chapter": "Ch7.6 樣本比例 p̄ 抽樣分配與常態逼近",
+      "subtopic": "大母體小比例 rationale、.18% 小數百分比陷阱與 np < 5 失效判別",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "**Contactless Payment Fraud-Alert Monitoring**\n\nOf $N = 80$ million transactions, **$2.5\\%$** triggered a fraud alert ($p = 0.025$). A simple random sample of **$n = 24{,}375$** transactions is reviewed.\n\n1) Give the sampling distribution of $\\bar{p}$ with complete rationale (normality + FPC checks), $E(\\bar{p})$, and $\\sigma_{\\bar{p}}$. *(2 pts)*\n2) Find the probability that $\\bar{p}$ will be within **$.18\\%$** of $p$. *(2 pts)*\n3) For a pilot sample of only **$n = 120$** transactions, is normal approximation valid for $\\bar{p}$? Justify numerically. *(1 pt)*",
+      "options": [],
+      "answer": "1) Approx. normal, no FPC (np=609.375>=5, n(1-p)=23765.625>=5, n/N=0.0003<=0.05), E(pbar)=0.025, SE=0.0010; 2) 0.9282; 3) No (np = 3.0 < 5)",
+      "acceptableAnswers": [
+        "0.025, 0.0010, 0.9282, No"
+      ],
+      "solution": "1. 常態檢驗：$np = 609.375 \\ge 5,\\; n(1-p) = 23{,}765.625 \\ge 5$（近似常態）；FPC 檢驗：$\\frac{24375}{80000000} \\approx 0.000305 \\le 0.05$（免 FPC）。$E(\\bar{p}) = 0.025$，$\\sigma_{\\bar{p}} = \\sqrt{\\frac{0.025(0.975)}{24375}} = 0.0010$。\n2. $.18\\% = 0.0018$：$z = \\frac{\\pm 0.0018}{0.0010} = \\pm 1.80 \\implies P = 0.9641 - 0.0359 = 0.9282$。\n3. **No**：當 $n = 120$ 時，$np = 120 \\times 0.025 = 3.0 < 5$，違反常態逼近門檻（至少需 $n \\ge 200$）。",
+      "coreFormula": "Rationale 雙檢驗：① $np \\ge 5$ 且 $n(1-p) \\ge 5$；② $\\frac{n}{N} \\le 0.05$。百分比換算：$.18\\% = 0.0018$。",
+      "pitfall": "最致命粗心是把 `.18%` 看成 `0.18` 或 `0.018`；或看到 $n = 120 > 30$ 就誤以為 $\\bar{p}$ 可用常態逼近！",
+      "mnemonic": "點幾 % 要退兩位小數（.18% = 0.0018）；小 p 抽樣必防 np 不足 5！"
+    }
+  ]
+}

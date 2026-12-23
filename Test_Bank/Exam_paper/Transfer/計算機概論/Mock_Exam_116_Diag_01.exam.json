@@ -1,0 +1,886 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ust-116-cs-diag-01",
+  "title": "116 台聯大 A4 計算機概論喚醒診斷卷 #01 (八大核心＋防遺忘回馬槍)",
+  "subject": "計算機概論",
+  "track": "UST_A4_NTHU_CS",
+  "mode": "diagnostic",
+  "createdAt": "2026-11-25",
+  "timeLimitMinutes": 70,
+  "totalPoints": 100,
+  "targetScore": 90,
+  "examWeight": 2,
+  "sourceMarkdown": "Test_Bank/Exam_paper/Transfer/計算機概論/Mock_Exam_116_Diag_01.md",
+  "answerMarkdown": "Test_Bank/Exam_paper/Transfer/計算機概論/Answers_116_Diag_01.md",
+  "instructions": "共 20 題單選（每題 5 分，答錯不倒扣），涵蓋台聯大八大核心模組與 113–114 深水實務題，並強制混編 6 題 115 實考與易忘高危回馬槍。作答期間不查表，每題必標註信心標籤。",
+  "passages": [],
+  "sections": [
+    {
+      "id": "cs-sec-1",
+      "title": "單選題（共 20 題，每題 5 分，答錯不倒扣）",
+      "description": "每題僅有一個最佳答案，請特別注意指標語法、名詞定義與邊界條件。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "cs-q1",
+      "number": 1,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "1. 資料表示與數位邏輯 (Data Rep & Logic)",
+      "subtopic": "IEEE 754 單精度特殊值 (Inf vs NaN)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "In the IEEE-754 single-precision (32-bit) floating-point standard, what does a bit pattern represent when the **exponent field is all 1s (`11111111`)** and the **fraction (mantissa) field is non-zero**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive or negative infinity ($\\pm\\infty$)"
+        },
+        {
+          "key": "B",
+          "text": "Denormalized (subnormal) number"
+        },
+        {
+          "key": "C",
+          "text": "Not a Number (`NaN`)"
+        },
+        {
+          "key": "D",
+          "text": "Signed zero ($\\pm 0$)"
+        },
+        {
+          "key": "E",
+          "text": "Arithmetic underflow"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "IEEE-754 單精度特殊編碼規定：\n- Exponent 全 `0` + Fraction 全 `0` → $\\pm 0$\n- Exponent 全 `0` + Fraction 非 `0` → Denormalized (Subnormal) 數\n- Exponent 全 `1` (255) + Fraction 全 `0` → $\\pm\\infty$\n- Exponent 全 `1` (255) + Fraction 非 `0` → **`NaN` (Not a Number)**。",
+      "coreFormula": "IEEE 754：`Exp=255, Frac=0 => ±∞`；`Exp=255, Frac≠0 => NaN`。",
+      "pitfall": "常與 $\\pm\\infty$ 或 Subnormal 搞混。",
+      "mnemonic": "指數全 1 看尾數：全 0 無限大、非 0 就是 NaN。"
+    },
+    {
+      "id": "cs-q2",
+      "number": 2,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "1. 資料表示與數位邏輯 (Data Rep & Logic)",
+      "subtopic": "8-bit 2's Complement 整數溢位判定",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Assume 8-bit **two's-complement** signed integers. Which of the following additions causes a **signed overflow**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`11111110 + 00000011`"
+        },
+        {
+          "key": "B",
+          "text": "`01000001 + 00111110`"
+        },
+        {
+          "key": "C",
+          "text": "`10000010 + 10000001`"
+        },
+        {
+          "key": "D",
+          "text": "`11000000 + 01000000`"
+        },
+        {
+          "key": "E",
+          "text": "`00010000 + 00100000`"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "二補數加法只有「同號相加產生異號結果」才會發生 Signed Overflow：\n- (A) $(-2) + (+3) = +1$（異號相加絕不溢位）\n- (B) $65 + 62 = 127 \\le 127$（正數範圍 $[-128, 127]$ 內，無溢位）\n- **(C)** `10000010` ($-126$) + `10000001` ($-127$) = $-253 < -128$，兩負數相加最高位變 `0`（`00000011`），發生 **Signed Overflow**！\n- (D) $(-64) + (+64) = 0$（異號無溢位）。",
+      "coreFormula": "8-bit 二補數範圍 $[-128, +127]$；溢位充要條件：$C_{in}(\\text{MSB}) \\neq C_{out}(\\text{MSB})$（同號相加得異號）。",
+      "pitfall": "把最高位進位 (Carry-out) 誤認為 Signed Overflow（如 A 與 D 都有 Carry-out，但皆非 Signed Overflow）。",
+      "mnemonic": "二補數溢位只看「同號相加變異號」，異號相加永遠不溢位。"
+    },
+    {
+      "id": "cs-q3",
+      "number": 3,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "2. 計組與記憶體階層 (COA, Cache & Addressing)",
+      "subtopic": "4-way Set-Associative Cache Tag Bits 計算（114 Q10 變形）",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "A byte-addressable system uses **32-bit physical addresses**. Its **64 KB** L1 cache is **4-way set-associative** with a cache line (block) size of **64 bytes**. How many bits are required for the **Tag** field?",
+      "options": [
+        {
+          "key": "A",
+          "text": "16 bits"
+        },
+        {
+          "key": "B",
+          "text": "17 bits"
+        },
+        {
+          "key": "C",
+          "text": "18 bits"
+        },
+        {
+          "key": "D",
+          "text": "20 bits"
+        },
+        {
+          "key": "E",
+          "text": "22 bits"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. Block Offset bits：每塊 $64\\text{ B} = 2^6\\text{ B} \\implies \\mathbf{6\\text{ bits}}$。\n2. 總快取塊數 (Lines)：$\\frac{64\\text{ KB}}{64\\text{ B}} = 1024 = 2^{10}$。\n3. 組數 (Sets)：4-way 表示每組 4 塊 $\\implies \\frac{1024}{4} = 256 = 2^8$ 組 $\\implies \\text{Index} = \\mathbf{8\\text{ bits}}$。\n4. Tag bits $= 32 - 8 - 6 = \\mathbf{18\\text{ bits}}$。",
+      "coreFormula": "$\\text{Tag} = \\text{Address Bits} - \\log_2(\\text{Sets}) - \\log_2(\\text{Block Size})$。",
+      "pitfall": "忘記把總 Lines 除以 Associativity (4-way)，直接拿 $2^{10}$ 當組數會誤算成 $32-10-6=16$。",
+      "mnemonic": "快取組數先除以 Way 數，再算 Index；Tag = 總位元 - Index - Offset。"
+    },
+    {
+      "id": "cs-q4",
+      "number": 4,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "2. 計組與記憶體階層 (COA, Cache & Addressing)",
+      "subtopic": "2D Array Column-Major Cache Misses（114 Q18 同型）",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "A C program declares `int A[512][512];` (row-major storage, each `int` is 4 bytes). The L1 cache is initially empty with **64-byte cache lines** and sufficient capacity so no eviction occurs during a single column scan. If the program reads the **first column** (`A[0][0], A[1][0], ..., A[511][0]`), how many cache misses occur?",
+      "options": [
+        {
+          "key": "A",
+          "text": "32"
+        },
+        {
+          "key": "B",
+          "text": "64"
+        },
+        {
+          "key": "C",
+          "text": "256"
+        },
+        {
+          "key": "D",
+          "text": "512"
+        },
+        {
+          "key": "E",
+          "text": "2048"
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "1. C 語言陣列採 **Row-major** 連續存放，每列 `512` 個 `int` 佔 $512 \\times 4 = 2048\\text{ bytes}$。\n2. 同一行相鄰元素 `A[i][0]` 與 `A[i+1][0]` 在記憶體中相距 $2048\\text{ bytes}$，遠大於 Cache line 大小 $64\\text{ bytes}$。\n3. 因此每次讀取 `A[i][0]` 都落在全新的 Cache line，毫無空間局部性 (Spatial Locality)，512 次讀取產生 **512 次 Cache Miss**。",
+      "coreFormula": "Row-major 跨列跳距 Stride $= N_{\\text{col}} \\times \\text{sizeof}(T)$；當 Stride $\\ge$ Line Size 時每次存取皆 Miss。",
+      "pitfall": "誤把 512 除以每塊 16 個 int 算成 32（那是 Row-major 讀「第一列」的 Miss 數！）。",
+      "mnemonic": "C 陣列列優先：橫讀享空間局部性，直讀步距大每步皆 Miss。"
+    },
+    {
+      "id": "cs-q5",
+      "number": 5,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "2. 計組與記憶體階層 (COA, Cache & Addressing)",
+      "subtopic": "Single-Level Page Table Size 計算",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "A byte-addressable computer uses **32-bit virtual addresses** and **4 KB pages**. Each page-table entry (PTE) is **4 bytes**. What is the size of a single-level page table covering the entire virtual address space?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 MB"
+        },
+        {
+          "key": "B",
+          "text": "2 MB"
+        },
+        {
+          "key": "C",
+          "text": "4 MB"
+        },
+        {
+          "key": "D",
+          "text": "8 MB"
+        },
+        {
+          "key": "E",
+          "text": "16 MB"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. Page size $= 4\\text{ KB} = 2^{12}\\text{ bytes} \\implies$ Page offset $= 12\\text{ bits}$。\n2. Virtual Page Number (VPN) $= 32 - 12 = 20\\text{ bits} \\implies$ 共有 $2^{20}$ 個分頁項目。\n3. Page Table Size $= 2^{20} \\times 4\\text{ bytes} = 2^{22}\\text{ bytes} = \\mathbf{4\\text{ MB}}$。",
+      "coreFormula": "$\\text{Page Table Size} = \\frac{2^{\\text{VA bits}}}{\\text{Page Size}} \\times \\text{PTE Size}$。",
+      "pitfall": "誤把實體記憶體大小拿來算 Page Table 項目數（單層分頁表大小由**虛擬位址空間**決定）。",
+      "mnemonic": "分頁表項目數看虛擬位址除以頁大小，再乘 PTE 位元組數。"
+    },
+    {
+      "id": "cs-q6",
+      "number": 6,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "3. 作業系統 (OS: Process, Deadlock, VM)",
+      "subtopic": "Process 狀態轉移與中斷處理",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following process state transitions is **NOT** valid in a standard operating system process model (`New`, `Ready`, `Running`, `Waiting`, `Terminated`)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`Running` $\\to$ `Ready` (due to a timer interrupt / time slice expiration)"
+        },
+        {
+          "key": "B",
+          "text": "`Running` $\\to$ `Waiting` (due to an I/O request)"
+        },
+        {
+          "key": "C",
+          "text": "`Waiting` $\\to$ `Ready` (when the requested I/O completes)"
+        },
+        {
+          "key": "D",
+          "text": "`Waiting` $\\to$ `Running` (directly acquiring the CPU upon I/O completion)"
+        },
+        {
+          "key": "E",
+          "text": "`Ready` $\\to$ `Running` (selected by the CPU scheduler)"
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "I/O 完成後，Process 必須先進入 **`Ready` Queue** 等待 CPU Scheduler 排程分派，**不可能直接從 `Waiting` 跳到 `Running`**。",
+      "coreFormula": "狀態圖鐵律：`Waiting -> Ready -> Running`，不存在 `Waiting -> Running` 直接邊。",
+      "pitfall": "誤以為高優先權或 I/O 完成就能繞過 Ready 狀態直接上 CPU。",
+      "mnemonic": "等完 I/O 先排隊進 Ready，絕不能從 Waiting 直飛 Running。"
+    },
+    {
+      "id": "cs-q7",
+      "number": 7,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "3. 作業系統 (OS: Process, Deadlock, VM)",
+      "subtopic": "Deadlock 破壞條件與 Banker's Algorithm",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "An operating system imposes a strict **total ordering** on all resource types (e.g., $R_1 < R_2 < R_3$) and requires every process to request resources only in **strictly increasing order** of enumeration. Which necessary condition for deadlock does this protocol directly break?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mutual exclusion"
+        },
+        {
+          "key": "B",
+          "text": "Hold and wait"
+        },
+        {
+          "key": "C",
+          "text": "No preemption"
+        },
+        {
+          "key": "D",
+          "text": "Circular wait"
+        },
+        {
+          "key": "E",
+          "text": "Starvation"
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "對資源強制編號並規定只能依遞增順序申請，能保證資源等待圖中不可能形成環狀依賴，即直接破壞 **Circular wait（循環等待）**。\n- 複習對照：要求「執行前一次申請全部資源」→ 破壞 **Hold and wait**（115 Q6）。",
+      "coreFormula": "Deadlock 四必要條件：Mutual exclusion / Hold and wait / No preemption / Circular wait（不含 Starvation）。",
+      "pitfall": "將「依序編號申請（破 Circular wait）」與「一次全拿否則全不拿（破 Hold and wait）」搞混。",
+      "mnemonic": "編號遞增申請破 Circular wait；開工前一次全拿破 Hold and wait。"
+    },
+    {
+      "id": "cs-q8",
+      "number": 8,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "3. 作業系統 (OS: Process, Deadlock, VM)",
+      "subtopic": "Belady's Anomaly 與 Page Replacement",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following page replacement algorithms is susceptible to **Belady's Anomaly** (where allocating **more** physical memory frames can actually **increase** the number of page faults)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "LRU (Least Recently Used)"
+        },
+        {
+          "key": "B",
+          "text": "Optimal (Belady's MIN algorithm)"
+        },
+        {
+          "key": "C",
+          "text": "FIFO (First-In, First-Out)"
+        },
+        {
+          "key": "D",
+          "text": "All stack-based replacement algorithms"
+        },
+        {
+          "key": "E",
+          "text": "None of the above"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "**FIFO** 不具 Stack Property（包含性質），因此會發生 **Belady's Anomaly**。相對地，LRU 與 Optimal 屬於 Stack Algorithm，增加 Frame 數保證 Page Fault 次數不會上升。",
+      "coreFormula": "Stack Algorithm (LRU, Optimal) 免疫 Belady's Anomaly；FIFO 會發生。",
+      "pitfall": "看到選項 (B) 帶有 Belady 名字就誤選（Belady 提出 Optimal 演算法，同時發現了 FIFO 的異常！）。",
+      "mnemonic": "FIFO 不守堆疊律會鬧 Belady 異常；LRU 與 OPT 永遠免疫。"
+    },
+    {
+      "id": "cs-q9",
+      "number": 9,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "4. C/C++ 程式追蹤與 OOP (Pointers, Static, Virtual)",
+      "subtopic": "C 指標算術與陣列原地修改追蹤",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "What is the output of the following C program?\n```c\n#include <stdio.h>\nint update(int *p) {\n    int x = *p;\n    *(p + 1) -= x;\n    p++;\n    *p += *(p + 1);\n    return *p;\n}\nint main() {\n    int a[4] = {10, 20, 30, 40};\n    int r = update(a + 1);\n    printf(\"%d %d %d %d %d\", a[0], a[1], a[2], a[3], r);\n    return 0;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`10 20 10 40 10`"
+        },
+        {
+          "key": "B",
+          "text": "`10 20 50 40 50`"
+        },
+        {
+          "key": "C",
+          "text": "`10 30 50 40 50`"
+        },
+        {
+          "key": "D",
+          "text": "`10 20 30 50 50`"
+        },
+        {
+          "key": "E",
+          "text": "`10 20 70 40 70`"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "逐步追蹤記憶體（傳入 `p = a + 1`，指向 `a[1]`）：\n1. `x = *p` → `x = a[1] = 20`。\n2. `*(p + 1) -= x` → `a[2] = 30 - 20 = 10`。\n3. `p++` → `p` 現在指向 `a[2]`。\n4. `*p += *(p + 1)` → `a[2] = a[2] + a[3] = 10 + 40 = 50`。\n5. 回傳 `*p = 50`，故印出 **`10 20 50 40 50`**。",
+      "coreFormula": "`a + 1` 指向 `&a[1]`；指標加減法自動以 `sizeof(int)` 為步距移動。",
+      "pitfall": "在 `p++` 之後忘記 `*p` 已從 `a[1]` 移至 `a[2]`。",
+      "mnemonic": "指標追蹤畫陣列格子，每遇 p++ 就把箭頭往右移一格。"
+    },
+    {
+      "id": "cs-q10",
+      "number": 10,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "4. C/C++ 程式追蹤與 OOP (Pointers, Static, Virtual)",
+      "subtopic": "C++ virtual 動態綁定與靜態綁定對比（113 Q25 變形）",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "What is the output of the following C++ program?\n```cpp\n#include <iostream>\nusing namespace std;\nclass Base {\npublic:\n    void f() { cout << \"B1 \"; }\n    virtual void g() { cout << \"B2 \"; }\n};\nclass Derived : public Base {\npublic:\n    void f() { cout << \"D1 \"; }\n    void g() override { cout << \"D2 \"; }\n};\nint main() {\n    Base *ptr = new Derived();\n    ptr->f();\n    ptr->g();\n    return 0;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`B1 B2`"
+        },
+        {
+          "key": "B",
+          "text": "`D1 D2`"
+        },
+        {
+          "key": "C",
+          "text": "`B1 D2`"
+        },
+        {
+          "key": "D",
+          "text": "`D1 B2`"
+        },
+        {
+          "key": "E",
+          "text": "Compilation error"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. `ptr` 的靜態型別是 `Base*`，實際指向 `Derived` 物件。\n2. `f()` **沒有 `virtual`** → 採靜態綁定 (Static Binding)，看指標型別 `Base*`，印出 `B1 `。\n3. `g()` **有 `virtual`** → 採動態綁定 (Dynamic Binding，執行期查 vtable)，看實際物件 `Derived`，印出 `D2 `。\n4. 輸出 **`B1 D2`**。",
+      "coreFormula": "無 `virtual` 看宣告指標型別（編譯期決定）；有 `virtual` 看實際物件型別（執行期查 vtable）。",
+      "pitfall": "誤以為只要指向子類別物件，所有同名函式都會呼叫子類別版本；另注意若要 `delete ptr`，`Base` 解構子必加 `virtual` 防 Memory Leak。",
+      "mnemonic": "沒 virtual 看指標型別，有 virtual 才查 vtable 找真身！"
+    },
+    {
+      "id": "cs-q11",
+      "number": 11,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "4. C/C++ 程式追蹤與 OOP (Pointers, Static, Virtual)",
+      "subtopic": "static 區域變數跨呼叫保留與遞迴（114 Q25 變形）",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "What is the output of the following C++ program?\n```cpp\n#include <iostream>\nusing namespace std;\nint calc(int n) {\n    static int acc = 0;\n    if (n <= 0) return acc;\n    acc += n;\n    return n + calc(n - 1);\n}\nint main() {\n    cout << calc(3) << \" \" << calc(2);\n    return 0;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`6 3`"
+        },
+        {
+          "key": "B",
+          "text": "`12 9`"
+        },
+        {
+          "key": "C",
+          "text": "`12 12`"
+        },
+        {
+          "key": "D",
+          "text": "`6 9`"
+        },
+        {
+          "key": "E",
+          "text": "`12 15`"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "`static int acc = 0;` 只初始化一次，跨呼叫持續保留：\n1. `calc(3)`：`acc` 依序加上 $3, 2, 1$ 變為 `6`；終止 `calc(0)` 回傳 `acc = 6`。總回傳值 $= 3 + 2 + 1 + 6 = \\mathbf{12}$。\n2. `calc(2)`：`acc` 從 `6` 繼續加上 $2, 1$ 變為 `9`；終止 `calc(0)` 回傳 `acc = 9`。總回傳值 $= 2 + 1 + 9 = \\mathbf{12}$。\n3. 輸出 **`12 12`**。",
+      "coreFormula": "函式內 `static` 變數存放於靜態資料區，僅初次初始化，生命週期貫穿整個程式。",
+      "pitfall": "只算 `acc` 卻漏加遞迴歸還時的 `n + ...`，或誤以為第二次呼叫 `acc` 會歸零。",
+      "mnemonic": "static 變數只生一次不歸零，遞迴展開要把回程的 n+ 也加完。"
+    },
+    {
+      "id": "cs-q12",
+      "number": 12,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "4. C/C++ 程式追蹤與 OOP (Pointers, Static, Virtual)",
+      "subtopic": "C volatile 關鍵字語意（113 Q2 深水核心）",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following statements about the `volatile` keyword in C is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It guarantees thread-safe atomic read-modify-write operations."
+        },
+        {
+          "key": "B",
+          "text": "It instructs the compiler not to optimize away or cache accesses to the variable in registers, because its value may change externally."
+        },
+        {
+          "key": "C",
+          "text": "It has the same meaning as `const` and prevents modification by the program."
+        },
+        {
+          "key": "D",
+          "text": "It forces the variable to be allocated in the CPU's L1 cache for faster access."
+        },
+        {
+          "key": "E",
+          "text": "It automatically acquires a mutex lock whenever the variable is accessed."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "`volatile` 告訴編譯器該變數可能被硬體暫存器 (MMIO) 或中斷服務程序 (ISR) 在外部改變，因此**禁止編譯器對其進行讀取快取或省略最佳化**；但它**不保證原子性 (Atomicity) 或執行緒安全**。",
+      "coreFormula": "`volatile` = 禁止編譯器最佳化讀寫（每次直讀記憶體），$\neq$ thread-safe / atomic。",
+      "pitfall": "常誤選 A（原子性/執行緒安全需用 `std::atomic` 或 mutex）。",
+      "mnemonic": "volatile 防編譯器偷懶快取，但不給執行緒安全與原子鎖。"
+    },
+    {
+      "id": "cs-q13",
+      "number": 13,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "5. 資料結構 (Linked List, BST, Heap, Hash)",
+      "subtopic": "Linked List 插入指標語法陷阱（115 Q8 回馬槍）",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "A singly linked list is currently: `Head -> X -> Y -> Z -> NULL`. Pointer `p` points to node `X`, and pointer `newNode` points to a newly allocated node `W`. Which statement sequence correctly inserts `W` **between `X` and `Y`** without losing the rest of the list?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`p->next = newNode; newNode->next = p->next;`"
+        },
+        {
+          "key": "B",
+          "text": "`newNode = p->next; p->next = newNode;`"
+        },
+        {
+          "key": "C",
+          "text": "`newNode->next = p->next; p->next = newNode;`"
+        },
+        {
+          "key": "D",
+          "text": "`p = newNode; newNode->next = p->next;`"
+        },
+        {
+          "key": "E",
+          "text": "`newNode->next = p; p->next = NULL;`"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "正確順序為「先接住後段，再把前段改指新節點」：\n1. `newNode->next = p->next;`（讓 `W` 指向 `Y`）\n2. `p->next = newNode;`（讓 `X` 指向 `W`）\n- 陷阱檢核：(A) 先覆寫 `p->next` 會造成自環斷鏈；**(B) 少了 `->next`**（115 Q8 真實失分陷阱！），直接把 `newNode` 指標覆蓋成 `Y`。",
+      "coreFormula": "單向鏈結串列插入：`newNode->next = p->next; p->next = newNode;`。",
+      "pitfall": "115 Q8 真實失分！高壓下極易把 `newNode = p->next` 看成 `newNode->next = p->next`，務必逐字核對左值是否帶 `->next`。",
+      "mnemonic": "串列插入先接尾再斷頭，左邊沒看到 ->next 絕對是假陷阱！"
+    },
+    {
+      "id": "cs-q14",
+      "number": 14,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "5. 資料結構 (Linked List, BST, Heap, Hash)",
+      "subtopic": "BST 刪除雙子節點：Inorder Successor（115 Q11 回馬槍）",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "Insert the keys `50, 30, 70, 20, 40, 35, 45, 80` in order into an initially empty Binary Search Tree (BST). Suppose we delete node **`30`** and replace it with its **inorder successor**. What is the **preorder traversal** of the resulting BST?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`50, 20, 40, 35, 45, 70, 80`"
+        },
+        {
+          "key": "B",
+          "text": "`50, 35, 20, 40, 45, 70, 80`"
+        },
+        {
+          "key": "C",
+          "text": "`50, 40, 20, 35, 45, 70, 80`"
+        },
+        {
+          "key": "D",
+          "text": "`50, 35, 40, 20, 45, 70, 80`"
+        },
+        {
+          "key": "E",
+          "text": "`35, 50, 20, 40, 45, 70, 80`"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. 原始 BST：Root `50`；左子樹 `30`（左 `20`、右 `40`；`40` 左 `35`、右 `45`）；右子樹 `70`（右 `80`）。\n2. 刪除 `30` 並以 **Inorder Successor（右子樹最小節點）**取代：`30` 的右子樹為 `{40, 35, 45}`，最左（最小）為 **`35`**！\n3. 將 `35` 移至原 `30` 位置，原本 `40` 的左子指標變空；左子樹結構為 `35`（左 `20`，右 `40`，`40` 右 `45`）。\n4. Preorder（中左右）：**`50, 35, 20, 40, 45, 70, 80`**。",
+      "coreFormula": "Inorder Successor = **右子樹最左（最小）**；Inorder Predecessor = **左子樹最右（最大）**。",
+      "pitfall": "115 Q11 真實失分！選項 (A) 是誤用 Predecessor (`20`) 取代的誘答，務必牢記「後繼者＝右邊最小」。",
+      "mnemonic": "BST 刪雙子口訣：後右小（Successor 找右子樹最小）、前左大（Predecessor 找左子樹最大）。"
+    },
+    {
+      "id": "cs-q15",
+      "number": 15,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "5. 資料結構 (Linked List, BST, Heap, Hash)",
+      "subtopic": "Hash Table Linear Probing 與 Max-Heap BuildHeap",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "A hash table of size $M = 7$ (slots `0..6`) uses $h(k) = k \\bmod 7$ with **linear probing**. Starting from an empty table, keys `10, 17, 24, 3, 18` are inserted in order. In which slot is key **`18`** stored?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Slot 4"
+        },
+        {
+          "key": "B",
+          "text": "Slot 5"
+        },
+        {
+          "key": "C",
+          "text": "Slot 6"
+        },
+        {
+          "key": "D",
+          "text": "Slot 0"
+        },
+        {
+          "key": "E",
+          "text": "Slot 1"
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "依序插入追蹤：\n- `10 % 7 = 3` → 放 Slot `3`\n- `17 % 7 = 3`（滿）→ 探測 `4` → 放 Slot `4`\n- `24 % 7 = 3`（3,4 滿）→ 探測 `5` → 放 Slot `5`\n- `3 % 7 = 3`（3,4,5 滿）→ 探測 `6` → 放 Slot `6`\n- `18 % 7 = 4`（4,5,6 皆滿）→ 繞回 `(6+1)%7 = 0` → 放 **Slot `0`**。",
+      "coreFormula": "Linear Probing：$h_i(k) = (h(k) + i) \\bmod M$。",
+      "pitfall": "探測到最後一格 `6` 後忘記 wrap-around 回到 `0`。",
+      "mnemonic": "線性探測撞牆往右挪一格，到底要 mod M 繞回 0。"
+    },
+    {
+      "id": "cs-q16",
+      "number": 16,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "6. 演算法與複雜度 (Sorting, Master Thm, P vs NP)",
+      "subtopic": "P, NP, NP-Complete 核心定義與推論（115 Q19 最高優先回馬槍！）",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "Assuming $P \\neq NP$, which of the following statements about complexity classes $P$, $NP$, and $NP$-complete is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$NP$ stands for \"Non-Polynomial,\" meaning no problem in $NP$ can be solved in polynomial time."
+        },
+        {
+          "key": "B",
+          "text": "$P$ and $NP$ are disjoint sets ($P \\cap NP = \\emptyset$)."
+        },
+        {
+          "key": "C",
+          "text": "$P \\subseteq NP$ and $P \\cap \\text{NP-complete} = \\emptyset$."
+        },
+        {
+          "key": "D",
+          "text": "No $NP$-complete problem can be solved by any algorithm, even in exponential time."
+        },
+        {
+          "key": "E",
+          "text": "Every problem in $NP$ is also $NP$-complete."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. $NP$ = **Nondeterministic Polynomial time**（可在多項式時間內**驗證**解的判定問題），因此所有 $P$ 問題必屬於 $NP$（**$P \\subseteq NP$ 恆成立**），故 (A)(B) 必錯。\n2. 若 $P \\neq NP$，則**沒有任何 NP-complete 問題能在多項式時間解決**（否則所有 $NP$ 問題都可歸約成它而在多項式時間解出，導出 $P=NP$ 矛盾），因此 **$P \\cap \\text{NP-complete} = \\emptyset$**，**(C) 正確**！\n3. (D) 錯：NPC 可用指數時間窮舉解出，只是目前沒有多項式演算法。",
+      "coreFormula": "$NP$ = Nondeterministic Polynomial；$P \\subseteq NP$ 恆成立；若 $P \\neq NP \\implies P \\cap \\text{NPC} = \\emptyset$。",
+      "pitfall": "115 Q19 反覆踩坑！選項 (A) 是台聯大與研究所最經典的文字誘導，看到 \"Non-Polynomial\" 直接劃掉！",
+      "mnemonic": "NP 不是非多項式！NP 是非確定多項式；P 永遠包在 NP 裡，若 P≠NP 則 P 與 NPC 零交集。"
+    },
+    {
+      "id": "cs-q17",
+      "number": 17,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "6. 演算法與複雜度 (Sorting, Master Thm, P vs NP)",
+      "subtopic": "圖論最短路徑與最小生成樹演算法比較",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following statements about graph algorithms is **FALSE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dijkstra's algorithm with a binary min-heap runs in $O((V + E)\\log V)$ time on graphs with non-negative edge weights."
+        },
+        {
+          "key": "B",
+          "text": "Bellman-Ford algorithm can handle negative edge weights and detect negative-weight cycles reachable from the source."
+        },
+        {
+          "key": "C",
+          "text": "Both Prim's and Kruskal's algorithms compute a Minimum Spanning Tree (MST) for a connected undirected weighted graph."
+        },
+        {
+          "key": "D",
+          "text": "Dijkstra's algorithm always produces correct shortest paths even when the graph contains negative-weight edges (as long as there is no negative cycle)."
+        },
+        {
+          "key": "E",
+          "text": "Floyd-Warshall algorithm computes all-pairs shortest paths in $O(V^3)$ time."
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "Dijkstra 採貪婪策略，假設已確定最短距離的頂點不會再被後續邊縮短，因此**只要存在負權邊就可能出錯**（即便沒有負環！），故 **(D) 為假**。有負權邊時必須改用 Bellman-Ford。",
+      "coreFormula": "Dijkstra：非負權單源 $O((V+E)\\log V)$；Bellman-Ford：容許負權 $O(VE)$；Floyd-Warshall：全點對 $O(V^3)$；Prim/Kruskal：MST。",
+      "pitfall": "混淆「負權邊」與「負環」：Dijkstra 連單純負權邊都不能保證正確。",
+      "mnemonic": "Dijkstra 怕負邊，負邊找 Bellman；全點對 Floyd O(V³)；生成樹找 Prim/Kruskal。"
+    },
+    {
+      "id": "cs-q18",
+      "number": 18,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "7. 網路原理 (TCP/UDP, NAT, CIDR, Ethernet)",
+      "subtopic": "NAT 封包出網與回傳 IP:Port 轉換（115 Q18 回馬槍）",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "An internal host `10.0.0.15:52000` connects to an external HTTPS server `198.51.100.42:443` through a NAT router. The NAT table maps `10.0.0.15:52000` to public `203.0.113.9:35001`. For the **outbound packet** traveling across the public Internet **toward the HTTPS server**, what are its source and destination IP:port?",
+      "options": [
+        {
+          "key": "A",
+          "text": "source = `10.0.0.15:52000`, destination = `198.51.100.42:443`"
+        },
+        {
+          "key": "B",
+          "text": "source = `203.0.113.9:35001`, destination = `198.51.100.42:443`"
+        },
+        {
+          "key": "C",
+          "text": "source = `203.0.113.9:443`, destination = `10.0.0.15:52000`"
+        },
+        {
+          "key": "D",
+          "text": "source = `198.51.100.42:443`, destination = `203.0.113.9:35001`"
+        },
+        {
+          "key": "E",
+          "text": "source = `10.0.0.15:35001`, destination = `203.0.113.9:443`"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "封包由內網經 NAT 出發前往外部伺服器時：\n- **Source** 必從私有位址 `10.0.0.15:52000` 被改寫為 NAT 公網映射 **`203.0.113.9:35001`**（私有 IP 不可在公網路由）。\n- **Destination** 維持目標伺服器 **`198.51.100.42:443`** 不變。\n（附帶記憶：伺服器回傳封包時則是 (D)：Source 為伺服器，Dest 為 NAT 公網，進 NAT 後再轉回內網私 IP。）",
+      "coreFormula": "Outbound NAT：Source 換 Public IP:Port，Dest 不變；Inbound NAT：Dest 換回 Private IP:Port。",
+      "pitfall": "115 Q18 曾錯選保留 Private IP 的選項 (A)！公網封包絕不可能帶著 `192.168.x.x` 或 `10.x.x.x` 當 Source。",
+      "mnemonic": "出門換公家發件人 (Source = NAT Public)，收件人 (Server) 永遠不變。"
+    },
+    {
+      "id": "cs-q19",
+      "number": 19,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "7. 網路原理 (TCP/UDP, NAT, CIDR, Ethernet)",
+      "subtopic": "Ethernet Preamble、TCP 3-Way Handshake 與 CIDR（115 Q7 回馬槍）",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following networking statements is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An Ethernet frame's 7-byte preamble carries the destination MAC address to accelerate switch forwarding."
+        },
+        {
+          "key": "B",
+          "text": "In a TCP 3-way handshake, the server responds to the client's `SYN` segment with a `SYN + ACK` segment."
+        },
+        {
+          "key": "C",
+          "text": "An IPv4 `/26` subnet supports 64 usable host addresses."
+        },
+        {
+          "key": "D",
+          "text": "IEEE 802.11 Wi-Fi uses Collision Detection (CSMA/CD) rather than Collision Avoidance."
+        },
+        {
+          "key": "E",
+          "text": "The Network Layer (IP) guarantees reliable, in-order delivery of packets."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "逐項驗證：\n- (A) 錯（115 Q7 考點！）：Ethernet Preamble 用於**時鐘同步 (Clock Synchronization)**，不含 MAC 位址。\n- **(B) 正確**：TCP 三向交握依序為 `SYN` → `SYN + ACK` → `ACK`。\n- (C) 錯：`/26` 有 $2^6 = 64$ 個位址，扣除 Network ID 與 Broadcast 後僅 **62** 個可用主機位址。\n- (D) 錯：802.11 Wi-Fi 使用 **CSMA/CA**（無法邊傳邊聽偵測碰撞）。\n- (E) 錯：IP 為 Best-effort 不可靠傳輸，可靠性由 TCP 提供。",
+      "coreFormula": "TCP Handshake: `SYN -> SYN+ACK -> ACK`；CIDR 可用主機數 $= 2^{32-p} - 2$；Ethernet Preamble = 時鐘同步。",
+      "pitfall": "一次封死你過去四個網路易錯盲點（Preamble、TCP Flags、/26 減 2、802.11 CA）。",
+      "mnemonic": "Preamble 同步時鐘；TCP 回 SYN+ACK；子網可用主機永遠減 2。"
+    },
+    {
+      "id": "cs-q20",
+      "number": 20,
+      "sectionId": "cs-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "8. 資安與資料庫 (Crypto, SQL, SE)",
+      "subtopic": "Digital Signature 安全屬性與 Hybrid Encryption",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which security service is **NOT** directly provided by a standard **Digital Signature** (signing a message digest with the sender's private key)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data integrity (detecting message tampering)"
+        },
+        {
+          "key": "B",
+          "text": "Sender authentication"
+        },
+        {
+          "key": "C",
+          "text": "Non-repudiation (sender cannot deny sending it)"
+        },
+        {
+          "key": "D",
+          "text": "Confidentiality (preventing eavesdroppers from reading the message)"
+        },
+        {
+          "key": "E",
+          "text": "Verification using the sender's public key"
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "數位簽章是用**傳送者私鑰**加密訊息雜湊值，任何人皆可用傳送者公鑰驗證其來源（Authentication）、未被竄改（Integrity）與不可否認性（Non-repudiation）；但訊息本文仍是明文，**不提供機密性 (Confidentiality)**（機密性須靠對稱加密或接收者公鑰加密）。",
+      "coreFormula": "簽章 = 傳送者私鑰簽、傳送者公鑰驗（無保密）；加密 = 接收者公鑰鎖、接收者私鑰開（有保密）。",
+      "pitfall": "誤把「用私鑰加密雜湊」當成能防止他人偷看原訊息。",
+      "mnemonic": "數位簽章保三樣（驗證、完整、不可否認），唯獨不保密！"
+    }
+  ]
+}

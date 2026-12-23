@@ -2,7 +2,7 @@
 
 > 📚 **課程名稱**：作業系統 (Operating Systems)  
 > 📖 **對應章節**：Chapter 1 OS Introduction (What OS Does ~ Kernel Data Structures)  
-> 👨‍🏫 **授課教師**：NCU CSIE / IM 恐龍書經典教材體系  
+> 👨‍🏫 **授課教師**：陳以錚 教授 (NCU IM)  
 > 📄 **參考講義**：[OS-ch01.ppt](file:///c:/Users/Cupid/Downloads/Study-space/Reference/NCU_Classes/作業系統/OS-ch01.ppt)  
 > 🔖 **先修觀念**：計算機概論、組合語言基本概念（暫存器、程式計數器 PC、堆疊）、C 語言指標
 
@@ -687,6 +687,7 @@ flowchart LR
 [🔙 返回題目 Q12](#q12) ｜ [🔝 返回知識架構圖](#tree-diagram)
 
 ---
+
 ## 📊 重點速記表 (Summary Table)
 
 | 架構 / 機制 | 核心定義與特徵 | 關鍵目的與效益 | 潛在限制或注意事項 |

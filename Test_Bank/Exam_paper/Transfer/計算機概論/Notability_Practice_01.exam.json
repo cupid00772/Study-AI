@@ -1,0 +1,886 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ust-116-cs-notability-01",
+  "title": "116 台聯大 A4 計算機概論 Notability 題庫實戰卷 #01 (全 47 份高頻陷阱與錯題本實測)",
+  "subject": "計算機概論",
+  "track": "UST_A4_NTHU_CS",
+  "mode": "mock",
+  "createdAt": "2026-12-01",
+  "timeLimitMinutes": 80,
+  "totalPoints": 100,
+  "targetScore": 90,
+  "examWeight": 2,
+  "sourceMarkdown": "Test_Bank/Exam_paper/Transfer/計算機概論/Notability_Practice_01.md",
+  "answerMarkdown": "Test_Bank/Exam_paper/Transfer/計算機概論/Notability_Practice_01_Answers.md",
+  "instructions": "共 20 題單選（每題 5 分，答錯不倒扣），題源精選自 Google Drive Notability 全量 47 份計概 PDF，重點鎖定 C/C++/OOP、資料結構、演算法、網路原理四大 🔴 高危模組，並強制混編 6 題原筆記高風險勘誤回馬槍。作答期間嚴禁查表與編譯器，每題必標註信心狀態。",
+  "passages": [],
+  "sections": [
+    {
+      "id": "nb-cs1-sec-1",
+      "title": "單選題（共 20 題，每題 5 分，答錯不倒扣）",
+      "description": "每題僅有一個最佳答案，請特別注意 Excess-127、指標優先順序、AVL 過繼、非連續遮罩與 SQL 欄位/EXISTS 語意。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nb-cs1-q1",
+      "number": 1,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "1. 資料表示與數位邏輯 (Data Rep & Logic)",
+      "subtopic": "IEEE-754 單精度 Excess-127 編碼（NB-CS-058）",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "What is the IEEE-754 single-precision (32-bit: 1-bit Sign, 8-bit Exponent in Excess-127, 23-bit Mantissa) floating-point representation of $(11.0101)_2$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`1 10000000 10101000000000000000000`"
+        },
+        {
+          "key": "B",
+          "text": "`1 00000001 11010100000000000000000`"
+        },
+        {
+          "key": "C",
+          "text": "`0 00000001 10101000000000000000000`"
+        },
+        {
+          "key": "D",
+          "text": "`0 10000000 11010100000000000000000`"
+        },
+        {
+          "key": "E",
+          "text": "None of the above"
+        }
+      ],
+      "answer": "E",
+      "acceptableAnswers": [
+        "E"
+      ],
+      "solution": "將 $(11.0101)_2$ 正規化得 $1.10101_2 \\times 2^1$。Sign = `0`；Exponent = $1 + 127 = 128 = \\texttt{10000000}_2$；省略隱含的整數 `1.` 後 Mantissa = `10101000000000000000000`。因 `(A)`~`(D)` 皆不符，故選 **(E)**。",
+      "coreFormula": "IEEE-754 單精度：`(-1)^S × 1.F × 2^(E - 127)`，務必加 Bias `127` 且省略隱含前導 `1.`。",
+      "pitfall": "原筆記雖算出 `1+127=10000000` 卻紅筆圈錯為 (C)（漏加 127）；(D) 則錯在尾數多保留了隱含的 `1`。",
+      "mnemonic": "正規化後寫 1.xxx，指數必加 127，尾數只留小數點後面！"
+    },
+    {
+      "id": "nb-cs1-q2",
+      "number": 2,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "1. 資料表示與數位邏輯 (Data Rep & Logic)",
+      "subtopic": "4 變數 K-map SOP 化簡含 Don't-Care（NB-CS-014）",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Minimize the 4-variable Boolean function\n$$F(A, B, C, D) = \\sum m(1, 3, 8, 9, 10, 12) + \\sum d(0, 11, 13, 14)$$\ninto its minimal **Sum-of-Products (SOP)** expression.",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\overline{B}\\overline{D} + AD$"
+        },
+        {
+          "key": "B",
+          "text": "$\\overline{B}D + A\\overline{D}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\overline{B}D + \\overline{A}\\overline{D}$"
+        },
+        {
+          "key": "D",
+          "text": "$BD + A\\overline{D}$"
+        },
+        {
+          "key": "E",
+          "text": "$\\overline{A}\\overline{B}D + AB\\overline{D}$"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "利用 K-map 上下邊界捲繞與 $d_{11}$ 圈選 $\\{1,3,9,11\\} \\implies \\overline{B}D$；利用左右邊界捲繞與 $d_{14}$ 圈選 $\\{8,10,12,14\\} \\implies A\\overline{D}$。僅 2 個 4 格群組即可涵蓋所有 minterms。",
+      "coreFormula": "K-map 上下 (`00`/`10` 列) 與左右 (`00`/`10` 欄) 皆相鄰，只圈有助擴大 $2^k$ 群組的 Don't-Care。",
+      "pitfall": "切勿誤納入無助於合併成更大群組的 $d_0$ 或 $d_{13}$。",
+      "mnemonic": "K-map 先看四邊捲繞，Don't care 不求全圈只求放大圈。"
+    },
+    {
+      "id": "nb-cs1-q3",
+      "number": 3,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "2. 計組與記憶體階層 (COA, Cache & Addressing)",
+      "subtopic": "Set-Associative Cache 容量反推（NB-CS-070）",
+      "difficulty": "NTHU-CS Trap",
+      "isSpacedRecall": true,
+      "prompt": "A byte-addressable 32-bit computer uses a **$2^2$-way (4-way) Set-Associative Cache**. Given that the byte-within-block **Offset** is `6 bits` and the set **Index** is `10 bits`, what is the total **data capacity** of this cache (excluding Tag and valid bits)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$64\\text{ KiB}$"
+        },
+        {
+          "key": "B",
+          "text": "$128\\text{ KiB}$"
+        },
+        {
+          "key": "C",
+          "text": "$256\\text{ KiB}$"
+        },
+        {
+          "key": "D",
+          "text": "$512\\text{ KiB}$"
+        },
+        {
+          "key": "E",
+          "text": "$1\\text{ MiB}$"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "Cache 總容量 $= 2^{\\text{Index}} \\times \\text{Associativity} \\times 2^{\\text{Offset}} = 2^{10} \\times 2^2 \\times 2^6\\text{ B} = 2^{18}\\text{ B} = 256\\text{ KiB}$。",
+      "coreFormula": "Cache 容量 $= (\\#\\text{Sets}) \\times (k\\text{-way}) \\times (\\text{Block Size})$，其中 $\\#\\text{Sets} = 2^{\\text{Index}}$。",
+      "pitfall": "原筆記 `CH9 高等樹` p.8 題目明確寫 `2^2 Way` 卻誤除以 `2^1`（當成 2-way），錯算出 $128\\text{ KiB}$。",
+      "mnemonic": "Cache 大小就是 Index + Offset + log2(way) 的 2 次方。"
+    },
+    {
+      "id": "nb-cs1-q4",
+      "number": 4,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "2. 計組與記憶體階層 (COA, Cache & Addressing)",
+      "subtopic": "Word-Addressable 記憶體位址線寬（NB-CS-071）",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "A computer has **$2048\\text{ MB}$** of main memory ($1\\text{ MB} = 1024\\text{ KB}$, $1\\text{ KB} = 1024\\text{ Bytes}$), and the smallest addressable unit (one **word**) is **$4\\text{ bytes}$**. At least how many bits are required for the address bus to address every word in memory?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$19$"
+        },
+        {
+          "key": "B",
+          "text": "$25$"
+        },
+        {
+          "key": "C",
+          "text": "$28$"
+        },
+        {
+          "key": "D",
+          "text": "$29$"
+        },
+        {
+          "key": "E",
+          "text": "$31$"
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "總容量 $= 2048\\text{ MB} = 2^{11} \\times 2^{20}\\text{ B} = 2^{31}\\text{ B}$。每 word 為 $4\\text{ B} = 2^2\\text{ B}$，故總 word 數 $= 2^{31}/2^2 = 2^{29}$，至少需 **29 bits**。",
+      "coreFormula": "定址位元數 $= \\lceil\\log_2(\\text{Total Bytes} / \\text{Bytes per Addressable Unit})\\rceil$。",
+      "pitfall": "未注意題幹為 Word-addressable (4B) 而誤選 Byte-addressable 的 `31`。",
+      "mnemonic": "先看最小定址單位是 Byte 還是 Word，再決定要不要除以 Word 大小。"
+    },
+    {
+      "id": "nb-cs1-q5",
+      "number": 5,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "3. 作業系統 (OS: Process, Deadlock, VM)",
+      "subtopic": "Round-Robin FIFO 就緒佇列追蹤（NB-CS-101）",
+      "difficulty": "NTHU-CS Trap",
+      "isSpacedRecall": false,
+      "prompt": "Four processes arrive as follows: $P_1(\\text{AT}=0, \\text{BT}=8)$, $P_2(\\text{AT}=1, \\text{BT}=4)$, $P_3(\\text{AT}=2, \\text{BT}=2)$, $P_4(\\text{AT}=3, \\text{BT}=1)$. Using standard **Round-Robin (RR)** CPU scheduling with time quantum $TQ = 2\\text{ ms}$ (if a new arrival and a time-quantum expiration happen at the same timestamp, the newly arrived process enters the FIFO Ready Queue **before** the preempted process), what are the **Average Waiting Time (AWT)** and **Average Turnaround Time (ATT)**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{AWT} = 5.0\\text{ ms},\\; \\text{ATT} = 8.75\\text{ ms}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\text{AWT} = 4.5\\text{ ms},\\; \\text{ATT} = 8.25\\text{ ms}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\text{AWT} = 5.5\\text{ ms},\\; \\text{ATT} = 9.25\\text{ ms}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\text{AWT} = 4.75\\text{ ms},\\; \\text{ATT} = 8.5\\text{ ms}$"
+        },
+        {
+          "key": "E",
+          "text": "$\\text{AWT} = 6.0\\text{ ms},\\; \\text{ATT} = 9.75\\text{ ms}$"
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "依 FIFO Ready Queue 追蹤：P1(0-2) -> P2(2-4) -> P3(4-6,完成) -> P1(6-8) -> P4(8-9,完成) -> P2(9-11,完成) -> P1(11-15,完成)。完成時間 CT = (15, 11, 6, 9)，TT = (15, 10, 4, 6) 平均 35/4=8.75，WT = (7, 6, 2, 5) 平均 20/4=5.0。",
+      "coreFormula": "Turnaround Time = Completion Time - Arrival Time；Waiting Time = Turnaround Time - Burst Time。",
+      "pitfall": "Ready Queue 嚴格遵守 FIFO，不可讓較晚到達的 P4 插隊到早已於 t=2 被搶奪排隊的 P1 之前（原筆記誤得出 AWT=4.5）。",
+      "mnemonic": "RR 畫甘特圖必同步維護 Ready Queue，時間點重疊題目沒講通常新到優先。"
+    },
+    {
+      "id": "nb-cs1-q6",
+      "number": 6,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "3. 作業系統 (OS: Process, Deadlock, VM)",
+      "subtopic": "VM Clock Belady、多實例 RAG 與碎片化勘誤整合",
+      "difficulty": "NTHU-CS Trap",
+      "isSpacedRecall": true,
+      "prompt": "Which of the following statements regarding Operating Systems (Virtual Memory, Deadlock, and Memory Allocation) is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The Second-Chance (Clock) page replacement algorithm is a stack algorithm, so it can never exhibit Belady's Anomaly."
+        },
+        {
+          "key": "B",
+          "text": "In a Resource Allocation Graph (RAG) where resource types may have multiple instances, the existence of a cycle is a sufficient condition for deadlock."
+        },
+        {
+          "key": "C",
+          "text": "Pure Segmentation suffers from internal fragmentation inside variable-sized segments, whereas pure Paging suffers from external fragmentation."
+        },
+        {
+          "key": "D",
+          "text": "Under the Page-Fault Frequency (PFF) allocation strategy, when a process's page-fault rate exceeds the upper threshold, the OS allocates additional frames to it (or suspends a process if no free frames are available)."
+        },
+        {
+          "key": "E",
+          "text": "In a single-instance RAG, a cycle is a necessary but insufficient condition for deadlock."
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "PFF 策略會在缺頁率過高（大於上界）時增加 Frame 以防 Thrashing；(A) Clock 非 Stack Algorithm，在 `1,2,3,4,1,2,5,1,2,3,4,5` 下 3-frame=9 faults、4-frame=10 faults 確實會發生 Belady's Anomaly；(B) 多實例 RAG Cycle 為必要非充分；(C) 分頁內部碎片、分段外部碎片；(E) 單一實例 RAG Cycle 為充要條件。",
+      "coreFormula": "Stack Algorithm (如 LRU、OPT) 無 Belady's Anomaly；Clock/FIFO 皆非 Stack Algorithm。",
+      "pitfall": "同時命中筆記 4 大高危勘誤：(1) Clock 會發生 Belady；(2) 多實例 RAG 仍可能死結；(3) 分段是外部碎片；(4) PFF 上下界與增減 Frame 方向。",
+      "mnemonic": "Clock 不是真 LRU 仍會 Belady；分頁內碎分段外碎。"
+    },
+    {
+      "id": "nb-cs1-q7",
+      "number": 7,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "4. C/C++ 程式追蹤與 OOP (Pointers, Static, Virtual)",
+      "subtopic": "C 指標前後置遞增與解參考追蹤（NB-CS-145）",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "What is the output of the following C++ program fragment?\n```cpp\n#include <iostream>\nint main() {\n    int A[5];\n    int *p;\n    for (int i = 0; i <= 4; i++) { A[i] = 5 - i; }\n    p = A;\n    std::cout << *p << \" \";\n    std::cout << *(p++) << \" \";\n    std::cout << *++p << \" \";\n    std::cout << ++*p << \" \";\n    std::cout << (*p)++ << \" \";\n    std::cout << *(--p);\n    return 0;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`5 4 3 4 4 3`"
+        },
+        {
+          "key": "B",
+          "text": "`5 5 4 4 5 4`"
+        },
+        {
+          "key": "C",
+          "text": "`5 5 3 4 4 4`"
+        },
+        {
+          "key": "D",
+          "text": "`5 5 3 4 5 5`"
+        },
+        {
+          "key": "E",
+          "text": "`5 4 3 3 4 4`"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "初始 `A={5,4,3,2,1}`, `p=&A[0]`：1) `*p`->`5`；2) `*(p++)`->`5`, `p=&A[1]`；3) `*++p`->`p=&A[2]`, 值 `3`；4) `++*p`->`A[2]=4`, 印 `4`；5) `(*p)++`->印 `4`, `A[2]=5`；6) `*(--p)`->`p=&A[1]`, 印 `4`。輸出 `5 5 3 4 4 4`。",
+      "coreFormula": "一元右結合：`*++p` 先移指標再取值；`++*p` 對指標目標加 1；`(*p)++` 取值後再對目標加 1。",
+      "pitfall": "很容易把 `++*p` 誤以為移動指標，或忘記 `(*p)++` 是後置回傳原值 4。",
+      "mnemonic": "沒括號且 ++ 在右是先用目標值再移動指標；有括號 (*p)++ 是改陣列值、指標不動。"
+    },
+    {
+      "id": "nb-cs1-q8",
+      "number": 8,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "4. C/C++ 程式追蹤與 OOP (Pointers, Static, Virtual)",
+      "subtopic": "C++ static 區域物件建構/解構生命週期（NB-CS-167）",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "What is the exact output printed by the following C++ program?\n```cpp\n#include <iostream>\nclass A {\npublic:\n    int oid;\n    A(int i) { oid = i; }\n    ~A() { std::cout << oid; }\n};\nvoid fun1() {\n    A a2(2);\n    static A a3(3);\n}\nint main() {\n    A a1(1);\n    fun1();\n    return 0;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`321`"
+        },
+        {
+          "key": "B",
+          "text": "`213`"
+        },
+        {
+          "key": "C",
+          "text": "`231`"
+        },
+        {
+          "key": "D",
+          "text": "`123`"
+        },
+        {
+          "key": "E",
+          "text": "`312`"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "`fun1()` 結束時，區域 stack 物件 `a2(2)` 立即解構印 `2`；`static` 物件 `a3(3)` 存活至整個程式結束。`main()` 結束時 `a1(1)` 解構印 `1`；最後靜態儲存區清理 `a3(3)` 印 `3`。輸出 `213`。",
+      "coreFormula": "區域變數存於 Stack（離開函式即解構）；`static` 區域物件存於 Static Data Segment（程式結束才依建構逆序解構）。",
+      "pitfall": "不可誤以為 `static` 物件也在 `fun1()` 結束時跟著解構，或與全域物件建構順序混淆。",
+      "mnemonic": "區域先死、main 後死、static 撐到最後一秒才死。"
+    },
+    {
+      "id": "nb-cs1-q9",
+      "number": 9,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "4. C/C++ 程式追蹤與 OOP (Pointers, Static, Virtual)",
+      "subtopic": "Call-by-value-result vs Call-by-name 語意差異（NB-CS-ERR-028）",
+      "difficulty": "NTHU-CS Trap",
+      "isSpacedRecall": false,
+      "prompt": "Consider the following pseudocode with global `i` and array `A`:\n```c\nint i = 0;\nint A[3] = {10, 20, 30};\nvoid swap_test(int x, int y) {\n    x = x + 1;\n    i = i + 1;\n    y = y + 5;\n}\nint main() {\n    swap_test(i, A[i]);\n}\n```\nWhat are the values of `(i, A[0], A[1], A[2])` immediately after `swap_test(i, A[i])` returns under **(I) Call-by-value-result** (L-values fixed at call entry) and **(II) Call-by-name**, respectively?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`(I) (1, 15, 20, 30)`；`(II) (2, 10, 20, 35)`"
+        },
+        {
+          "key": "B",
+          "text": "`(I) (2, 10, 20, 35)`；`(II) (2, 10, 20, 35)`"
+        },
+        {
+          "key": "C",
+          "text": "`(I) (2, 15, 20, 30)`；`(II) (1, 15, 20, 30)`"
+        },
+        {
+          "key": "D",
+          "text": "`(I) (1, 15, 20, 30)`；`(II) (2, 15, 20, 30)`"
+        },
+        {
+          "key": "E",
+          "text": "`(I) (2, 10, 25, 30)`；`(II) (2, 10, 20, 35)`"
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "(I) Call-by-value-result：進入時鎖定位址 `&i` 與 `&A[0]`，複製初值 `x=0, y=10`；函式內 `x=1, i=1, y=15`；結束時寫回得 `i=1, A[0]=15` -> `(1, 15, 20, 30)`。(II) Call-by-name：文字展開成 `i=i+1; i=i+1; A[i]=A[i]+5;` 改到 `A[2]=35` -> `(2, 10, 20, 35)`。",
+      "coreFormula": "Call-by-value-result = Copy-in/Copy-out；Call-by-name = Thunk 延遲重算 L-value。",
+      "pitfall": "原筆記 `CH1. 基本概論.pdf` p.4 紅筆誤註「value-result = name」；遇有 `swap(i, A[i])` 與全域副作用時兩者結果完全不同！",
+      "mnemonic": "Value-result 進門先綁位址出門覆寫；By-name 每次用才重算下標。"
+    },
+    {
+      "id": "nb-cs1-q10",
+      "number": 10,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "4. C/C++ 程式追蹤與 OOP (Pointers, Static, Virtual)",
+      "subtopic": "Java PriorityQueue Min-Heap 追蹤（NB-CS-175）",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "What is the output of the following Java program?\n```java\nimport java.util.PriorityQueue;\n\nclass Execute {\n    public static void main(String[] args) {\n        PriorityQueue<String> pq = new PriorityQueue<>();\n        pq.add(\"elephant\");\n        pq.add(\"tiger\");\n        pq.add(\"monkey\");\n        System.out.print(pq.poll() + pq.peek());\n    }\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`tigermonkey`"
+        },
+        {
+          "key": "B",
+          "text": "`tigerelephant`"
+        },
+        {
+          "key": "C",
+          "text": "`monkeyelephant`"
+        },
+        {
+          "key": "D",
+          "text": "`elephantmonkey`"
+        },
+        {
+          "key": "E",
+          "text": "`elephanttiger`"
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "Java `PriorityQueue` 預設為 **Min-Heap**，依字典序 `\"elephant\" < \"monkey\" < \"tiger\"`。`pq.poll()` 取出並移除 `\"elephant\"`，`pq.peek()` 查看目前堆頂 `\"monkey\"`，串接為 `elephantmonkey`。",
+      "coreFormula": "Java `PriorityQueue` 預設為 Min-Heap；C++ `std::priority_queue` 預設為 Max-Heap！",
+      "pitfall": "筆記曾將 Java `PriorityQueue` 誤當成 Max-Heap（寫成 `tiger...monkey`）並誤寫方法為 `pq.add()`。",
+      "mnemonic": "Java PriorityQueue 最小先出 (Min-Heap)，C++ priority_queue 最大先出 (Max-Heap)。"
+    },
+    {
+      "id": "nb-cs1-q11",
+      "number": 11,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "5. 資料結構 (Linked List, BST, Heap, Hash)",
+      "subtopic": "二維陣列排列反推與位址計算（NB-CS-188）",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "In a 2D array $A$, each element occupies size $d = 1$ memory unit, and the storage order (Row-Major or Column-Major) is **not** explicitly specified. Given that $\\text{Loc}(A[3, 3]) = 121$ and $\\text{Loc}(A[6, 4]) = 159$, what is $\\text{Loc}(A[4, 9])$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$27$"
+        },
+        {
+          "key": "B",
+          "text": "$272$"
+        },
+        {
+          "key": "C",
+          "text": "$310$"
+        },
+        {
+          "key": "D",
+          "text": "$325$"
+        },
+        {
+          "key": "E",
+          "text": "$332$"
+        }
+      ],
+      "answer": "E",
+      "acceptableAnswers": [
+        "E"
+      ],
+      "solution": "測試 Row-Major：$3n+1 = 38 \\implies n=37/3$ 非整數，淘汰。測試 Column-Major：$3 + m = 38 \\implies m = 35$ 整數成立。故 $\\text{Loc}(A[4,9]) = 121 + (4-3) + (9-3)\\times 35 = 122 + 210 = 332$。",
+      "coreFormula": "以兩已知元素差值檢驗整除性，唯獨求得正整數列數 $m$ 或欄數 $n$ 者才是真實排列方式。",
+      "pitfall": "原筆記 `CH2 陣列 Array.pdf` p.4 錯把 $6 \\times 35 = 210$ 算成 $150$ 並答出 `27`。",
+      "mnemonic": "未告知 Row/Col Major 就兩種都列出來，誰能算出正整數維度就選誰！"
+    },
+    {
+      "id": "nb-cs1-q12",
+      "number": 12,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "5. 資料結構 (Linked List, BST, Heap, Hash)",
+      "subtopic": "AVL Tree 插入旋轉與內側子樹過繼（NB-CS-238）",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Insert the keys `29, 28, 27, 26, 1, 2, 19` sequentially into an initially empty **AVL Tree**. What is the **Preorder** traversal sequence of the resulting balanced tree?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`26, 1, 2, 19, 28, 27, 29`"
+        },
+        {
+          "key": "B",
+          "text": "`26, 2, 1, 19, 28, 27, 29`"
+        },
+        {
+          "key": "C",
+          "text": "`27, 2, 1, 26, 19, 28, 29`"
+        },
+        {
+          "key": "D",
+          "text": "`26, 2, 1, 19, 27, 28, 29`"
+        },
+        {
+          "key": "E",
+          "text": "`28, 26, 2, 1, 19, 27, 29`"
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "依序插入：`29,28,27` -> `28(27,29)`；`26,1` -> `28(26(1,27), 29)`；插 `2` 使 Root `28` LL 失衡右旋成 `26(1(-,2), 28(27,29))`；插 `19` 使 `1` RR 失衡左旋成 `26(2(1,19), 28(27,29))`。Preorder 為 `[26, 2, 1, 19, 28, 27, 29]`。",
+      "coreFormula": "AVL 右旋：新根節點原有的右子樹須過繼給舊根節點當左子樹；左旋則反之。",
+      "pitfall": "右旋 `28` 時切勿忘記把 `27` 移交給 `28` 當左子，並記得繼續檢查最後插入 `19` 引發的 RR 旋轉。",
+      "mnemonic": "旋轉口訣：中數提上當新爸，多出來的內側小孫子改認舊爸當新孩。"
+    },
+    {
+      "id": "nb-cs1-q13",
+      "number": 13,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "5. 資料結構 (Linked List, BST, Heap, Hash)",
+      "subtopic": "雙向串列指標順序與 BST 雙子節點刪除勘誤",
+      "difficulty": "NTHU-CS Trap",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following statements about Linked Lists and Binary Search Trees (BST) is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When deleting a node with two children from a BST, it should be replaced with the **maximum** node in its **right** subtree (`Max(right subtree)`)."
+        },
+        {
+          "key": "B",
+          "text": "Merging two non-empty circular singly linked lists (each pointed to by its tail node) requires $\\Theta(n)$ time."
+        },
+        {
+          "key": "C",
+          "text": "When inserting a new node `t` immediately after node `X` in a non-circular doubly linked list (assuming `X->Rlink != NULL`), `(X->Rlink)->Llink = t` must be updated **before** `X->Rlink = t` overwrites the successor pointer."
+        },
+        {
+          "key": "D",
+          "text": "In C/C++, testing whether pointer `y` is null should be written as `if (y = NULL)`."
+        },
+        {
+          "key": "E",
+          "text": "A standard singly linked list supports $O(1)$ random access to the $k$-th element."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "雙向串列插入須先將後繼節點接好 (`t->Rlink = X->Rlink; (X->Rlink)->Llink = t;`) 再改寫 `X->Rlink = t`；(A) BST 雙子刪除應找 `Min(right)` 或 `Max(left)`；(B) 指向尾節點之環狀串列合併僅需 $O(1)$；(D) `=` 為指派應寫 `==`；(E) 串列為循序存取 $O(k)$。",
+      "coreFormula": "BST 雙子刪除替代節點：`Inorder Successor = Min(Right)` 或 `Inorder Predecessor = Max(Left)`。",
+      "pitfall": "精準打擊 `CH3 鏈結串列` p.2, 5, 8 與 `CH5 Tree` p.8 共四項高危程式碼錯誤。",
+      "mnemonic": "鏈結串列先接後面再斷前面；BST 雙子刪除找「左最大」或「右最小」。"
+    },
+    {
+      "id": "nb-cs1-q14",
+      "number": 14,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "6. 演算法與複雜度 (Sorting, Master Thm, P vs NP)",
+      "subtopic": "Dijkstra 最短路徑鬆弛追蹤（NB-CS-231）",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Given an 8-vertex directed weighted graph with edges:\n$5 \\to 4\\,(1500)$, $5 \\to 6\\,(250)$, $6 \\to 7\\,(900)$, $6 \\to 8\\,(1400)$, $7 \\to 8\\,(1000)$, $4 \\to 3\\,(1200)$, $3 \\to 2\\,(800)$, $3 \\to 1\\,(1000)$, $2 \\to 1\\,(300)$, $8 \\to 1\\,(1700)$.\nRunning **Dijkstra's single-source shortest path algorithm** starting from vertex $V_5$, what are the shortest distances $\\text{dist}[V_1]$ and $\\text{dist}[V_2]$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{dist}[V_1] = 3350,\\; \\text{dist}[V_2] = 3500$"
+        },
+        {
+          "key": "B",
+          "text": "$\\text{dist}[V_1] = 3350,\\; \\text{dist}[V_2] = 3250$"
+        },
+        {
+          "key": "C",
+          "text": "$\\text{dist}[V_1] = 3450,\\; \\text{dist}[V_2] = 3250$"
+        },
+        {
+          "key": "D",
+          "text": "$\\text{dist}[V_1] = 3700,\\; \\text{dist}[V_2] = 3500$"
+        },
+        {
+          "key": "E",
+          "text": "$\\text{dist}[V_1] = 3350,\\; \\text{dist}[V_2] = 3800$"
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "依序定案：$V_5(0) \\to V_6(250) \\to V_7(1150) \\to V_4(1500) \\to V_8(1650) \\to V_3(1500+1200=2700) \\to V_1(1650+1700=3350) \\to V_2(2700+800=3500)$。",
+      "coreFormula": "Dijkstra 僅做 `dist[v] = min(dist[v], dist[u] + w(u, v))`（非負權重下鬆弛只遞減上限，從不做減法）。",
+      "pitfall": "原筆記 `CH6 圖狀結構` p.8 在選 $V_6(250)$ 時錯將 $V_4$ 減去 250 得 1250，連鎖算出錯誤的 `dist[V2]=3250`。",
+      "mnemonic": "Dijkstra 每輪只更新定案點「有出邊指向」的鄰居。"
+    },
+    {
+      "id": "nb-cs1-q15",
+      "number": 15,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "6. 演算法與複雜度 (Sorting, Master Thm, P vs NP)",
+      "subtopic": "Shell Sort 間隔寫回追蹤（NB-CS-273）",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Apply standard **Shell Sort** (ascending) to the array `[8, 5, 2, 7, 1, 3, 4]` using the gap sequence `3 -> 2 -> 1`. What is the array state **immediately after** completing the `Gap = 2` pass?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`[4, 1, 2, 7, 5, 3, 8]`"
+        },
+        {
+          "key": "B",
+          "text": "`[1, 2, 3, 4, 5, 7, 8]`"
+        },
+        {
+          "key": "C",
+          "text": "`[2, 1, 4, 3, 5, 7, 8]`"
+        },
+        {
+          "key": "D",
+          "text": "`[2, 4, 1, 3, 5, 7, 8]`"
+        },
+        {
+          "key": "E",
+          "text": "`[1, 3, 2, 4, 5, 7, 8]`"
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "Gap=3 後得 `[4, 1, 2, 7, 5, 3, 8]`；接著 Gap=2 將偶數索引 `{4,2,5,8} -> {2,4,5,8}` 與奇數索引 `{1,7,3} -> {1,3,7}` 各別插入排序後放回原位，得 `[2, 1, 4, 3, 5, 7, 8]`。",
+      "coreFormula": "Shell Sort 每一回合對索引相差 Gap 的各子序列獨立做 Insertion Sort，並放回原間隔位置。",
+      "pitfall": "筆記曾因畫表格後「依列讀回」而非「依欄（原間隔索引）讀回」導致排序錯亂（選項 D）。",
+      "mnemonic": "表格縱向排組別、橫向讀回原陣列（千萬別把一組直接塞在相鄰位置）。"
+    },
+    {
+      "id": "nb-cs1-q16",
+      "number": 16,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "7. 網路原理 (TCP/UDP, NAT, CIDR, Ethernet)",
+      "subtopic": "非連續子網路遮罩位元 AND 判定（NB-CS-281）",
+      "difficulty": "NTHU-CS Trap",
+      "isSpacedRecall": false,
+      "prompt": "A network `140.12.0.0` uses the **non-contiguous subnet mask** `255.255.24.192`. Which of the following IP addresses belongs to a **different** subnet from the others?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`140.12.26.72`"
+        },
+        {
+          "key": "B",
+          "text": "`140.12.23.71`"
+        },
+        {
+          "key": "C",
+          "text": "`140.12.48.96`"
+        },
+        {
+          "key": "D",
+          "text": "`140.12.80.80`"
+        },
+        {
+          "key": "E",
+          "text": "`140.12.16.65`"
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "將第 3、4 段轉為二進位與遮罩 `00011000.11000000` (`24.192`) 做 AND：`(A)` `26.72` 得 `24.64` (`140.12.24.64`)；`(B)~(E)` 全為 `16.64` (`140.12.16.64`)。故選 **(A)**。",
+      "coreFormula": "非連續遮罩不可套用 `/n` 連續區塊公式，必須拆成二進位執行 `IP AND Mask`。",
+      "pitfall": "看到 `24` (`00011000_2`) 與 `192` (`11000000_2`) 未拆二進位心算極易失誤。",
+      "mnemonic": "怪遮罩（非 255/254/252/248/240/224/192/128/0）一律老實展開 8-bit AND。"
+    },
+    {
+      "id": "nb-cs1-q17",
+      "number": 17,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "7. 網路原理 (TCP/UDP, NAT, CIDR, Ethernet)",
+      "subtopic": "CRC 循環冗餘碼 GF(2) 除法計算（NB-CS-284）",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Using Cyclic Redundancy Check (**CRC**) with generator polynomial $G(x) = x^5 + x + 1$ and original data bitstring $T = \\texttt{1101011111}$, what is the complete **transmitted bitstring** (Data + CRC remainder)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`110101111101011`"
+        },
+        {
+          "key": "B",
+          "text": "`110101111110011`"
+        },
+        {
+          "key": "C",
+          "text": "`110101111101101`"
+        },
+        {
+          "key": "D",
+          "text": "`110101111110101`"
+        },
+        {
+          "key": "E",
+          "text": "`110101111111010`"
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "$G(x)=x^5+x+1$ 對應 6-bit 除數 `100011`（補 5 個 0）。將 `110101111100000` 以 `100011` 做 XOR 除法得餘數 `10101`，接在原資料後為 `110101111110101`。",
+      "coreFormula": "CRC 餘數寬度 = 生成多項式最高次方 $r$；缺項係數必補 0。",
+      "pitfall": "極易漏補 $x^4, x^3, x^2$ 三個 0 位元，把除數誤寫成 `111` 而整題全錯。",
+      "mnemonic": "生成多項式最高 r 次，除數就有 r+1 位，缺次補 0 別大意。"
+    },
+    {
+      "id": "nb-cs1-q18",
+      "number": 18,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "7. 網路原理 (TCP/UDP, NAT, CIDR, Ethernet)",
+      "subtopic": "L2 Ethernet MAC、IPX/SPX 分層與 IPv6 壓縮勘誤",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "Which of the following networking statements is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A standard Ethernet (Layer 2) frame header directly stores Destination IP and Source IP addresses."
+        },
+        {
+          "key": "B",
+          "text": "The IPv6 address `2002:0DB8:0000:0000:00C6:0000:49AB:0009` compresses cleanly to `2002:DB8::C6:0:49AB:9`, and an Ethernet frame carries Destination MAC and Source MAC addresses."
+        },
+        {
+          "key": "C",
+          "text": "In the IPX/SPX protocol suite, IPX operates at Layer 4 (Transport) and SPX operates at Layer 3 (Network)."
+        },
+        {
+          "key": "D",
+          "text": "The host `192.168.2.24/26` and the address `192.168.2.128/26` belong to the exact same `/26` IPv4 subnet."
+        },
+        {
+          "key": "E",
+          "text": "A single IPv6 address may contain two separate `::` zero-compression tokens when two non-adjacent groups of zeros exist."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "Ethernet 為 L2 協定標頭放 MAC 位址；IPv6 可壓縮一處連續全零群組為 `::`、其餘 `:0000:` 縮為 `:0:` 並省略前導零，得 `2002:DB8::C6:0:49AB:9`。(C) 寫反（IPX=L3, SPX=L4）；(D) `.24/26` 在 `.0~.63` 而 `.128/26` 在 `.128~.191`；(E) `::` 至多只能用一次。",
+      "coreFormula": "Ethernet L2 認 MAC；IPv6 壓縮前導零可全去、連續全零只能縮一組 `::`。",
+      "pitfall": "彙整 `CH3 資料鏈接層` p.5、`CH1 網路概論` p.6 與 `CH4 網路層` p.5–7 四大筆記勘誤。",
+      "mnemonic": "L2 換 MAC、L3 換 IP（NAT 除外）；IPv6 雙冒號全場限用一次。"
+    },
+    {
+      "id": "nb-cs1-q19",
+      "number": 19,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "8. 資安與資料庫 (Crypto, SQL, SE)",
+      "subtopic": "SQL 非關聯 EXISTS 與 NATURAL JOIN 欄位規則（NB-CS-297 & 304）",
+      "difficulty": "NTHU-CS Trap",
+      "isSpacedRecall": false,
+      "prompt": "Suppose `Supply(Sid, Sname)` has 4 rows `('S1','A'), ('S2','B'), ('S3','C'), ('S4','D')`, `R(A, B)` has `{(a,1),(b,2),(c,3)}`, and `S(B, C)` has `{(2,x),(3,y),(4,z)}`.\nQuery 1: `SELECT Sname FROM Supply WHERE EXISTS (SELECT * FROM Supply WHERE Sname = 'A');`\nQuery 2: `SELECT * FROM R NATURAL JOIN S;`\nWhat are the exact outputs of **Query 1** and **Query 2**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Query 1 returns `1 row ('A')`; Query 2 has `4 columns (A, R.B, S.B, C)` with 2 rows."
+        },
+        {
+          "key": "B",
+          "text": "Query 1 returns `4 rows ('A','B','C','D')`; Query 2 has `4 columns (A, R.B, S.B, C)` with 2 rows."
+        },
+        {
+          "key": "C",
+          "text": "Query 1 returns `1 row ('A')`; Query 2 has `3 columns (A, B, C)` with 2 rows."
+        },
+        {
+          "key": "D",
+          "text": "Query 1 returns `0 rows`; Query 2 has `3 columns (A, B, C)` with 3 rows."
+        },
+        {
+          "key": "E",
+          "text": "Query 1 returns `4 rows ('A','B','C','D')`; Query 2 has `3 columns (A, B, C)` with 2 rows."
+        }
+      ],
+      "answer": "E",
+      "acceptableAnswers": [
+        "E"
+      ],
+      "solution": "Query 1 子查詢無關聯外層欄位且非空，使 `EXISTS` 對外層所有 4 筆皆為真，輸出 `A, B, C, D`；Query 2 的 `NATURAL JOIN` 會合併同名欄位 `B` 僅保留 3 欄 `(A, B, C)`，配對出 `(b,2,x)` 與 `(c,3,y)` 共 2 筆。",
+      "coreFormula": "`EXISTS (非關聯非空子查詢)` $\\equiv$ 恆真 (`TRUE`)；`NATURAL JOIN` 自動對同名欄位等值連接並合併重複欄。",
+      "pitfall": "原 `CH4 SQL.pdf` p.5 易誤以為只選出 `'A'`；p.11 則誤將 `NATURAL JOIN` 畫成 4 欄 `(A,B,B,C)`。",
+      "mnemonic": "EXISTS 只問子查詢「有沒有資料」，不管裡面是什麼；NATURAL JOIN 同名欄只留一欄。"
+    },
+    {
+      "id": "nb-cs1-q20",
+      "number": 20,
+      "sectionId": "nb-cs1-sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 5,
+      "chapter": "8. 資安與資料庫 (Crypto, SQL, SE)",
+      "subtopic": "資安密碼學 (OTP/PKI/Zero-day)、無失真壓縮與 CAP 勘誤",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following statements about Information Security, Compression, and Distributed Systems is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both `.PNG` and `.GIF` use lossy compression algorithms, while `ZIP` can be either lossy or lossless."
+        },
+        {
+          "key": "B",
+          "text": "A Zero-day attack refers specifically to an attack exploiting international timezone differences before a `batch file` can be distributed."
+        },
+        {
+          "key": "C",
+          "text": "Verifying a digital signature with the sender's public key is an application of symmetric encryption."
+        },
+        {
+          "key": "D",
+          "text": "According to the CAP theorem, every distributed database can simultaneously guarantee strong Consistency, full Availability, and Partition tolerance under network partitions."
+        },
+        {
+          "key": "E",
+          "text": "A One-Time Pad (OTP) achieves perfect secrecy using a truly random single-use key at least as long as the plaintext; `.PNG` uses lossless compression; and a Certificate Authority (CA) signs certificates using asymmetric (PKI) cryptography."
+        }
+      ],
+      "answer": "E",
+      "acceptableAnswers": [
+        "E"
+      ],
+      "solution": "One-Time Pad 與雙因素 OTP 密碼不同；`.PNG`/`.GIF`/`.ZIP` 皆屬無失真壓縮；CA 簽發憑證與數位簽章皆使用非對稱 (PKI) 密碼學。(B) 零時差是指 0 天修補空窗期且修補檔為 `patch file`；(D) CAP 至多同時滿足 3 項中之 2 項。",
+      "coreFormula": "數位簽章 = 私鑰簽署、公鑰驗證 (非對稱)；PNG/GIF/ZIP = Lossless；CAP 發生分區 (P) 時須在 C 與 A 間取捨。",
+      "pitfall": "精準防呆 `CH7 資訊安全.pdf` p.5–8、`CH1 電腦系統介紹.pdf` p.8 與 `CH6 交易管理.pdf` p.2 五大高危名詞混淆。",
+      "mnemonic": "零時差看修補天數不看時區；PNG/ZIP 無失真；CA 與簽章走非對稱。"
+    }
+  ]
+}

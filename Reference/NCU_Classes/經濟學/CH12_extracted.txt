@@ -1,0 +1,637 @@
+=== Page 1 ===
+National Central University
+經濟學
+The Design of 
+the Tax System
+CHAPTER
+1
+
+=== Page 2 ===
+Look for the answers to these questions:
+• What are the largest sources of tax revenue 
+in the U.S.?
+• What are the efficiency costs of taxes?  
+• How can we evaluate the equity of a tax 
+system?
+2
+
+=== Page 3 ===
+3
+Appendix
+
+=== Page 4 ===
+Introduction 
+• ‘A government can sometimes improve 
+market outcomes’
+–Providing public goods
+–Regulating the use of common resources
+–Remedying the effects of externalities
+• The government
+–Raises revenue through taxation
+–To perform its many functions
+4
+
+=== Page 5 ===
+Introduction 
+• Lessons about taxes from earlier 
+chapters:
+–A tax on a good reduces the market 
+quantity of that good.
+–The burden of a tax is shared between 
+buyers and sellers depending on the price 
+elasticities of demand and supply.
+–A tax causes a deadweight loss.
+5
+
+=== Page 6 ===
+Government Revenue as a Percentage of GDP: 
+Changes over Time
+This figure shows revenue of the federal government and of state and local 
+governments as a percentage of gross domestic product (GDP), which 
+measures total income in the economy. It shows that the government plays a 
+large role in the U.S. economy and that its role has grown over time.
+6
+
+=== Page 7 ===
+7
+Appendix
+OECD(The Organization for Economic Co-operation and Development)
+經濟合作暨發展組織
+
+=== Page 8 ===
+An Overview of U.S. Taxation
+• Government revenue - increased
+–As percentage of total income (GDP)
+–As economy’s income has grown
+• Government’s revenue from taxation has 
+grown even more
+• As a nation gets richer
+–Government - takes a larger share of 
+income in taxes
+8
+
+=== Page 9 ===
+Government Revenue as a Percentage of GDP:
+International Comparisons
+9
+
+=== Page 10 ===
+Receipts of the Federal Government: 2016 Q1
+10
+Amount
+(billions)
+Amount 
+per person
+Percent 
+of receipts
+Personal current taxes
+個人所得稅
+$1,572.8
+$4,865.3
+45.0%
+Social insurance
+社會保險- 工資稅
+1,224.1
+3,786.6
+35.1
+Taxes on corporate income
+企業所得稅
+410.6
+1270.2
+11.8
+Others
+汽油,香菸,酒精類飲料
+284.2
+879.1
+8.1
+Total
+$3,491.7 $10,801.2
+100.0%
+
+=== Page 11 ===
+Receipts of the State and Local Government: 2016 Q1
+11
+Amount 
+(billions)
+Amount
+per person
+Percent
+of receipts
+Sales taxes
+營業稅/ 銷售稅
+$549.5
+$1,699.8
+34.7%
+Property taxes
+財產稅(土地稅,房屋稅)
+466.3
+1,442.5
+29.5
+Personal income taxes
+419.0
+1,296.1
+26.5
+Corporate income taxes
+58.5
+181.0
+3.7
+Other
+e.g., 汽燃稅
+88.3
+273.1
+5.6
+Total
+$1,581.6
+$4,892.5
+100.0%
+
+=== Page 12 ===
+Taxes and Efficiency
+• Policymakers  
+–Equity and efficiency
+• Costs of taxes to taxpayers
+–Tax payment itself
+–Deadweight losses (無謂損失)
+• Taxes distort the decisions that people make
+–Administrative burdens (行政負擔)
+• Taxpayers bear as they comply with the tax 
+laws
+12
+衡量稅務系統效率的指標
+
+=== Page 13 ===
+Taxes and Efficiency
+• ‘People respond to incentives’
+• Taxes distort incentives
+–Cause people to allocate resources 
+according to tax incentives rather than 
+true costs and benefits  
+• Deadweight loss  
+–The fall in taxpayers’ well-being exceeds 
+the revenue the government collects
+13
+
+=== Page 14 ===
+Deadweight loss 
+•
+The price of pizza is $5
+•
+If there is no tax on pizza
+– Jack places an $8 value on a pizza
+– Jane places a $6 value on it.
+– Jake gets consumer surplus of $3 (from $8-$5)
+– Jane gets consumer surplus of $1 (from $6-$5)
+– Total surplus is $4 (from $3+$1)
+•
+The government levies a $2 tax on pizza
+– The price of pizza rises to $7
+– Jack still buys a pizza, and his surplus is $1 (from $8-$7)
+– Jane decides no to buy a pizza
+– The government collects tax revenue of $2 on Jake’s pizza
+– Total surplus is $3 (from $1+$2)
+– In this case, the deadweight loss is $1
+14
+
+=== Page 15 ===
+Should income or consumption be taxed?
+• Income tax reduces the incentive to 
+save:
+–If income tax rate is 25%, then 8% 
+interest rate = 6% after-tax interest rate.
+–The lost income compounds over time.  
+• Some economists advocate taxing 
+consumption instead of income. 
+–Would restore incentive to save.
+–Better for individuals’ retirement income 
+security and long-run economic growth.
+15
+
+=== Page 16 ===
+Should income or consumption be taxed?
+• Consumption tax-like provisions in the 
+U.S. tax code include Individual 
+Retirement Accounts, 401(k) plans.
+–People can put a limited amount of 
+saving into such accounts.
+–The funds are not taxed until withdrawn at 
+retirement.
+• Europe’s Value-Added Tax (VAT,增值稅,
+加值型營業稅) is like a consumption tax
+16
+
+=== Page 17 ===
+17
+17
+補充資料
+勞保與勞退的差異!?
+
+=== Page 18 ===
+18
+Appendix
+
+=== Page 19 ===
+Taxes and Efficiency
+• Administrative burden
+–Includes the time and money people 
+spend to comply with tax laws
+–Encourages the expenditure of resources 
+on legal tax avoidance
+• e.g., hiring accountants to exploit “loopholes” 
+to reduce one’s tax burden
+–Is a type of deadweight loss
+19
+
+=== Page 20 ===
+Taxes and Efficiency
+• Administrative burden
+–Could be reduced if the tax code were 
+simplified
+–But would require removing loopholes, 
+politically difficult
+20
+
+=== Page 21 ===
+Taxes and Efficiency
+• Average tax rate
+–Total taxes paid divided by total income
+–Measures the sacrifice a taxpayer makes
+• Marginal tax rate
+–The extra taxes paid on an additional 
+dollar of income
+–Measures the incentive effects of taxes 
+on work effort, saving, etc.
+21
+
+=== Page 22 ===
+22
+22
+Appendix
+• Suppose that the government taxes 20% of 
+the first $50,000 of income and 50% of all 
+income above $50,000
+• A person who makes $60,000 pays a tax of 
+$15,000
+• 0.2 X $50,000 = $10,000
+• 0.5 X $10,000 = $5,000
+• The average tax rate is $15,000/$60,000 = 
+25%
+• The marginal tax rate is 50%
+
+=== Page 23 ===
+Taxes and Efficiency
+• Lump-sum taxes (定額稅)
+–Same amount of tax for every person
+–Example:  lump-sum tax = $4000/person
+23
+Marginal tax rate
+Average tax rate
+Income
+0%
+10%
+$40,000
+0%
+20%
+$20,000
+
+=== Page 24 ===
+Taxes and Efficiency
+• Lump-sum taxes
+–Most efficient tax possible: a person’s 
+decisions do not alter the amount owed
+• Doesn’t distort incentives, doesn’t cause 
+deadweight losses
+• Imposes a minimal administrative burden
+–Perceived as unfair:
+• Relative to income, the poor pay much more 
+than the rich (even though everybody pays 
+the same in $ terms)
+24
+
+=== Page 25 ===
+Taxes and Equity
+• Equity
+–Another goal of tax policy
+–Distributing the burden of taxes “fairly.”
+• Agreeing on what is “fair” is much harder 
+than agreeing on what is “efficient.”  
+–Yet, there are several principles people 
+apply to evaluate the equity of a tax 
+system
+25
+
+=== Page 26 ===
+Taxes and Equity
+• The benefits principle 受益課稅原則
+–People should pay taxes based on the 
+benefits they receive from government 
+services
+–Tries to make public goods similar to 
+private goods (用多少就付多少)
+–Example:  Gasoline taxes
+• Amount of tax paid is related to how much a 
+person uses public roads
+26
+
+=== Page 27 ===
+Taxes and Equity
+• The ability-to-pay principle 能力付費原則
+–Taxes should be levied on a person 
+according to how well that person can 
+shoulder the burden
+• All taxpayers should make an “equal 
+sacrifice”
+• A $10,000 tax bill is a bigger sacrifice for a 
+poor person than a rich person.
+27
+
+=== Page 28 ===
+Question
+• Categorize each of the following funding 
+schemes as  examples of the benefits 
+principle or the ability-to-pay principle
+–a. Visitors to many national parks pay an 
+entrance fee
+–b. Local property taxes support 
+elementary and secondary schools
+–c. An airport trust fund collects a tax on 
+each plane ticket sold and uses the 
+money to improve airports and the air 
+traffic control system.
+28
+
+=== Page 29 ===
+Taxes and Equity
+• Vertical equity
+–Taxpayers with a greater ability to pay 
+taxes should pay larger amounts
+• Richer taxpayers should pay more than 
+poorer taxpayers
+• How much more should the rich pay?  
+29
+
+=== Page 30 ===
+The Burden of Federal Taxes
+30
+
+=== Page 31 ===
+Three Tax Systems
+• Proportional tax 比例稅
+– High-income and low-income taxpayers pay the 
+same fraction of income
+• Regressive tax 累退稅
+– High-income taxpayers pay a smaller fraction of 
+their income than do low-income taxpayers
+• Progressive tax 累進稅
+– High-income taxpayers pay a larger fraction of 
+their income than do low-income taxpayers
+31
+
+=== Page 32 ===
+Three Tax Systems
+32
+200,000
+100,000
+$50,000
+% of 
+income
+tax
+% of 
+income
+tax
+% of 
+income
+tax
+income
+30
+60,000
+25
+25,000
+20%
+$10,000
+Progressive
+25
+50,000
+25
+25,000
+25%
+$12,500
+Proportional
+20
+40,000
+25
+25,000
+30%
+$15,000
+Regressive
+
+=== Page 33 ===
+The Federal Income Tax Rates: 2014
+33
+
+=== Page 34 ===
+Taxes and Equity
+• Horizontal equity
+–Taxpayers with similar abilities to pay 
+taxes should pay the same amount
+–Special provisions that alter a family’s tax 
+based on its specific circumstances (美國
+稅法提供扣除額)
+–Problem: Difficult to agree on what factors, 
+besides income, determine ability to pay
+(e.g., 醫藥費,學費)
+34
+
+=== Page 35 ===
+Active Learning 1 
+Taxes and marriage, part 1
+The income tax rate is 25%. The first $20,000 
+of income is excluded from taxation. Tax law 
+treats a married couple as a single taxpayer. 
+Sam and Diane each earn $50,000.  
+i. If Sam and Diane are living together unmarried, 
+what is their combined tax bill?
+ii. If Sam and Diane are married, what is their tax 
+bill?
+35
+
+=== Page 36 ===
+Active Learning 1
+Answers
+If unmarried, Sam and Diane each pay  
+0.25 x ($50,000 – 20,000) = $7500
+Total taxes = $15,000 = 15% of their joint 
+income.
+If married, they pay 
+0.25 x ($100,000 – 20,000) = $20,000
+or 20% of their joint income.  
+The $5,000 increase in the tax bill is called the 
+“marriage tax” or “marriage penalty.”
+36
+
+=== Page 37 ===
+Active Learning 1
+Taxes and marriage, part 2
+The income tax rate is 25%.  For singles, the 
+first $20,000 of income is excluded from 
+taxation. 
+For married couples, the exclusion is $40,000.   
+Harry earns $0.  Sally earns $100,000.  
+i. If Harry and Sally are living together unmarried, 
+what is their combined tax bill?
+ii. If Harry and Sally are married, what is their tax 
+bill?
+37
+
+=== Page 38 ===
+Active Learning 1
+Answers
+If unmarried, Harry pays $0 in taxes.  
+Sally pays:
+0.25 x ($100,000 – 20,000) = $20,000
+Total taxes = $20,000 = 20% of their joint 
+income.
+If married, they pay 
+0.25 x ($100,000 – 40,000) = $15,000
+or 15% of their joint income.  
+The $5000 decrease in the tax bill is called 
+the “marriage subsidy.”
+38
+
+=== Page 39 ===
+Taxes and Equity
+• Tax incidence
+–Who bears the burden of taxes
+–Central to evaluating tax equity
+–Person who bears the burden a tax
+• Not always the person who gets the tax bill 
+from the government
+• Taxes alter supply and demand
+–Alter equilibrium prices
+–Indirect effects (employees and consumers)
+39
+
+=== Page 40 ===
+Taxes and Equity
+• Example: A tax on fur coats
+–May appear to be vertically equitable
+–But furs are a luxury with very elastic 
+demand
+–The tax shifts demand away from furs, 
+hurting the people who produce furs 
+(who probably are not rich) 
+• When evaluating tax equity, must take tax 
+incidence into account. 
+40
+
+=== Page 41 ===
+Who pays the corporate income tax?
+People pay all taxes
+• Tax on a corporation
+–Corporation – more like a tax collector 
+than taxpayer
+–Burden of the tax ultimately falls on 
+people
+–Workers and customers bear much of the 
+burden of the corporate income tax
+–Popular because it appears to be paid by 
+rich corporations
+41
+
+=== Page 42 ===
+42
+
+=== Page 43 ===
+Who pays the corporate income tax?
+• Suppose the government levies a tax on 
+automakers:
+–Owners receive less profit, may respond 
+over time by shifting their wealth out of 
+the auto industry.
+–The supply of cars falls, car prices rise, 
+car buyers are worse off.
+–Demand for auto workers falls, wages 
+fall, workers are worse off.
+43
+
+=== Page 44 ===
+Trade-off: Equity vs. Efficiency
+• Equity and efficiency
+–Most important goals of a tax system often 
+conflict
+–Political leaders differ in their views on this 
+tradeoff
+• Economics can help us:
+–Better understand the tradeoff
+–Avoid policies that sacrifice efficiency 
+without any increase in equity
+44
+
+=== Page 45 ===
+Question
+• Some states exclude necessities, such 
+as food and clothing, from their sales tax. 
+Other states do not. Discuss the merits of 
+this exclusion. Consider both efficiency  
+and equity.
+• Suppose that your state raises its sales 
+tax from 5% to 6%. The state revenue 
+commissioner forecasts a 20 percent 
+increase in sales tax revenue . Is this 
+plausible?
+45
+
+=== Page 46 ===
+Summary 
+• The U.S. government raises revenue using 
+various taxes
+– Federal government: personal income taxes and 
+payroll taxes for social insurance. 
+– State and local governments: sales taxes and 
+property taxes.
+• The efficiency of a tax system refers to the 
+costs it imposes on taxpayers. 
+– Deadweight loss: taxes alter incentives 
+– Administrative burden of complying with the tax 
+laws.
+46
+
+=== Page 47 ===
+Summary 
+• The equity of a tax system concerns whether 
+the tax burden is distributed fairly among the 
+population.
+– Benefits principle: it is fair for people to pay 
+taxes based on the benefits they receive 
+from the government. 
+– Ability-to-pay principle: it is fair for people to 
+pay taxes based on their capability to handle 
+the financial burden. 
+– The distribution of tax burdens is not the same 
+as the distribution of tax bills.
+47
+
+=== Page 48 ===
+Summary 
+• When considering changes in the tax laws, 
+policymakers often face a trade-off between 
+efficiency and equity.
+– Much of the debate over tax policy arises 
+because people give different weights to 
+these two goals.
+48
+
+=== Page 49 ===
+Appendix (Question 2)
+• 4% of your income in a state income tax
+• 15.3% of your labor earnings in federal 
+payroll taxes 
+• Federal income taxes as in Table 2
+• How much tax of each type do you pay if 
+you earn $30,000 ($60,000) a year?
+• What are your average and marginal tax 
+rates?
+49
+
+=== Page 50 ===
+Appendix (Question 2)
+50

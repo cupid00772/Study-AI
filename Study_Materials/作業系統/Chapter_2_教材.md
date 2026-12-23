@@ -2,7 +2,7 @@
 
 > 📚 **課程名稱**：作業系統 (Operating Systems)  
 > 📖 **對應章節**：Chapter 2 Process Concept (Process Concept ~ Interprocess Communication)  
-> 👨‍🏫 **授課教師**：NCU CSIE / IM 恐龍書經典教材體系  
+> 👨‍🏫 **授課教師**：陳以錚 教授 (NCU IM)  
 > 📄 **參考講義**：[OS-ch02.ppt](file:///c:/Users/Cupid/Downloads/Study-space/Reference/NCU_Classes/作業系統/OS-ch02.ppt)  
 > 🔖 **先修觀念**：[Chapter 1 作業系統導論與雙重模式](./Chapter_1_教材.md)、虛擬記憶體概念、C 語言系統呼叫 (`fork()`, `exec()`, `wait()`)
 
@@ -328,6 +328,7 @@ int main() {
 #### Q1. (基礎數值計算) `fork()` 行程樹總數推導
 
 考慮下列 C 語言程式碼片段：
+
 ```c
 #include <stdio.h>
 #include <unistd.h>
@@ -339,6 +340,7 @@ int main() {
     return 0;
 }
 ```
+
 假設所有 `fork()` 系統呼叫均成功執行，請問：
 (1) 包含最初的父行程在內，總共會有幾個行程被建立執行？  
 (2) 該程式總共衍生建立了幾個「子行程 (Child Processes)」？  
@@ -488,6 +490,7 @@ int main() {
 #### Q10. (記憶體隔離與 COW 推導題) `fork()` 變數獨立性與寫入時複製 (Copy-on-Write)
 
 考慮下列經典的 C 語言程式碼：
+
 ```c
 #include <stdio.h>
 #include <sys/types.h>
@@ -508,6 +511,7 @@ int main() {
     return 0;
 }
 ```
+
 (1) 請寫出該程式執行後，終端機螢幕輸出的精確內容。  
 (2) 為什麼子行程將 `val` 修改為 20 後，父行程印出的 `val` 依然是 5？請從虛擬記憶體位址空間（Virtual Address Space）與頁表（Page Table）的角度說明。  
 (3) 現代作業系統在 `fork()` 時並不會立刻傻傻複製父行程的全部實體記憶體，而是採用「**寫入時複製 (Copy-on-Write, COW)**」技術。請詳細推導演算法在 `fork()` 當下與子行程執行 `val += 15` 當下，頁表權限與實體記憶體頁面的具體變化過程。
@@ -680,6 +684,7 @@ int main() {
 ### Q10 答案與詳細解析
 
 * **(1) 螢幕輸出**：
+
   ```text
   PARENT: val = 5
   ```
@@ -746,6 +751,7 @@ int main() {
 [🔙 返回題目 Q12](#q12) ｜ [🔝 返回知識架構圖](#tree-diagram)
 
 ---
+
 ## 📊 重點速記表 (Summary Table)
 
 | 行程概念 | 核心定義與規格 | 關鍵效益 / 行為 | 常見錯誤或考點 |

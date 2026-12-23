@@ -2,7 +2,7 @@
 
 > 📚 **課程名稱**：作業系統 (Operating Systems)  
 > 📖 **對應章節**：Chapter 3 Process Scheduling (Basic Concepts ~ Real-Time CPU Scheduling)  
-> 👨‍🏫 **授課教師**：NCU CSIE / IM 恐龍書經典教材體系  
+> 👨‍🏫 **授課教師**：陳以錚 教授 (NCU IM)  
 > 📄 **參考講義**：[OS-ch03.ppt](file:///c:/Users/Cupid/Downloads/Study-space/Reference/NCU_Classes/作業系統/OS-ch03.ppt)  
 > 🔖 **先修觀念**：[Chapter 2 行程五狀態與 PCB 結構](./Chapter_2_教材.md)、甘特圖 (Gantt Chart) 繪製、基礎機率與數列求和
 
@@ -271,6 +271,7 @@ $$\text{CPU Burst} \longrightarrow \text{I/O Burst} \longrightarrow \text{CPU Bu
 #### Q1. (基礎數值計算) FCFS 甘特圖與平均等待時間計算
 
 設有三個行程 $P_1, P_2, P_3$，均在時間 $t = 0$ 抵達就緒佇列（抵達順序為 $P_1, P_2, P_3$）。它們的 CPU Burst 時間分別為：
+
 * $P_1$：$24\text{ ms}$
 * $P_2$：$3\text{ ms}$
 * $P_3$：$3\text{ ms}$
@@ -393,6 +394,7 @@ $$\text{CPU Burst} \longrightarrow \text{I/O Burst} \longrightarrow \text{CPU Bu
 #### Q8. (即時排程可排程性分析) RMS 充分保證上限 (Liu & Layland Bound) 驗證
 
 設有兩個獨立的週期性即時任務 $T_1$ 與 $T_2$：
+
 * 任務 $T_1$：週期 $p_1 = 50\text{ ms}$，最差執行時間 $c_1 = 20\text{ ms}$
 * 任務 $T_2$：週期 $p_2 = 100\text{ ms}$，最差執行時間 $c_2 = 35\text{ ms}$
 
@@ -448,6 +450,7 @@ $$\tau_{n+1} = \alpha t_n + (1 - \alpha)\tau_n$$
 #### Q11. (演算法工程設計題) MLFQ 的「防作弊 (Anti-Gaming)」與「全域優先權提升 (Priority Boost)」
 
 經典的多層回饋佇列（MLFQ）設計有以下著名規則：
+
 * 規則 1：若 Priority(A) > Priority(B)，執行 A。
 * 規則 2：若 Priority(A) == Priority(B)，以 RR 執行。
 * 規則 3：新進入系統的行程置於最頂層佇列。
@@ -687,6 +690,7 @@ $$\tau_{n+1} = \alpha t_n + (1 - \alpha)\tau_n$$
 [🔙 返回題目 Q12](#q12) ｜ [🔝 返回知識架構圖](#tree-diagram)
 
 ---
+
 ## 📊 重點速記表 (Summary Table)
 
 | 排程演算法 | 搶佔性 | 核心準則 / 機制 | 核心優點 | 主要缺點或潛在風險 |

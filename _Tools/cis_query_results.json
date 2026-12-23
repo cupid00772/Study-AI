@@ -1,0 +1,467 @@
+{
+  "IM2046": [
+    {
+      "serial_and_code": "43009IM2046-*",
+      "name": "Operating systems 作業系統 [Code Card:Optional] [Preselected]",
+      "instructor": "Chen, Yi-Cheng",
+      "credit": "3",
+      "time_location": "Thu234/I-204 (Zhi-Xi Building- )",
+      "req": "Required"
+    }
+  ],
+  "IM2011": [
+    {
+      "serial_and_code": "43005IM2011-*",
+      "name": "Data and File Structures 資料與檔案結構 [Code Card:Optional] [Preselected]",
+      "instructor": "Su, Kuen-Liang",
+      "credit": "3",
+      "time_location": "Fri234/I1-017 (Management Building #2-017 )",
+      "req": "Required"
+    }
+  ],
+  "MT1011": [
+    {
+      "serial_and_code": "94001MT1011-A",
+      "name": "Economics 經濟學 [Code Card:All] [Not for preliminary] [Preselected]",
+      "instructor": "Peng, Hsiao-Ping",
+      "credit": "3",
+      "time_location": "Wed234/I1-018 (Management Building #2-018 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "94002MT1011-E",
+      "name": "Economics 經濟學 [Code Card:Optional] [Preselected]",
+      "instructor": "Jhang Li,Jhih-Hua",
+      "credit": "3",
+      "time_location": "Mon234/I-204 (Zhi-Xi Building- )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "94003MT1011-F",
+      "name": "Economics 經濟學 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "Chih-Hsing Liao",
+      "credit": "3",
+      "time_location": "Mon234/I1-004 (Management Building #2-004 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "94004MT1011-G",
+      "name": "Economics 經濟學 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "Cheng, P.C. Roger",
+      "credit": "3",
+      "time_location": "Mon234/I1-117 (Management Building #2-117 )",
+      "req": "Required"
+    }
+  ],
+  "MT2041": [
+    {
+      "serial_and_code": "94016MT2041-A",
+      "name": "Statistics 統計學 [Code Card:All] [Preselected]",
+      "instructor": "Chang, Dong-Shang",
+      "credit": "3",
+      "time_location": "Mon234/I1-304 (Management Building #2-304 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "94017MT2041-B",
+      "name": "Statistics 統計學 [Lecture Language:English] [Code Card:All] [Preselected]",
+      "instructor": "Shen, Chien-wen",
+      "credit": "3",
+      "time_location": "Mon234/I1-007 (Management Building #2-007 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "94018MT2041-E",
+      "name": "Statistics 統計學 [Lecture Language:English] [Code Card:Optional] [Preselected]",
+      "instructor": "Huang,Tzu-Ling",
+      "credit": "3",
+      "time_location": "Wed234/I-204 (Zhi-Xi Building- )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "94019MT2041-F",
+      "name": "Statistics 統計學 [Lecture Language:English] [Code Card:Optional] [Preselected]",
+      "instructor": "Yeh, Jin-Huei Chu, Shan-Ying",
+      "credit": "3",
+      "time_location": "Tue678/I-204 (Zhi-Xi Building- )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "94020MT2041-G",
+      "name": "Statistics 統計學 [Lecture Language:English] [Code Card:Optional] [Preselected]",
+      "instructor": "Yeh, Jin-Huei Chu, Shan-Ying",
+      "credit": "3",
+      "time_location": "Tue678/I-204 (Zhi-Xi Building- )",
+      "req": "Required"
+    }
+  ],
+  "CC0141": [
+    {
+      "serial_and_code": "07005CC0141-*",
+      "name": "Logic and Critical Thinking 邏輯與批判思考 [Code Card:Optional] [Not for preliminary]",
+      "instructor": "Huang, Chung-Hsiu",
+      "credit": "2",
+      "time_location": "Wed67/C2-101 (Liberal Arts Building #2-101 )",
+      "req": "Elective"
+    }
+  ],
+  "GS4110": [
+    {
+      "serial_and_code": "09042GS4110-*",
+      "name": "Introduction to Geophysics 通識地球物理 [Lecture Language:Partially English] [Code Card:Optional]",
+      "instructor": "Chen, Chow-Son",
+      "credit": "2",
+      "time_location": "Mon56/O-122 (General Education Building-122 )",
+      "req": "Elective"
+    }
+  ],
+  "地球物理": [
+    {
+      "serial_and_code": "09042GS4110-*",
+      "name": "Introduction to Geophysics 通識地球物理 [Lecture Language:Partially English] [Code Card:Optional]",
+      "instructor": "Chen, Chow-Son",
+      "credit": "2",
+      "time_location": "Mon56/O-122 (General Education Building-122 )",
+      "req": "Elective"
+    },
+    {
+      "serial_and_code": "61026AP6049-*",
+      "name": "Geophysical Fluid Dynamics (I) 地球物理流體力學 (I) [Doctoral-Master]",
+      "instructor": "Lee, Yung-An",
+      "credit": "3",
+      "time_location": "Mon567/S1-804 (Science Building #2-804 )",
+      "req": "Elective"
+    },
+    {
+      "serial_and_code": "62011GP3011-*",
+      "name": "Geophysical Prospecting 地球物理探勘學 [Code Card:All] [Preselected]",
+      "instructor": "Yen, Horng-Yuan Chang, Ping-Yu",
+      "credit": "3",
+      "time_location": "Wed789/S-112 (Science Building #1-112 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "62012GP3020-*",
+      "name": "Practice in Geophysical Prospecting 地球物理探勘實習 [Code Card:All] [Preselected]",
+      "instructor": "Yen, Horng-Yuan Chang, Ping-Yu",
+      "credit": "1",
+      "time_location": "Tue9/S-112Thu12/S-112 (Science Building #1-112 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "62016GP3035-*",
+      "name": "Planetary Geophysical Exploration 行星地球物理探勘學",
+      "instructor": "Chang, Ping-Yu",
+      "credit": "2",
+      "time_location": "Thu78/S-114 (Science Building #1-114 )",
+      "req": "Elective"
+    },
+    {
+      "serial_and_code": "62034GP5001-*",
+      "name": "Advanced Geophysics 高等地球物理學 [Doctoral-Master] [Code Card:All] [Not for preliminary]",
+      "instructor": "Hsu, Shu-Kun",
+      "credit": "2",
+      "time_location": "Tue78/S-218 (Science Building #1-218 )",
+      "req": "Elective"
+    },
+    {
+      "serial_and_code": "62053GP6034-*",
+      "name": "Advanced Geophysical Prospecting 高等地球物理探勘學 [Doctoral-Master] [Code Card:All] [Not for preliminary]",
+      "instructor": "Yen, Horng-Yuan Kuo Chun-Hsiang Wang,Tzu-Pin",
+      "credit": "3",
+      "time_location": "",
+      "req": "Elective"
+    },
+    {
+      "serial_and_code": "62059GP7032-*",
+      "name": "Theoretical geophysics 理論地球物理學 [Lecture Language:English]",
+      "instructor": "K. I. Konstantinou",
+      "credit": "3",
+      "time_location": "Fri567/S-118 (Science Building #1-118 )",
+      "req": "Elective"
+    }
+  ],
+  "導師班": [],
+  "服務學習": [
+    {
+      "serial_and_code": "08001SC0003-A",
+      "name": "Student Service-Learning 服務學習課程 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "Lin, Chien-Ting",
+      "credit": "0",
+      "time_location": "Wed9A/C2-114 (Liberal Arts Building #2-114 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08002SC0003-B",
+      "name": "Student Service-Learning 服務學習課程 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "Chang, Ya-Ting",
+      "credit": "0",
+      "time_location": "Thu12/C2-112 (Liberal Arts Building #2-112 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08003SC0003-C",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "JUNWEN,WAYNE PENG",
+      "credit": "0",
+      "time_location": "MonZ/M-116WedZ/M-116 (Hong-Jing Building-116 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08004SC0003-D",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Su Wei-Bo",
+      "credit": "0",
+      "time_location": "TueZ/M-116ThuZ/M-116 (Hong-Jing Building-116 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08005SC0003-F",
+      "name": "Student Service-Learning 服務學習課程 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "Chen, Ming-Chou",
+      "credit": "0",
+      "time_location": "Tue9A/S1-502 (Science Building #2-502 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08006SC0003-H",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Wang, Li-Chiao",
+      "credit": "0",
+      "time_location": "Fri56/S1-804 (Science Building #2-804 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08007SC0003-I",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Chan, Chung-Han",
+      "credit": "0",
+      "time_location": "Sat34/S-112 (Science Building #1-112 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08008SC0003-J",
+      "name": "Student Service-Learning 服務學習課程 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "SUN, YU-CHEN",
+      "credit": "0",
+      "time_location": "Fri56/E-360 (Engineering Building #1-360 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08009SC0003-K",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "TSAI, REN-JIE",
+      "credit": "0",
+      "time_location": "MonZ/E-134WedZ/E-134 (Engineering Building #1-134 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08010SC0003-L",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Wang, Sheng-Wei",
+      "credit": "0",
+      "time_location": "MonZ/E-135WedZ/E-135 (Engineering Building #1-135 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08011SC0003-M",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "TSENG SHAO CHEN",
+      "credit": "0",
+      "time_location": "Sat34/E2-101 (Mechanical Engineering Building-101 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08012SC0003-N",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Chen,Yi-Rong",
+      "credit": "0",
+      "time_location": "Sat34/E2-101 (Mechanical Engineering Building-101 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08013SC0003-O",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "CHIEN-YU TSENG",
+      "credit": "0",
+      "time_location": "Sat34/E2-101 (Mechanical Engineering Building-101 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08014SC0003-P",
+      "name": "Student Service-Learning 服務學習課程 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "Yao Yu-Feng",
+      "credit": "0",
+      "time_location": "Thu78/E1-124 (Engineering Building #2-124 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08015SC0003-Q",
+      "name": "Student Service-Learning 服務學習課程 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "Lan,Chien Wu",
+      "credit": "0",
+      "time_location": "Thu78/E1-124 (Engineering Building #2-124 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08016SC0003-R",
+      "name": "Student Service-Learning 服務學習課程 [Code Card:Optional] [Not for preliminary]",
+      "instructor": "Harn Po-Wei",
+      "credit": "0",
+      "time_location": "MonZ/E6-A209ThuZ/E6-A209 (Engineering Building #5-A209 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08017SC0003-S",
+      "name": "Student Service-Learning 服務學習課程 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "Hui-Ju Hung",
+      "credit": "0",
+      "time_location": "TueZ/E6-A209FriZ/E6-A209 (Engineering Building #5-A209 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08018SC0003-T",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Huang,Liang-Chi",
+      "credit": "0",
+      "time_location": "TueZ/E1-107FriZ/E1-107 (Engineering Building #2-107 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08019SC0003-U",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Tsou, Cheng-Ting",
+      "credit": "0",
+      "time_location": "Fri56/I1-006 (Management Building #2-006 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08020SC0003-V",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Ho, Meng-Han",
+      "credit": "0",
+      "time_location": "Tue9A/I1-006 (Management Building #2-006 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08021SC0003-W",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Tsai, Chih-Fong",
+      "credit": "0",
+      "time_location": "ThuZ/I1-105FriZ/I1-105 (Management Building #2-105 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08022SC0003-X",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Hsu, Wen-Chin",
+      "credit": "0",
+      "time_location": "Wed56/I1-107 (Management Building #2-107 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08023SC0003-Y",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Chen, Yun-Min",
+      "credit": "0",
+      "time_location": "Wed9A/I1-308 (Management Building #2-308 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08024SC0003-Z",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Li, Wei-Hsien",
+      "credit": "0",
+      "time_location": "Thu9/I1-004ThuZ/I1-004 (Management Building #2-004 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08025SC0003-1",
+      "name": "Student Service-Learning 服務學習課程 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "Sun, Chih-Wen Lee, Yuan-How",
+      "credit": "0",
+      "time_location": "MonAB/C2-106 (Liberal Arts Building #2-106 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08026SC0003-2",
+      "name": "Student Service-Learning 服務學習課程 [Code Card:Optional] [Not for preliminary] [Preselected]",
+      "instructor": "Chang, Jui-Fen",
+      "credit": "0",
+      "time_location": "Tue56/IL-113 (Kwoh-Ting Optoelectronics Building-113 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08027SC0003-5",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Chou, Chin-Hung Lai, Wei-Kai",
+      "credit": "0",
+      "time_location": "Fri56/HK-116 (College of Hakka Studies Building-116 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08028SC0003-7",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "Lee, Ju-Yi",
+      "credit": "0",
+      "time_location": "Sat34/E2-101 (Mechanical Engineering Building-101 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08029SC0003-9",
+      "name": "Student Service-Learning [Course Cancelled] 服務學習課程 [Not for preliminary] [Preselected]",
+      "instructor": "",
+      "credit": "0",
+      "time_location": "TueZ/A-104Tue9/A-104 (Liberal Arts Building #1-104 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08030SC0003-10",
+      "name": "Student Service-Learning [Course Cancelled] 服務學習課程 [Not for preliminary]",
+      "instructor": "",
+      "credit": "0",
+      "time_location": "TueZ/E6-A203WedZ/E6-A203 (Engineering Building #5-A203 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08031SC0003-11",
+      "name": "Student Service-Learning 服務學習課程 [Not for preliminary]",
+      "instructor": "Chung, Kao-Shen LE BEON MARYLINE",
+      "credit": "0",
+      "time_location": "Sat12/S-114 (Science Building #1-114 )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "08032SC0003-12",
+      "name": "Student Service-Learning 服務學習課程 [Preselected]",
+      "instructor": "Yang, NAI-HSUAN",
+      "credit": "0",
+      "time_location": "TueZ/*-***FriZ/*-*** (**-*** )",
+      "req": "Required"
+    },
+    {
+      "serial_and_code": "18009IL1701-*",
+      "name": "Humanities, Social Sciences, and Service-Learning 1 人文社會與服務學習一 [Not for preliminary]",
+      "instructor": "",
+      "credit": "2",
+      "time_location": "WedZ5/A-104 (Liberal Arts Building #1-104 )",
+      "req": "Elective"
+    },
+    {
+      "serial_and_code": "63040SS1006-*",
+      "name": "Space Science Outreach and Service LearningⅠ 太空科學推廣教育服務學習Ⅰ",
+      "instructor": "Kou, Cheng-Ling",
+      "credit": "2",
+      "time_location": "Fri56/S4-811 (Chien-ShiungBuilding(Science Building#4)-811 )",
+      "req": "Elective"
+    },
+    {
+      "serial_and_code": "85007BM2026-*",
+      "name": "Drug abuse and service learning 藥物濫用與服務學習 [Code Card:Optional]",
+      "instructor": "Su, Li-Jen",
+      "credit": "2",
+      "time_location": "Fri56/S4-204 (Chien-ShiungBuilding(Science Building#4)- )",
+      "req": "Elective"
+    }
+  ]
+}

@@ -1,0 +1,753 @@
+=== Page 1 ===
+National Central University
+經濟學
+Frontiers of 
+Microeconomics
+CHAPTER
+1
+
+=== Page 2 ===
+Look for the answers to these questions:
+• How does asymmetric information affect 
+market outcomes?  
+• How can market participants reduce the 
+resulting problems?  
+• Why might democratic voting systems fail to 
+represent the preferences of society?  
+• Why do people not always behave as 
+rational maximizers?  
+2
+
+=== Page 3 ===
+Introduction
+• Microeconomics continues to evolve.  
+• This chapter introduces three active areas 
+of research:
+–Asymmetric information
+–Political economy
+–Behavioral economics
+3
+
+=== Page 4 ===
+Asymmetric Information
+• Information asymmetry:  
+–A difference in two or more parties’ access 
+to relevant knowledge  
+• Hidden actions 
+–One person knows more than another 
+about an action he or she is taking.
+• Hidden characteristics 
+–One person knows more than another 
+about the attributes of a good he is selling.
+4
+
+=== Page 5 ===
+Hidden Actions 
+and Moral Hazard
+• Moral hazard:  
+–Tendency of a person who is imperfectly 
+monitored to engage in dishonest or 
+otherwise undesirable behavior
+• Moral hazard problems:
+–Workers sometimes shirk their 
+responsibilities because their employer 
+cannot continually monitor their effort and 
+performance.
+5
+
+=== Page 6 ===
+Example
+6
+
+=== Page 7 ===
+Example
+7
+
+=== Page 8 ===
+Hidden Actions 
+and Moral Hazard
+• Moral hazard problems:
+–Someone whose property is insured may 
+not try as hard to protect it from 
+theft/damage.
+–While the parents are out, the babysitter 
+may spend more time watching videos 
+than watching the children. 
+8
+
+=== Page 9 ===
+The Principal-Agent Problem
+• Agent:  
+–A person who is performing a task on 
+someone else’s behalf (e.g., a worker)
+• Principal: 
+–The person for whom this action is being 
+performed (e.g., an employer)
+9
+委託-代理問題
+
+=== Page 10 ===
+The Principal-Agent Problem
+• The principal – agent problem
+–When the principal cannot perfectly 
+monitor the agent’s behavior, there is a 
+risk (“hazard”) that the agent may do 
+something undesirable (“immoral”).  
+–Example: Worker may play video games 
+or surf the web while on the clock.
+10
+
+=== Page 11 ===
+Example
+11
+
+=== Page 12 ===
+How Principals May Respond
+• Better monitoring
+– Hidden cameras to increase the chance of 
+detecting undesirable behavior  
+• Higher wages
+– Efficiency wages to increase the penalty for 
+being caught shirking
+• Delayed payment
+– Firms delay payment (e.g., year-end bonuses) 
+to increase the penalty for being caught shirking
+12
+
+=== Page 13 ===
+Corporate Management
+Principal-Agent Problem
+• The separation of ownership and control 
+of corporations creates a principal-agent 
+problem:
+–Principals: the shareholders, pay 
+managers to maximize the firm’s profits
+–Agents: the managers, may pursue their 
+own objectives
+• Corporate managers sometimes sent to jail 
+for taking advantage of shareholders.
+13
+
+=== Page 14 ===
+Example
+14
+Example
+
+=== Page 15 ===
+Corporate Management
+Principal-Agent Problem
+• Solution:
+–Shareholders hire a board of directors (董
+事會) to oversee management, create 
+incentives for management to pursue the 
+firm’s goals instead of their own. 
+–Need to align managers’ interests with the 
+firm’s goals (e.g., equity in lieu of cash 
+salary)
+15
+
+=== Page 16 ===
+Example
+16
+㇐審10年6個月; 二審1年4個月; 最後更㇐審／最高法院定讞為2年徒刑
+
+=== Page 17 ===
+Hidden Characteristics and 
+Adverse Selection
+• Adverse selection 
+– Arises when the seller knows more than the buyer 
+about the good being sold.
+• Example 1: The market for used cars
+– The seller knows more than the buyer about the 
+quality of the car being sold. 
+– Owners of “lemons” are more likely to put their 
+vehicles up for sale.
+– So buyers are more likely to avoid used cars. 
+– Owners of good used cars are less likely to get a 
+fair price, so may not bother trying to sell
+17
+
+=== Page 18 ===
+Hidden Characteristics and 
+Adverse Selection
+• Example 2:  Insurance
+– Buyers of health insurance know more about 
+their health than health insurance companies. 
+– People with hidden health problems have more 
+incentive to buy insurance policies.  
+– So, prices of policies reflect the costs of a 
+sicker-than-average person.  
+– These prices discourage healthy people from 
+buying insurance.  
+The information asymmetry prevents some 
+mutually beneficial trades. 
+18
+
+=== Page 19 ===
+Appendix (Question 2)
+• Suppose that the Live-Long-and-Prosper Health 
+Insurance Company charges $5,000 annually for a 
+family insurance policy. 
+• The company’s president suggest that the 
+company raise the announce price to $6,000 to  
+increase its profits. 
+– If the firms followed this suggestion, what 
+economics problem might arise?
+– Would the firm’s pools of customers tend to be 
+become more or less health on average? 
+– Would the company’s profits necessarily increase?
+19
+
+=== Page 20 ===
+Appendix (Question 4)
+• The health insurance reform signed into law by 
+President Obama in 2010 included the following 
+two provisions:
+– (a) Insurance companies must offer health insurance to 
+everyone who applies and charge them the same price 
+regardless of a person’s preexisting health condition.
+– (b) Everyone must buy health insurance or pay a penalty 
+for not doing so.
+• Which of these policies taken on its own makes the 
+problem of adverse selection worse? Explain.
+• Why do you think the policy you identified in part (a) was 
+included in the law?
+• Why do you think the other policy was included in the law?
+20
+
+=== Page 21 ===
+Market Responses to 
+Asymmetric Information
+• Signaling:  
+– Action taken by an informed party to reveal 
+private information to an uninformed party
+– Individual selling a good used car provides all 
+receipts for work done on car. (保養紀錄)
+– Dealership provides warranties on used cars. 
+– Firms spend huge sums on advertising to 
+signal product quality to buyers. 
+– Highly competent workers get college degree 
+to signal their quality to employers. 
+21
+
+=== Page 22 ===
+Market Responses to 
+Asymmetric Information
+• Screening:  
+– Action taken by an uninformed party to induce 
+informed party to reveal private information
+– Health insurance company requires physical 
+exam before selling policy.  
+– Buyer of a used car requires inspection by a 
+mechanic. 
+– Auto insurance company charges lower 
+premiums to drivers willing to accept a larger 
+deductible − most likely the safer drivers.
+22
+e.g., deductible金額為1000美金, 則保險公司在發生車禍時只會理賠超過的部分
+
+=== Page 23 ===
+Asymmetric Information 
+and Public Policy
+• Asymmetric information 
+– May prevent market from allocating 
+resources efficiently 
+• Public policy may not be able to improve 
+on the market outcome:
+– Private markets can sometimes deal with the 
+problem using signaling or screening. 
+– The government rarely has more information 
+than private parties.  
+– The government itself is an imperfect institution.
+23
+
+=== Page 24 ===
+Active Learning 1
+Asymmetric information
+For each situation below, identify whether the 
+problem is moral hazard or adverse selection. 
+Explain how the problem has been reduced.
+A. Aperion Audio sells home theater sound 
+systems over the Internet and offers to refund 
+the purchase price and pay shipping both ways 
+if the buyer is not satisfied.  
+B. Landlords require tenants to pay security 
+deposits. 
+24
+
+=== Page 25 ===
+Active Learning 1
+Answers, part A
+Aperion Audio sells home theater sound systems 
+over the Internet and offers to refund the purchase 
+price and shipping both ways if the buyer is not 
+satisfied. 
+• Adverse selection:  
+– Buyers may fear that systems purchased on the 
+Internet will not sound good, since the sellers 
+know that buyers cannot hear them first.   
+– So, firms with good systems are less likely to be 
+successful selling them on the Internet.  
+– Aperion Audio reduces the problem by signaling
+high quality with its generous return policy.
+25
+
+=== Page 26 ===
+Active Learning 1
+Answers, part B
+Landlords require tenants to pay security deposits.
+• Moral hazard:  
+– The landlord (principal) does not know how well 
+the tenant (agent) treats the apartment.  
+– Tenants may not be careful if they can get away 
+without paying for damage they cause.  
+– The security deposit increases the likelihood 
+the tenant will take care of the property in order 
+to receive his deposit back when he moves out.
+26
+
+=== Page 27 ===
+Political Economy
+• Political economy 
+– Applies the methods of economics to study how 
+government works.  
+• The Condorcet voting paradox:  
+– 孔多塞的投票悖論(針對主題投票的順序可以影響
+結果)
+– The failure of majority rule to produce transitive 
+preferences for society. 
+• Transitivity: If A is preferred to B, and if B is 
+preferred to C, then A should be preferred to 
+C. 
+27
+
+=== Page 28 ===
+Example of the Condorcet Paradox
+A, B, and C are three candidates running for an 
+open seat on the city council.  
+There are 3 types of voters, each with its own 
+rankings of the candidates:
+Voter Type
+Type 1
+Type 2
+Type 3
+% of all voters
+35%
+45%
+20%
+1st choice
+A
+B
+C
+2nd choice
+B
+C
+A
+3rd choice
+C
+A
+B
+28
+
+=== Page 29 ===
+Example of the Condorcet Paradox
+Suppose pair-wise voting:  
+First, B runs against C:  B wins.  
+Then, A runs against B:  A wins.  
+The overall winner:  A
+Alternative order:  
+First, A runs against C:  C wins.  
+Then, C runs against B:  B wins.  
+The overall winner:  B
+Voter Type
+Type 1
+Type 2
+Type 3
+% of all voters
+35%
+45%
+20%
+1st choice
+A
+B
+C
+2nd choice
+B
+C
+A
+3rd choice
+C
+A
+B
+29
+80%
+
+=== Page 30 ===
+The Condorcet Paradox
+• Lessons from the Condorcet Paradox
+–Democratic preferences are not always 
+transitive.
+–The order on which things are voted can 
+affect the result.  
+–Majority voting does not always reveal 
+what society really wants. 
+30
+
+=== Page 31 ===
+Arrow’s Four Desirable Properties 
+of a Voting System
+1. Unanimity (㇐致同意):  
+–If everyone prefers A to B, then A should 
+beat B.
+2. Transitivity (遞移性):  
+–If A beats B, and B beats C, then A should 
+beat C. 
+31
+
+=== Page 32 ===
+Arrow’s Four Desirable Properties 
+of a Voting System
+3. Independence of irrelevant alternatives (
+不相關獨立性):
+–The ranking between any two outcomes 
+should not depend on whether a third 
+option is available. 
+4.  No dictators: 
+–There is no person who always gets his 
+way, regardless of everyone else’s 
+preferences. 
+32
+
+=== Page 33 ===
+Arrow’s Impossibility Theorem
+• Arrow 
+–Proved that no voting system can satisfy 
+all four properties.
+• Arrow’s impossibility theorem:  
+–A mathematical result showing that, 
+under certain assumed conditions
+–There is no scheme for aggregating 
+individual preferences into a valid set of 
+social preferences
+33
+
+=== Page 34 ===
+Appendix (Question 6)
+Three friends are choosing a restaurant for dinner. Here are their 
+preferences:
+• If the three friends use a Borda count (波達計數法) to make 
+their decision, where do they go to eat?
+• On their way to their chosen restaurant, they see that the 
+Mexican and French restaurants are closed, so they use a Borda
+count again to decide between the remaining two restaurants. 
+Where do they decide to go now?
+• How do your answers to parts (a) and (b) relate to Arrow’s 
+impossibility theorem?
+34
+Rachel
+Ross
+Joey
+First choice (4 pts)
+Italian
+Italian
+Chinese
+Second choice (3 pts)
+Chinese
+Chinese
+Mexican
+Third choice (2 pts)
+Mexican
+Mexican
+French
+Fourth choice (1 pt)
+French
+French
+Italian
+
+=== Page 35 ===
+The Median Voter Theorem 中間選民理論
+• Suppose society is deciding the level of the 
+government budget:  
+• Each voter has her own preferences about the 
+size of the budget.   
+• If you line up all voters in order of their budget 
+preferences, the median voter is the one right 
+in the middle. 
+• Median voter theorem:  
+– A mathematical result showing that majority rule 
+will always pick the outcome most preferred by 
+the median voter 
+35
+
+=== Page 36 ===
+0%
+5%
+10%
+15%
+20%
+25%
+30%
+$20 $30 $40 $50 $60 $70 $80
+% of voters
+Preferred govt budget (billions)
+Example of the Median Voter Theorem
+The median voter 
+prefers a budget 
+of $50 billion. 
+The choice closest to 
+$50 will win any two-
+way race. 
+Suppose the choices 
+are $40 and $70.  
+$40 will win, even 
+though more voters 
+prefer $70!
+36
+共和黨提案
+民主黨提案
+
+=== Page 37 ===
+The Median Voter Theorem
+• Implications:
+–In a two-party or two-candidate race, 
+each party will move its position toward 
+that of the median voter.
+–Minority views are not given much weight.
+–The median voter theorem may fail
+37
+
+=== Page 38 ===
+Politicians are People Too
+• Politicians: motivated by self-interest, just 
+like firms and consumers. 
+–Some politicians motivated by re-election, 
+willing to sacrifice the national interest 
+toward that goal.  
+–Others motivated by greed (e.g., OOO).  
+• The lesson: 
+– Economic policy is not made by benevolent 
+leaders, and sometimes fails to resemble the 
+ideals derived in economics textbooks. 
+38
+
+=== Page 39 ===
+Active Learning 2
+Application of the Median Voter Theorem
+• Would you expect the Democratic 
+presidential nominee to be more liberal 
+during the primaries or the general election, 
+or to be consistent throughout both?    
+• Would you expect the Republican nominee 
+to be more conservative during the primaries 
+or the general election, or to be consistent 
+throughout both?
+39
+
+=== Page 40 ===
+Active Learning 2
+Answers
+• The median voter in Democratic primaries is 
+more liberal than the median voter in the 
+general election.  
+– So, the Democratic candidate’s best strategy is 
+to act more liberal during the primaries and more 
+centrist during the general election. 
+• Similarly, the Republican candidate will want 
+to appeal more to the median Republican 
+voter during the primaries, and then appear 
+less conservative during the general election.
+40
+
+=== Page 41 ===
+Behavioral Economics
+• Behavioral economics:  
+– Subfield of economics that integrates 
+the insights of psychology
+– People aren’t always as rational as traditional 
+economic models assume.  
+• Herbert Simon viewed humans as satisficers, 
+people who make choices that are merely 
+“good enough” rather than optimal. 
+• Other economists have suggested that 
+people are only “near rational” (近似理性) or 
+exhibit “bounded rationality.” (有限度理性)
+41
+
+=== Page 42 ===
+People Aren’t Always Rational
+• Studies find that people make systematic 
+mistakes:
+–People are overconfident.
+–People give too much weight to a small 
+number of vivid observations. 
+–People are reluctant to change their 
+minds. 
+Even though people are not always rational, the 
+assumption that they are is usually a good 
+approximation for economic modeling.
+42
+
+=== Page 43 ===
+People Care About Fairness
+• People’s choices 
+–Sometimes influenced more by their sense 
+of fairness than self-interest.  
+• Example: The ultimatum game (最後通牒賽局)
+–Two players who do not know each other 
+have a chance to share a prize of $100.
+• Player A decides what portion of the prize to 
+give to player B.  
+• B must accept the split or both get nothing. 
+43
+
+=== Page 44 ===
+People Care About Fairness
+• Predicted outcome (rational players)
+–A would propose a 99-1 split and B would 
+accept, because $1 is better than nothing.  
+• Actual outcomes (experiments)
+– B usually rejects lopsided splits like 99-1 
+as wildly unfair.  
+– Expecting this, A usually proposes giving 
+$30 or $40 to B. 
+– B views this as unfair, but not so much as to 
+abandon his self-interest, so B accepts. 
+44
+
+=== Page 45 ===
+People Care About Fairness
+• The results of the ultimatum game 
+–Apply in other situations.
+• Example:  
+–A firm may pay above-equilibrium wages 
+during profitable years to be fair, 
+• Or to avoid appearing unfair and risking 
+retaliation from workers. 
+45
+
+=== Page 46 ===
+People Are Inconsistent Over Time
+• People tend to prefer instant gratification
+– Even when delaying would increase the gratification
+– Result: People fail to follow through on plans to do 
+things that are dreary, take effort, or cause 
+discomfort. 
+• E.g., people often save less than they plan
+– To help follow through, people look for ways to 
+commit themselves to their plans.
+• E.g., worker has money taken out of paycheck 
+before he ever sees it .  
+46
+
+=== Page 47 ===
+Conclusion
+Markets are usually a good way to organize 
+economic activity.
+Governments can sometimes improve market 
+outcomes. 
+• Research illustrates some caveats: 
+–Consumers aren’t always rational
+–Market outcomes may not be best when 
+information is asymmetric
+–Government solutions are not always ideal 
+47
+
+=== Page 48 ===
+Summary 
+• In many transactions, information is 
+asymmetric.  
+• When there are hidden actions, principals may 
+be concerned that agents suffer from the 
+problem of moral hazard.  
+• When there are hidden characteristics, buyers 
+may be concerned about the problem of 
+adverse selection among the sellers.  
+• Private markets sometimes deal with 
+asymmetric information with signaling and 
+screening.
+48
+
+=== Page 49 ===
+Summary 
+• Governments are imperfect institutions.  
+• The Condorcet paradox shows that majority 
+rule fails to produce transitive preferences for 
+society.  
+• Arrow’s impossibility theorem shows that no 
+voting system will be perfect.  
+• In many situations, majority voting will produce 
+the outcome desired by the median voter, 
+regardless of the preferences of everyone else.  
+• Policymakers may be motivated by self-interest 
+rather than the national interest.
+49
+
+=== Page 50 ===
+Summary 
+• The study of psychology and economics 
+reveals that human decision making is more 
+complex than is assumed in conventional 
+economic theory. 
+• People are not always rational, they care 
+about the fairness of economic outcomes 
+(even to their own detriment), and they can be 
+inconsistent over time
+50
+
+=== Page 51 ===
+Appendix (Question 9)
+• Five roommates are planning to spend the 
+weekend in their dorm room watching movies, and 
+they are debating how many movies to watch. 
+Here is their willingness to pay:
+• Buying a DVD costs $15, which the roommates 
+split equally, so each pay $3 per movie.
+51
+Quentin
+Spike
+Ridley
+Martin
+Steven
+First film
+$14
+$10
+$8
+$4
+$2
+Second film
+12
+8
+4
+2
+0
+Third film
+10
+6
+2
+0
+0
+Fourth film
+6
+2
+0
+0
+0
+Fifth film
+2
+0
+0
+0
+0
+
+=== Page 52 ===
+Appendix (Question 9)
+a.What is the efficient number of movies to watch 
+(that is, the number that maximizes total surplus)?
+b.From the standpoint of each roommate, what is the 
+preferred number of movies?
+c. What is the preference of the median roommate?
+d.If the roommates held a vote on the efficient 
+outcome versus the median voter’s preference, 
+how would each person vote? Which outcome 
+would get a majority?
+52

@@ -1,0 +1,1406 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ncu-econ-115-1-final-mock-01",
+  "title": "NCU 115-1 經濟學期末全真模擬考卷 #01 (Ch10–13, Ch19–22, Ch28 + 通用回馬槍)",
+  "subject": "經濟學",
+  "track": "GENERAL_COURSEWORK",
+  "mode": "mock",
+  "createdAt": "2026-12-20",
+  "timeLimitMinutes": 50,
+  "totalPoints": 35,
+  "targetScore": 30,
+  "examWeight": 1,
+  "sourceMarkdown": "Test_Bank/Exam_paper/NCU_Economics/Mock_Exam_Final_01.md",
+  "answerMarkdown": "Test_Bank/Exam_paper/NCU_Economics/Answers_Final_01.md",
+  "instructions": "對應 NCU 經濟學正式期末考格式（35 題全英文單選題，佔學期 35 分；正式時間 170 分鐘，今晚建議限時 50 分鐘閉卷壓測）。加強覆蓋 Ch13/Ch19/Ch20 盲區並混編 Ch4–Ch9 通用概念回馬槍。禁止使用計算機或查閱講義，交卷前請務必標註每題信心狀態（會寫 / 靠猜 / 忘記公式）。",
+  "passages": [],
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Part I: Market Failure, Public Sector & Taxation (Ch10–Ch12 | Q1–Q9, 9 pts)",
+      "description": "Externalities, corrective taxes vs. tradable permits, Coase theorem, four types of goods, public goods & CBA, tragedy of the commons, and tax system efficiency/equity."
+    },
+    {
+      "id": "sec-2",
+      "title": "Part II: Firm Production Costs — Blind-Spot Focus (Ch13 | Q10–Q14, 5 pts)",
+      "description": "Accounting vs. economic profit, cost schedule tables, short-run cost curve geometry, lump-sum vs. per-unit tax shifts, and long-run economies of scale."
+    },
+    {
+      "id": "sec-3",
+      "title": "Part III: Earnings, Inequality, Consumer Choice, Frontiers & Unemployment (Ch19–Ch22, Ch28 | Q15–Q30, 16 pts)",
+      "description": "Compensating differentials, human capital vs. signaling, discrimination, poverty & political philosophies, negative income tax, budget constraints, SE/IE & Giffen goods, asymmetric information, voting paradoxes, and BLS unemployment."
+    },
+    {
+      "id": "sec-4",
+      "title": "Part IV: Cross-Book Universal Concepts — Spaced Recall (Ch1–Ch9 | Q31–Q35, 5 pts)",
+      "description": "Universal microeconomic foundations highlighted in the exam scope announcement: demand shifts, midpoint elasticity & TR test, tax incidence, deadweight loss (DWL), and tariff welfare analysis."
+    }
+  ],
+  "questions": [
+    {
+      "id": "econ-f01-q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch10 外部性 (Externalities)",
+      "subtopic": "負外部性均衡計算與過度矯正稅",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "In a competitive market, inverse demand is $P_D = 30 - Q$ and private supply is $P_S = 6 + Q$. Producing each unit generates a constant negative externality (external cost) of \\$6. Which of the following statements is **CORRECT**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The market equilibrium quantity is 9 units, and the socially optimal quantity is 12 units."
+        },
+        {
+          "key": "B",
+          "text": "The socially optimal quantity is 9 units, and a corrective tax of \\$10 per unit would push output below the social optimum to 7 units."
+        },
+        {
+          "key": "C",
+          "text": "A corrective tax of \\$6 per unit would leave the equilibrium price unchanged at \\$18."
+        },
+        {
+          "key": "D",
+          "text": "The socially optimal quantity is 15 units, because the external cost shifts the demand curve upward by \\$6."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **市場均衡**：令 $P_D = P_S \\implies 30 - Q = 6 + Q \\implies 2Q = 24 \\implies Q_m = 12,\\; P_m = \\$18$。\n2. **社會成本與最適均衡**：生產面負外部性將社會成本往上推高 \\$6，$MSC = (6+Q) + 6 = 12 + Q$。令 $P_D = MSC \\implies 30 - Q = 12 + Q \\implies Q^* = 9,\\; P^* = \\$21$。\n3. **過度矯正稅檢查**：若課徵 \\$10 從量稅（大於外部成本 \\$6），稅後供給線變為 $P = 16 + Q$。令 $30 - Q = 16 + Q \\implies Q_{\\text{tax}} = 7 < Q^* = 9$（過度矯正！）。\n4. **選項判讀**：(A) 把 $Q_m$ 與 $Q^*$ 寫反；(B) 完全正確；(C) 課 \\$6 最適矯正稅會使價格由 \\$18 升至 \\$21；(D) 負外部性影響社會成本而非把需求上移。",
+      "coreFormula": "$MSC = MPC + MEC$；市場均衡 $P_D = MPC$；社會最適 $P_D = MSC$；最適矯正稅 $T^* = MEC$。",
+      "pitfall": "把負外部性畫成需求線移動，或誤以為只要課稅（即使稅額大於外部成本）一定比不課稅更有效率（對應 CH10 作業 Q8 過度矯正稅陷阱）。",
+      "mnemonic": "負外部性看供給上方 MSC，課剛好等於 MEC；課太重反而減產過頭。"
+    },
+    {
+      "id": "econ-f01-q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch10 外部性 (Externalities)",
+      "subtopic": "庇古稅 vs. 可交易污染許可證 (Figure 4)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Suppose a technological breakthrough lowers the cost of abating air pollution, causing firms' **demand for pollution rights** to shift to the **left**. Comparing a Pigovian corrective tax with a fixed quantity of tradable pollution permits, what is the immediate effect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Under a corrective tax, the quantity of pollution falls; under tradable permits, the price of a permit falls while the quantity of pollution stays unchanged."
+        },
+        {
+          "key": "B",
+          "text": "Under a corrective tax, the tax rate automatically falls; under tradable permits, the quantity of pollution falls."
+        },
+        {
+          "key": "C",
+          "text": "Both policies reduce the quantity of pollution by the exact same amount."
+        },
+        {
+          "key": "D",
+          "text": "Under a corrective tax, the quantity of pollution stays unchanged; under tradable permits, both price and quantity fall."
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "1. **圖形模型（CH10 Figure 4）**：橫軸為「污染量」，縱軸為「污染價格」。\n2. **庇古矯正稅**：政府鎖定「價格（單位稅率）」，相當於一條**水平供給線**。需求曲線左移時，**稅率不變、污染量下降**。\n3. **可交易污染許可證**：政府鎖定「總核發數量」，相當於一條**垂直供給線**。需求曲線左移時，**污染總量不變（仍等於上限）、許可證價格下跌**。\n4. **選項判讀**：(A) 正確；(B)(C)(D) 皆混淆了「鎖定價格」與「鎖定數量」的供給線斜率。",
+      "coreFormula": "矯正稅 = 水平供給線（鎖價、量變）；可交易許可證 = 垂直供給線（鎖量、價變）。",
+      "pitfall": "沒先畫「橫軸＝污染量、縱軸＝價格」就憑直覺猜兩者結果相同。",
+      "mnemonic": "稅鎖價（需求左移量降）；證鎖量（需求左移價跌）。"
+    },
+    {
+      "id": "econ-f01-q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch10 外部性 (Externalities)",
+      "subtopic": "寇斯定理成立要件與失靈原因",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "According to the **Coase theorem**, private bargaining between a polluting factory and a nearby resident will achieve an **efficient** outcome regardless of how property rights are initially assigned, **provided that** which condition holds?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The government first imposes a corrective tax equal to the marginal external cost."
+        },
+        {
+          "key": "B",
+          "text": "Property rights are always assigned to the victim rather than the polluter."
+        },
+        {
+          "key": "C",
+          "text": "The parties can bargain without cost over the allocation of resources."
+        },
+        {
+          "key": "D",
+          "text": "The externality affects a very large number of dispersed residents simultaneously."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **寇斯定理（Coase Theorem）核心**：只要**產權界定明確**且**交易成本為零（bargain without cost）**，無論初始產權判給污染方或受害方，雙方私人協商都能達成**社會效率配置**。\n2. **補充辨析**：初始產權歸屬會影響**所得分配／誰付錢給誰**，但不影響最終是否停在效率點。\n3. **實務失靈主因**：(D) 人數眾多反而提高協調成本，導致私人協商失效；(A) 不需先課稅；(B) 不限制產權必須給受害者。",
+      "coreFormula": "Coase Theorem = 產權明確 + 零交易成本 $\\implies$ 私人協商必達效率（分配受初始產權影響）。",
+      "pitfall": "誤以為寇斯定理表示「誰拿到產權都不影響雙方賺多少」（錯：不影響*效率*，但會影響*財富分配*）。",
+      "mnemonic": "零交易成本下，產權影響荷包分配，不影響效率結果。"
+    },
+    {
+      "id": "econ-f01-q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch11 公共財與共有資源 (Public Goods & Common Resources)",
+      "subtopic": "四大財貨矩陣 (排他性 × 敵對性)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following statements classifying goods by **excludability** and **rivalry in consumption** is **NOT** correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An uncongested toll road is a club good because it is excludable but not rival in consumption."
+        },
+        {
+          "key": "B",
+          "text": "A congested non-toll city road is a common resource because it is non-excludable but rival in consumption."
+        },
+        {
+          "key": "C",
+          "text": "A national-defense missile shield is a public good because it is neither excludable nor rival in consumption."
+        },
+        {
+          "key": "D",
+          "text": "Fish in the open ocean are a public good because anyone can fish them and one person's catch reduces what remains for others."
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "1. **看清反向題**：題幹問 **`NOT` correct**！\n2. **四大財貨矩陣**：\n   - 排他 + 敵對 = **私有財（Private good）**（例：塞車的收費高速公路、冰淇淋）\n   - 排他 + 非敵對 = **俱樂部財（Club good）**（例：不塞車的收費高速公路、有線電視）→ (A) 正確\n   - 非排他 + 敵對 = **共有資源（Common resource）**（例：塞車的免費道路、**公海魚群**）→ (B) 正確\n   - 非排他 + 非敵對 = **公共財（Public good）**（例：國防、龍捲風警報器）→ (C) 正確\n3. **(D) 錯誤**：公海魚群「人人可捕（非排他），但抓走少一條（具敵對性）」，因此屬於**共有資源（Common resource）**，而非公共財。",
+      "coreFormula": "非排他 + 非敵對 = 公共財；非排他 + 敵對 = 共有資源；排他 + 非敵對 = 俱樂部財；排他 + 敵對 = 私有財。",
+      "pitfall": "在英文考題看到「政府管轄／自然資源」就順手選 public good，忘記檢查「你用會不會排擠別人（rivalry）」。",
+      "mnemonic": "能擋人看排他，會搶光看敵對；會搶光又擋不住＝共有資源。"
+    },
+    {
+      "id": "econ-f01-q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch11 公共財與共有資源 (Public Goods & Common Resources)",
+      "subtopic": "公共財成本效益分析 (CBA) vs. 均攤成本公投",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Three residents are deciding whether to install a public streetlight that costs \\$150. Their willingness to pay is \\$120 for Alex, \\$35 for Ben, and \\$35 for Cara. Which of the following statements is **CORRECT**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The streetlight fails a cost-benefit analysis, and an equal-cost-sharing majority vote would reject it."
+        },
+        {
+          "key": "B",
+          "text": "To find the market demand for the streetlight, economists horizontally sum the three residents' quantities at each price."
+        },
+        {
+          "key": "C",
+          "text": "The streetlight passes a cost-benefit analysis, and an equal-cost-sharing majority vote would approve it 2 to 1."
+        },
+        {
+          "key": "D",
+          "text": "The streetlight passes a cost-benefit analysis, but an equal-cost-sharing majority vote (\\$50 each) would reject it 2 to 1."
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "1. **公共財垂直加總與 CBA**：公共財每人共享同一數量，市場總邊際效益為**垂直加總 WTP**：\n   $\\$120 + \\$35 + \\$35 = \\$190 > \\$150$（總成本）$\\implies$ **通過成本效益分析（具效率）**。\n2. **均攤成本多數決**：每人分攤 $\\$150 / 3 = \\$50$：\n   - Alex：$\\$120 > \\$50$（贊成）\n   - Ben：$\\$35 < \\$50$（反對）\n   - Cara：$\\$35 < \\$50$（反對）\n   結果為 **1 票贊成、2 票反對，遭到否決**！\n3. **錯誤選項**：(B) 錯在水平加總（水平加總是私有財；公共財要**垂直加總**）。",
+      "coreFormula": "公共財 $\\text{MSB} = \\sum_i \\text{WTP}_i$（垂直加總）；CBA 比較總效益 vs 總成本，公投則看多數人個人得失。",
+      "pitfall": "誤把私有財的「水平加總」套用到公共財，或誤以為多數決一定會通過總效益大於總成本的提案。",
+      "mnemonic": "私有財橫加數量，公共財直加價格；公投數人頭不數痛感。"
+    },
+    {
+      "id": "econ-f01-q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch11 公共財與共有資源 (Public Goods & Common Resources)",
+      "subtopic": "共有財悲劇與產權解方",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Why does the **Tragedy of the Commons** occur, and which policy approach directly addresses its root cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because common resources are non-rival, private markets underproduce them; governments should ban their use completely."
+        },
+        {
+          "key": "B",
+          "text": "Privatizing endangered elephants in Southern Africa worsened their survival rate because private owners overhunted them."
+        },
+        {
+          "key": "C",
+          "text": "Because free riders refuse to pay for national defense, common resources suffer from insufficient supply."
+        },
+        {
+          "key": "D",
+          "text": "Because one person's use diminishes others' enjoyment without compensation, private users overuse the resource; assigning property rights or charging a corrective usage fee internalizes this externality."
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "1. **共有財悲劇本質**：共有資源具「非排他＋敵對性」。個人使用時只考量自身效益與成本，忽略對其他使用者造成的**負外部性**（如牧場過度放牧、公海過度捕撈），導致**過度使用**。\n2. **有效解方**：管制、徵收使用費（如擁擠定價、入園費）、拍賣許可證，或**確立私有產權**（如南非允許私有化大象保護區）。\n3. **選項判讀**：(A) 錯在非敵對與供給不足；(C) 說的是公共財的搭便車問題；(B) 與事實相反——南非等國私有化大象後族群**增加**而非減少（對應 CH11 作業 Q7 陷阱）。",
+      "coreFormula": "共有財悲劇：非排他 + 敵對 $\\implies$ 個人忽略外部擁擠/耗竭成本 $\\implies$ 過度使用。",
+      "pitfall": "混淆「公共財（供給不足）」與「共有資源（過度使用）」，以及記反非洲象私有化的結果。",
+      "mnemonic": "公共財怕沒人買（搭便車），共有資源怕大家搶（悲劇）。"
+    },
+    {
+      "id": "econ-f01-q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch12 稅制的設計 (Design of the Tax System)",
+      "subtopic": "行政負擔無謂損失與消費稅",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "Which of the following statements about the **efficiency** and **cost** of a tax system is **NOT** correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The time and accounting fees taxpayers spend complying with tax laws represent a form of deadweight loss."
+        },
+        {
+          "key": "B",
+          "text": "Tax-deferred retirement accounts such as IRAs and 401(k)s make the income tax behave more like a consumption tax, reducing the disincentive to save."
+        },
+        {
+          "key": "C",
+          "text": "A tax on labor income creates deadweight loss because it distorts people's incentives between work and leisure."
+        },
+        {
+          "key": "D",
+          "text": "When choosing the form of a tax, policies that maximize efficiency always maximize equity at the same time."
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "1. **看清反向題**：題幹問 **`NOT` correct**！\n2. **三大租稅成本**：(1) 稅負本身、(2) 誘因扭曲造成的無謂損失、(3) 遵守稅法所耗費的**行政負擔（administrative burden）**也算無謂損失 → (A) 正確（對應 CH12 作業 Q2）。\n3. **消費稅與儲蓄誘因**：傳統所得稅對利息雙重課稅會抑制儲蓄；IRA / 401(k) 退休帳戶與加值稅（VAT）近似消費稅，可降低對儲蓄的扭曲 → (B) 正確。\n4. **(D) 錯誤**：稅制設計的核心難題正是**效率與公平的權衡（tradeoff between efficiency and equity）**（例：定額稅最有效率但最不公平；對應 CH12 作業 Q1）。",
+      "coreFormula": "租稅總成本 = 稅收 + 誘因扭曲 DWL + 行政負擔；效率 vs. 公平存在權衡。",
+      "pitfall": "誤以為「行政負擔」只是稅務成本、不算 deadweight loss，或忽略效率與公平經常衝突。",
+      "mnemonic": "報稅花時間也是 DWL；稅制沒有雙贏，永遠權衡效率與公平。"
+    },
+    {
+      "id": "econ-f01-q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch12 稅制的設計 (Design of the Tax System)",
+      "subtopic": "分段累進稅：應納稅額、ATR 與 MTR",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "Consider the following progressive income tax schedule:\n\n| Taxable Income Bracket | Marginal Tax Rate |\n| :--- | :---: |\n| \\$0 – \\$20,000 | 10% |\n| \\$20,001 – \\$40,000 | 20% |\n| Over \\$40,000 | 30% |\n\nIf Jordan earns \\$50,000, what are Jordan's **total tax owed**, **average tax rate (ATR)**, and **marginal tax rate (MTR)**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tax owed = \\$15,000; ATR = 30%; MTR = 30%."
+        },
+        {
+          "key": "B",
+          "text": "Tax owed = \\$9,000; ATR = 30%; MTR = 18%."
+        },
+        {
+          "key": "C",
+          "text": "Tax owed = \\$9,000; ATR = 18%; MTR = 30%."
+        },
+        {
+          "key": "D",
+          "text": "Tax owed = \\$10,000; ATR = 20%; MTR = 30%."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **分段累計計算稅額**（切勿把 30% 乘以全部 \\$50,000！）：\n   - 第 1 段（\\$0 – \\$20,000）：$\\$20,000 \\times 10\\% = \\$2,000$\n   - 第 2 段（\\$20,001 – \\$40,000）：$\\$20,000 \\times 20\\% = \\$4,000$\n   - 第 3 段（\\$40,001 – \\$50,000）：$\\$10,000 \\times 30\\% = \\$3,000$\n   - **總應納稅額** $= 2,000 + 4,000 + 3,000 = \\$9,000$。\n2. **平均稅率（ATR）**：$\\text{ATR} = \\frac{9,000}{50,000} = 18\\%$（衡量整體稅負犧牲）。\n3. **邊際稅率（MTR）**：多賺最後 \\$1（第 \\$50,001 元）適用 **30%**（衡量工作/儲蓄誘因扭曲）。\n4. **陷阱**：(A) 直接用最高級距乘總所得；(B) 把 ATR 和 MTR 填反（對應 CH12 作業 Q6）。",
+      "coreFormula": "$\\text{ATR} = \\frac{\\text{Total Tax}}{\\text{Income}}$；$\\text{MTR} = \\frac{\\Delta \\text{Tax}}{\\Delta \\text{Income}}$（分段稅率只作用於該區間）。",
+      "pitfall": "在考場手算時把「稅率」直接乘總所得，或交卷前將 ATR 與 MTR 的順序看反。",
+      "mnemonic": "累進稅要分段切蛋糕；ATR 看平均繳多少，MTR 看多賺一塊抽多少。"
+    },
+    {
+      "id": "econ-f01-q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch12 稅制的設計 (Design of the Tax System)",
+      "subtopic": "定額稅、垂直/水平公平與累退稅判定",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Suppose a town collects a **lump-sum tax** of \\$4,000 from every adult resident regardless of income. Which statement is **CORRECT**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its average tax rate is 0%, making it the fairest tax under the ability-to-pay principle."
+        },
+        {
+          "key": "B",
+          "text": "It is a proportional tax because every resident pays the exact same dollar amount."
+        },
+        {
+          "key": "C",
+          "text": "Its marginal tax rate is 0%, so it creates zero deadweight loss, but it is regressive because the average tax rate falls as income rises."
+        },
+        {
+          "key": "D",
+          "text": "It satisfies vertical equity because higher-income residents pay a higher fraction of their income in taxes."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **定額稅（Lump-sum tax）特性**：無論多賺多少錢，稅額永遠固定 \\$4,000，因此**邊際稅率 MTR = 0%**，不會扭曲工作與儲蓄決策 $\\implies$ **零無謂損失、最有效率、行政成本最低**。\n2. **累進／比例／累退判定一律看 ATR**：\n   - 賺 \\$40,000 者：$\\text{ATR} = 4,000 / 40,000 = 10\\%$\n   - 賺 \\$100,000 者：$\\text{ATR} = 4,000 / 100,000 = 4\\%$\n   高所得者 **ATR 較低** $\\implies$ 屬於**累退稅（regressive tax）**！\n3. **錯誤選項**：(A) ATR 不是 0%；(B) 看「金額相同」誤判比例稅是經典大陷阱（比例稅看「稅率相同」）；(D) 垂直公平要求高所得者繳更多比例／稅額。",
+      "coreFormula": "定額稅：$\\text{MTR} = 0\\%$（零 DWL）；判累進/比例/累退一律看 **ATR 隨所得變化方向**。",
+      "pitfall": "看到「每人繳同樣 \\$4,000」就誤選 proportional（比例稅），或把 MTR = 0% 錯看成 ATR = 0%（對應 CH12 作業 Q8）。",
+      "mnemonic": "定額稅 MTR 歸零零浪費，但 ATR 愈富愈小＝極端累退。"
+    },
+    {
+      "id": "econ-f01-q10",
+      "number": 10,
+      "sectionId": "sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch13 生產成本 (The Costs of Production)",
+      "subtopic": "外顯/隱含成本與會計利潤 vs. 經濟利潤",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Sofia quits her job paying \\$50,000 per year to open a bakery. To start the business, she withdraws \\$40,000 from her savings account (which earned 5% interest per year) and borrows \\$60,000 from a bank at 5% annual interest. During the year, she pays \\$30,000 for ingredients and \\$20,000 for rent, and earns \\$120,000 in revenue. What are her **accounting profit** and **economic profit**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accounting profit = \\$70,000; Economic profit = \\$15,000."
+        },
+        {
+          "key": "B",
+          "text": "Accounting profit = \\$67,000; Economic profit = \\$15,000."
+        },
+        {
+          "key": "C",
+          "text": "Accounting profit = \\$67,000; Economic profit = \\$17,000."
+        },
+        {
+          "key": "D",
+          "text": "Accounting profit = \\$67,000; Economic profit = -\\$23,000."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **外顯成本（Explicit Costs，實際現金支出）**：\n   - 原料 \\$30,000 ＋ 房租 \\$20,000 ＋ 銀行借款利息 $\\$60,000 \\times 5\\% = \\$3,000$\n   - 合計 $= \\$53,000$。\n   - **會計利潤** $= \\text{TR} - \\text{Explicit} = \\$120,000 - \\$53,000 = \\mathbf{\\$67,000}$。\n2. **隱含成本（Implicit Costs，放棄的機會成本）**：\n   - 放棄的薪水 \\$50,000 ＋ 動用自有存款放棄的利息 $\\$40,000 \\times 5\\% = \\$2,000$\n   - 合計 $= \\$52,000$（注意：**自有存款本金 \\$40,000 只是資產形式轉換，不是成本**！）。\n   - **經濟利潤** $= \\$67,000 - \\$52,000 = \\mathbf{\\$15,000}$。\n3. **錯誤選項**：(A) 漏算銀行借款利息 \\$3,000；(C) 漏算自有存款放棄的利息 \\$2,000；(D) 把本金 \\$40,000 誤扣成成本。",
+      "coreFormula": "會計利潤 $= TR - \\text{外顯}$；經濟利潤 $= TR - (\\text{外顯} + \\text{隱含}) \\le$ 會計利潤。",
+      "pitfall": "把借錢付的利息與自有資金損失的利息搞混，或錯把投入的本金直接當成年度成本（對應 CH13 練習題 Q3）。",
+      "mnemonic": "借錢利息算外顯，自有存款利息算隱含，本金不算年度成本。"
+    },
+    {
+      "id": "econ-f01-q11",
+      "number": 11,
+      "sectionId": "sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch13 生產成本 (The Costs of Production)",
+      "subtopic": "七大短期成本表格計算 (FC/VC/TC/AFC/AVC/MC)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Refer to the cost schedule below for a small poster workshop:\n\n| Quantity ($Q$) | Variable Cost ($VC$) | Total Cost ($TC$) | Fixed Cost ($FC$) |\n| :---: | :---: | :---: | :---: |\n| 0 | \\$0 | ? | \\$20 |\n| 1 | \\$10 | ? | ? |\n| 2 | \\$18 | \\$38 | ? |\n| 3 | \\$30 | \\$50 | ? |\n| 4 | \\$48 | ? | ? |\n| 5 | \\$70 | \\$90 | ? |\n\nWhich combination correctly gives **AFC at $Q = 4$**, **MC of the 4th unit**, and **AVC at $Q = 5$**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AFC(4) = \\$5; MC(4th) = \\$18; AVC(5) = \\$14."
+        },
+        {
+          "key": "B",
+          "text": "AFC(4) = \\$5; MC(4th) = \\$17; AVC(5) = \\$18."
+        },
+        {
+          "key": "C",
+          "text": "AFC(4) = \\$4; MC(4th) = \\$18; AVC(5) = \\$14."
+        },
+        {
+          "key": "D",
+          "text": "AFC(4) = \\$5; MC(4th) = \\$48; AVC(5) = \\$14."
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "1. **先抓固定成本 $FC$**：$Q=0$ 時 $FC = \\$20$，且固定成本不隨產量改變，所以每一列皆為 $FC = \\$20$。\n2. **補出 $TC(4)$**：$TC(4) = FC + VC(4) = 20 + 48 = \\$68$。\n3. **逐項計算**：\n   - $\\text{AFC}(4) = FC / Q = 20 / 4 = \\mathbf{\\$5}$。\n   - $\\text{MC}(4\\text{th}) = TC(4) - TC(3) = 68 - 50 = \\mathbf{\\$18}$（亦等於 $VC(4) - VC(3) = 48 - 30 = \\$18$！）。\n   - $\\text{AVC}(5) = VC(5) / 5 = 70 / 5 = \\mathbf{\\$14}$。\n4. **錯誤選項**：(B) 把 $TC(4)/4=17$（那是 ATC！）當成 MC，並把 $TC(5)/5=18$ 當成 AVC；(C) 用 $20/5$ 錯算 AFC(4)；(D) 誤把 $VC(4)$ 當成 MC。",
+      "coreFormula": "$TC = FC + VC$；$AFC = FC/Q$；$AVC = VC/Q$；$MC = \\Delta TC/\\Delta Q = \\Delta VC/\\Delta Q$。",
+      "pitfall": "在表格題裡把 `ATC`（`TC/Q`）或 `VC` 直接當成 `MC`（`ΔTC/ΔQ`）（對應 CH13 練習題 Table B）。",
+      "mnemonic": "MC 看相鄰兩列差額，平均成本一律除以 Q。"
+    },
+    {
+      "id": "econ-f01-q12",
+      "number": 12,
+      "sectionId": "sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch13 生產成本 (The Costs of Production)",
+      "subtopic": "成本曲線幾何性質與有效率規模",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following is **NOT** a property of a firm's typical short-run cost curves?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Marginal cost eventually rises as output increases because of diminishing marginal product."
+        },
+        {
+          "key": "B",
+          "text": "Average fixed cost declines continuously as output rises."
+        },
+        {
+          "key": "C",
+          "text": "Whenever marginal cost is greater than average total cost, average total cost is rising."
+        },
+        {
+          "key": "D",
+          "text": "Average total cost intersects marginal cost at the minimum of marginal cost."
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "1. **看清反向題**：題幹問 **`NOT`** a property！\n2. **逐項核對**：\n   - (A) 正確：因邊際產量遞減（$MC = w / MP_L$），$MP_L$ 下降推升 $MC$ 上升。\n   - (B) 正確：固定成本除以越來越大產量 $Q$，$AFC = FC/Q$ 單調遞減。\n   - (C) 正確：就像棒球打擊率，當下一場（邊際）高於累積平均（平均），平均會被拉高（CH13 練習題 Q10/Q12）。\n   - (D) **錯誤**：`MC` 由下而上穿過 **`ATC` 的最低點**（稱有效率規模 Efficient Scale），**不是**穿過 `MC` 自己的最低點！",
+      "coreFormula": "$MC = \\frac{w}{MP_L}$；$MC < ATC \\implies ATC\\downarrow$；$MC > ATC \\implies ATC\\uparrow$；交點位於 $\\min(ATC)$。",
+      "pitfall": "快速掃讀把 `minimum of marginal cost` 看成 `minimum of average total cost`（CH13 練習題 Q13 原汁原味陷阱！）。",
+      "mnemonic": "MC 切過 ATC 與 AVC 的谷底，不是自己谷底。"
+    },
+    {
+      "id": "econ-f01-q13",
+      "number": 13,
+      "sectionId": "sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch13 生產成本 (The Costs of Production)",
+      "subtopic": "定額固定稅 (執照費) vs. 從量稅成本位移",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Suppose a city government begins charging every coffee shop a **fixed \\$1,000 annual operating license fee**, regardless of how many cups of coffee the shop sells. In the short run, how does this fee affect a shop's cost curves?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AFC, ATC, and TC shift upward; MC, VC, and AVC are unchanged."
+        },
+        {
+          "key": "B",
+          "text": "MC, AVC, and ATC shift upward; FC and AFC are unchanged."
+        },
+        {
+          "key": "C",
+          "text": "Only TC shifts upward; AFC, AVC, ATC, and MC are unchanged."
+        },
+        {
+          "key": "D",
+          "text": "All cost curves shift upward by \\$1,000."
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "1. **判斷稅的性質**：年度固定執照費與銷售杯數 $Q$ 無關 $\\implies$ 增加的是**固定成本（$FC$）**。\n2. **逐條檢查七大成本**：\n   - 會上移：$FC$（$+1000$）、$TC = FC+VC$（$+1000$）、$AFC = FC/Q$（$+1000/Q$）、$ATC = AFC+AVC$（$+1000/Q$）。\n   - **不變**：$VC$、$AVC$，以及 **$MC = \\Delta TC / \\Delta Q$**（因常數微分為 0！）。\n3. **對照補充**：若政府改收「每杯 \\$1 從量稅」，才會推高 $VC, TC, AVC, ATC, MC$，而 $FC, AFC$ 不變。",
+      "coreFormula": "固定稅 $\\Delta FC > 0 \\implies$ 移 `FC, TC, AFC, ATC`（不動 `VC, AVC, MC`）；從量稅 $\\implies$ 移 `VC, TC, AVC, ATC, MC`（不動 `FC, AFC`）。",
+      "pitfall": "直覺以為「只要成本增加，邊際成本 MC 一定跟著上移」。",
+      "mnemonic": "定額費只動固定與平均總，MC 完全免疫。"
+    },
+    {
+      "id": "econ-f01-q14",
+      "number": 14,
+      "sectionId": "sec-2",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch13 生產成本 (The Costs of Production)",
+      "subtopic": "長期規模經濟、固定規模報酬與規模不經濟",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "In the long run, a bicycle manufacturer incurs total costs of \\$20,000 to produce 100 bicycles, \\$36,000 to produce 200 bicycles, and \\$60,000 to produce 300 bicycles. Over the ranges **100 to 200** and **200 to 300**, the firm experiences:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diseconomies of scale from 100 to 200, and diseconomies of scale from 200 to 300."
+        },
+        {
+          "key": "B",
+          "text": "Economies of scale from 100 to 200, and diseconomies of scale from 200 to 300."
+        },
+        {
+          "key": "C",
+          "text": "Economies of scale from 100 to 200, and constant returns to scale from 200 to 300."
+        },
+        {
+          "key": "D",
+          "text": "Constant returns to scale from 100 to 200, and economies of scale from 200 to 300."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **鐵律：規模經濟一律看長期「平均總成本 `LRATC`」，絕不看 `TC`！**\n2. **計算三點 `LRATC`**：\n   - $Q = 100$：$\\$20,000 / 100 = \\$200$\n   - $Q = 200$：$\\$36,000 / 200 = \\$180$\n   - $Q = 300$：$\\$60,000 / 300 = \\$200$\n3. **區間判讀**：\n   - 100 → 200：$LRATC$ 由 \\$200 **降至** \\$180 $\\implies$ **規模經濟（Economies of scale）**（專業化分工，如 Walmart）。\n   - 200 → 300：$LRATC$ 由 \\$180 **升至** \\$200 $\\implies$ **規模不經濟（Diseconomies of scale）**（管理協調瓶頸）。\n4. **陷阱**：(A) 看到 `TC` 從 20k 變 36k 就誤判規模不經濟（CH13 練習題 Q16 陷阱）。",
+      "coreFormula": "$LRATC\\downarrow$ 規模經濟；$LRATC$ 持平＝固定規模報酬；$LRATC\\uparrow$ 規模不經濟。",
+      "pitfall": "沒除以產量 $Q$，直接用總成本 `TC` 上升判斷規模不經濟。",
+      "mnemonic": "規模經濟看平均成本 LRATC，不看總成本 TC。"
+    },
+    {
+      "id": "econ-f01-q15",
+      "number": 15,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch19 所得與歧視 (Earnings & Discrimination)",
+      "subtopic": "補償性工資差異與均衡工資",
+      "difficulty": "Easy",
+      "isSpacedRecall": false,
+      "prompt": "Workers who perform dangerous underground mining or graveyard-shift jobs generally earn higher wages than equally skilled workers performing safe daytime jobs. Economists refer to this wage difference as:",
+      "options": [
+        {
+          "key": "A",
+          "text": "a compensating differential."
+        },
+        {
+          "key": "B",
+          "text": "the superstar phenomenon."
+        },
+        {
+          "key": "C",
+          "text": "employer discrimination."
+        },
+        {
+          "key": "D",
+          "text": "an efficiency-wage premium caused by union bargaining."
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "1. **補償性工資差異（Compensating Differential）**：為了彌補某些工作「非金錢面的負面特性」（如高風險、髒亂、枯燥、大夜班），勞動市場均衡必須給付更高的薪資差額。\n2. **其他選項排除**：(B) 超級巨星現象需要人人偏好頂尖且近零邊際成本大規模供應；(C) 雇主歧視與工作危險性無關；(D) 效率工資與工會屬於「高於均衡的工資僵固機制」，非自然風險貼水。",
+      "coreFormula": "補償性工資差異 = 彌補工作非金錢負面特性（風險、輪班、枯燥）之均衡工資差額。",
+      "pitfall": "把高薪高風險工作誤認為「不公平的工資歧視」或「高於市場均衡的扭曲」。",
+      "mnemonic": "越危險、越沒人愛做，市場自動多發補償差額。"
+    },
+    {
+      "id": "econ-f01-q16",
+      "number": 16,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch19 所得與歧視 (Earnings & Discrimination)",
+      "subtopic": "人力資本理論 vs. 信號理論政策意涵",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which policy conclusion highlights the key difference between the **human-capital theory** and the **signaling theory** of education?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Under the signaling theory, expanding college education through government subsidies raises every worker's marginal productivity and national living standards."
+        },
+        {
+          "key": "B",
+          "text": "Under the signaling theory, education does not directly increase productivity; it merely reveals workers' preexisting high ability, so broad subsidies may simply fuel credential inflation without raising overall productivity."
+        },
+        {
+          "key": "C",
+          "text": "Under the human-capital theory, employers pay college graduates more solely because diplomas certify innate intelligence."
+        },
+        {
+          "key": "D",
+          "text": "Only the human-capital theory can explain why college graduates earn higher average wages than high school graduates."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **兩大理論文憑觀點對比**：\n   - **人力資本理論（Human Capital）**：教育真的教會你技能、直接提升生產力（$MP_L\\uparrow \\implies W\\uparrow$）$\\implies$ 支持政府補貼教育。\n   - **信號理論（Signaling）**：教育本身**不提升生產力**，它只是讓原本就聰明勤奮的人藉畢業證書向雇主「發送能力訊號」$\\implies$ 盲目補貼全民讀大學只會導致**學歷通膨**，未必拉高整體生產力。\n2. **選項判讀**：(A) 把人力資本結論貼給信號；(C) 剛好相反；(D) 兩種理論**都能**解釋大學文憑的薪資溢價。",
+      "coreFormula": "人力資本：教育 $\\implies MP_L\\uparrow \\implies W\\uparrow$；信號理論：天生能力強 $\\implies$ 易拿文憑 $\\implies W\\uparrow$。",
+      "pitfall": "誤以為信號理論否認「大學畢業生薪水較高」的現象（錯：它承認現象，只是對**原因**與**補貼效果**看法不同）。",
+      "mnemonic": "人力資本是真練功，信號理論是亮徽章。"
+    },
+    {
+      "id": "econ-f01-q17",
+      "number": 17,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch19 所得與歧視 (Earnings & Discrimination)",
+      "subtopic": "超級巨星現象兩大必備條件",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "The world's best pop singers earn vastly more than the world's best plumbers. Which **two conditions** explain this **superstar phenomenon**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every customer wants to enjoy the good supplied by the best producer, and technology allows that best producer to serve every customer at very low marginal cost."
+        },
+        {
+          "key": "B",
+          "text": "Singing is physically dangerous, and unions restrict entry into the music industry."
+        },
+        {
+          "key": "C",
+          "text": "Plumbing requires higher human capital than singing, and minimum-wage laws cap plumbers' pay."
+        },
+        {
+          "key": "D",
+          "text": "Customers prefer local variety in music, and producing copies of a song exhibits severe diseconomies of scale."
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "1. **超級巨星現象（Superstar Phenomenon）兩大條件**：\n   - **條件一（需求端）**：市場上每位消費者都強烈偏好「**最好的那一位**」生產者。\n   - **條件二（技術/供給端）**：科技（串流、錄音、廣播、軟體）讓最好的生產者能以**接近零的邊際成本**同時服務全球市場。\n2. **為什麼水管工不會出現超級巨星？** 即使出現世界最強水管工，他也只能一家一家親手修，無法複製給全地球人（不滿足條件二）。",
+      "coreFormula": "超級巨星 = (1) 人人都要最好的 + (2) 技術可低邊際成本大規模複製供應。",
+      "pitfall": "只記得「明星很有才華」，漏掉最關鍵的第二個技術條件（低成本複製規模化）。",
+      "mnemonic": "全球都要第一名＋邊際複製近乎零＝超級巨星。"
+    },
+    {
+      "id": "econ-f01-q18",
+      "number": 18,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch19 所得與歧視 (Earnings & Discrimination)",
+      "subtopic": "競爭市場對雇主歧視 vs. 顧客/政府歧視之效果",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Assume a perfectly competitive industry where Group A and Group B workers are equally productive, but some **employers** have a discriminatory preference against hiring Group B (while **customers** do not care who produces the good, and there are no **government** mandates). What does economic theory predict in the long run?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Discriminatory employers earn higher profits because they avoid hiring Group B."
+        },
+        {
+          "key": "B",
+          "text": "The wage gap persists permanently because all firms in a competitive market imitate prejudiced employers."
+        },
+        {
+          "key": "C",
+          "text": "Nondiscriminatory firms gain a cost advantage by hiring lower-wage Group B workers, expand, and tend to drive discriminatory employers out of the market."
+        },
+        {
+          "key": "D",
+          "text": "Competition eliminates discrimination caused by customer preferences just as easily as discrimination caused by employers."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **利潤動機的自我修正機制**：歧視雇主拒用薪資較低但生產力相同的 B 組勞工，等於**自己提高生產成本**；無偏見廠商聘用「物美價廉」的 B 組勞工，擁有成本與利潤優勢，長期會擴大市佔並淘汰歧視雇主，同時拉高 B 組需求使工資差縮小。\n2. **關鍵例外（考試常考對比！）**：競爭市場**無法消除**以下兩種歧視：\n   - **顧客歧視（Customer preferences）**：顧客願意多花錢買有偏見的服務，廠商迎合偏見反而有利可圖。\n   - **政府政策（Government mandates）**：如歷史上的種族隔離法規強制企業歧視。\n3. **選項判讀**：(C) 正確；(D) 錯把顧客歧視當成市場可自癒。",
+      "coreFormula": "競爭市場利潤動機可侵蝕「雇主歧視」；但無法自動消除「顧客歧視」與「政府法令」。",
+      "pitfall": "誤以為市場力量能消除「所有類型」的歧視（忘記顧客歧視與政府法規這兩大例外）。",
+      "mnemonic": "偏見老闆自己虧錢會倒閉；偏見顧客付錢讓歧視活下去。"
+    },
+    {
+      "id": "econ-f01-q19",
+      "number": 19,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch20 所得不均與貧窮 (Income Inequality & Poverty)",
+      "subtopic": "貧窮線與衡量所得不均的三大盲點",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following is **NOT** a reason why standard annual money-income statistics tend to overstate the true degree of economic inequality and poverty?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Official measures exclude in-kind transfers such as food stamps, housing vouchers, and Medicaid."
+        },
+        {
+          "key": "B",
+          "text": "Because of the economic life cycle, young students naturally earn less than middle-aged workers even with identical lifetime incomes."
+        },
+        {
+          "key": "C",
+          "text": "Annual income combines permanent income with temporary (transitory) shocks, exaggerating long-run disparities."
+        },
+        {
+          "key": "D",
+          "text": "The official poverty line is automatically raised every year in direct proportion to real GDP growth rather than inflation."
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "1. **看清反向題**：題幹問 **`NOT`** a reason！\n2. **衡量所得不均的三大真實盲點**：\n   - (A) 未納入**實物移轉給付**（食物券、醫療補助、公宅）$\\implies$ 高估底層貧窮。\n   - (B) **經濟生命週期**（大學生、剛出社會、退休者當年度現金所得自然偏低，但一生所得未必不均）。\n   - (C) **暫時性所得波動**（短期失業、中樂透、農損）放大單年度差異，拉高表象不均。\n3. **(D) 錯誤**：美國官方貧窮線屬於「絕對貧窮標準」，每年主要依**通貨膨脹率（CPI）**調整，並**不會**隨實質 GDP 成長等比例上調。",
+      "coreFormula": "三大盲點：① 漏計實物給付、② 生命週期差異、③ 暫時性 vs. 恆常所得。",
+      "pitfall": "誤把貧窮線當成隨 GDP 成長的相對標準（如中位數固定比例），忽略官方絕對貧窮線只追隨 CPI。",
+      "mnemonic": "貧窮線看通膨不看 GDP；統計高估不均靠實物、週期、暫時波動。"
+    },
+    {
+      "id": "econ-f01-q20",
+      "number": 20,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch20 所得不均與貧窮 (Income Inequality & Poverty)",
+      "subtopic": "三大所得重分配政治哲學對比",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Under John Rawls's **liberalism** (using the *veil of ignorance* and the **maximin criterion**), society should choose economic policies that:",
+      "options": [
+        {
+          "key": "A",
+          "text": "guarantee completely equal incomes for every citizen regardless of incentives."
+        },
+        {
+          "key": "B",
+          "text": "maximize the well-being of the worst-off person in society, viewing redistribution as a form of social insurance."
+        },
+        {
+          "key": "C",
+          "text": "prohibit all government redistribution so long as the process of acquiring income was fair and voluntary."
+        },
+        {
+          "key": "D",
+          "text": "maximize the simple sum of everyone's utility, even if the very poorest group is left worse off."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **三大政治哲學精準對照**：\n   - **效益主義（Utilitarianism / Bentham, Mill）**：極大化「社會總效用之和」（因邊際效用遞減傾向重分配，但受漏桶無謂損失限制）→ 接近 (D)。\n   - **自由主義（Liberalism / John Rawls）**：在「無知之幕（veil of ignorance）」下採 **Maximin 準則**（極大化最弱勢者的處境），將重分配視為**社會保險**，但**不要求絕對平均**（只要差距能帶來激勵使底層分到更多即可）→ **(B) 正確**。\n   - **自由意志主義（Libertarianism / Robert Nozick）**：重視「**過程公平**」而非結果公平，保護機會平等，反對強制重分配 → (C)。\n2. **高危陷阱**：(A) 誤把羅爾斯 Maximin 解讀成共產式絕對均等。",
+      "coreFormula": "效益主義＝總效用最大；羅爾斯＝無知之幕＋Maximin（最弱勢最大）；諾齊克＝程序公平。",
+      "pitfall": "看到 Rawls 就直覺選「所有人收入完全一樣（absolute equality）」。",
+      "mnemonic": "羅爾斯保墊底不求平頭；效益看總和；諾齊克只管過程合法。"
+    },
+    {
+      "id": "econ-f01-q21",
+      "number": 21,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch20 所得不均與貧窮 (Income Inequality & Poverty)",
+      "subtopic": "負所得稅 (NIT) 公式與符號陷阱",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Suppose a government adopts a **negative income tax** using the formula:\n\n$$\\text{Taxes Owed} = 0.25 \\times \\text{Earnings} - \\$10,000$$\n\nIf a family earns \\$20,000 during the year, what are its **taxes owed** (where a negative value denotes a government transfer) and its **after-tax disposable income**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Taxes owed = -\\$5,000; Disposable income = \\$15,000."
+        },
+        {
+          "key": "B",
+          "text": "Taxes owed = \\$5,000; Disposable income = \\$15,000."
+        },
+        {
+          "key": "C",
+          "text": "Taxes owed = -\\$5,000; Disposable income = \\$25,000."
+        },
+        {
+          "key": "D",
+          "text": "Taxes owed = -\\$10,000; Disposable income = \\$30,000."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **代入負所得稅公式**：\n   $\\text{Taxes Owed} = 0.25 \\times 20,000 - 10,000 = 5,000 - 10,000 = \\mathbf{-\\$5,000}$。\n   負號代表**政府反過來補助該家庭 \\$5,000**！\n2. **計算稅後可支配所得（最常踩的符號陷阱！）**：\n   $\\text{Disposable Income} = \\text{Earnings} - \\text{Taxes Owed} = 20,000 - (-5,000) = \\mathbf{\\$25,000}$。\n3. **補充（損益兩平所得）**：令 Taxes = 0 $\\implies 0.25Y = 10,000 \\implies Y = \\$40,000$（低於 4 萬拿補助，高於 4 萬繳稅）。\n4. **錯誤選項**：(A) 算出 -5,000 卻反而從 20,000 減掉（負負得正錯誤！）；(B) 漏減 \\$10,000；(D) 忘記計算 `0.25 × 20,000`。",
+      "coreFormula": "$\\text{Tax} = t \\cdot Y - S$；$\\text{可支配所得} = Y - \\text{Tax} = (1 - t)Y + S$。",
+      "pitfall": "在 `Y - (-5,000)` 的雙重負號手算失誤，把拿補助的家庭可支配所得算成只剩 \\$15,000。",
+      "mnemonic": "負稅額就是拿錢，可支配所得要負負得正往回加。"
+    },
+    {
+      "id": "econ-f01-q22",
+      "number": 22,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch20 所得不均與貧窮 (Income Inequality & Poverty)",
+      "subtopic": "貧窮陷阱、有效邊際稅率與 EITC / 實物給付",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "If a welfare program cuts a family's cash benefits by \\$0.80 for every extra \\$1.00 of labor income earned, and the family also pays a 15% payroll/income tax, what happens to its **effective marginal tax rate** and work incentive? Also, how does the **EITC** differ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The effective marginal tax rate is only 15%, strongly encouraging work; EITC gives benefits even to households with zero earnings."
+        },
+        {
+          "key": "B",
+          "text": "The effective marginal tax rate reaches 95%, creating a poverty trap that discourages work; EITC applies only to working families, preserving the incentive to take a job."
+        },
+        {
+          "key": "C",
+          "text": "The effective marginal tax rate is 65%, and economists generally argue in-kind transfers always generate higher utility than equal-value cash."
+        },
+        {
+          "key": "D",
+          "text": "The effective marginal tax rate is 80%, and replacing cash with food stamps eliminates the poverty trap entirely."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **有效邊際稅率（Effective MTR）**：多賺 \\$1，被抽稅 \\$0.15 且福利遭扣減 \\$0.80 $\\implies$ 實質流失 $\\$0.95$，淨到手只剩 \\$0.05！\n   **有效邊際稅率 $= 80\\% + 15\\% = \\mathbf{95\\%}$**，嚴重摧毀底層增加工時的誘因（**貧窮陷阱 Poverty Trap**）。\n2. **EITC（勞動所得稅額扣抵）**：僅針對**有工作且低所得**的家庭補助，因此不會打擊「進入勞動市場工作」的意願（與傳統無條件救濟不同）。\n3. **實物給付 vs 現金**：經濟學家通常認為等額現金帶給受助者的效用 $\\ge$ 實物給付（因自由選擇權更大），(C) 說反了。",
+      "coreFormula": "有效邊際稅率 $=$ 法定邊際稅率 $+$ 福利隨所得扣減率（可能逼近 100%）。",
+      "pitfall": "只看窮人的法定所得稅率很低，卻漏算「多賺錢會被砍補助」的隱形抽稅效果。",
+      "mnemonic": "砍補助＋課稅＝有效邊際稅率破表；EITC 必須工作才領得到。"
+    },
+    {
+      "id": "econ-f01-q23",
+      "number": 23,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch21 消費者選擇理論 (Theory of Consumer Choice)",
+      "subtopic": "預算限制線截距、斜率與價格翻倍旋轉",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "A consumer has \\$60 of income to spend on coffee (price \\$3 per cup, plotted on the **horizontal axis**) and sandwiches (price \\$6 each, plotted on the **vertical axis**). If the price of coffee **doubles to \\$6** while income and sandwich price stay constant, what happens to the budget constraint?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The horizontal intercept falls from 20 to 10, the vertical intercept stays at 10, and the line rotates inward becoming steeper (slope changes from -0.5 to -1)."
+        },
+        {
+          "key": "B",
+          "text": "The budget constraint shifts inward in a parallel fashion, with both intercepts cut in half."
+        },
+        {
+          "key": "C",
+          "text": "The vertical intercept falls from 10 to 5, the horizontal intercept stays at 20, and the slope becomes flatter (-0.25)."
+        },
+        {
+          "key": "D",
+          "text": "The horizontal intercept rises from 20 to 30, and the slope remains unchanged at -0.5."
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "1. **原預算線**（橫軸 $X$ = 咖啡，縱軸 $Y$ = 三明治）：\n   - $X$ 截距（全買咖啡）$= 60 / 3 = \\mathbf{20}$；$Y$ 截距（全買三明治）$= 60 / 6 = \\mathbf{10}$。\n   - 斜率 $= -P_X / P_Y = -3 / 6 = \\mathbf{-0.5}$。\n2. **咖啡漲價至 \\$6 後**：\n   - 新 $X$ 截距 $= 60 / 6 = \\mathbf{10}$（向內縮減！）；$Y$ 截距仍為 $60 / 6 = \\mathbf{10}$（不變！）。\n   - 新斜率 $= -6 / 6 = \\mathbf{-1}$（絕對值由 0.5 變 1，變得**更陡**！）。\n3. **陷阱**：(B) 只有「所得減少」或「兩財貨同比例漲價」才會平行內移；(C) 搞反橫軸與縱軸（對應 CH21 作業 Scenario A）。",
+      "coreFormula": "橫軸截距 $= I/P_X$，縱軸截距 $= I/P_Y$，斜率 $= -P_X / P_Y$。",
+      "pitfall": "沒先標記哪個商品在橫軸（X）哪個在縱軸（Y），導致旋轉軸與斜率分子分母顛倒。",
+      "mnemonic": "誰漲價誰縮截距，另一軸原地當支點；斜率永遠負的橫價除縱價。"
+    },
+    {
+      "id": "econ-f01-q24",
+      "number": 24,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch21 消費者選擇理論 (Theory of Consumer Choice)",
+      "subtopic": "無異曲線最適切點 MRS = Px/Py 調整方向",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Suppose a consumer spends all of her income on goods $X$ (price \\$6) and $Y$ (price \\$3). At her current bundle, her marginal rate of substitution ($\\text{MRS}$, the amount of $Y$ she is willing to give up for one extra unit of $X$) is **4**. To maximize utility, she should:",
+      "options": [
+        {
+          "key": "A",
+          "text": "keep her current bundle because her MRS exceeds the price ratio."
+        },
+        {
+          "key": "B",
+          "text": "buy less $X$ and more $Y$ until her MRS rises to 6."
+        },
+        {
+          "key": "C",
+          "text": "buy more $X$ and less $Y$ until her MRS falls to 2."
+        },
+        {
+          "key": "D",
+          "text": "buy more $X$ and less $Y$ until her MRS equals 0.5."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **比較主觀評價 vs. 市場相對價格**：\n   - 主觀願付（無異曲線斜率絕對值）：$\\text{MRS} = 4$（她願意放棄 **4** 單位 $Y$ 換 1 單位 $X$）。\n   - 市場代價（預算線斜率絕對值）：$P_X / P_Y = 6 / 3 = \\mathbf{2}$（市場只要她放棄 **2** 單位 $Y$ 就能換 1 單位 $X$！）。\n2. **決策方向**：對消費者來說 $X$ **很划算**（願付 4、只需付 2；等價於 $MU_X / P_X > MU_Y / P_Y$）$\\implies$ **多買 $X$、少買 $Y$**。\n3. **收斂條件**：隨 $X$ 增加、$Y$ 減少，因邊際替代率遞減，$\\text{MRS}$ 會由 4 **下降至 2**（與 $P_X/P_Y = 2$ 相切）。\n4. **陷阱**：(D) 把價格比倒成 $P_Y / P_X = 3/6 = 0.5$。",
+      "coreFormula": "最適條件：$\\text{MRS}_{XY} = \\frac{MU_X}{MU_Y} = \\frac{P_X}{P_Y}$；$\\text{MRS} > \\frac{P_X}{P_Y} \\implies$ 多買 $X$、少買 $Y$。",
+      "pitfall": "把價格比寫反成 $P_Y/P_X$，或在 $\\text{MRS}$ 大於價格比時誤判為應該少買 $X$。",
+      "mnemonic": "MRS 是我願給幾單位 Y，Px/Py 是市場要幾單位 Y；願給 > 要給就狂買 X。"
+    },
+    {
+      "id": "econ-f01-q25",
+      "number": 25,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch21 消費者選擇理論 (Theory of Consumer Choice)",
+      "subtopic": "替代效果 (SE)、所得效果 (IE) 與季芬財",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "Suppose the price of an **inferior good** **increases**. Which statement accurately describes the **substitution effect (SE)**, the **income effect (IE)**, and the condition for this good to be a **Giffen good**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SE decreases consumption and IE increases consumption; it is a Giffen good if the income effect dominates the substitution effect, making quantity demanded rise as price rises."
+        },
+        {
+          "key": "B",
+          "text": "SE decreases consumption and IE decreases consumption; it is a Giffen good whenever both effects point in the same direction."
+        },
+        {
+          "key": "C",
+          "text": "SE increases consumption and IE decreases consumption; all inferior goods are Giffen goods."
+        },
+        {
+          "key": "D",
+          "text": "SE decreases consumption and IE increases consumption; it is a Giffen good if the substitution effect dominates the income effect."
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "1. **拆解「價格上升」的兩種效果**：\n   - **替代效果（SE）**：該財貨變貴 $\\implies$ 無論正常財或劣等財，消費者一定**少買它**（$\\downarrow$）。\n   - **所得效果（IE）**：物價上漲使實質購買力**變窮**；因題目指定為**劣等財（inferior good）**，變窮反而會**多買它**（$\\uparrow$）。\n2. **季芬財（Giffen Good）成立條件**：必須是**劣等財**，且反向的所得效果壓過替代效果（$|IE| > |SE|$），造成「漲價反而買更多」的**正斜率需求曲線**！\n3. **高危是非辨析**：所有季芬財都是劣等財，但**絕非所有劣等財都是季芬財**（多數劣等財仍是 $|SE| > |IE|$，符合需求法則）。",
+      "coreFormula": "SE 永遠與價格反向；IE 在正常財與價格反向、在劣等財與價格同向；季芬財＝劣等財且 $|IE| > |SE|$。",
+      "pitfall": "在「價升」與「價降」之間搞混 IE 箭頭方向，或誤把「所有劣等財都是季芬財」當正確。",
+      "mnemonic": "SE 永遠反著價格走；劣等財變窮多買，大到蓋過 SE 就是季芬財。"
+    },
+    {
+      "id": "econ-f01-q26",
+      "number": 26,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch21 消費者選擇理論 (Theory of Consumer Choice)",
+      "subtopic": "後彎勞動供給曲線與跨期儲蓄決策",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "When an individual's hourly wage **increases**, she chooses to work **fewer hours** (taking more leisure), producing a **backward-bending labor supply curve**. Assuming leisure is a **normal good**, this occurs because:",
+      "options": [
+        {
+          "key": "A",
+          "text": "a higher wage lowers the opportunity cost of leisure, so both SE and IE increase leisure."
+        },
+        {
+          "key": "B",
+          "text": "the substitution effect (toward less leisure) dominates the income effect (toward more leisure)."
+        },
+        {
+          "key": "C",
+          "text": "the income effect (feeling richer and choosing more leisure) dominates the substitution effect (leisure becoming more expensive)."
+        },
+        {
+          "key": "D",
+          "text": "her marginal rate of substitution between income and leisure becomes negative."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **把「休閒（Leisure）」當成一個商品，價格＝工資 $w$**：\n   - 工資 $w\\uparrow \\implies$ 放假一小時的機會成本（價格）變貴。\n   - **替代效果（SE）**：休閒變貴 $\\implies$ **少休閒、多工作**。\n   - **所得效果（IE）**：每小時賺更多變富有，且休閒是正常財 $\\implies$ **多休閒、少工作**。\n2. **後彎條件**：當 **$|IE| > |SE|$** 時，總效果為「多休閒、少工作」，勞動供給曲線向後彎曲！\n3. **跨期儲蓄類比**：利率 $r\\uparrow$ 對儲蓄者亦同——SE 鼓勵多儲蓄（現在消費變貴），IE 鼓勵少儲蓄（未來變富有可提早享樂），淨儲蓄增減同樣取決於 $|SE|$ vs. $|IE|$。",
+      "coreFormula": "工資 $w\\uparrow$：SE（工時$\\uparrow$）vs. IE（休閒正常財 $\\implies$ 工時$\\downarrow$）；後彎 $\\iff |IE| > |SE|$。",
+      "pitfall": "忘記「工資是休閒的價格」，誤以為工資上升會降低休閒的機會成本。",
+      "mnemonic": "加薪＝休閒變貴（SE 多做）＋人變有錢（IE 多休）；太有錢不想加班就後彎。"
+    },
+    {
+      "id": "econ-f01-q27",
+      "number": 27,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch22 個體經濟學的前沿 (Frontiers of Microeconomics)",
+      "subtopic": "道德危機、逆向選擇與訊號 vs. 篩選",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "Which of the following examples of **asymmetric information** is **CORRECTLY** labeled?",
+      "options": [
+        {
+          "key": "A",
+          "text": "After purchasing bicycle theft insurance, a student stops locking her bike on campus — adverse selection."
+        },
+        {
+          "key": "B",
+          "text": "A used-car seller offers a free 1-year warranty to prove the car is reliable — signaling."
+        },
+        {
+          "key": "C",
+          "text": "A cell-phone carrier offers tiered data plans so customers self-select according to their usage — signaling."
+        },
+        {
+          "key": "D",
+          "text": "Sick people being disproportionately likely to buy health insurance — moral hazard."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **資訊不對稱四大支柱一次釐清**：\n   - **道德危機（Moral Hazard）**：交易**後**的隱藏**行為**（例：買車險/腳踏車險後就不上鎖）→ (A) 標成逆向選擇，錯！\n   - **逆向選擇（Adverse Selection）**：交易**前**的隱藏**特徵**（例：身體差的人特別愛買健保、檸檬車市場）→ (D) 標成道德危機，錯！\n   - **發送訊號（Signaling）**：**有資訊的一方**主動證明自己（例：賣家給保固、高能力者讀名校）→ **(B) 正確！**\n   - **篩選（Screening）**：**沒資訊的一方**設計菜單讓對方自選暴露類型（例：電信商階梯資費、保險高低自負額菜單）→ (C) 標成 signaling，錯！（對應 CH22 作業 Q5/Q6）",
+      "coreFormula": "交易後隱藏行為＝道德危機；交易前隱藏特徵＝逆向選擇；有資訊者出招＝Signaling；沒資訊者設菜單＝Screening。",
+      "pitfall": "把「電信/保險商設計方案讓人自選」與「賣方主動提供保固/文憑」搞混。",
+      "mnemonic": "前特徵＝逆選，後行為＝道危；聰明人亮牌＝訊號，瞎子擺菜單＝篩選。"
+    },
+    {
+      "id": "econ-f01-q28",
+      "number": 28,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch22 個體經濟學的前沿 (Frontiers of Microeconomics)",
+      "subtopic": "孔多塞投票悖論與議程決定勝負",
+      "difficulty": "Hard",
+      "isSpacedRecall": false,
+      "prompt": "A city holds pairwise majority votes over three projects: **A**, **B**, and **C**. Voter preferences are as follows:\n\n- **Group 1 (40%)**: $A \\succ B \\succ C$\n- **Group 2 (35%)**: $B \\succ C \\succ A$\n- **Group 3 (25%)**: $C \\succ A \\succ B$\n\nIf the voting agenda first matches **A vs. B**, and then the winner faces **C**, which project wins and what phenomenon does this illustrate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Project A wins with 65% of the vote; the median voter theorem."
+        },
+        {
+          "key": "B",
+          "text": "Project B wins with 75% of the vote; Arrow's impossibility theorem solved by Borda count."
+        },
+        {
+          "key": "C",
+          "text": "Project C wins with 60% of the vote; the Condorcet voting paradox showing that agenda order determines the outcome."
+        },
+        {
+          "key": "D",
+          "text": "Project C wins with 55% of the vote; the free-rider problem."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **兩兩捉對投票（依題幹指定順序）**：\n   - **第一輪 `A vs. B`**：Group 1 (40%, A≻B) + Group 3 (25%, A≻B) = **65% 支持 A**；Group 2 (35%) 支持 B $\\implies$ **A 晉級**。\n   - **第二輪 `A vs. C`**：Group 1 (40%, A≻C) 支持 A；Group 2 (35%, C≻A) + Group 3 (25%, C≻A) = **60% 支持 C** $\\implies$ **C 最終勝出（60%）**！\n2. **循環檢查**：$A \\succ B$ (65%)、$B \\succ C$ (75%)、$C \\succ A$ (60%) $\\implies$ 違反遞移性，正是**孔多塞投票悖論（Condorcet Paradox）**，誰最後才登場就容易贏（**議程順序左右勝負**）。\n3. **錯誤選項**：(A) 忘記做第二輪；(D) 把 35+25 算成 55%（手算陷阱）。",
+      "coreFormula": "孔多塞悖論：$A \\succ B$、$B \\succ C$、$C \\succ A$（違反遞移性）；議程順序決定最後贏家。",
+      "pitfall": "沒逐組檢查排序就憑首選比例（40% > 35% > 25%）猜 A 贏，或在兩兩加總時漏掉第三組。",
+      "mnemonic": "投票循環不遞移，壓軸出場最佔便宜（孔多塞）。"
+    },
+    {
+      "id": "econ-f01-q29",
+      "number": 29,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch28 失業與勞動市場 (Unemployment)",
+      "subtopic": "勞動力、失業率、勞參率計算與怯志工作者",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "In a country with an adult population of **200 million**, **114 million** are employed, **6 million** are unemployed, and **80 million** are not in the labor force (including 4 million discouraged workers). What are the current **unemployment rate** and **labor-force participation rate (LFPR)**, and what happens if **2 million** unemployed people stop looking for work and become discouraged workers?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Current: u = 3.0%, LFPR = 60.0%; after 2M stop looking, u stays 3.0% and LFPR falls to 59.0%."
+        },
+        {
+          "key": "B",
+          "text": "Current: u = 5.0%, LFPR = 57.0%; after 2M stop looking, u rises to 5.5% and LFPR stays 57.0%."
+        },
+        {
+          "key": "C",
+          "text": "Current: u = 5.0%, LFPR = 60.0%; after 2M stop looking, u rises to 6.78% and LFPR falls to 59.0%."
+        },
+        {
+          "key": "D",
+          "text": "Current: u = 5.0%, LFPR = 60.0%; after 2M stop looking, u falls to approximately 3.39% and LFPR falls to 59.0%."
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "1. **目前狀態（記得怯志工作者＝非勞動力，不算失業！）**：\n   - $\\text{Labor Force (LF)} = 114 + 6 = \\mathbf{120\\text{M}}$。\n   - $u\\text{-rate} = \\frac{6}{120} \\times 100\\% = \\mathbf{5.0\\%}$。\n   - $\\text{LFPR} = \\frac{120}{200} \\times 100\\% = \\mathbf{60.0\\%}$。\n2. **2M 失業者放棄尋職成為怯志工作者後**：\n   - 新失業人數 $= 6 - 2 = 4\\text{M}$；新勞動力 $= 114 + 4 = 118\\text{M}$。\n   - 新失業率 $= \\frac{4}{118} \\approx \\mathbf{3.39\\%}$（分子分母同減 2，因為原本分數 $< 1$，失業率**反而下降**！）。\n   - 新勞參率 $= \\frac{118}{200} = \\mathbf{59.0\\%}$（下降）。\n3. **錯誤選項**：(A) 把失業率分母錯用成年人口 200M；(B) 勞參率分子錯用就業人口 114M；(C) 誤以為放棄尋職會推高官方失業率。",
+      "coreFormula": "$\\text{LF} = E + U$；$u = \\frac{U}{\\text{LF}}$；$\\text{LFPR} = \\frac{\\text{LF}}{\\text{Adult Pop}}$；怯志工作者屬非勞動力。",
+      "pitfall": "把怯志工作者加進失業率分子，或算失業率時分母誤代成年總人口 200M。",
+      "mnemonic": "失業率分母是勞動力不是總人口；怯志離場，失業率跟勞參率雙降。"
+    },
+    {
+      "id": "econ-f01-q30",
+      "number": 30,
+      "sectionId": "sec-3",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch28 失業與勞動市場 (Unemployment)",
+      "subtopic": "摩擦性失業 vs. 結構性失業 (tastes/skills 陷阱)",
+      "difficulty": "Medium",
+      "isSpacedRecall": false,
+      "prompt": "Which of the following represents **frictional unemployment** rather than **structural unemployment**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A graphic designer quits her job to spend two months searching for a position that better matches her tastes and skills."
+        },
+        {
+          "key": "B",
+          "text": "A fast-food worker loses her job because a binding minimum-wage law keeps wages above the market-clearing level."
+        },
+        {
+          "key": "C",
+          "text": "An auto-sector applicant remains unemployed because union collective bargaining keeps factory wages above equilibrium."
+        },
+        {
+          "key": "D",
+          "text": "A firm voluntarily pays above-equilibrium efficiency wages to reduce turnover and prevent shirking, leaving surplus applicants unable to find jobs."
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "1. **兩大自然失業類型鐵則**：\n   - **摩擦性失業（Frictional）**：勞動市場**資訊媒合需時**（工作數夠，但勞工在找符合個人偏好 `tastes` 與技能 `skills` 的工作、產業移轉 `sectoral shifts`）→ **(A) 正確**。\n   - **結構性失業（Structural）**：**工資僵固高於均衡（$W > W^*$）**導致職位供不應求。三大經典成因：(1) 最低工資法 (B)、(2) 工會力量 (C)、(3) 效率工資理論 (D)。\n2. **高危關鍵字陷阱**：切勿一看到 `skills` 就反射選 structural unemployment！（對應 CH28 作業 Q5）。",
+      "coreFormula": "摩擦性＝媒合時間（tastes/skills）；結構性＝$W > W^*$（最低工資、工會、效率工資）。",
+      "pitfall": "看到英文關鍵字 `skills` 誤選結構性失業，忘記結構性失業的核心判準是工資高於市場均衡。",
+      "mnemonic": "找對味工作（tastes/skills）＝摩擦；薪水卡太高（最/工/效）＝結構。"
+    },
+    {
+      "id": "econ-f01-q31",
+      "number": 31,
+      "sectionId": "sec-4",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch4 供給與需求的市場力量 (跨章通用回馬槍)",
+      "subtopic": "需求線平移 vs. 線上點移動與替代品",
+      "difficulty": "Easy",
+      "isSpacedRecall": true,
+      "prompt": "Which of the following events would cause the **demand curve** for **electric vehicles (EVs)** to **shift to the right** (rather than causing a movement along the existing demand curve)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A drop in the market price of electric vehicles."
+        },
+        {
+          "key": "B",
+          "text": "A sharp increase in the price of gasoline, making gasoline-powered cars more expensive to operate."
+        },
+        {
+          "key": "C",
+          "text": "A breakthrough that cuts the cost of producing EV batteries in half."
+        },
+        {
+          "key": "D",
+          "text": "A widely believed forecast that EV prices will drop sharply next month."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **分清「線上點移動」vs.「整條線平移」**：\n   - (A) EV **自身價格下降** $\\implies$ 沿着原需求線往右下方移動（需求量增加，**非**需求線右移）。\n   - (B) 汽油漲價 $\\implies$ 傳統燃油車使用變貴，消費者轉向**替代品**電動車 $\\implies$ **EV 需求線右移**（**正確！**）。\n   - (C) 電池生產成本降低 $\\implies$ 影響的是**供給線右移**，不是需求線（之後沿需求線移動）。\n   - (D) 預期下個月降價 $\\implies$ 今天先忍住不買，**今日需求線左移**。",
+      "coreFormula": "自身價格變動＝線上點移動（$\\Delta Q_d$）；非價格外生變數（所得、相關財、預期、人數、偏好）＝整條線平移（$\\Delta D$）。",
+      "pitfall": "看到「電池成本下降」直覺想「大家會買更多車」就誤選需求線右移（錯：那是供給右移引起的需求量增加）。",
+      "mnemonic": "改自己價格只動點，改成本動供給，改替代品/預期才動需求線。"
+    },
+    {
+      "id": "econ-f01-q32",
+      "number": 32,
+      "sectionId": "sec-4",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch5 彈性與其應用 (跨章通用回馬槍)",
+      "subtopic": "中點法價格彈性計算與總收益測試 (TR Test)",
+      "difficulty": "Medium",
+      "isSpacedRecall": true,
+      "prompt": "When the price of a concert ticket rises from **\\$18 to \\$22**, quantity demanded falls from **120 tickets to 80 tickets**. Using the **midpoint method**, what is the absolute value of the price elasticity of demand, and what happens to **total revenue (TR)**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Elasticity = 0.5 (inelastic); total revenue rises by \\$400."
+        },
+        {
+          "key": "B",
+          "text": "Elasticity = 2.0 (elastic); total revenue falls by \\$400."
+        },
+        {
+          "key": "C",
+          "text": "Elasticity = 2.0 (elastic); total revenue rises by \\$400."
+        },
+        {
+          "key": "D",
+          "text": "Elasticity = 1.0 (unit elastic); total revenue is unchanged."
+        }
+      ],
+      "answer": "B",
+      "acceptableAnswers": [
+        "B"
+      ],
+      "solution": "1. **中點法公式計算**：\n   - $\\%\\Delta Q = \\frac{80 - 120}{(80 + 120)/2} = \\frac{-40}{100} = -0.40$（$-40\\%$）\n   - $\\%\\Delta P = \\frac{22 - 18}{(22 + 18)/2} = \\frac{+4}{20} = +0.20$（$+20\\%$）\n   - $|E_d| = \\frac{|-0.40|}{|+0.20|} = \\mathbf{2.0}$（$> 1$，**富有彈性 Elastic**）。\n2. **總收益測試雙驗證**：\n   - 漲價前 $TR_1 = 18 \\times 120 = \\$2,160$\n   - 漲價後 $TR_2 = 22 \\times 80 = \\$1,760$\n   - $\\Delta TR = 1,760 - 2,160 = \\mathbf{-\\$400}$（**下降 \\$400**！富有彈性時漲價反而減少總收益）。\n3. **錯誤選項**：(A) 把分子分母顛倒（$\\%\\Delta P / \\%\\Delta Q$）；(C) 忘記彈性大於 1 漲價會讓 TR 下降。",
+      "coreFormula": "$|E_d| = \\frac{|(Q_2-Q_1)/\\bar{Q}|}{|(P_2-P_1)/\\bar{P}|}$；$|E_d|>1$ 漲價減收、降價增收；$|E_d|<1$ 漲價增收。",
+      "pitfall": "在手算中把價格變動放分子、數量變動放分母，或忘記中點法分母要用兩點平均數。",
+      "mnemonic": "上量下價除以平均；彈性大怕漲價，彈性小敢漲價。"
+    },
+    {
+      "id": "econ-f01-q33",
+      "number": 33,
+      "sectionId": "sec-4",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch6 供給、需求與政府政策 (跨章通用回馬槍)",
+      "subtopic": "租稅歸宿 (Tax Incidence) 與彈性相對大小",
+      "difficulty": "Easy",
+      "isSpacedRecall": true,
+      "prompt": "The demand for life-saving insulin is nearly **perfectly inelastic**, whereas its supply is relatively **elastic**. If the government imposes a \\$10 per-vial tax statutorily collected from **sellers**, who bears most of the economic **burden (incidence)** of the tax?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sellers bear almost all of the burden because the law collects the tax from them."
+        },
+        {
+          "key": "B",
+          "text": "Buyers and sellers always share the burden equally (\\$5 each) in competitive markets."
+        },
+        {
+          "key": "C",
+          "text": "Buyers bear most of the burden because demand is less elastic than supply, regardless of which side the law taxes."
+        },
+        {
+          "key": "D",
+          "text": "Neither side bears the burden because the tax revenue is returned to the government."
+        }
+      ],
+      "answer": "C",
+      "acceptableAnswers": [
+        "C"
+      ],
+      "solution": "1. **租稅歸宿兩大鐵律**：\n   - **法定課徵對象無關**（課買方或課賣方，最終稅後價格、數量與雙方實質稅負完全相同）。\n   - **較缺乏彈性（更逃不掉）的一方負擔較大稅負**：胰島素是救命藥（買方沒有退路、需求缺乏彈性），賣方會把絕大部分 \\$10 稅額轉嫁到價格上 $\\implies$ **買方承擔絕大多數稅負**。\n2. **錯誤選項**：(A) 誤信法定納稅人＝實際稅負人；(B) 只有供需彈性完全相等才會五五分。",
+      "coreFormula": "租稅歸宿與法定課稅對象無關；**較缺乏彈性（Inelastic）**的一方承擔較重稅負。",
+      "pitfall": "看到題幹寫「tax collected from sellers」就反射以為賣方負擔比較多。",
+      "mnemonic": "誰較沒退路（越沒彈性），誰就被抽最兇；法律課誰不影響結果。"
+    },
+    {
+      "id": "econ-f01-q34",
+      "number": 34,
+      "sectionId": "sec-4",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch8 課稅的成本與無謂損失 (跨章通用回馬槍)",
+      "subtopic": "無謂損失 (DWL) 三角形與稅額平方律 (DWL ∝ T²)",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "In a competitive market with **linear** supply and demand curves, the equilibrium quantity without a tax is **100 units**. When the government levies a **\\$4** per-unit tax, the equilibrium quantity drops to **80 units**. What is the **deadweight loss (DWL)** of the \\$4 tax, and what would the DWL be if the government **doubled the tax to \\$8**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DWL = \\$40 at a \\$4 tax; DWL = \\$80 at an \\$8 tax."
+        },
+        {
+          "key": "B",
+          "text": "DWL = \\$80 at a \\$4 tax; DWL = \\$320 at an \\$8 tax."
+        },
+        {
+          "key": "C",
+          "text": "DWL = \\$320 at a \\$4 tax; DWL = \\$1,280 at an \\$8 tax."
+        },
+        {
+          "key": "D",
+          "text": "DWL = \\$40 at a \\$4 tax; DWL = \\$160 at an \\$8 tax."
+        }
+      ],
+      "answer": "D",
+      "acceptableAnswers": [
+        "D"
+      ],
+      "solution": "1. **\\$4 從量稅的 DWL**（三角形面積 $= \\frac{1}{2} \\times \\text{高 } T \\times \\text{底 } \\Delta Q$）：\n   - $\\Delta Q = 100 - 80 = 20$。\n   - $\\text{DWL}_{\\$4} = \\frac{1}{2} \\times 4 \\times 20 = \\mathbf{\\$40}$。\n2. **稅額加倍至 \\$8 的 DWL（線性供需下 $\\Delta Q$ 同步加倍至 40！）**：\n   - $\\text{DWL}_{\\$8} = \\frac{1}{2} \\times 8 \\times 40 = \\mathbf{\\$160}$（變為 **4 倍**！因為 $\\text{DWL} \\propto T^2$）。\n3. **高危陷阱檢查（你唯一拿 90 分的 Ch8 作業！）**：\n   - (A) 誤以為稅額 2 倍、DWL 只 2 倍；\n   - (B) 漏乘三角形面積的 $\\frac{1}{2}$；\n   - (C) 把**政府稅收**（$4 \\times 80 = \\$320$）誤當成無謂損失！",
+      "coreFormula": "$\\text{DWL} = \\frac{1}{2} \\times T \\times \\Delta Q$；線性供需下 $\\text{DWL} \\propto T^2$（稅加倍，DWL 變 4 倍）。",
+      "pitfall": "算面積漏乘 `1/2`、誤把稅收 `T × Q_tax` 當成 DWL，或以為稅額加倍 DWL 只加倍。",
+      "mnemonic": "DWL 是三角形別漏二分之一；稅乘二，無謂損失乘四。"
+    },
+    {
+      "id": "econ-f01-q35",
+      "number": 35,
+      "sectionId": "sec-4",
+      "passageId": null,
+      "type": "mcq",
+      "points": 1,
+      "chapter": "Ch9 國際貿易 (跨章通用回馬槍)",
+      "subtopic": "進口關稅福利變化 (CS / PS / 關稅收入 / 雙 DWL)",
+      "difficulty": "Hard",
+      "isSpacedRecall": true,
+      "prompt": "In a small country, domestic demand is $P_D = 100 - Q$ and domestic supply is $P_S = 20 + Q$. The world price is **\\$30**, so under free trade the country imports 60 units ($Q_D = 70,\\; Q_S = 10$). If the government imposes a **\\$10 per-unit tariff** (raising the domestic price to \\$40), what are the **tariff revenue** and the **total deadweight loss**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tariff revenue = \\$400; Total DWL = \\$100."
+        },
+        {
+          "key": "B",
+          "text": "Tariff revenue = \\$600; Total DWL = \\$100."
+        },
+        {
+          "key": "C",
+          "text": "Tariff revenue = \\$400; Total DWL = \\$50."
+        },
+        {
+          "key": "D",
+          "text": "Tariff revenue = \\$400; Total DWL = \\$200."
+        }
+      ],
+      "answer": "A",
+      "acceptableAnswers": [
+        "A"
+      ],
+      "solution": "1. **關稅後數量**（國內價格由 \\$30 升至 \\$40）：\n   - $Q_D = 100 - 40 = 60$；$Q_S = 40 - 20 = 20$；新進口量 $= 60 - 20 = \\mathbf{40}$。\n2. **政府關稅收入**（中間矩形）：$\\$10 \\times 40 = \\mathbf{\\$400}$。\n3. **兩個無謂損失三角形**（左＝生產效率損失，右＝消費效率損失）：\n   - 左三角（多用高成本國貨）：$\\frac{1}{2} \\times (20 - 10) \\times 10 = \\$50$\n   - 右三角（少消費原本划算的進口貨）：$\\frac{1}{2} \\times (70 - 60) \\times 10 = \\$50$\n   - **總 DWL** $= 50 + 50 = \\mathbf{\\$100}$。\n4. **總剩餘雙驗算**：$\\Delta CS = -\\frac{70+60}{2}\\times 10 = -650$；$\\Delta PS = +\\frac{10+20}{2}\\times 10 = +150$；$\\Delta \\text{Rev} = +400$ $\\implies \\Delta TS = -650 + 150 + 400 = \\mathbf{-\\$100}$！（與雙三角總和完全吻合！）\n5. **錯誤選項**：(B) 用自由貿易進口量 60 算稅收；(C) 只算了一個三角形；(D) 漏乘 `1/2`。",
+      "coreFormula": "關稅收入 $= t \\times M_{\\text{after}}$；$\\text{DWL} = \\frac{1}{2} t (\\Delta Q_S) + \\frac{1}{2} t (|\\Delta Q_D|)$；$\\Delta TS = \\Delta CS + \\Delta PS + \\Delta \\text{Rev}$。",
+      "pitfall": "用關稅「前」的進口量算稅收、只加一邊三角形，或忘記 `1/2`。",
+      "mnemonic": "關稅中間矩形歸政府，左右兩角變 DWL；別漏算兩邊三角形！"
+    }
+  ]
+}

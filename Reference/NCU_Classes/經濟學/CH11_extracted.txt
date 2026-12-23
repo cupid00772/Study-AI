@@ -1,0 +1,659 @@
+=== PAGE 1 / 47 ===
+National Central University
+經濟學
+Public Goods and 
+Common Resources
+CHAPTER
+1
+
+=== PAGE 2 / 47 ===
+Look for the answers to these questions:
+• What are public goods?  
+• What are common resources?  
+Give examples of each.  
+• Why do markets generally fail to provide the 
+efficient amounts of these goods?
+• How might the government improve market 
+outcomes in the case of public goods or 
+common resources?
+2
+
+=== PAGE 3 / 47 ===
+Question
+• There is often litter along highways buts 
+rarely in people’s yards. Provide an 
+economic explanation for this fact.
+• Many transportation systems, such as 
+the Washington, D.C., Metro (subway), 
+charge higher fares during rush hours 
+than during the rest of the day. Why 
+might they do this?
+3
+
+=== PAGE 4 / 47 ===
+Introduction 
+• We consume many goods without paying:
+–Parks, national defense, clean air & water  
+–When goods have no prices, the market 
+forces that normally allocate resources are 
+absent 
+–The private market may fail to provide the 
+socially efficient quantity of such goods  
+• ‘Governments can sometimes improve 
+market outcomes’
+4
+
+=== PAGE 5 / 47 ===
+The Different Kinds of Goods
+• Excludability 排他性
+– Property of a good whereby a person can be prevented 
+from using it
+– Excludable:  fish tacos, wireless Internet access
+– Not excludable:  radio signals, national defense
+• Rivalry in consumption 敵對性;競爭性
+– Property of a good whereby one person’s use diminishes 
+other people’s use
+– Rival:  Bluefin tuna, Sea urchins
+– Not rival: An MP3 file of Lady Gaga’s latest single
+5
+
+=== PAGE 6 / 47 ===
+The Different Kinds of Goods
+• Private goods 私有財
+– Excludable & Rival in consumption (food)
+• Public goods 公共財
+– Not excludable & Not rival in consumption 
+(national defense)
+• Common resources 共有財/共同資源
+– Rival in consumption & Not excludable (fish in the 
+ocean)
+• Club goods 俱樂部財/準公共財
+– Excludable & Not rival in consumption (cable TV)
+6
+
+=== PAGE 7 / 47 ===
+Active Learning 1 
+Categorizing Roads
+• A road is which of the four kinds of goods?
+• Hint:  The answer depends on whether the 
+road is congested or not, and whether it’s a 
+toll road or not.  Consider the different 
+cases.
+7
+
+=== PAGE 8 / 47 ===
+Active Learning 1 
+Answers
+• Rival in consumption?  Only if congested. 
+• Excludable?  Only if a toll road.  
+Four possibilities:
+• Uncongested non-toll road:  public good
+• Uncongested toll road:  club good
+• Congested non-toll road:  common resource
+• Congested toll road:  private good
+8
+
+=== PAGE 9 / 47 ===
+9
+9
+Figure 1
+See https://kknews.cc/world/8lrk3ae.html
+JJL1
+
+=== PAGE 10 / 47 ===
+Slide 9
+JJL1 
+Jhih-Hua JHANG LI, 11/27/2020
+
+=== PAGE 11 / 47 ===
+Question
+• Think about the goods and services 
+provided by your local government
+– a. Using the classification in Figure 1, explain 
+which category each of the following goods falls 
+into:
+• Police protection
+• Snow plowing (假設清理積雪以街為單位)
+• Education (假設是補習班)
+• Rural roads
+• City streets
+• Why do you think the government 
+provides items that are not public goods?
+
+=== PAGE 12 / 47 ===
+Question
+• Some economists argue that private 
+firms will not undertake the efficient 
+amount of basic scientific research
+– a. Explain why this might be so. In your answer, 
+classify basic research in one of the categories 
+shown in Figure 1.
+– b. What sort of policy has the United States 
+adopted in response to this problem?
+• Ans: National Institute of Health and the National 
+Science Foundation (類似國科會的產學計畫)
+11
+
+=== PAGE 13 / 47 ===
+Question
+• Both public goods and common 
+resources involve externalities.
+– Are the externalities associated with public 
+goods generally positive or negative? Use 
+examples in your answer. Is the free-market 
+quantity of public goods generally greater or 
+less than the efficient quantity?
+– Are the externalities associated with common 
+resources generally positive or negative? Use 
+examples in your answer. Is the free-market 
+use of common resources generally greater 
+or less than the efficient use?
+12
+
+=== PAGE 14 / 47 ===
+Question
+• Wireless, high-speed Internet is provided 
+for free in the airport of the city of 
+Communityville.
+– At first, only a few people use the service. What 
+type of a good is this and why?
+– Eventually, as more people find out about the 
+service and start using it, the speed of the 
+connection beings to fall. Now what type of a 
+good is the wireless Internet service?
+– What problem might result and why? What is 
+one possible way to correct this problem?
+13
+
+=== PAGE 15 / 47 ===
+ASK THE EXPERTS
+14
+Congestion Pricing
+“In general, using more congestion charges in 
+crowded transportation networks — such as higher 
+tolls during peak travel times in cities, and peak fees 
+for airplane takeoff and landing slots — and using 
+the proceeds to lower other taxes would make 
+citizens on average better off.”
+Implementing congestion pricing as a means to alleviate the tax burden.
+
+=== PAGE 16 / 47 ===
+The Different Kinds of Goods
+• Public goods and common resources
+–Externalities arise because something of 
+value has no price attached to it  
+–Private decisions about consumption and 
+production can lead to an inefficient 
+outcome
+–Public policy can potentially raise 
+economic well-being
+15
+
+=== PAGE 17 / 47 ===
+Public Goods
+• Free rider
+– Person who receives the benefit of a good but 
+avoids paying for it
+• The free-rider problem
+– Public goods are not excludable, so people 
+have an incentive to be free riders
+– Prevents the private market from supplying the 
+goods
+• e.g., There is a lack of motivation for individuals to 
+undertake the construction of traffic signals.
+–Market failure 
+16
+
+=== PAGE 18 / 47 ===
+Public Goods
+• Government can remedy the free-rider 
+problem
+–If total benefits of a public good exceeds 
+its costs
+–Provide the public good
+–Pay for it with tax revenue
+–Make everyone better off
+–Problem: Measuring the benefit is usually 
+difficult
+17
+
+=== PAGE 19 / 47 ===
+Question
+• Fredo loves watching Downtown Abbey 
+on his local public TV station, but he 
+never sends any money to support the 
+station during its fund-raising drives.
+– What name do economists have for people like 
+Fredo?
+– How can the government solve the problem 
+caused by people like Fredo?
+– Can you think of ways the private market can 
+solve this problem? How does the existence of 
+cable TV alter the situation?
+18
+
+=== PAGE 20 / 47 ===
+Public Goods
+• Cost–benefit analysis
+– Compare the costs and benefits to society of 
+providing a public good
+– Doesn’t have any price signals to observe
+– Government findings: rough approximations at 
+best
+• e.g., What is the value of a human life?
+– Cost-benefit analyses are imprecise, so the 
+efficient provision of public goods is more 
+difficult than that of private goods
+19
+
+=== PAGE 21 / 47 ===
+Question
+• Four roommates are planning to spend 
+the weekend in their dorm room watching 
+old movies, and they are debating how 
+many to watch. Here is their willingness 
+to pay for each film:
+20
+Steven
+Peter
+James
+Christopher
+First film
+$7
+$5
+$3
+$2
+Second film
+6
+4
+2
+1
+Third film
+5
+3
+1
+0
+Fourth film
+4
+2
+0
+0
+Fifth film
+3
+1
+0
+0
+
+=== PAGE 22 / 47 ===
+Question
+• a. Within the dorm room, is the showing of a movie a 
+public good? Why or why not?
+• b. If it costs $8 to rent a movie, how many movies should 
+the roommates rent to maximize total surplus?
+• c. If they choose the optimal number from part (b) and then 
+split the cost of renting the movies equally, how much 
+surplus does each person obtain from watching the 
+movies?
+• d. Is there any way to split the cost to ensure that everyone 
+benefits? What practical problems does this solution raise?
+21
+Steven
+Peter
+James
+Christopher
+First film
+$7
+$5
+$3
+$2
+Second film
+6
+4
+2
+1
+Third film
+5
+3
+1
+0
+Fourth film
+4
+2
+0
+0
+Fifth film
+3
+1
+0
+0
+
+=== PAGE 23 / 47 ===
+Question
+• Two towns, each with three members, are 
+deciding whether to put on a fireworks display to 
+celebrate the New Year. Fireworks cost $360. In 
+each town, some people enjoy fireworks more 
+than others.
+– a. In the town of Bayport, each of the residents values 
+the public good as follows: (Frank, $50), (Joe, $100), 
+and (Callie, $300). Would fireworks pass a cost-benefit 
+analysis?
+– b. The mayor of Bayport proposes to decide by majority 
+rule and, if the fireworks referendum passes, to split the 
+cost equally among all residents. Who would vote in 
+favor, and who would vote against? Would vote yield 
+the same answer as the cost-benefit analysis?
+22
+
+=== PAGE 24 / 47 ===
+Question
+• Two towns, each with three members, are 
+deciding whether to put on a fireworks display to 
+celebrate the New Year. Fireworks cost $360. In 
+each town, some people enjoy fireworks more 
+than others.
+– In the town of River Heights, each of the residents 
+values the public good as follows: (Nancy, $20), (Bess, 
+$140), (Ned, $160). Would fireworks pass a cost-benefit 
+analysis?
+– The mayor of River Heights also proposes to decide by 
+majority rule and, if the fireworks referendum passes, to 
+split the cost equally among all residents. Who would 
+vote in favor, and who would vote against? Would the 
+vote yield the same answer as the cost–benefit 
+analysis?
+23
+
+=== PAGE 25 / 47 ===
+Reflection on the question
+• The optimal provision of public goods is 
+challenging because the total benefit may 
+exceed the total cost when the individual 
+benefit is less than the average cost, or 
+vice versa.
+24
+
+=== PAGE 26 / 47 ===
+Public Goods
+• Some important public goods
+–National defense
+• Very expensive public good
+• $748 billion in 2014
+–Basic research
+• General knowledge
+• Subsidized by government
+• The public sector fails to pay for the right 
+amount and the right kinds
+25
+
+=== PAGE 27 / 47 ===
+Public Goods
+• Some important public goods
+– Antipoverty programs financed by taxes
+• Welfare system (Temporary Assistance for Needy 
+Families program, TANF) 貧窮家庭暫時性救助金方案
+– Provides a small income for some poor families
+• Food stamps (Supplemental Nutrition Assistance 
+Program, SNAP) 美國補充營養援助計畫
+– Subsidize the purchase of food for those with low 
+incomes
+• Government housing programs 國宅
+– Make shelter more affordable
+26
+
+=== PAGE 28 / 47 ===
+Common Resources
+• Common resources are not excludable
+– Cannot prevent free riders from using
+– Little incentive for firms to provide
+– Role for government
+• Common resources: rival in consumption
+– Each person’s use reduces others’ ability to 
+use
+– Role for government: ensuring they are not 
+overused
+27
+
+=== PAGE 29 / 47 ===
+Common Resources
+• The tragedy of the commons
+–Parable that shows why common 
+resources are used more than desirable
+• Medieval town where sheep graze on 
+common land  
+• As the population grows, the number of 
+sheep grows 
+• The amount of land is fixed, the grass begins 
+to disappear from overgrazing
+28
+
+=== PAGE 30 / 47 ===
+Common Resources
+• The tragedy of the commons
+–Arises because of a negative externality
+• Allowing one’s flock to graze on the common 
+land reduces its quality for other families 
+–People neglect this external cost, resulting 
+in overuse of the land
+–Social and private incentives differ
+• The private incentives (using the land for free) 
+outweigh the social incentives (using it 
+carefully)
+29
+
+=== PAGE 31 / 47 ===
+Active Learning 2 
+Policy options for common resources
+• What could the townspeople (or their 
+government) have done to prevent the 
+tragedy?  
+• Try to think of two or three options.
+30
+
+=== PAGE 32 / 47 ===
+Active Learning 2 
+Answers
+• Impose a corrective tax on the use of the 
+land to “internalize the externality.”
+• Regulate use of the land (the “command-
+and-control” approach).
+• Auction off permits allowing use of the land.
+• Divide the land, sell lots to individual 
+families; each family will have incentive not 
+to overgraze its own land.
+– common resource private good
+31
+
+=== PAGE 33 / 47 ===
+Policy Options to Prevent 
+Overconsumption of Common Resources
+• Regulate use of the resource
+• Impose a corrective tax to internalize the 
+externality
+–Hunting & fishing licenses, entrance fees 
+for congested national parks
+32
+
+=== PAGE 34 / 47 ===
+Policy Options to Prevent 
+Overconsumption of Common Resources
+• Auction off permits allowing use of the 
+resource
+–Example:  spectrum auctions by the 
+U.S. Federal Communications 
+Commission 美國聯邦通訊委員會
+• If the resource is land, convert to a private 
+good 
+–By dividing and selling parcels to 
+individuals
+33
+
+=== PAGE 35 / 47 ===
+Common Resources
+• Some important common resources
+–Clean air and water
+• Negative externality: pollution
+• Regulations or corrective taxes
+–Congested roads
+• Negative externality: congestion
+• Corrective tax: charge drivers a toll
+• Tax on gasoline
+34
+
+=== PAGE 36 / 47 ===
+Common Resources
+• Some important common resources
+–Fish, whales, and other wildlife
+• Oceans: the least regulated common 
+resource
+–Needs international cooperation
+–Difficult to enforce an agreement
+• Fishing and hunting licenses
+• Limits on fishing and hunting seasons
+• Limits on size of fish
+• Limits on quantity of animals killed
+35
+
+=== PAGE 37 / 47 ===
+“You’ve Got Spam!”
+• Some firms use spam e-mails to 
+advertise their products. 
+–Spam is not excludable: firms cannot be 
+prevented from spamming
+–Spam is rival: as more companies use 
+spam, it becomes less effective. 
+• Thus, spam is a common resource.  
+–Like most common resources, spam is 
+overused – which is why we get so much 
+of it!
+36
+
+=== PAGE 38 / 47 ===
+Importance of Property Rights
+• Market fails to allocate resources 
+efficiently
+–Because property rights are not well 
+established
+–Some item of value does not have an 
+owner with the legal authority to control it
+• e.g., clean air
+37
+
+=== PAGE 39 / 47 ===
+Importance of Property Rights
+• The government can potentially solve the 
+problem
+–Help define property rights and thereby 
+unleash market forces
+–Regulate private behavior
+–Use tax revenue to supply a good that the 
+market fails to supply
+38
+
+=== PAGE 40 / 47 ===
+Summary 
+• Goods differ in whether they are excludable 
+and whether they are rival in consumption. 
+– A good is excludable if it is possible to prevent 
+someone from using it. 
+– A good is rival in consumption if one person’s 
+use of the good reduces others’ ability to use 
+the same unit of the good. 
+– Markets work best for private goods, which are 
+both excludable and rival in consumption.
+– Markets do not work as well for other types of 
+goods.
+39
+
+=== PAGE 41 / 47 ===
+Summary 
+• Public goods are neither rival in consumption nor 
+excludable.
+– Examples of public goods include fireworks 
+displays, national defense, and the discovery of 
+fundamental knowledge. 
+– Because people are not charged for their use of 
+the public good, they have an incentive to free 
+ride, making private provision of the good 
+untenable. 
+– Therefore, governments provide public goods, 
+basing their decision about the quantity of each 
+good on cost–benefit analysis.
+40
+
+=== PAGE 42 / 47 ===
+Summary 
+• Common resources are rival in consumption 
+but not excludable. 
+– Examples include common grazing land, clean 
+air, and congested roads. 
+– Because people are not charged for their use 
+of common resources, they tend to use them 
+excessively. 
+– Therefore, governments use various 
+methods, such as regulations and corrective 
+taxes, to limit the use of common resources.
+41
+
+=== PAGE 43 / 47 ===
+Should America Spend More on Transportation Infrastructure?
+
+=== PAGE 44 / 47 ===
+Eye on the U.S. Infrastructure (1 of 4)
+Should America Spend More on Transportation Infrastructure?
+The Problem
+The road transportation infrastructure of the United States consists of 4 
+million miles of roads, 47,000 miles of interstate highways, and 607,000 
+bridges.
+The gas tax is the main source of funds for maintaining this infrastructure.
+The federal gas tax has been 18.4¢ per gallon since 1997; most states have 
+not changed the gas tax since 2000.
+With fixed tax rates, vehicles becoming more fuel-efficient, and rising costs of 
+maintaining infrastructure, the funds needed for repairs have outstripped the 
+funds available.
+
+=== PAGE 45 / 47 ===
+Eye on the U.S. Infrastructure (2 of 4)
+Should America Spend More on 
+Transportation Infrastructure?
+Gas tax revenue adjusted for rising 
+prices has decreased.
+With decreasing real tax revenue, 
+expenditure on maintaining the 
+transportation infrastructure has 
+trended downward. 
+Currently, 67,500 bridges are 
+structurally deficient and a spending 
+increase of $8 billion annually is 
+needed to repair the nation’s bridges 
+by 2028.
+
+=== PAGE 46 / 47 ===
+Eye on the U.S. Infrastructure (3 of 4)
+Should America Spend More on 
+Transportation Infrastructure?
+Economic Analysis
+The figure shows the problem.
+The efficient outcome: Repair 6,000 
+bridges at a cost of $3 million per 
+bridge, which is total expenditure of 
+$18 billion per year.
+Lack of funds block this efficient 
+outcome. 
+Marginal social cost (MSC) 
+Marginal social benefit (MSB)
+
+=== PAGE 47 / 47 ===
+Eye on the U.S. Infrastructure (4 of 4)
+Should America Spend More 
+on Transportation 
+Infrastructure?
+With total expenditure of $10 
+billion per year: Only 4,000 
+bridges are repaired at a cost 
+of $2.5 million each.
+Because the number of 
+bridges repaired per year is 
+less than the efficient 
+quantity, a deadweight loss is 
+created.

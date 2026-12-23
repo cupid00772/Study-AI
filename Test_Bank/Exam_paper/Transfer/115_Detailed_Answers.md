@@ -52,7 +52,7 @@ II. **Absolute maximum: \(1\), Absolute minimum: \(-1/8\)**
 15. **(E)** 外迴圈 O(n)，內迴圈 O(log n)，結合遞迴 \(F(n) = 2F(n/2) + n\log n\)。由 Master Theorem 延伸情況得 \(\Theta(n \log^2 n)\)。
 16. **(C)** GROUP BY 後符合筆數>=2 且總和>100 的有 Ann, Bob, Cara。Dora 只有1筆被過濾。
 17. **(A)** Hybrid encryption 標準做法：生成 session key 做對稱式加密檔案，並用收件者(Bob)的 public key 加密 session key。
-18. **(C)** 經過 NAT 後，前往外部伺服器的封包，Source IP 已經被轉換為 NAT 的 Public IP (203.0.113.8)。
+18. **(E)** 經過 NAT 後，前往外部伺服器的封包，Source IP:Port 會轉換為 NAT 映射的 Public IP:Port (`203.0.113.8:40001`)，Destination 維持外部伺服器 (`198.51.100.20:443`)。*(原詳解誤植為 C，已校訂為 E)*
 19. **(B)** P 包含於 NP 中，故所有 P 問題皆是 NP 問題。NP 指的是 Nondeterministic Polynomial。
 20. **(E)** 即時影像串流 (Live video streaming) 強調低延遲且容許少量掉包，故最適合 UDP。
 
@@ -66,41 +66,41 @@ II. **Absolute maximum: \(1\), Absolute minimum: \(-1/8\)**
 2. B (erode: 侵蝕、削弱信心)
 3. C (lucid: 清晰的，或 ambiguous/unequivocal 依題意；此處題意為 sufficiently _ to permit multiple interpretations，故選 ambiguous C，但前有 sufficiently 應為曖昧不明，正確答案應為 C。Wait, 讓我們重新評估：permit multiple interpretations 應該是 ambiguous (C)。)
 4. B (isolate: 獨立/分離變因)
-5. B (addresses: 處理問題 rather than 解決)
-6. B (representative: 具代表性的)
-7. D (stimulate: 刺激經濟)
-8. A (obscure: 晦澀難懂)
-9. B (skeptical: 起初被懷疑)
-10. D (prudent: 謹慎的策略)
-11. B (methodological bias: 方法學上的偏差)
-12. A (Had the data been..., the error would have been detected)
-13. D (requires that every applicant submit - 祈使語氣省略 should)
-14. A (supports: The study 是單數主詞)
-15. C (Only after... was the manuscript accepted - 倒裝句)
-16. C (making it difficult...)
-17. A (impose: 實施法規)
-18. B (profitable: 保持獲利)
-19. D (mitigate: 減輕/緩和差距)
-20. C (investigate: 調查因素)
-21. A (breakthrough: 突破)
-22. C (compelling: 有說服力的論點)
-23. A (unforeseen: 未預見的困難)
-24. D (empirical: 實證的證據)
-25. C (had been completed)
-26. D (is: The book 單數主詞)
-27. B (will have been working on - 未來完成進行式)
-28. B (provide - 祈使語氣)
-29. B (was - data 在此常作單數不可數或特定情況，但嚴格說 data 是複數，應為 were。若以單數計算為 was)
-30. D (be revised - 祈使語氣)
-31. A (Passage 1主旨：教育目標)
-32. D (分界線不如傳統認為的明顯)
-33. A (Cultivate broader intellectual capacities)
-34. C (Mutually exclusive: 無法共存/結合)
-35. A (Technical expertise, communication, adaptability, independent thought)
-36. C (Balanced)
-37. D (Educational goals can be integrated)
-38. C (Cumulative - 累積的)
-39. D (Progress may involve major disruptions)
+5. **(D)** `conceals`（批評者主張該方案僅「掩蓋」而非解決根本問題；`mitigates`/`alleviates` 同義互刪，`addresses` 與 `solves` 對比度不足）。
+6. **(B)** representative: 具代表性的
+7. **(D)** stimulate: 刺激經濟
+8. **(A)** obscure: 晦澀難懂
+9. **(B)** skeptical: 起初被懷疑
+10. **(D)** prudent: 謹慎的策略
+11. **(B)** methodological bias: 方法學上的偏差
+12. **(A)** Had the data been..., the error would have been detected
+13. **(D)** requires that every applicant submit - 祈使語氣省略 should
+14. **(A)** supports: The study 是單數主詞
+15. **(C)** Only after... was the manuscript accepted - 倒裝句
+16. **(C)** making it difficult...
+17. **(A)** impose: 實施法規
+18. **(B)** profitable: 保持獲利
+19. **(D)** mitigate: 減輕/緩和差距
+20. **(C)** investigate: 調查因素
+21. **(A)** breakthrough: 突破
+22. **(C)** compelling: 有說服力的論點
+23. **(A)** unforeseen: 未預見的困難
+24. **(D)** empirical: 實證的證據
+25. **(C)** had been completed
+26. **(D)** is: The book 單數主詞
+27. **(B)** will have been working on - 未來完成進行式
+28. **(B)** provide - 祈使語氣 (`It is essential that + S + (should) V原`)
+29. **(C)** `were`（或依單數觀點為 B `was`；因後方 `before conclusions were drawn` 為過去式，必須維持過去時態一致，`has been` 必錯；嚴格學術英文 `data` 為複數優先選 `were`）
+30. **(D)** be revised - 祈使語氣
+31. **(A)** Passage 1 主旨：Educational objectives
+32. **(D)** 分界線不如傳統認為的明顯
+33. **(A)** Cultivate broader intellectual capacities
+34. **(C)** Mutually exclusive: Impossible to combine（互斥、無法共存）
+35. **(A)** Technical expertise, communication, adaptability, independent thought
+36. **(C)** Balanced
+37. **(D)** Educational goals can be integrated
+38. **(C)** Cumulative - 累積的
+39. **(C)** Progress may involve major disruptions *(原詳解跨頁誤植為 D，已校訂為 C)*
 40. D (Research conducted within an accepted framework)
 41. A (When anomalies accumulate)
 42. A (Advancement requires abandoning established assumptions)

@@ -1,0 +1,641 @@
+=== PAGE 1 / 40 ===
+Chapter 5.
+Queues
+Instructor: Kuen-Liang Sue
+IM/NCU
+2
+Outline
+5-1  Queue Operations
+5-2  Queue Linked List Design
+5-3  Queuing Theory
+5-4  Queue Applications
+
+=== PAGE 2 / 40 ===
+3
+Preface
+Queue
+A linear list in which data can only be 
+inserted at one end, called the rear
+deleted from the other end, called the front
+First in-first out (FIFO) structure
+Figure 5-1  The queue concept
+4
+5-1  Queue Operations
+Four basic queue operations
+Data can be inserted at the rear
+deleted from the front
+retrieved from the front
+retrieved from the rear
+Queue vs. stack
+The queue needs to keep track of the front and the rear
+The stack only needs to worry about one end, the top
+
+=== PAGE 3 / 40 ===
+5
+Queue Operations
+Enqueue
+The queue insert is known as enqueue
+After the data have been inserted into the queue
+the new element becomes the rear
+The queue is in an overflow state
+If there is not enough room for another element in the 
+queue 
+6
+Queue Operations
+Figure 5-2  Enqueue
+
+=== PAGE 4 / 40 ===
+7
+Queue Operations
+Dequeue
+The queue delete operation is known as dequeue
+The data at the front of the queue 
+are returned to the user and removed from the queue
+The queue is in an underflow state
+if there are no data in the queue when a dequeue is 
+attempted
+8
+Queue Operations
+Figure 5-3  Dequeue
+
+=== PAGE 5 / 40 ===
+9
+Queue Operations
+Queue front
+Data at the front of the queue 
+can examined with queue front
+It returns the data at the front of the queue 
+without changing the contents of the queue
+Figure 5-4 Queue front
+10
+Queue Operations
+Queue rear
+A parallel operation to queue front examines the 
+data at the rear of the queue
+Figure 5-5  Queue rear
+
+=== PAGE 6 / 40 ===
+11
+Queue Operations
+Queue example
+Figure 5-6 Queue example
+12
+Queue Operations
+Figure 5-6 Queue example (continued)
+
+=== PAGE 7 / 40 ===
+13
+5-2  Queue Linked List Design
+Queue linked list design
+We can implement two different queue abstract data 
+types
+one for the linked list
+one for an array structure
+First, we implement our queue as a linked list in 
+dynamic memory
+14
+Queue Linked List Design
+Data structure
+Two different structures to implement the queue
+Queue head structure
+Data node structure
+After it is created, the queue will have 
+one head node
+and zero or more data nodes
+
+=== PAGE 8 / 40 ===
+15
+Data Structure
+Figure 5-7  Conceptual and physical queue implementations
+16
+Data Structure
+Queue head
+The queue requires two pointers and a count
+These field are stored in the queue head structure
+Other attributes could be stored in the head node
+the maximum number of items ever present in the queue 
+the total number that have been processed through the queue
+
+=== PAGE 9 / 40 ===
+17
+Data Structure
+Queue Data Node
+contains two fields
+data field
+link field 
+• pointing to the next node
+These node are inserted and deleted 
+by the using programs
+18
+Data Structure
+Figure 5-8  Queue data structure
+
+=== PAGE 10 / 40 ===
+19
+Queue Linked List Design
+Queue Algorithms
+Four basic queue operations shown in Fig. 5-9
+Create queue
+Enqueue
+Dequeue
+Destroy queue
+20
+Queue Linked List Design
+Figure 5-9  Basic queue functions
+
+=== PAGE 11 / 40 ===
+21
+Queue Linked List Design
+Figure 5-9  Basic queue functions (continued)
+22
+Queue Linked List Design
+Create queue
+All we have to do is 
+set the metadata pointers to null and the count to 0
+
+=== PAGE 12 / 40 ===
+23
+Queue Linked List Design
+Enqueue
+A little more complex than inserting data into a stack
+We need to analyze three different queue conditions
+Insertion into an empty queue
+Insertion into a queue with data
+Insertion into a queue when there is no memory
+24
+Enqueue
+Figure 5-10  Enqueue example
+
+=== PAGE 13 / 40 ===
+25
+Enqueue
+When we insert data into an empty queue
+front and rear pointers must point to the new node
+When we insert data into a queue with data in it
+Two pointers must point to the new node 
+• the next pointer in the last node
+• the rear pointer in the head node
+If there is no memory left for another node
+Return a Boolean false
+26
+Enqueue
+
+=== PAGE 14 / 40 ===
+27
+Enqueue
+28
+Enqueue
+Algorithm 5-2 analysis
+Three ways to test for an insertion into an empty
+the front is a null value
+the rear pointer is a null value
+the count is 0
+We chose to check the count for 0 (see Statement 6)
+
+=== PAGE 15 / 40 ===
+29
+Queue Linked List Design
+Dequeue
+If the queue is empty
+underflow and return false
+If there are data to be deleted
+Pass the data back through the parameter list 
+Set the front pointer to the next item
+If the queue is now empty
+• Set the rear pointer to null  
+30
+Dequeue
+Figure 5-11  Dequeue examples
+
+=== PAGE 16 / 40 ===
+31
+Dequeue
+32
+Queue Linked List Design
+Retrieving queue data
+The difference between two retrieve queue operations 
+is which pointer is used, front or rear
+Queue front
+Its logic is identical to that of dequeue
+• except that the data are not deleted from the queue
+The pseudocode is shown in Algorithm 5-4
+Queue rear
+Copy Algorithm 5-4 but change the queue front to the 
+queue rear
+
+=== PAGE 17 / 40 ===
+33
+Retrieving Queue Data
+34
+Queue Linked List Design
+Empty queue
+Return true if the queue is empty
+Return false if the queue contains data
+
+=== PAGE 18 / 40 ===
+35
+Queue Linked List Design
+Full queue
+By allocating a node and then releasing the memory
+Determine whether there is room for at least one more node
+36
+Queue Linked List Design
+Queue count
+Return the number of elements in the queue 
+by returning the count in the queue head node
+
+=== PAGE 19 / 40 ===
+37
+Queue Linked List Design
+Destroy queue
+Delete all data in the queue and recycles their memory
+38
+5-3  Queuing Theory
+Queuing theory
+A field of applied mathematics 
+that is used to predict the performance of queues
+Queues can be divided into two types 
+Single-server
+Multi-server
+
+=== PAGE 20 / 40 ===
+39
+Queuing Theory
+Single-server queue
+provide service to only one customer at a time
+Multiserver queues
+provide service to many customers at a time
+Customer
+A customer is any person or thing needing service
+Service
+Service is any activity needed to accomplish
+40
+Queuing Theory
+Two factors that most affect the queue
+Arrival rate
+Service time
+Arrival rate
+The rate at which customers arrive in the queue
+Arrival rate may be random or regular
+Depending on the service being provided
+
+=== PAGE 21 / 40 ===
+41
+Queuing Theory
+Service time
+Service time is the average time
+required to complete the processing of a customer request
+Queue length
+Queue will be longer if 
+Faster customers arrive and higher the service time 
+In an ideal situation
+Customers arrive at a rate that matches the service time
+Sometimes the server will be idle because of no customers
+At other times, there will be many customers waiting 
+42
+Queuing Theory
+Queuing theory attempts to predict patterns
+To minimize idle servers and waiting customers
+It is able to predict 
+queue time
+the average size of the queue
+the maximum queue size
+To make these predictions, it needs two factors
+the arrival rate
+the average service time
+
+=== PAGE 22 / 40 ===
+43
+Queuing Theory
+Response time
+A measure of the average time 
+from customers enter the queue 
+until they leave the server 
+Given queue time and service time
+we know response time
+Once a model of a queue has been built
+it can be used to study proposed changes to the system
+e.g. If we want to reduce the average service time by 15%
+• How many fewer tellers would we need?
+44
+Queuing Theory
+Figure 5-12  A queuing theory model
+
+=== PAGE 23 / 40 ===
+45
+5-4  Queue Applications
+Queue applications
+Queues are one of the most common data structures
+Application areas
+• operating system
+• networks and countless other areas
+Two simple queue implementations
+Queue simulation
+• can be used to study the performance of any queue application
+Categorizing data
+• an application that is useful in many problems
+46
+Queue Applications
+Queue simulation
+A modeling activity 
+To generate statistics about the performance of queues
+Building a model of a single-server queue
+e.g. A taffy store on a beach boardwalk
+• The store has one window
+• And a clerk can service only one customer at a time
+The store also ships boxes of taffy anywhere in the 
+country
+
+=== PAGE 24 / 40 ===
+47
+Queue Simulation
+e.g. (continued)
+There are many flavors of taffy
+It takes longer to serve a customer who require taffy mailing
+so the time to serve customers varies between 1 and 10 minutes
+We want to study the store’s activity over a theoretical day
+The store is open 8 hours per day, 7 days a week
+To simulation a day
+we build a model that runs for 480 minutes 
+8 hours times 60 minutes per hour
+48
+Queue Simulation
+Simulation uses a digital clock
+Events start and stop in 1 minute interval
+Customers arrive on the minute
+• wait an integral number of minutes in the queue, 
+• require an integral number of minutes to be served
+In each minute operation, simulation needs to check 
+three events
+The arrival of customers
+Server free (Start customer processing)
+Complete customer processing
+
+=== PAGE 25 / 40 ===
+49
+Queue Simulation
+Events
+New customer
+The arrival of a new customer is determined in a module 
+• It is called new customer
+We simulate an arrival rate using a random number 
+generator that returns a value between 1 and 4
+• If the number is 4, a customer has arrived
+• If the number is 1, 2, or 3, no customer has arrived
+50
+Events
+Server free
+We start processing a customer as the server is idle
+The simulator needs to determine whether the clerk 
+(the server) is busy or idle; 
+This is done with a module called server free
+If the clerk is idle
+• the next waiting customer in the queue can be served
+If the clerk is busy
+• the waiting customers remain in the queue
+
+=== PAGE 26 / 40 ===
+51
+Events
+Completed processing
+At the end of each minute
+the simulation determines whether it has completed 
+processing for the current customer
+Processing time for the current customer 
+is determined by a random number generator
+When the customer has been completely served
+gather statistics about the sale 
+and set the server to an idle state
+52
+Queue Simulation
+Data structure
+4 data structures are required for the queue simulation
+Queue head
+Queue node
+Current customer status
+Simulation statistics
+These structures are described below and shown in 
+Figure 5-13
+
+=== PAGE 27 / 40 ===
+53
+Data Structure
+Figure 5-13  Queue data structure
+54
+Data Structure
+Queue head
+The standard head node structure contains 
+two node pointer─front and rear
+a count of the number of elements currently in the queue
+Queue node
+The queue node contains only two elements
+The customer data
+• consist of a sequential customer number and the arrival time
+a next node pointer
+
+=== PAGE 28 / 40 ===
+55
+Data Structure
+Customer statistics
+We need to keep track of four pieces of data
+Customer’s number
+Arrival time
+Start time
+Service time
+Using  a random number generator 
+to generate the customer’s service time
+56
+Data Structure
+Simulation statistics
+Using a data structure, simStats to store data
+The total number of customers processed in the simulation
+The total and average service time
+The total and average wait time
+The maximum number of customers in the queue at one 
+time
+
+=== PAGE 29 / 40 ===
+57
+Queue Simulation
+Output
+At the conclusion of the simulation, we print 
+the statistics gathered during the simulation
+the average queue wait time and average queue service time
+We also print the basic statistics for each customer
+Arrival time
+Wait time
+Start time
+Service time
+The number of elements in the queue 
+• at the time the customer was completely served 
+58
+Queue Simulation
+Simulation algorithm
+The design consists of a driver module that calls 
+three processing modules, as shown in Figure 5-14
+Figure 5-14  Design for queue simulation
+
+=== PAGE 30 / 40 ===
+59
+Simulation Algorithm
+New customer determines 
+whether a customer has arrived and needs to be enqueued
+Server free determines whether 
+the server is idle 
+if so, start serving the next customer, if any 
+Service complete determines 
+whether the current customer has been completely served 
+if so, collect the necessary statistical data 
+and print the data about the customer
+Print stats
+print the end of simulation statistics
+60
+Queue Simulation
+Simulator
+
+=== PAGE 31 / 40 ===
+61
+Queue Simulation
+62
+Queue Simulation
+
+=== PAGE 32 / 40 ===
+63
+Queue Simulation
+Algorithm 5-9 analysis
+The driver creates the queue and then loops until the 
+simulation is complete
+Each loop checks to see
+• newCustomer
+• serverFree
+• svcComplete
+2 conditions to check if simulation is complete
+we have run for the allocated time 
+there are no more customers in queue
+64
+Queue Simulation
+We use a flag (moreCusts)
+to determine whether either of these conditions is true
+The server free logic sets the more customers flag to true
+when it starts a call (Statement 5.2)
+The service complete logic sets it to false when it 
+completes a call (Statement 5.3)
+We need to set it true if there are calls waiting in the queue 
+(Statement 5.4)
+At the end of the simulation
+A print algorithm calculates the averages and prints all of 
+the statistics
+
+=== PAGE 33 / 40 ===
+65
+Queue Simulation
+66
+Queue Simulation
+Algorithm 5-10 analysis
+Customer arrive at a rate of one every 4 minutes
+Taking a random number modulo 4 
+• produce a random number in the range of 0 to 3
+• Adding 1 gives us a range of 1 to 4
+Add a customer as the calculated arrival flag is equal to 4
+By using a random number
+for determining when a customer arrives
+we may go several minutes without any customers 
+• and then have several customers arrive in succession
+
+=== PAGE 34 / 40 ===
+67
+Queue Simulation
+Server free
+determine whether we can start a new customer
+68
+Queue Simulation
+
+=== PAGE 35 / 40 ===
+69
+Queue Simulation
+Algorithm 5-11 analysis
+The customer status record represents 
+either the current customer
+or the previous customer if there is no current
+We can tell if the record represents the new customer 
+by comparing the clock time with the end time for the 
+customer
+• The end time is the start time plus the required service time-1
+How do we start the first call?
+Using the formula in Statement 1
+• a 0 start time plus a 0 service time minus 1 must be less than the 
+clock time
+70
+Queue Simulation
+Service complete
+
+=== PAGE 36 / 40 ===
+71
+Queue Simulation
+72
+Queue Simulation
+Algorithm 5-12 analysis
+Let’s look at a few hypothetical services in the 
+simulation
+The correct calculation for the end of service is
+Start_time + service_time – 1
+
+=== PAGE 37 / 40 ===
+73
+Queue Simulation
+Print stats
+prints the statistics for the entire simulation
+74
+Queue Applications
+Categorizing data
+It is often necessary to rearrange data without 
+destroying their basic sequence
+Consider the following list of numbers
+Categorizing them into four different groups
+Group 1: less than 10
+Group 2: between 10 and 19
+Group 3: between 20 and 29
+Group 4: 30 and greater
+
+=== PAGE 38 / 40 ===
+75
+Categorizing Data
+We want the list rearranged as shown below
+The result is not a sorted list 
+but a list categorized according to the specified rules
+We build a queue for each of the four categories
+Then store the numbers in the appropriate queue
+After all the data have been processed
+• We print each queue to demonstrate that we categorized the 
+data correctly
+76
+Categorizing Data
+
+=== PAGE 39 / 40 ===
+77
+Categorizing Data
+Algorithm 5-14 analysis
+The main line for the category queue 
+simply create the queues
+then call algorithms to fill and print them
+As completed, we do not destroy the queues
+We leave this process for the operating system
+If we had more work to do, however, we would have to 
+delete them to release their memory
+78
+Categorizing Data
+Algorithm to fill the queue
+
+=== PAGE 40 / 40 ===
+79
+Categorizing Data
+80
+Categorizing Data
+Algorithm 5-15 analysis
+Thanks to code reusability
+What sounded like a long and difficult program is really a 
+short and simple algorithm
+The most difficult decision in this algorithm is
+determining how to write the categorizing code
+We used a multiway selection 
+• implemented with an elseif construct

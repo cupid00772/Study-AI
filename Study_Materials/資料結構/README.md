@@ -20,6 +20,7 @@
 ## 🎯 期中考考試範圍界定
 
 依據課程授課進度與教授命題範圍：
+
 - **Chapter 1**：全章完整範圍（投影片 Slide 1 ~ 50 / PDF 1 ~ 25 頁）。
 - **Chapter 2**：全章完整範圍（投影片 Slide 1 ~ 98 / PDF 1 ~ 49 頁）。
 - **Chapter 3**：讀至講義 Slide 65~67「**Destroy List**」（`DS_Ch3.pdf` PDF 第 33~34 頁）。
@@ -85,9 +86,11 @@ flowchart TD
 
 1. **腳本位置**：[`_Tools/generate_ds_recitation.py`](../../_Tools/generate_ds_recitation.py)
 2. **重新編譯指令**：
+
    ```bash
    python _Tools/generate_ds_recitation.py
    ```
+
 3. **產出成果**：
    - 自動同步更新 `Study_Materials/資料結構/DS_期中背誦表.html`
    - 自動同步更新 `Study_Materials/資料結構/DS_期中背誦表.md`（含目錄、索引表與精確出處）

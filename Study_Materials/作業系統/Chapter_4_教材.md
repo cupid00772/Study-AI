@@ -2,7 +2,7 @@
 
 > 📚 **課程名稱**：作業系統 (Operating Systems)  
 > 📖 **對應章節**：Chapter 4 Multithreaded Programming (Overview ~ Implicit Threading)  
-> 👨‍🏫 **授課教師**：NCU CSIE / IM 恐龍書經典教材體系  
+> 👨‍🏫 **授課教師**：陳以錚 教授 (NCU IM)  
 > 📄 **參考講義**：[OS-ch04.ppt](file:///c:/Users/Cupid/Downloads/Study-space/Reference/NCU_Classes/作業系統/OS-ch04.ppt)  
 > 🔖 **先修觀念**：[Chapter 2 行程記憶體配置與 PCB](./Chapter_2_教材.md)、[Chapter 3 CPU 排程準則](./Chapter_3_教材.md)、多核心硬體架構、C/C++ 函式指標
 
@@ -660,6 +660,7 @@ $$\text{Speedup} \le \frac{1}{S + \frac{1 - S}{N}}$$
 [🔙 返回題目 Q12](#q12) ｜ [🔝 返回知識架構圖](#tree-diagram)
 
 ---
+
 ## 📊 重點速記表 (Summary Table)
 
 | 技術類別 | 核心架構 / 模型 | 核心特徵與機制 | 最大優點 | 顯著限制或代價 |

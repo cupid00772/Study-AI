@@ -1,0 +1,155 @@
+=== Page 1 ===
+National Central University
+經濟學
+Earnings and DiscriminationCHAPTER1
+
+=== Page 2 ===
+Look for the answers to these questions:• How do wages compensate for differences in job characteristics?• Why do people with more education earn higher wages?  • Why are wages sometimes above their equilibrium values?  • Why is it difficult to measure discrimination?  • When might the market solve the problem of discrimination?  When might it not?2
+
+=== Page 3 ===
+U.S. Median Weekly Earnings, Selected Occupations, 2015
+3
+OccupationBoth sexesMen WomenGender gapChief executives $2,041 $2,251 $1,836 22.60%Lawyers 1886 1914 1717 11.47%Physicians & surgeons 1824 1915 1533 24.92%Architects & engineers 1424 1452 1257 15.51%Management 1351 1486 1139 30.47%Registered nurses 1116 1222 1089 12.21%Postsecondary teachers 1258 1405 1144 22.81%Counselors 904 908 902 0.67%Retail salespersons 590 694 494 40.49%Waiters/waitresses 451 501 411 21.90%All occupations $809 $895 $726 23.28%
+
+=== Page 4 ===
+Introduction• In competitive markets– The wages workers earn equal the value of their marginal products  • There are many factors that affect productivity and wages…4
+
+=== Page 5 ===
+Compensating Differentials• Compensating differential補償性差異:  – Difference in wages that arises to offset the nonmonetary characteristics of different jobs (unpleasantness, difficulty, safety)•Coal miners and fire fighters are paid more than other workers with similar education to compensate them for the extra risks.•Night shift workers are paid more than day shift to compensate for the lifestyle disruption of working at night.5
+
+=== Page 6 ===
+Ability, Effort, and Chance• Greater ability or effort – Often command higher pay– These traits increase workers’ marginal products•Make them more valuable to the firm• Wages are also affected by chance– e.g., new discoveries no one could have predicted make some occupations obsolete, increase demand in others.6
+
+=== Page 7 ===
+Example
+7
+1.Perception Software Engineer2.Strategic Account Manager3.Field Service Technician4.Industrial Engineer5.Customer Success Field Representative6.Field Autonomy Engineer7.Functional Safety Engineer8.Autonomous Navigation Software Engineer9.Robotics Engineer10.Electrical Engineer
+
+=== Page 8 ===
+Ability, Effort, and Chance• Ability, effort, and chance – Are difficult to measure– So it is hard to quantify their effects on wages  – They are probably important, though, since easily measurable characteristics (education, age, etc.) account for less than half of the variation in wages in our economy8
+
+=== Page 9 ===
+The Benefits of BeautyResearch by Hamermesh and Biddle:– People deemed more attractive than average earn 5% more than people of average looks – Average-looking people earn 5–10% more than below-average looking people.9
+
+=== Page 10 ===
+The benefits of beautyWhat explains these differences in wages? • Good looks- a type of innate ability– Determines productivity and wages– Attractive worker - more valuable to the firm• Acting, sales, and waiting on tables• Firm’s willingness to pay more to attractive workers reflects its customers’ preferences10
+
+=== Page 11 ===
+The benefits of beautyWhat explains these differences in wages? • Reported beauty - indirect measure of other abilities– Reported beauty can vary significantly across cultures and time periods– Dress, hairstyle, personal demeanor• Attributes that a person can control• Perhaps - more likely to be an intelligent person who succeeds at other tasks as well• Beauty premium (美麗溢價) - type of discrimination11
+
+=== Page 12 ===
+ASK THE EXPERTS
+12
+Inequality and Skills“One of the leading reasons for rising U.S. income inequality over the past three decades is that technological change has affected workers with some skill sets differently than others.”
+
+=== Page 13 ===
+The Superstar Phenomenon• Superstars in their field– Great public appeal and astronomical incomes• Superstars arise in markets where– Every customer in the market wants the good supplied by the best producer– The good is produced with a technology (e.g., TV, Streaming, Satellite) that allows the best producer to supply every customer at low cost13
+
+=== Page 14 ===
+The Superstar Phenomenon
+14
+
+=== Page 15 ===
+Appendix (Question 6)• When recording devices were first invented more than 100 years ago, musicians could suddenly supply their music to large audiences at low cost. • How do you suppose this development affected the income of the best musicians? How do you suppose it affected the income of average musicians?15
+
+=== Page 16 ===
+Weekly Earnings of Full-Time Employed Persons Age 25+ by Education, 2016:Q1Educational attainmentMedian weekly earningsLess than H.S. $  494H.S. diploma 679Some college or Associate degree 782Bachelor’s degree only 1,155Advanced degree 1,43516
+
+=== Page 17 ===
+Human Capital• Human capital– Accumulation of investments in people, such as educationand on-the-job training – Affects productivity, labor demand, wages•Firms, demanders of labor, are willing to pay more for highly educated workers (higher marginal products)•Workers, suppliers of labor, are willing to pay the cost of becoming educated only if there is a reward for doing so (higher wages)17
+
+=== Page 18 ===
+The Increasing Value of SkillsThe earnings gap between college-educated and non-college-educated workers has widened in recent decades.
+18
+Percentage difference in annual earnings for college graduates vs. high school diploma1974 2014Men 42% 81%Women 35% 71%
+
+=== Page 19 ===
+The increasing value of skills• Increase in international trade • Domestic demand for skilled labor rises • Domestic demand for unskilled labor falls• Skill-biased technological change; changes in technology (e.g., AI)• Raise the demand for skilled workers who can use the new machines• Reduce the demand for the unskilled workers whose jobs are replaced by the computers19
+
+=== Page 20 ===
+Active Learning 1Discussion questionSuppose you were offered this choice:A.Spend 4 years studying at the world’s best university, but must keep your attendance there a secret.B.Get an official degree from the world’s best university, but cannot actually study there.  • Which do you think would enhance your future earnings more?20
+
+=== Page 21 ===
+21
+
+=== Page 22 ===
+The Signaling Theory of Education• Firms use education level to sort between high-ability and low-ability workers  – The difficulty of earning a college degree demonstrates to prospective employers that college graduates are highly capable  – Yet, the education itself has no impact on productivity or skills  • Policy implication– Increasing general educational attainment would not affect wages22
+
+=== Page 23 ===
+Above-Equilibrium Wages1. Minimum-wage laws– The minimum wage may exceed the equilibrium wage of the least-skilled and experienced workers2. Market power of labor unions– Union: worker association that bargains with employers over wages and working conditions•Higher wages; most union workers earn 10–20% more than similar nonunion workers23
+
+=== Page 24 ===
+Above-Equilibrium Wages3. Theory of efficiency wages– Efficiency wages: above-equilibrium wages paid by firms to increase worker productivity– Firms may pay higher wages to reduce turnover (員工流失), increase worker effort, or attract higher-quality job applicants.• Effects of above-equilibrium wages– Labor demand decreases– Labor supply increases– Surplus of labor (unemployment)24
+
+=== Page 25 ===
+Active Learning 2Explaining wage differentialsIn each case, identify which worker would earn more and use the concepts in this chapter to explain why. A.The world’s best physical therapist or the world’s best writerB.A trucker who hauls produce or a trucker who hauls hazardous wasteC.A graduate of an Ivy League college or an equally intelligent & capable graduate of a state universityD.Someone who graduated from a state university with a 3.7 GPA or someone who graduated from the same university with a 2.4 GPA25
+
+=== Page 26 ===
+Active Learning 2AnswersA.The best physical therapist on the planet or the best writer on the planet– The superstar phenomenon:  The best writer can service many more customers than the best physical therapist.  B.A trucker who hauls produce or a trucker who hauls hazardous waste from nuclear power plants– Compensating differentials:  The hazardous waste hauler earns more to compensate for the higher risks.26
+
+=== Page 27 ===
+Active Learning 2AnswersC.A graduate of an Ivy League college or an equally intelligent & capable graduate of a state university– The signaling theory of education: Employers assume the Ivy League grad has more ability than the state university grad.  D.Someone who graduated from a state university with a 3.7 GPA, or someone who graduated from the same university with a 2.4 GPA– The human capital theory of education:  A higher GPA reflects greater learning, which leads to higher productivity and wages. 27
+
+=== Page 28 ===
+Economics of Discrimination• Discrimination– Offering of different opportunities to similar individuals who differ only by•Race, ethnic group, sex, age, or other personal characteristics28
+
+=== Page 29 ===
+Measuring Labor-Market Discrimination• Median earnings, full-time white males:– Earn 22% more than white females.– Earn 28% more than black males.• Taken at face value– These differences look like evidence that employers discriminate.  • Many possible explanations for wage differences besides discrimination…29
+
+=== Page 30 ===
+Economics of Discrimination• Different groups of workers earn substantially different wages– Discrimination?– Human capital•Quality and quantity of education•Job experience– Kinds of work able & willing to do– Compensating differentials•Working conditions30
+
+=== Page 31 ===
+Economics of Discrimination• Differences in educational attainment– 2014, men age 25 and older•32% of the white population had a college degree•20% of the black population– 2014, women age 25 and older•32% of the white population had a college degree•24% of the black population31
+
+=== Page 32 ===
+Economics of Discrimination• Quality of public schools– As measured by: expenditure, class size, and so on– Historically: public schools in predominantly black areas have been of lower quality than public schools in predominantly white areas•There may well be discrimination in access to education, but this problem occurs long before workers enter the labor force. 32
+
+=== Page 33 ===
+Example
+33
+
+=== Page 34 ===
+Economics of Discrimination• Human capital acquired in the form of job experience – Women are more likely to interrupt their careers to raise children– Women have less on-the-job experience than men– Population aged 25 to 44•75% of women are in the labor force•90% of men34
+
+=== Page 35 ===
+Economics of Discrimination• Compensating differentials– Men and women do not always choose the same type of work– Women are more likely to be secretaries– Men are more likely to be truck drivers– Different working conditions 35
+
+=== Page 36 ===
+Is Emily more employable than Lakisha?• Economists Marianne Bertrand & SendhilMullainathan– Answered more than 1,300 help-wanted ads run in Boston and Chicago newspapers– Send in nearly 5,000 fake résumés -similar• Half of the résumés had names that were common in the African American community• The other half had names that were more common among the white population36
+
+=== Page 37 ===
+Is Emily more employable than Lakisha?• Results– Job applicants with white names• Received about 50% more calls– Discrimination occurred for all types of employers– Conclusion• “Racial discrimination is still a prominent feature of the labor market”37
+
+=== Page 38 ===
+Discrimination by Employers• If one group in society receives a lower wage than another group– Even after controlling for human capital and job characteristics– Who is to blame for this differential?•Employers - discriminatory wage differences?• Competitive market economies– Natural antidote to employer discrimination: profit motive 38
+
+=== Page 39 ===
+The non-discriminating firms can hire females for a lower wage, giving them a cost advantage and economic profits, which attract entry of other non-discriminating firms.
+DMDF
+Suppose some firms discriminate against female workers.  They will hire fewer females, more males. Result:  A wage differential.The discriminating firms will begin to lose money and be driven out of the market.  Result:  Demand for female workers increases, demand for male workers falls until wages are equalized.Discrimination by EmployersWMLMDMSMWMMale workersWFLFDFSFWFFemale workersDF DMWF WM39
+
+=== Page 40 ===
+Discrimination by Consumers• Discrimination by consumers may result in discriminatory wage differentials.– Suppose firms care only about maximizing profits, but customers prefer being served by whites  – Then firms have an incentive to hire white workers, even if non-whites are willing to work for lower wages 40
+
+=== Page 41 ===
+Discrimination by Governments• Some government policies mandate discriminatory practices. – Apartheid in South Africa before 1994– Early 20th century U.S. laws requiring segregation in buses and streetcars• Such policies prevent the market from correcting discriminatory wage differentials41
+
+=== Page 42 ===
+Example
+42
+
+=== Page 43 ===
+Appendix (Question 8)• When Alan Greenspan (wo would later become chairman of the Federal Reserve) ran an economic consulting firm in the 1960s, he primarily hired female economists. He once told the New York Times, “I always valued men and women equally, and I found that because others did not, good women economists were cheaper than men.”– Is Greenspan’s behavior profit-maximizing?– If more employers were like Greenspan, what would happen to the wage differential between men and women?– Why might other economic consulting firms at the time not have followed Greenspan’s business strategy?43
+
+=== Page 44 ===
+Conclusion • In competitive markets– Workers are paid a wage that equals the value of their marginal products •Many factors affect the value of marginal products and equilibrium wages  • The profit motive can correct – Discrimination by employers, – But not discrimination by customers or discriminatory policies of governments44
+
+=== Page 45 ===
+Summary • Workers earn different wages for many reasons: – Wage differentials play a role compensating workers for job attributes– Workers in hard, unpleasant jobs are paid more than workers in easy, pleasant jobs.– Workers with more human capital are paid more than workers with less human capital– Years of education, experience, and job characteristics• The unexplained variation in earnings is largely attributable to natural ability, effort, and chance.45
+
+=== Page 46 ===
+Summary • Signaling theory– More educated workers earn higher wages not because education raises productivity but because workers with high natural ability use education as a way to signal their high ability to employers– So increasing the educational attainment of all workers would not raise the overall level of wages• Three explanations of above-equilibrium wages– Minimum-wage laws, unions, efficiency wages46
+
+=== Page 47 ===
+Summary • Some differences in earnings are attributable to discrimination based on race, sex, or other factors. • Competitive markets tend to limit the impact of discrimination on wages– Nondiscriminatory firms will be more profitable than discriminatory firms. • Discrimination persists in competitive markets– If customers are willing to pay more to discriminatory firms or if the government passes laws requiring firms to discriminate47

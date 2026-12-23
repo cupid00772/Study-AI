@@ -1,9 +1,9 @@
 # Chapter 3: Linear Lists & Linked List Implementations
 
 > 📚 **課程名稱**：資料結構 (Data Structures)
-> 📖 **對應章節**：Chapter 3 Linked Lists (Linear List Concepts ~ Complex Linked List Structures)
+> 📖 **對應章節**：Chapter 3 Linked Lists (3-1 ~ 3-6；期中考範圍 `3-1 ~ 3-3` ／ ⭐ 期末考範圍 `3-4 ~ 3-6`)
 > 👨‍🏫 **授課教師**：Kuen-Liang Sue (NCU IM)
-> 📄 **參考講義**：[DS_Ch3.pdf](file:///c:/Users/Cupid/Downloads/Study-space/Reference/NCU_Classes/資料結構/DS_Ch3.pdf)
+> 📄 **參考講義**：[DS_Ch3.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch3.pdf)（全 58 頁 / 115 投影片 / Slide 1 ~ 115；期末考自 Slide 68 / PDF P.34 起）
 > 🔖 **先修觀念**：[Chapter 1 ADT 模型與 C++ 樣板](./Chapter_1_教材.md)、[Chapter 2 搜尋演算法](./Chapter_2_教材.md)、C/C++ 動態記憶體配置（`new`/`delete`, `malloc`/`free`）與指標運算
 
 ---
@@ -12,43 +12,52 @@
 
 ```mermaid
 flowchart LR
-    Root(["Chapter 3: 線性串列與鏈結串列實作"])
+    Root(["Chapter 3: 線性串列與鏈結串列實作<br>📄 Slide 1 ~ 115 (PDF P.1 ~ P.58)"])
   
-    Root --> Sec1["3-1 線性串列概念 (Linear List Concepts)"]
-    Sec1 --> Sec1_1["陣列 vs. 鏈結串列對比<br>(連續記憶體 vs. 動態節點)"]
+    Root --> Sec1["3-1 線性串列概念 (Linear List Concepts)<br>📄 Slide 3 ~ 15 (PDF P.2 ~ P.8)"]
+    Sec1 --> Sec1_1["一般 vs. 受限串列 & 陣列 vs. 鏈結對比<br>(General/Restricted, Ordered/Random)"]
     Sec1 --> Sec1_2["串列四大基本操作<br>(Insert, Delete, Retrieve, Traverse)"]
   
-    Root --> Sec2["3-2 單向鏈結串列演算法 (Singly Linked List)"]
-    Sec2 --> Sec2_1["節點與表頭結構<br>(Data Node & Head Structure Metadata)"]
-    Sec2 --> Sec2_2["插入演算法四大情境<br>(空串列、鏈首、鏈中、鏈尾；先連後斷法則)"]
-    Sec2 --> Sec2_3["刪除演算法與記憶體回收<br>(刪首節點 vs. 一般刪除，防止 Memory Leak)"]
-    Sec2 --> Sec2_4["走訪與串列銷毀<br>(Traverse, Destroy List)"]
+    Root --> Sec2["3-2 鏈結串列概念 (Linked List Concepts)<br>📄 Slide 16 ~ 23 (PDF P.8 ~ P.12)"]
+    Sec2 --> Sec2_1["自我參考結構與無實體連續關係<br>(Self-Referential Node, pHead/pLoc/pRear)"]
+    Sec2 --> Sec2_2["節點與表頭結構設計<br>(Data Node & Head Structure Metadata)"]
   
-    Root --> Sec3["3-3 鏈結串列進階應用 (List Applications)"]
-    Sec3 --> Sec3_1["串列附加 (Append Lists)"]
-    Sec3 --> Sec3_2["串列陣列 (Array of Lists / 多串列管理)"]
+    Root --> Sec3["3-3 鏈結串列演算法 (Linked List Algorithms)<br>📄 Slide 24 ~ 67 (PDF P.12 ~ P.34)"]
+    Sec3 --> Sec3_1["插入與刪除演算法<br>(Create, Insert 4 情境, Delete 2 情境)"]
+    Sec3 --> Sec3_2["檢索、走訪與銷毀 (期中範圍截止 S67)<br>(Search, Retrieve, Empty/Full/Count, Traverse, Destroy)"]
   
-    Root --> Sec4["3-4 複雜鏈結串列架構 (Complex Structures)"]
-    Sec4 --> Sec4_1["環狀鏈結串列 (Circularly Linked List)<br>(尾節點指回首節點，無 NULL 結尾)"]
-    Sec4 --> Sec4_2["雙向鏈結串列 (Doubly Linked List)<br>(Predecessor & Successor 指標，插入四步曲與刪除)"]
-    Sec4 --> Sec4_3["雙向環狀串列 (Doubly Circular List)"]
-    Sec4 --> Sec4_4["多重鏈結串列 (Multilinked Lists)<br>(單一實體資料，多元邏輯排序鏈)"]
+    Root --> Sec4["3-4 整合處理與測試邏輯 ⭐期末起點<br>(Processing a Linked List)<br>📄 Slide 68 ~ 81 (PDF P.34 ~ P.41)"]
+    Sec4 --> Sec4_1["整合程式架構 (Alg 3-13 ~ 3-15)<br>(Main/Menu, Add, Remove, Print List)"]
+    Sec4 --> Sec4_2["測試策略 (4+4 邊界測試情境)<br>(Testing Insert & Delete Logic)"]
+  
+    Root --> Sec5["3-5 鏈結串列進階應用 ⭐期末範圍<br>(List Applications)<br>📄 Slide 82 ~ 92 (PDF P.41 ~ P.46)"]
+    Sec5 --> Sec5_1["串列附加 (Append Lists)<br>(Fig. 3-19 & Alg 3-16 ~ 3-18)"]
+    Sec5 --> Sec5_2["串列陣列 (Array of Lists)<br>(Fig. 3-20 & 2D Array Row/Col)"]
+  
+    Root --> Sec6["3-6 複雜鏈結串列架構 ⭐期末範圍<br>(Complex Linked List Structures)<br>📄 Slide 93 ~ 115 (PDF P.47 ~ P.58)"]
+    Sec6 --> Sec6_1["環狀鏈結串列 (Circularly Linked List)<br>(rear 指標、中段搜尋兩大問題)"]
+    Sec6 --> Sec6_2["雙向與雙向環狀串列 (Doubly / Circular)<br>(Alg 3-22 修正 & 回傳 0/1/2, Alg 3-23 Delete)"]
+    Sec6 --> Sec6_3["多重鏈結串列 (Multilinked Lists)<br>(多邏輯排序鏈、只配置與計數一次)"]
 
     %% 節點點擊跳轉事件 (可點擊跳轉至各知識點)
-    click Sec1 href "#sec-1" "👉 點擊閱讀 3-1 線性串列概念 (Linear List Concepts)"
-    click Sec2 href "#sec-2" "👉 點擊閱讀 3-2 單向鏈結串列演算法 (Singly Linked List)"
-    click Sec3 href "#sec-3" "👉 點擊閱讀 3-3 鏈結串列進階應用 (List Applications)"
-    click Sec4 href "#sec-4" "👉 點擊閱讀 3-4 複雜鏈結串列架構 (Complex Structures)"
+    click Sec1 href "#sec-1" "👉 點擊閱讀 3-1 線性串列概念"
+    click Sec2 href "#sec-2" "👉 點擊閱讀 3-2 鏈結串列概念"
+    click Sec3 href "#sec-3" "👉 點擊閱讀 3-3 鏈結串列演算法"
+    click Sec4 href "#sec-4" "👉 點擊閱讀 3-4 鏈結串列整合處理與測試邏輯 (期末考起點)"
+    click Sec5 href "#sec-5" "👉 點擊閱讀 3-5 鏈結串列進階應用 (期末考範圍)"
+    click Sec6 href "#sec-6" "👉 點擊閱讀 3-6 複雜鏈結串列架構 (期末考範圍)"
 ```
 
 <a id="tree-diagram"></a>
 
 ### 🎯 本章學習進度檢核 (完成後打勾，建立成就反饋)
 
-- [ ] [3-1 線性串列概念 (Linear List Concepts)](#sec-1)
-- [ ] [3-2 單向鏈結串列演算法 (Singly Linked List)](#sec-2)
-- [ ] [3-3 鏈結串列進階應用 (List Applications)](#sec-3)
-- [ ] [3-4 複雜鏈結串列架構 (Complex Structures)](#sec-4)
+- [ ] [3-1 線性串列概念 (Linear List Concepts) 📄 (Slide 3 ~ 15 / PDF P.2 ~ P.8)](#sec-1)
+- [ ] [3-2 鏈結串列概念 (Linked List Concepts) 📄 (Slide 16 ~ 23 / PDF P.8 ~ P.12)](#sec-2)
+- [ ] [3-3 鏈結串列演算法 (Linked List Algorithms；期中範圍止於 S67) 📄 (Slide 24 ~ 67 / PDF P.12 ~ P.34)](#sec-3)
+- [ ] [3-4 鏈結串列整合處理與測試邏輯 (Processing a Linked List) ⭐【期末考起點】📄 (Slide 68 ~ 81 / PDF P.34 ~ P.41)](#sec-4)
+- [ ] [3-5 鏈結串列進階應用 (List Applications) ⭐【期末考範圍】📄 (Slide 82 ~ 92 / PDF P.41 ~ P.46)](#sec-5)
+- [ ] [3-6 複雜鏈結串列架構 (Complex Linked List Structures) ⭐【期末考範圍】📄 (Slide 93 ~ 115 / PDF P.47 ~ P.58)](#sec-6)
 
 ---
 
@@ -56,22 +65,28 @@ flowchart LR
 
 <a id="sec-1"></a>
 
-### 3-1 線性串列 (Linear Lists) 與實作架構對比
+### 3-1 線性串列概念 (Linear List Concepts) 📄 [Slide 3 ~ 15 / PDF P.2 ~ P.8]
 
-線性串列（Linear List）是由 $n \ge 0$ 個具有相同型態的資料元素組成的有限序列：$(a_1, a_2, \dots, a_n)$。其主要實作架構包含**連續儲存（陣列 Array）**與**鏈結儲存（鏈結串列 Linked List）**。
+> 📍 **講義對應範圍**：[DS_Ch3.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch3.pdf) Slide 3 ~ 15 (PDF P.2 ~ P.8)
 
-#### 1. 陣列 vs. 鏈結串列本質特性比較
+線性串列（Linear List）是由 $n \ge 0$ 個具有相同型態的資料元素組成的有限序列：$(a_1, a_2, \dots, a_n)$。講義（Slide 4 ~ 7 / PDF P.2 ~ P.4）依操作限制將線性串列分為兩大類：
+- **一般串列（General List）**：可在任意位置插入與刪除，細分為無序（Random）與依鍵值排序（Ordered，以 Key 識別控制）。
+- **受限串列（Restricted List）**：僅能在端點增刪，包含 **FIFO（Queue）** 與 **LIFO（Stack）**。
+
+其主要實作架構包含**連續儲存（陣列 Array）**與**鏈結儲存（鏈結串列 Linked List）**（Slide 3 / PDF P.2）。
+
+#### 1. 陣列 vs. 鏈結串列本質特性比較 (Slide 3, 17 / PDF P.2, P.9)
 
 | 評估維度                   | 循序陣列 (Array)                                                                    | 鏈結串列 (Linked List)                            |
 | :------------------------- | :---------------------------------------------------------------------------------- | :------------------------------------------------ |
 | **記憶體配置方式**   | 靜態配置或固定連續記憶體區塊                                                        | 動態分散配置（Dynamic Allocation，堆積區 Heap）   |
-| **隨機存取能力**     | 支援常數時間隨機存取：$O(1)$ (`list[i]`) | 不支援隨機存取，需循序走訪：$O(n)$ |                                                   |
+| **隨機存取能力**     | 支援常數時間隨機存取：$O(1)$ (`list[i]`)                                            | 不支援隨機存取，需循序走訪：$O(n)$                 |
 | **插入與刪除節點**   | 需大量搬移後續元素：$O(n)$                                                        | 僅需調整相鄰指標：已知位置下為$O(1)$            |
 | **記憶體利用彈性**   | 固定容量，容易溢位（Overflow）或浪費空間                                            | 隨插隨配、隨刪隨釋，大小動態調整                  |
 | **額外空間開銷**     | 零額外空間（純儲存資料欄位）                                                        | 每個節點均需額外負擔指標（`link/next`）空間開銷 |
 | **CPU Cache 局部性** | 高（空間局部性 Spatial Locality 優異）                                              | 低（節點位址分散，Cache Miss 機率高）             |
 
-#### 2. 線性串列的四大基本操作
+#### 2. 線性串列的四大基本操作 (Slide 8 ~ 15 / PDF P.4 ~ P.8)
 
 1. **插入 (Insertion)**：在串列特定位置加入新節點，並維持其邏輯順序（有序串列維持順序；無序串列通常插入前端或尾端）。
 2. **刪除 (Deletion)**：從串列中移除指定節點，並重新接合前後中斷的鏈結，同時釋放記憶體。
@@ -82,9 +97,17 @@ flowchart LR
 
 <a id="sec-2"></a>
 
-### 3-2 單向鏈結串列 (Singly Linked List) 演算法精解
+### 3-2 鏈結串列概念與資料結構 (Linked List Concepts) 📄 [Slide 16 ~ 23 / PDF P.8 ~ P.12]
 
-#### 1. 資料節點與表頭結構 (Head Node Structure)
+> 📍 **講義對應範圍**：[DS_Ch3.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch3.pdf) Slide 16 ~ 23 (PDF P.8 ~ P.12)
+
+#### 1. 鏈結串列核心特性與限制 (Slide 16 ~ 20 / PDF P.8 ~ P.10)
+
+* **自我參考結構 (Self-Referential Structure，Slide 18 / PDF P.9)**：每個節點至少包含兩個欄位——資料欄位（Data）與指向下一個同型態節點的指標（Link）。
+* **無實體相鄰關係 (Slide 20 / PDF P.10)**：節點在記憶體中不連續配置，因此**無法使用二分搜尋法（Cannot use binary search，Slide 17 / PDF P.9）**。
+* **空串列判別**：`pHead == NULL`（空表頭指標）。
+
+#### 2. 資料節點與表頭結構 (Head Node Structure & Pointers，Slide 21 ~ 23 / PDF P.11 ~ P.12)
 
 * **資料節點 (Data Node)**：
 
@@ -97,11 +120,11 @@ flowchart LR
   ```
 
 * **表頭結構 (Head Structure Metadata)**：
-  為了強化 ADT 的管理效能，現代實作常設計獨立的 Head Structure，內含元數據：
+  為了強化 ADT 的管理效能，現代實作常設計獨立的 Head Structure，內含元數據（Slide 21, 23 / PDF P.11 ~ P.12）：
 
   * `count`：記錄目前串列中的節點總數（使取得串列長度由 $O(n)$ 降為 $O(1)$）。
-  * `head`：指向串列第一個節點的指標。
-  * `rear` / `tail`（可選）：指向串列最後一個節點的指標（使尾端插入由 $O(n)$ 降為 $O(1)$）。
+  * `head` (`pHead`)：指向串列第一個節點的指標。
+  * `pLoc`：指向目前正存取中的節點指標；`rear` / `pLast`（可選）：指向串列最後一個節點的指標（使尾端操作由 $O(n)$ 降為 $O(1)$）。
 
 ```
         Head Structure                    Data Nodes
@@ -111,7 +134,15 @@ flowchart LR
      └──────────────────┘           └──────────────┘     └──────────────┘
 ```
 
-#### 2. 插入節點演算法四大情境與「先連後斷」黃金法則
+---
+
+<a id="sec-3"></a>
+
+### 3-3 鏈結串列演算法 (Linked List Algorithms) 📄 [Slide 24 ~ 67 / PDF P.12 ~ P.34]
+
+> 📍 **講義對應範圍**：[DS_Ch3.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch3.pdf) Slide 24 ~ 67 (PDF P.12 ~ P.34)（**期中考範圍截止於 Slide 67 / PDF P.34 之 Destroy List**）
+
+#### 1. 插入節點演算法四大情境與「先連後斷」黃金法則 (Slide 26 ~ 36 / PDF P.13 ~ P.18)
 
 給定待插入的新節點指標 `pNew`，以及由搜尋演算法定位出的前驅指標 `pPre`：
 
@@ -119,37 +150,43 @@ flowchart LR
 
 > ⚠️ **死記鐵律**：永遠必須**先讓新節點的指標指向後續節點**，確認鏈結安全後，**再將前驅節點的指標改指向新節點**！若順序顛倒，後續整個鏈結串列將永遠遺失在記憶體中（造成致命 Memory Leak）！
 
-1. **情境一：插入空串列 (Insert into Empty List)**
+1. **情境一：插入空串列 (Insert into Empty List，Slide 27 ~ 28 / PDF P.14)**
    * `pNew->next = NULL;`
    * `list->head = pNew;`
-2. **情境二：插入串列首端 (Insert at Beginning)**
+2. **情境二：插入串列首端 (Insert at Beginning，Slide 29 ~ 30 / PDF P.15)**
    * `pNew->next = list->head;`
    * `list->head = pNew;`
    * *注意：邏輯上，插入空串列可完美歸納為「插入首端」的特例！*
-3. **情境三：插入串列中間 (Insert in Middle)**
+3. **情境三：插入串列中間 (Insert in Middle，Slide 31 ~ 32 / PDF P.16)**
    * `pNew->next = pPre->next;`
    * `pPre->next = pNew;`
-4. **情境四：插入串列尾端 (Insert at End)**
+4. **情境四：插入串列尾端 (Insert at End，Slide 33 ~ 34 / PDF P.17)**
    * 若無尾指標，`pPre` 即為尾節點（`pPre->next == NULL`）。
    * `pNew->next = NULL;`（亦即 `pNew->next = pPre->next`）。
    * `pPre->next = pNew;`
-   * *注意：程式碼完全與情境三相同！*
+   * *注意：程式碼完全與情境三相同！（Algorithm 3-2 見 Slide 35 ~ 36 / PDF P.18）*
 
-#### 3. 刪除節點演算法情境
+#### 2. 刪除節點演算法情境 (Slide 37 ~ 45 / PDF P.19 ~ P.23)
 
-給定欲刪除的節點指標 `pCur`，以及其前驅指標 `pPre`：
+給定欲刪除的節點指標 `pCur`，以及其前驅指標 `pPre`（呼叫前須先定位目標；`recycle` 統一放於 `if-else` 之外，Slide 45 / PDF P.23）：
 
-1. **情境一：刪除首節點 (Delete First Node / `pPre == NULL`)**
+1. **情境一：刪除首節點 (Delete First Node / `pPre == NULL`，Slide 39 ~ 40 / PDF P.20)**
    * `list->head = pCur->next;`
    * `delete pCur;`（或回收至記憶體池）
    * *若串列只有一個節點，刪除後 `list->head` 自動變為 `NULL`，邏輯完全一致！*
-2. **情境二：一般刪除（刪除中間或末端節點 / `pPre != NULL`）**
+2. **情境二：一般刪除（刪除中間或末端節點 / `pPre != NULL`，Slide 41 ~ 42 / PDF P.21)**
    * `pPre->next = pCur->next;`
    * `delete pCur;`
 
-#### 4. 串列銷毀 (Destroy List)
+#### 3. 搜尋、輔助操作與走訪 (Slide 46 ~ 65 / PDF P.23 ~ P.33)
 
-當 ADT 物件生命週期結束時，必須釋放動態記憶體。不能只將 `head = NULL`，必須使用暫存指標逐一走訪釋放：
+* **Search List (Slide 46 ~ 53 / PDF P.23 ~ P.27)**：必須使用循序搜尋；若串列依 Key 排序，找到時回傳位置、未找到時回傳應插入位置的前驅 `pPre`；若對非主鍵屬性搜尋（Unordered List Search，Slide 53），可能多筆符合而須回傳結果串列。
+* **Retrieve / Empty / Full / Count (Slide 54 ~ 58 / PDF P.27 ~ P.29)**：`Retrieve` 複製資料回傳且不改結構；`Full List` 唯有用動態配置測試記憶體是否耗盡來判斷（Slide 57）。
+* **Traverse List (Slide 59 ~ 65 / PDF P.30 ~ P.33)**：使用步行指標（Walking Pointer）逐一走訪；Algorithm 3-9 須先防範空串列（Statement 1.1），再檢查後繼鏈結（Statement 2.1）。
+
+#### 4. 串列銷毀 (Destroy List，Slide 66 ~ 67 / PDF P.33 ~ P.34)
+
+當 ADT 物件生命週期結束時，必須釋放動態記憶體。不能只將 `head = NULL`，必須使用暫存指標逐一走訪釋放並歸零 Metadata：
 
 ```cpp
 void destroyList(Node*& head) {
@@ -165,43 +202,88 @@ void destroyList(Node*& head) {
 
 ---
 
-<a id="sec-3"></a>
+<a id="sec-4"></a>
 
-### 3-3 鏈結串列進階應用 (List Applications)
+### 3-4 鏈結串列整合處理與測試邏輯 (Processing a Linked List) ⭐【期末考範圍起點】📄 [Slide 68 ~ 81 / PDF P.34 ~ P.41]
 
-#### 1. 串列附加 (Append Lists)
+> 📍 **講義對應範圍**：[DS_Ch3.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch3.pdf) Slide 68 ~ 81 (PDF P.34 ~ P.41)  
+> 🎯 **期末考範圍標記**：115-1 期末考明確自 **3-4（含）以後** 開始命題（涵蓋 `3-4 ~ 3-6`、Ch4、Ch5、Ch7；不含 Ch6）。
 
-* **任務**：將串列 $L_2$ 整體接續在串列 $L_1$ 的尾端，形成單一串列。
-* **演算法步驟**：
-  1. 若 $L_1$ 為空，直接將 $L_1$ 的表頭指標指向 $L_2$ 的首節點。
+#### 1. 整合式串列處理系統架構 (Slide 68 ~ 71 / PDF P.34 ~ P.36)
+
+* **系統模組設計 (Figure 3-18，Slide 68 ~ 69 / PDF P.34 ~ P.35)**：完整建構鏈結串列的整合程式結合了 **3 個高階模組（High-level Modules）** 與 **10 個低階演算法（Low-level Algorithms）**，並新增 6 個應用程式演算法：
+  1. Main Line Logic（主控流程，Slide 70 / PDF P.35）
+  2. Menu Module（與使用者互動選單，Slide 71 / PDF P.36）
+  3. Get Data（讀取使用者輸入資料）
+  4. Add Node（新增節點至有序串列）
+  5. Remove Node（自串列移除指定節點）
+  6. Print List（列印整條串列內容）
+
+#### 2. Add Node / Remove Node / Print List 核心邏輯 (Slide 72 ~ 79 / PDF P.36 ~ P.40)
+
+* **Add Node (Algorithm 3-13，Slide 72 ~ 74 / PDF P.36 ~ P.37)**：
+  1. 讀取新節點資料 $\implies$ 呼叫 `searchList` 定位插入點 $\implies$ 呼叫 `insertNode` 實際安插節點。
+  2. **設計關鍵決策（Slide 74 / PDF P.37）**：須明確決定是否允許**重複鍵值（Duplicate Key）**（若新鍵值與既有節點鍵值相等即視為重複），並決定記憶體溢位（Memory Overflow）的處理方式（中止程式並印出錯誤訊息）。
+* **Remove Node (Algorithm 3-14，Slide 75 ~ 76 / PDF P.38)**：
+  1. 給定欲刪除鍵值 $\implies$ 呼叫 `searchList` 找出目標節點位置與前驅指標 $\implies$ 呼叫 `deleteNode` 執行實體刪除。
+  2. **驗證存在性（Statement 2，Slide 76）**：先確認目標鍵值確實存在於串列中；找到並刪除回傳 `true`，不存在則回傳 `false`。
+* **Print List (Algorithm 3-15，Slide 77 ~ 79 / PDF P.39 ~ P.40)**：
+  1. 進入迴圈前必須先測試是否為空串列（Empty List）。
+  2. 列印開始與結束提示訊息，讓使用者確認資料已完整輸出，並為每筆資料加上流水編號以顯示總數。
+  3. 第一次呼叫走訪函式 `traverse (getNext)` 時，**`fromWhere` 旗標必須設為 `0`**（Slide 79 / PDF P.40），表示從串列開頭走訪。
+
+#### 3. 插入與刪除邏輯的「4 + 4」標準測試計畫 (Testing Insert and Delete Logic，Slide 80 ~ 81 / PDF P.40 ~ P.41)
+
+驗證鏈結串列演算法正確性時，必須有系統地測試全部 **4 種插入情境** 與 **4 種刪除情境**：
+
+| 測試類別 | 測試案例 1 | 測試案例 2 | 測試案例 3 | 測試案例 4 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Insert 測試 (Slide 80 / P.40)** | 插入至**空串列** (`null list`) | 插入於**第一個資料節點之前** | 插入於**兩個資料節點之間** | 插入於**最後一個節點之後** |
+| **Delete 測試 (Slide 81 / P.41)** | 對**空串列**執行刪除 (`null list`) | 刪除**第一個資料節點** | 刪除**兩個資料節點之間的節點** | 刪除**最後一個資料節點** |
+
+---
+
+<a id="sec-5"></a>
+
+### 3-5 鏈結串列進階應用 (List Applications) ⭐【期末考範圍】📄 [Slide 82 ~ 92 / PDF P.41 ~ P.46]
+
+> 📍 **講義對應範圍**：[DS_Ch3.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch3.pdf) Slide 82 ~ 92 (PDF P.41 ~ P.46)
+
+#### 1. 串列附加 (Append Lists，Slide 82 ~ 88 / PDF P.41 ~ P.44)
+
+* **任務 (Figure 3-19 / Algorithm 3-16 ~ 3-18)**：建立兩條獨立串列（`build` Algorithm 3-17），並將第二條串列 $L_2$ 整體接續在第一條串列 $L_1$ 尾端（`append` Algorithm 3-18）。
+* **演算法步驟 (Algorithm 3-18，Slide 88 / PDF P.44)**：
+  1. 若 $L_1$ 為空（`null`），直接將 $L_1$ 的表頭指標指向 $L_2$ 的首節點。
   2. 若 $L_1$ 非空，巡訪 $L_1$ 直到其最後一個節點（其 `next == NULL`）。
-  3. 將該節點的 `next` 賦值為 $L_2$ 的首節點。
+  3. 將該尾節點的 `link` 指標改指向 $L_2$ 的首節點。
   4. 更新 $L_1$ 的 `count = L_1->count + L_2->count`。
   5. 將 $L_2$ 表頭的 `head` 設為 `NULL`，防止重複釋放。
 * **時間複雜度**：若無尾指標，需走訪 $L_1$，耗時 $O(\text{length}(L_1))$；若維護有尾指標 `rear`，僅需 $O(1)$！
 
-#### 2. 串列陣列 (Array of Lists)
+#### 2. 串列陣列 (Array of Lists，Slide 89 ~ 92 / PDF P.45 ~ P.46)
 
-* **概念**：建立一個元素型態為「鏈結串列表頭指標」的一維陣列：`Node<TYPE>* listArray[MAX_CLASS];`。
-* **應用場景**：
-  * 全校班級名冊：陣列索引代表班級編號，每個陣列槽位指向該班級的學生鏈結串列。
-  * 雜湊表鏈結法 (Separate Chaining)：雜湊表主陣列即為典型串列陣列。
+* **概念 (Figure 3-20)**：建立一個元素型態為「鏈結串列表頭指標」的一維陣列：`Node<TYPE>* listArray[MAX_CLASS];`。每個陣列槽位指向一條獨立的鏈結串列，資料可從多個檔案分別讀入各串列後列印驗證（Slide 89 / PDF P.45）。
+* **二維陣列的鏈結串列表示法 (Slide 90 / PDF P.45)**：常用於稀疏矩陣或變長列資料——陣列的每一格代表二維陣列的**一列（Row）**，而串列中的每個節點代表該列中的**各欄（Column）**。
+* **應用場景**：全校班級名冊、二維稀疏表格儲存、雜湊表鏈結法 (Separate Chaining)。
 
 ---
 
-<a id="sec-4"></a>
+<a id="sec-6"></a>
 
-### 3-4 複雜鏈結串列結構 (Complex Linked List Structures)
+### 3-6 複雜鏈結串列結構 (Complex Linked List Structures) ⭐【期末考範圍】📄 [Slide 93 ~ 115 / PDF P.47 ~ P.58]
 
-#### 1. 環狀鏈結串列 (Circularly Linked List)
+> 📍 **講義對應範圍**：[DS_Ch3.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch3.pdf) Slide 93 ~ 115 (PDF P.47 ~ P.58)
 
-* **結構特點**：普通單向串列的最後一個節點指向 `NULL`；環狀串列的**最後一個節點的 `next` 指向第一個節點（或表頭節點）**。
-* **核心優勢**：
-  * **全覆蓋巡訪**：從串列中的**任何一個節點出發**，都能沿著指標走訪到串列中的所有其他節點。
-  * **高效率雙端存取**：若外部僅維護一個**尾指標 `rear`**（指向最後一個節點）：
-    * 取得尾節點：`rear`（時間 $O(1)$）。
-    * 取得首節點：`rear->next`（時間 $O(1)$）。
-    * 尾端插入與首端插入均可在 $O(1)$ 時間內完成！
+#### 1. 環狀鏈結串列 (Circularly Linked List，Slide 93 ~ 94 / PDF P.47)
+
+* **結構特點 (Figure 3-21)**：普通單向串列的最後一個節點指向 `NULL`；環狀串列的**最後一個節點的 `next` 指向第一個節點（或表頭節點）**。插入或刪除最後一個節點時，必須同步更新表頭的 `rear` 指標與尾節點指回首節點的指標。
+* **從串列中間開始搜尋的兩大問題 (Slide 94 / PDF P.47)**：
+  1. **目標位在目前節點之前**：搜尋必須能自動從頭繼續往下繞行（Continue from the beginning）。
+  2. **目標不存在於串列中**：出發前必須**先儲存起始節點的位址**，繞回該起點時立即停止搜尋，避免無限迴圈！
+* **高效率雙端存取**：若外部僅維護一個**尾指標 `rear`**（指向最後一個節點）：
+  * 取得尾節點：`rear`（時間 $O(1)$）。
+  * 取得首節點：`rear->next`（時間 $O(1)$）。
+  * 尾端插入與首端插入均可在 $O(1)$ 時間內完成！
 
 ```
                       ┌─────────────────────────────────┐
@@ -214,12 +296,12 @@ void destroyList(Node*& head) {
                       └──────────────────────────────────────────┘
 ```
 
-#### 2. 雙向鏈結串列 (Doubly Linked List)
+#### 2. 雙向鏈結串列 (Doubly Linked List，Slide 95 ~ 109 / PDF P.48 ~ P.55)
 
-* **節點結構**：每個節點均包含兩個指標欄位：
+* **節點結構 (Figure 3-22，Slide 95 ~ 97 / PDF P.48 ~ P.49)**：每個節點均包含兩個指標欄位：
   * `prev`（或 `back`）：指向直接前驅節點（Predecessor）。
   * `next`（或 `fore`）：指向直接後繼節點（Successor）。
-* **表頭結構元數據**：包含 `count`、`head`、`rear`。
+* **表頭結構三項元數據 (Slide 96 / PDF P.48)**：包含 `count`、`head`、`rear`（其中 `rear` 雖非強制必備，但能大幅提升雙向演算法效率）。
 
 ```cpp
 struct DNode {
@@ -229,9 +311,9 @@ struct DNode {
 };
 ```
 
-##### 雙向鏈結串列插入四部曲 (Double Linked Insert)
+##### 雙向鏈結串列插入四部曲 (Double Linked Insert，Slide 98 ~ 104 / PDF P.49 ~ P.52)
 
-要在前驅節點 `pPre` 與後繼節點 `pSucc` 之間插入新節點 `pNew`：
+要在前驅節點 `pPre` 與後繼節點 `pSucc` 之間插入新節點 `pNew`（Figure 3-23，Slide 99）：
 
 ```cpp
 // 步驟 1: 新節點向右連
@@ -250,9 +332,13 @@ else
     list->rear = pNew; // 插入尾端特例
 ```
 
-##### 雙向鏈結串列刪除兩部曲 (Double Linked Delete)
+> ⚠️ **蘇教授講義特別勘誤與回傳值規定（Slide 103 ~ 104 / PDF P.52）**：
+> - **Algorithm 3-22 修正（Slide 103）**：課本原演算法中「第 4.9 行調到 4.4.3 行；`4.6` 改成 `if (pSucc null)`」（修正插入尾端時 `rear` 與 `pSucc->prev` 的分支判斷）。
+> - **Algorithm 3-22 三種回傳狀態（Slide 104）**：`0` ＝ 動態記憶體已滿（Overflow）、`1` ＝ 插入成功、`2` ＝ 欲插入資料已存在於串列中（Duplicate）。
 
-給定欲刪除的節點 `pCur`：
+##### 雙向鏈結串列刪除兩部曲 (Double Linked Delete，Slide 105 ~ 109 / PDF P.53 ~ P.55)
+
+給定欲刪除的節點 `pCur`（Figure 3-24 / Algorithm 3-23；絕不可傳入 `NULL` 刪除指標，偵測到須立即中止程式，Slide 109 / PDF P.55）：
 
 ```cpp
 // 步驟 1: 前驅節點跨過 pCur 指向後繼
@@ -271,16 +357,19 @@ else
 delete pCur;
 ```
 
-#### 3. 雙向環狀串列 (Doubly Circularly Linked List)
+#### 3. 雙向環狀串列 (Doubly Circularly Linked List，Slide 97 / PDF P.49)
 
-* 首節點的 `prev` 指向尾節點；尾節點的 `next` 指向首節點。
+* 首節點的 `prev`（backward pointer）指向尾節點；尾節點的 `next`（forward pointer）指向首節點。
 * 不存在任何 `NULL` 指標，邊界處理極度對稱優雅。
 
-#### 4. 多重鏈結串列 (Multilinked Lists)
+#### 4. 多重鏈結串列 (Multilinked Lists，Slide 110 ~ 115 / PDF P.55 ~ P.58)
 
-* **核心哲學**：**資料實體只存放一份，但節點中擁有多組獨立的指標欄位**。
+* **核心哲學 (Figure 3-25，Slide 110 ~ 112 / PDF P.55 ~ P.56)**：**資料實體只存放一份，但節點中擁有多組獨立的指標欄位**（每組各自可以是單向、雙向或環狀結構）。
+* **插入三大關鍵原則 (Figure 3-26，Slide 113 ~ 115 / PDF P.57 ~ P.58)**：
+  1. **記憶體配置與指標串接分離**：新節點只在 `buildNode` 配置**一次記憶體**（Allocate once），再依序執行各邏輯串列的搜尋與指標串接（例如先接 President 鏈、再接 Spouse 鏈）。
+  2. **`count` 只加一次**：雖然串在多條邏輯路徑中，但實體上只插入了一個節點，故串列計數 `count` 僅累加 1。
 * **應用價值**：
-  * 允許同一組資料集合以**多種不同的邏輯順序**進行高效率巡訪。
+  * 允許同一組資料集合以**多種不同的邏輯順序**進行高效率巡訪（如美國總統依任期順序與配偶姓名順序雙鏈）。
   * 例如：大學生註冊系統中，每個節點包含學生基本資料，以及兩組指標：
     * `nextByID`：依學號排序的鏈結串列。
     * `nextByGPA`：依學業成績排序的鏈結串列。
@@ -290,9 +379,9 @@ delete pCur;
 
 ## 💻 經典範例與演算詳解
 
-<a id="sec-5"></a>
+<a id="sec-example"></a>
 
-### 範例：單向鏈結串列反轉 (Reverse a Singly Linked List)
+### 範例：單向鏈結串列反轉 (Reverse a Singly Linked List，課外延伸經典題)
 
 給定一個單向鏈結串列的表頭指標 `head`，就地（In-place）將其反轉，空間複雜度必須為 $O(1)$。
 
@@ -764,19 +853,27 @@ delete pLoc;
 
 ## 📊 重點速記表 (Summary Table)
 
-| 串列型態                             | 結構定義與特徵                |             尾端插入時間             |     首端插入時間     | 隨機存取時間 | 典型應用場景                        |
-| :----------------------------------- | :---------------------------- | :-----------------------------------: | :------------------: | :----------: | :---------------------------------- |
-| **陣列 (Array)**               | 連續記憶體配置                |           $O(1)$ (未滿時)           |  $O(n)$ (需後移)  |   $O(1)$   | 資料量固定、頻繁隨機查詢            |
-| **單向鏈結串列 (Singly)**      | 單一`next` 指針，尾指 NULL  | $O(n)$ (無rear) / $O(1)$ (有rear) |       $O(1)$       |   $O(n)$   | 頻繁動態增刪、大小未知              |
-| **環狀鏈結串列 (Circular)**    | 尾節點`next` 指回首節點     |         $O(1)$ (維護 rear)         | $O(1)$ (維護 rear) |   $O(n)$   | 輪詢調度 (Round Robin)、緩衝區      |
-| **雙向鏈結串列 (Doubly)**      | 具備`prev` 與 `next` 指標 |         $O(1)$ (維護 rear)         |       $O(1)$       |   $O(n)$   | 瀏覽器上一頁/下一頁、文字編輯器游標 |
-| **多重鏈結串列 (Multilinked)** | 單一資料實體，多組指標欄位    |            相依於各排序鏈            |    相依於各排序鏈    |   $O(n)$   | 多鍵值索引系統、學生學籍管理        |
+| 串列型態 / 單元                      | 章節與講義出處 | 結構定義與特徵                |             尾端插入時間             |     首端插入時間     | 隨機存取時間 | 典型應用場景                        |
+| :----------------------------------- | :---: | :---------------------------- | :-----------------------------------: | :------------------: | :----------: | :---------------------------------- |
+| **陣列 (Array)**               | 3-1 / Slide 3 (P.2) | 連續記憶體配置                |           $O(1)$ (未滿時)           |  $O(n)$ (需後移)  |   $O(1)$   | 資料量固定、頻繁隨機查詢            |
+| **單向鏈結串列 (Singly)**      | 3-2~3-3 / Slide 16~67 (P.8~34) | 單一`next` 指針，尾指 NULL  | $O(n)$ (無rear) / $O(1)$ (有rear) |       $O(1)$       |   $O(n)$   | 頻繁動態增刪、大小未知              |
+| **整合處理與測試 (Processing)** ⭐ | 3-4 / Slide 68~81 (P.34~41) | Main/Menu + Add/Remove/Print + 4+4 測試 | - | - | - | 期末起點：選單整合系統與邊界單元測試 |
+| **串列附加 & 串列陣列** ⭐ | 3-5 / Slide 82~92 (P.41~46) | `append` 雙串列合併；指標陣列代表列 | $O(n)$ (無rear) / $O(1)$ (有rear) | $O(1)$ | $O(n)$ | 多檔案串列整合、2D 稀疏陣列實作 |
+| **環狀鏈結串列 (Circular)** ⭐ | 3-6 / Slide 93~94 (P.47) | 尾節點`next` 指回首節點     |         $O(1)$ (維護 rear)         | $O(1)$ (維護 rear) |   $O(n)$   | 輪詢調度 (Round Robin)、緩衝區      |
+| **雙向鏈結串列 (Doubly)** ⭐   | 3-6 / Slide 95~109 (P.48~55) | 具備`prev` 與 `next` 指標 |         $O(1)$ (維護 rear)         |       $O(1)$       |   $O(n)$   | 瀏覽器上一頁/下一頁、文字編輯器游標 |
+| **多重鏈結串列 (Multilinked)** ⭐ | 3-6 / Slide 110~115 (P.55~58) | 單一資料實體，多組指標欄位    |            相依於各排序鏈            |    相依於各排序鏈    |   $O(n)$   | 多鍵值索引系統、學生學籍管理        |
 
 ---
 
 ## 🗂️ 考前速查卡片 (Flashcards)
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+| 正面 (問題) | 背面 (答案) |
+| :--- | :--- |
+| **3-4** `Print List` 第一次呼叫 `traverse (getNext)` 時，旗標 `fromWhere` 必須設為多少？(Slide 79 / P.40) | 必須設為 **`0`**（表示從頭開始走訪），且進入迴圈前要先檢查是否為空串列。 |
+| **3-4** 驗證鏈結串列 Insert 與 Delete 邏輯的「4 + 4 測試情境」分別為何？(Slide 80~81 / P.40~41) | **Insert**：空串列、首節點前、兩節點間、尾節點後；**Delete**：空串列、首節點、兩節點間、尾節點。 |
+| **3-6** 在環狀鏈結串列中從中間開始搜尋，會遇到哪兩個特殊問題？(Slide 94 / P.47) | (1) 目標在當前節點之前時須自動從頭續搜；(2) 目標不存在時須先記住起點位址，繞回起點即停止以免死迴圈。 |
+| **3-6** 蘇教授對 Doubly Linked Insert (Alg 3-22) 的修正與回傳值規定為何？(Slide 103~104 / P.52) | 第 4.9 行調到 4.4.3 行、`4.6` 改為 `if (pSucc null)`；回傳值 **`0` = 記憶體滿、`1` = 成功、`2` = 重複資料**。 |
+| **3-6** Multilinked List 插入一筆新資料時，記憶體與 `count` 各要執行幾次操作？(Slide 113~115 / P.57~58) | 記憶體只**配置一次**（`buildNode` 與指標連接分離）、`count` 也只**加 1 次**，但需分別接上各條邏輯排序鏈。 |
 
 ---
 
@@ -800,4 +897,5 @@ delete pLoc;
 
 * 🔙 **上一章節**：[Chapter 2: 搜尋演算法與雜湊技術](./Chapter_2_教材.md)
 * 🔙 **課程教材總覽**：[資料結構教材目錄 (_INDEX.md)](./_INDEX.md)
-* 📂 **原始講義檔案**：[DS_Ch3.pdf](file:///c:/Users/Cupid/Downloads/Study-space/Reference/NCU_Classes/資料結構/DS_Ch3.pdf)
+* ⏭️ **下一章節**：[Chapter 4: 堆疊結構與應用 (Stacks)](./Chapter_4_教材.md)
+* 📂 **原始講義檔案**：[DS_Ch3.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch3.pdf)（全 58 頁 / 115 投影片 / Slide 1 ~ 115）

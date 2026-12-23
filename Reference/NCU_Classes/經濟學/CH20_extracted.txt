@@ -1,0 +1,170 @@
+=== Page 1 ===
+National Central University
+經濟學
+Income Inequalityand PovertyCHAPTER1
+
+=== Page 2 ===
+Look for the answers to these questions:• How much inequality and poverty exist in our society?  • What are the problems measuringinequality?  • What are some of the leading philosophies on the proper role of government in altering the distribution of income?  • What policies are used to fight poverty?  What are the problems with these policies?2
+
+=== Page 3 ===
+Introduction• In the absence of discrimination– The income distribution in a market economy may not be equitable or otherwise desirable.  • In this chapter, we examine:– Indicators of inequality and poverty– Philosophies about income redistribution– Policies designed to help the poor3
+
+=== Page 4 ===
+The U.S. Income Distribution:  2014
+4
+Group Annual household incomeBottom quintile Under $21,430Second quintile $21,430– $41,166Middle quintile $41,167 – $68,199Fourth quintile $68,200 – $112,253Top quintile $112,254 and overTop 5 percent $206,563 and over
+
+=== Page 5 ===
+5
+
+=== Page 6 ===
+U.S. Income Inequality, 1950–2014
+6
+Income share of the top 20% divided by income share of the bottom 20%
+
+=== Page 7 ===
+Inequality around the World
+7
+Income share of the top 20% divided by income share of the bottom 20%
+
+=== Page 8 ===
+Appendix (Question 4)• Consider two communities. • In one community, ten families have incomes of $100,000 each and ten families have incomes of $20,000 each. • In the other community, ten families have incomes of $200,000 each and ten families have incomes of $22,000 each.– In which community is the distribution of income more unequal? In which community is the problem of poverty likely to be worse?– Which distribution of income would you prefer? 8
+
+=== Page 9 ===
+Poverty• Poverty rate– Percentage of the population whose family income falls below an absolute level (poverty line)• Poverty line– Set by the federal government (three times cost of providing an adequate diet)•Depends on family size •Adjusted every year to account for changes in the level of prices9
+
+=== Page 10 ===
+Poverty• In 2025 in the U.S.,– Median family income = $110,500– Poverty line for family of four = $33,207– Poverty rate = 10.2%
+10
+
+=== Page 11 ===
+U.S. Poverty Over Time
+1110.012.014.016.018.020.022.024.0
+1960 1970 1980 1990 2000 2010
+Percent of the population below poverty line
+
+=== Page 12 ===
+U.S. Poverty Rate by Group, 2012
+12
+Group Poverty RateAll persons 14.8%White, not Hispanic 10.1Black 26.2Hispanic 23.6Asian 12.0Children 21.1Elderly 10.0Married-couple families 6.2Female household, no spouse present33.1
+
+=== Page 13 ===
+Problems in Measuring Inequality• Data on income distribution & poverty rate– Incomplete picture of inequality – Household annual income 1. Doesn’t account for in-kind transfers(實物移轉)•Transfers to the poor in the form of goods and services rather than cash13
+
+=== Page 14 ===
+Problems in Measuring Inequality• Data on income distribution & poverty rate2. Normal life cycle pattern•Causes inequality in the distribution of annual income•May not represent true inequality in living standards•Life cycle: regular pattern of income variation over a person’s life•People can borrow and save to offset life-cycle changes in income (e.g., saving for retirement).14
+
+=== Page 15 ===
+Problems in Measuring Inequality• Data on income distribution & poverty rate3. Transitory vs. permanent income•Transitory changes - need not affect standard of living•A family’s ability to buy goods and services depends largely on its permanent income•Permanent income: a person’s normal income15
+
+=== Page 16 ===
+Economic Mobility• Economic mobility經濟流動性– Many people move among income classes– Some reflects transitory variation in income– Some reflects more persistent changes in income– Many of those below the poverty line are there only temporarily16
+
+=== Page 17 ===
+Measuring Economic Inequality Mobility Through the Income QuintilesThe figure shows quite a lot of economic mobility.Almost 60 percent of families remain in the poorest or richest quintile for a decade or longer.About 20 percent of families move up or down by more than one quintile during a decade.
+
+=== Page 18 ===
+Measuring Economic Inequality 
+Mobility In and Out of PovertyAnother measure of poverty is duration.Duration of poverty is an important indicator of the hardship poverty brings.
+•Almost 45 percent of poverty lasts for 2 to 4 months.•For 15 percent of poor families poverty lasts for more than 2 years.•About 7 million poor families experience chronic poverty.
+
+=== Page 19 ===
+Political Philosophy• What should the government do about economic inequality?• Political philosophies of redistributing income– Utilitarianism 功利主義– Liberalism自由主義– Libertarianism自由意志論19
+
+=== Page 20 ===
+Utilitarianism• Utility:– A measure of happiness or satisfaction• Utilitarianism: – Government should choose policies to maximize society’s total utility•Founders: Jeremy Bentham, John Stuart Mill20
+
+=== Page 21 ===
+Utilitarianism• Because of diminishing marginal utility– Redistributing income from rich to poor increases utility of the poor more than it reduces utility of the rich.  • Yet, utilitarians do not advocate equalizing incomes– Would reduce total income of everyone due to incentive effects and efficiency losses.21
+
+=== Page 22 ===
+Liberalism• Liberalism:  – Government should choose policies deemed to be just by an impartial observer behind a “veil of ignorance.”•Forces people to think from an impartial perspective•Encourages rules that are fair and reasonable for everyone• Maximin criterion:  – Government should aim to maximize the well-being of society’s worst-off person22
+
+=== Page 23 ===
+Liberalism• Liberalism:  – Calls for more redistribution than utilitarianism (though still not complete equalization of incomes).– Income redistribution is a form of social insurance, a government policy aimed at protecting people against the risk of adverse events.23
+
+=== Page 24 ===
+Libertarianism• Libertarianism:  – Government should punish crimes and enforce voluntary agreements but not redistribute income•Advocate: Robert Nozick– Libertarians focus on the process not outcome:•Government should enforce individual rights, should try to equalize opportunities.•If the income distribution is achieved fairly, government should not interfere, even if unequal24
+
+=== Page 25 ===
+Policies to Reduce Poverty• Poor families more likely to experience – Homelessness, drug dependence, health problems, teen pregnancy, illiteracy, unemployment• Most people believe government should provide a “safety net.”• We now consider a few such policies… 25
+
+=== Page 26 ===
+1.  Minimum-Wage Laws• Arguments for:–Helps the poor without any cost to government– Little impact on employment if demand for unskilled labor is relatively inelastic.• Arguments against:– In the long run, demand for unskilled labor is likely elastic, so minimum wage causes substantial unemployment among the unskilled.– Those helped by minimum wage are more likely to be teens from middle-income families than low-income adult workers.26
+
+=== Page 27 ===
+Minimum Wage Legislation• Minimum wage above equilibrium creates unemployment– Loss in total surplus– L1workers earn more– (L0– L1) are unemployed– Change in total earning depends on the elasticity of demand for labor• Studies show little effect of minimum wage on employment– Loss in total surplus may be smallWL0L1Wmin
+UnemploymentEmploymentWage ($/hour)SD27
+
+=== Page 28 ===
+MinimumWages and Total Surplus
+Employer surplus$12.5KL(work-hours/day)W ($/hour)SD105,00050
+Worker surplus$12.5KNo Minimum Wage
+L(work-hours/day)SW ($/hour)D5,0005100
+Total surplus lost ($4K)
+Employer surplus($4.5K)Minimum Wage ($7)33,0007Worker surplus($16.5K)
+28
+
+=== Page 29 ===
+2.  Welfare• Welfare:  government programs that supplement the incomes of the needy– Temporary Assistance for Needy Families (TANF)•貧窮家庭暫時性救助金方案– Supplemental Security Income (SSI)•社會安全生活補助金– Critics: such programs create incentives to become or remain needy; welfare contributed to the rise of the single-parent family.•However, the severity of such incentive problems is unknown.– Proponents: inflation-adjustedwelfare benefits fell as single-parent families increased.29
+
+=== Page 30 ===
+3.  In-Kind Transfers• In-kind transfers: goods or services provided to the needy– Examples: homeless shelters, soup kitchens– Supplemental Nutrition Assistance Program (SNAP;美國補充營養協助計畫): Gives low-income families a plastic card that can be used to buy food at stores– Medicaid(醫療補助計畫), government-provided healthcare for the poor• An alternative: cash payments– People - buy what they most need; but critics argue could be used for drugs, alcohol30
+
+=== Page 31 ===
+4.  Negative Income Tax• Negative income tax:  – Tax system that collects revenue from high-income households and gives transfers to low-income households• The Earned Income Tax Credit (EITC;勞動所得稅扣抵制) – Is similar to a negative income tax.31
+
+=== Page 32 ===
+The Negative Income Tax (NIT)•Negative income taxis a tax credit for each person financed by tax on earned income• With no taxes, pre-tax income equals after-tax income• With NIT, low income families receive a cash transfer while high income families pay tax– Family with no income would receive the federal poverty threshold
+After-Tax Income($1,000s)Pre-Tax Income($1,000s)No Taxes10 15 20101520NIT1416taxtransfer32
+
+=== Page 33 ===
+Earned Income Tax Credit (EITC)• Earned-income tax credit is a policy under which low-income workers receive credits on their federal taxes• The value of the credit varies by income and the number of children the taxpayer has.• EITC does not interfere with market incentives– Affects only people who work– Disadvantage: unemployment or sickness 33
+
+=== Page 34 ===
+Earned Income Tax Credit (EITC)
+34
+
+=== Page 35 ===
+Public Employment for the Poor• Overcomes the shortcomings of the EITC and NIT– EITC does not help the unemployed– NIT reduces the incentive to work• Assistance from anti-poverty programs declines as income rises.  – The result:  Poor families face high effective marginal tax rates (exceeding 100% in some cases!).  – Such policies therefore discourage the poor from escaping poverty on their own.  35
+
+=== Page 36 ===
+Anti-Poverty Programs and Work Incentives• One possible solution:  “Workfare(工作福利制),” – System requiring people to accept government jobs while collecting benefits. • Government could employ the poor– If wages are the same as the private sector, some workers will prefer government jobs– Make-work programs are not productive– Increases size of government• Another possibility: a limited period of time36
+
+=== Page 37 ===
+A Combination of Methods– Use a NIT with payment set below the poverty threshold– Set the public service wage below the minimum wage– Privatize the management of the public service employment program
+NIT
+Public Job
+NIT + Public Job
+NIT + Private JobPovertythreshold37
+
+=== Page 38 ===
+Conclusion • Poverty is one of society’s most serious problems.• Governments can sometimes improve market outcomes.  – Public policy can help reduce poverty and inequality  • People face trade-offs.– Policies designed to improve equity often sacrifice efficiency, so the proper scope of policy is the subject of ongoing controversy 38
+
+=== Page 39 ===
+Example
+39
+
+=== Page 40 ===
+Who are The Rich and The Poor?
+
+=== Page 41 ===
+Eye on Inequality (1 of 3)Who Are the Rich and the Poor?In the United States today, the families with the highest incomes are likely to be:College- educated Asian married couples between 45 and 54 years of age living together with two children in the Northeast.The person with the lowest income is likely to be:A black woman over 65 years of age who lives alone in the South and has fewer than nine years of elementary school education.Another low-income group are young women of a single female household who have not completed high school, have a child (or children), and who live without a partner.
+
+=== Page 42 ===
+Eye on Inequality (2 of 3)Who Are the Rich and the Poor?The figure shows the influences on income.
+
+=== Page 43 ===
+Eye on Inequality (3 of 3)Who Are the Rich and the Poor?The figure illustrates the dominant importance of education in influencing income. People with a post-graduate professional degree or a doctorate degree earn, on average, five times the income of someone who has not completed high school.Household type and sizeare the next largest influences. A married couple with two children have, on average, an income three times that of a single female household.Raceis another significant factor. Asian households earn, on average, doublethe income of Hispanic origin households.
+
+=== Page 44 ===
+Summary •Data on income distribution show a wide disparity in our society.  The richest 20% of families earn about ten times as much as the poorest 20%.  •Problems in measuring inequality arise from in-kind transfers, the economic life cycle, transitory income, and economic mobility. •When these factors are taken into account, the distribution of well-being is probably less unequal than the distribution of annual income.44
+
+=== Page 45 ===
+Summary •Political philosophers differ in their views of the proper role of government in altering the income distribution.  •Utilitarians believe that income distribution should maximize the sum of everyone’s utility.  •Liberals believe the government should aim to maximize the well-being of the worst-off person in society.  •Libertarians believe the government should aim for equality of opportunity, not equality of income.45
+
+=== Page 46 ===
+Summary •Policies such as welfare, minimum-wage laws, negative income taxes, and in-kind transfers can help the poor.  •Since financial assistance falls as income rises, the poor face high effective marginal tax rates, discouraging them from escaping poverty on their own.46
+
+=== Page 47 ===
+Appendix (Question 8)• Consider two of the income security programs in the United States: Temporary Assistance for Needy Families (TANF)and the Earned Income Tax Credit (EITC) – When a woman with children and very low income earns an extra dollar, she receives less in TANF benefits. What do you think is the effect of this feature of TANF on the labor supply of low-income women? Explain.– The EITC provides greater benefits as low-income workers earn more income (up to a point). What do you think is the effect of this program on the labor supply of low-income individuals? Explain.– What are the disadvantages of eliminating TANF and allocating the savings to the EITC?47

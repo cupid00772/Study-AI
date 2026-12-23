@@ -1,6 +1,237 @@
 # 國立台灣聯合大學系統 歷屆英文 考古題 OCR 辨識結果
 
-> **說明**：本檔案由 GOT-OCR-2.0 模型自動提取原始 PDF 考卷內容。
+> **說明**：109–114 年由 GOT-OCR-2.0 模型提取；115 年由原始試卷精校補齊（110 年疫情停辦筆試改書審）。
+
+## 【115英文.jpg（精校版）】
+
+```text
+台灣聯合大學系統 115 學年度學士班轉學生考試試題
+科目：英文   類組別：A1/A2/A3/A4/810/815   共 6 頁
+
+Part I: Vocabulary, Grammar, and Expression (2 points each) (答錯不倒扣)
+Multiple Choice: Identify the choice that best completes the statement or answers the question.
+
+1. The committee remained ______ to criticism despite mounting evidence that the policy had failed.
+A. susceptible  B. ancillary  C. conducive  D. impervious
+
+2. The economist warned that prolonged inflation could ______ consumer confidence.
+A. rectify  B. erode  C. bolster  D. expedite
+
+3. The professor's remarks were sufficiently ______ to permit multiple interpretations.
+A. lucid  B. cogent  C. ambiguous  D. unequivocal
+
+4. The researcher sought to ______ the variables that might influence participant responses.
+A. aggregate  B. isolate  C. relinquish  D. proliferate
+
+5. Critics contend that the proposed solution merely ______ rather than solves the underlying issue.
+A. mitigates  B. addresses  C. alleviates  D. conceals
+
+6. The study's conclusions should be viewed with caution because the sample size was not ______.
+A. negligible  B. representative  C. arbitrary  D. intrinsic
+
+7. The government introduced measures designed to ______ economic growth.
+A. impede  B. stifle  C. constrain  D. stimulate
+
+8. His explanation was so ______ that even experts struggled to understand it.
+A. obscure  B. transparent  C. coherent  D. succinct
+
+9. The theory has gained widespread acceptance despite its initially ______ reception.
+A. remarkable  B. skeptical  C. favorable  D. enthusiastic
+
+10. The organization adopted a more ______ strategy in response to increasing financial uncertainty.
+A. arbitrary  B. ambiguous  C. reckless  D. prudent
+
+11. Researchers must remain vigilant against ______ bias.
+A. peripheral  B. methodological  C. superficial  D. incidental
+
+12. Had the data been analyzed more carefully, the error ______ much earlier.
+A. would have been detected  B. had detected  C. detected  D. would detect
+
+13. The proposal requires that every applicant ______ supporting documentation.
+A. submitted  B. submitting  C. submits  D. submit
+
+14. The study, together with several follow-up investigations, ______ the hypothesis.
+A. supports  B. are supporting  C. support  D. have supported
+
+15. Only after extensive revisions ______ for publication.
+A. the manuscript was accepting  B. the manuscript accepted  C. was the manuscript accepted  D. did the manuscript accept
+
+16. The results were inconsistent, ______ difficult to draw definitive conclusions.
+A. which make  B. made it  C. making it  D. it made
+
+17. The government plans to ______ stricter regulations on environmental protection.
+A. impose  B. expose  C. dispose  D. compose
+
+18. Despite numerous challenges, the company remained ______ throughout the economic downturn.
+A. portable  B. profitable  C. predictable  D. flexible
+
+19. The new policy was implemented to ______ educational disparities.
+A. perpetuate  B. preserve  C. exacerbate  D. mitigate
+
+20. Researchers continue to ______ the factors contributing to climate change.
+A. dominate  B. facilitate  C. investigate  D. celebrate
+
+21. The invention represents a significant technological ______.
+A. breakthrough  B. outcome  C. outbreak  D. downfall
+
+22. The article presents a ______ argument supported by extensive evidence.
+A. repeating  B. competing  C. compelling  D. departing
+
+23. The project was delayed due to ______ technical difficulties.
+A. unforeseen  B. familiar  C. ordinary  D. regular
+
+24. Researchers must ensure that their conclusions are based on ______ evidence.
+A. artificial  B. visual  C. superficial  D. empirical
+
+25. If the experiment ______ successfully before the deadline, the researchers would have published the results earlier.
+A. completed  B. was completed  C. had been completed  D. has completed
+
+26. The book, along with several journal articles, ______ required reading for the course.
+A. are  B. were  C. have been  D. is
+
+27. By next year, they ______ the project for over five years.
+A. work on  B. will have been working on  C. have worked on  D. worked on
+
+28. It is essential that every participant ______ informed consent.
+A. provided  B. provide  C. providing  D. provides
+
+29. The data ______ carefully analyzed before conclusions were drawn.
+A. has been  B. was  C. were  D. are
+
+30. The researcher suggested that the survey ______ revised before distribution.
+A. is  B. being  C. was  D. be
+
+Part II: Reading Comprehension (2 points each) (答錯不倒扣)
+Multiple Choice: Read each passage carefully and choose the best answer for each question.
+
+Passage 1
+For decades, higher education institutions have grappled with the question of whether universities should primarily cultivate practical skills or foster intellectual development. Proponents of vocational education argue that universities have an obligation to prepare students for employment in an increasingly competitive labor market. From this perspective, curricula should emphasize technical competencies that can be directly applied in professional settings.
+
+Others contend that reducing higher education to workforce preparation undermines its broader social mission. They maintain that universities should encourage critical thinking, ethical reasoning, and civic engagement. According to this view, the value of education extends beyond immediate economic outcomes and includes the cultivation of informed citizens capable of contributing to democratic societies.
+
+Recent studies suggest that the distinction between these goals may be overstated. Employers increasingly seek graduates who possess not only technical expertise but also communication skills, adaptability, and the capacity for independent thought. Consequently, some educators advocate integrating vocational and liberal educational objectives rather than treating them as mutually exclusive.
+
+31. What is the primary focus of the passage?
+A. Educational objectives  B. Labor shortages  C. Political systems  D. University funding
+
+32. Which of the following can be inferred from the passage about the relationship between vocational and liberal education?
+A. Universities should abandon liberal education in favor of vocational training.
+B. The two approaches are fundamentally incompatible.
+C. Vocational education is more valuable than liberal education.
+D. The distinction between the two approaches may be less significant than traditionally assumed.
+
+33. According to the second paragraph, what role should universities play?
+A. Cultivate broader intellectual capacities
+B. Focus exclusively on employment
+C. Avoid professional training
+D. Reduce academic standards
+
+34. What does the phrase "mutually exclusive" in the last sentence of the final paragraph most nearly mean?
+A. Economically beneficial  B. Equally important  C. Impossible to combine  D. Highly desirable
+
+35. According to recent studies, what combination of qualities do employers increasingly seek in graduates?
+A. Technical expertise, communication skills, adaptability, and independent thought
+B. Communication skills, adaptability, and civic engagement
+C. Technical expertise, adaptability, and leadership ability
+D. Technical expertise, communication skills, and professional experience
+
+36. How would you best describe the author's attitude toward the issue discussed in the passage?
+A. Indifferent  B. Strongly liberal  C. Balanced  D. Strongly vocational
+
+37. Which of the following statements would the author most likely agree with?
+A. Technical training should replace critical thinking.
+B. Liberal education is obsolete.
+C. Universities should abandon vocational programs.
+D. Educational goals can be integrated.
+
+Passage 2
+Scientific progress is often portrayed as a steady accumulation of knowledge. However, historians of science have increasingly challenged this view. They argue that major advances frequently occur through periods of conceptual upheaval during which established assumptions are questioned and replaced.
+
+Perhaps the most influential articulation of this perspective was proposed by philosopher of science Thomas Kuhn. According to Kuhn, scientific communities operate within paradigms—shared frameworks that define legitimate questions and methods. During periods of "normal science," researchers work largely within these frameworks. Yet, when anomalies accumulate and existing theories fail to explain observations adequately, scientific revolutions may occur.
+
+Kuhn's ideas remain controversial. Some scholars argue that scientific change is more gradual than revolutionary. Others contend that competing paradigms can coexist rather than replacing one another entirely. Nevertheless, Kuhn's work continues to influence discussions regarding the nature of scientific knowledge.
+
+38. According to the passage, how does the traditional view characterize scientific progress?
+A. Revolutionary  B. Cyclical  C. Cumulative  D. Unpredictable
+
+39. Why do historians of science challenge the traditional view of scientific progress?
+A. Science lacks objectivity
+B. Theories never change
+C. Progress may involve major disruptions
+D. Discoveries are accidental
+
+40. According to the passage, what does the term "normal science" refer to?
+A. Scientific revolutions
+B. Interdisciplinary research
+C. Failed experiments
+D. Research conducted within an accepted framework
+
+41. According to Kuhn's theory, when do scientific revolutions occur?
+A. When anomalies accumulate  B. When funding increases  C. When technology advances  D. When researchers cooperate
+
+42. What can be inferred about Kuhn's view of scientific progress?
+A. Scientific advancement sometimes requires abandoning established assumptions.
+B. Scientific paradigms prevent meaningful progress.
+C. Scientific revolutions occur frequently in all disciplines.
+D. Scientific knowledge develops in a completely predictable manner.
+
+43. What does the passage suggest about Kuhn's ideas today?
+A. They are universally accepted.
+B. They have been completely rejected.
+C. They are outdated.
+D. They remain influential.
+
+44. What is the primary purpose of the passage?
+A. To explain and evaluate Kuhn's theory
+B. To criticize modern science
+C. To discuss laboratory methods
+D. To compare scientific disciplines
+
+Passage 3
+The rapid growth of open-access publishing has transformed the dissemination of academic knowledge. Traditionally, scholarly research was distributed primarily through subscription-based journals, limiting access to individuals and institutions able to afford often substantial subscription fees. Proponents of open-access publishing argue that publicly funded research should be freely available to the public, thereby promoting equity, accelerating scientific progress, and increasing the visibility of scholarly work.
+
+Despite these advantages, open-access publishing has generated considerable debate. Critics contend that some open-access journals rely heavily on article processing charges (APCs), shifting financial burdens from readers to researchers. This model may disadvantage scholars from institutions with limited funding and create incentives for publishers to prioritize quantity over quality. Concerns have also been raised regarding the proliferation of so-called predatory journals, which claim to provide peer review but fail to maintain rigorous academic standards.
+
+Supporters counter that such concerns should not be conflated with open access itself. They argue that predatory publishing represents a misuse of the model rather than an inherent flaw. Furthermore, many reputable open-access journals maintain rigorous peer-review procedures comparable to those of traditional journals. As governments, universities, and funding agencies increasingly mandate open access, the academic community continues to seek sustainable approaches that balance accessibility, quality, and financial viability.
+
+45. What is the primary purpose of the passage?
+A. To advocate eliminating peer review
+B. To explain the history of academic publishing
+C. To discuss the benefits and challenges of open-access publishing
+D. To criticize government research funding
+
+46. According to proponents of open-access publishing, what is one of its major benefits?
+A. Reduced scientific collaboration
+B. Stricter government regulation
+C. Higher subscription fees
+D. Broader access to research findings
+
+47. Which of the following would the author most likely support?
+A. Replacing peer review with automated evaluation systems.
+B. Expanding access to research while maintaining rigorous quality standards.
+C. Restricting access to publicly funded research.
+D. Eliminating all publication fees for academic journals.
+
+48. Which of the following best describes the author's approach to discussing open-access publishing?
+A. Dismissive and indifferent
+B. Persuasive and enthusiastic
+C. Analytical and evidence-based
+D. Critical and skeptical
+
+49. Which of the following statements would the author most likely agree with?
+A. All open-access journals are predatory.
+B. Open access can be valuable if quality standards are maintained.
+C. Subscription-based journals should be abolished immediately.
+D. Peer review is unnecessary in modern publishing.
+
+50. Which of the following concerns about open-access publishing is discussed by critics in the passage?
+A. Open-access publishing reduces the visibility of research.
+B. Open-access journals discourage scientific collaboration.
+C. Financial barriers may shift from readers to researchers.
+D. Governments prohibit researchers from publishing freely.
+```
+
+---
 
 ## 【114英文.pdf】
 

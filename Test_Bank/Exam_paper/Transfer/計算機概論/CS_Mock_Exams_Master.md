@@ -235,7 +235,6 @@ int func(int n) {
 (D) 11 bits
 (E) 23 bits
 
-
 </details>
 
 <details>
@@ -479,7 +478,6 @@ int func(int n) {
 > 💡 **考後檢討互動：**
 > 如果你寫完了這份考卷並核對完解答，請告訴我：「你錯了哪幾題？具體遇到了什麼問題或卡在哪個觀念？」我會幫你釐清弱點，作為下次出題的參考！
 
-
 </details>
 
 ---
@@ -712,7 +710,6 @@ int main() {
 (D) Post-order traversal
 (E) Level-order traversal
 
-
 </details>
 
 <details>
@@ -891,7 +888,6 @@ int main() {
 ---
 > 💡 **考後檢討互動：**
 > 這是為你準備的標準綜合擬真卷。如果寫完這份考卷並核對解答後，發現有特別卡住的題型，可以隨時告訴我，我們會再把它加入你的 `Learning_Status.md` 中追蹤！
-
 
 </details>
 
@@ -1097,7 +1093,6 @@ for i = 1 to n:
 (D) MD5
 (E) SHA-256
 
-
 </details>
 
 <details>
@@ -1283,7 +1278,6 @@ for i = 1 to n:
   - RSA 是最著名的非對稱加密演算法 (Asymmetric encryption / Public-Key Cryptography)。
   - AES 與 DES 是對稱加密演算法。
   - MD5 與 SHA-256 是雜湊演算法 (Hash functions)，不是用來加密還原資料的。
-
 
 </details>
 
@@ -1515,7 +1509,6 @@ void foo(int n) {
 
 ---
 *End of Exam*
-
 
 </details>
 
@@ -1778,7 +1771,6 @@ void foo(int n) {
 - **考點：** Complete Binary Tree (完全二元樹)。
 - **解析：** 在一個有 $N$ 個節點的 Complete Binary Tree 中，葉節點 (Leaves) 的數量可以用數學公式證明為 $\lceil N / 2 \rceil$。例如：N=5，葉子有 3 個 ($\lceil 2.5 \rceil$); N=4，葉子有 2 個 ($\lceil 2.0 \rceil$)。
 
-
 </details>
 
 ---
@@ -1970,7 +1962,6 @@ int fib(int n) {
 (B) O(E + V log V)
 (C) O((V + E) log V)
 (D) O(V + E)
-
 
 </details>
 
@@ -2191,7 +2182,6 @@ int fib(int n) {
 > 請在批改完自己的考卷後，告訴我：**「你錯了哪幾題？具體遇到了什麼問題或卡在哪個觀念？」**
 > 我會協助你釐清盲點，並自動為你更新你的 `Learning_Status.md` 狀態表！
 
-
 </details>
 
 ---
@@ -2367,7 +2357,6 @@ void printSize(int arr[]) {
 (B) Data Link Layer
 (C) Network Layer
 (D) Physical Layer
-
 
 </details>
 
@@ -2575,7 +2564,6 @@ void printSize(int arr[]) {
 - 如果你前 7 題全對，代表我們剛剛的觀念釐清大成功 🎉
 - 如果有任何題目還是錯了，或者在推導過程中感到猶豫，請回覆我：「**我錯了第 X 題，還是不太懂為什麼...**」，我們繼續突破它！
 
-
 </details>
 
 ---
@@ -2721,7 +2709,6 @@ void printSize(int arr[]) {
 (B) Greedy Algorithm
 (C) Backtracking
 (D) Dynamic Programming
-
 
 </details>
 
@@ -2936,7 +2923,6 @@ void printSize(int arr[]) {
   - **50 - 65 分**: 均標 (仍有觀念漏洞，尤其是 P vs NP 或指標/多型相關部分需重新複習)
   - **50 分以下**: 基礎尚需加強 (請再次詳讀解答，並搭配課本或參考資料釐清基礎)
 
-
 </details>
 
 ---
@@ -3003,7 +2989,6 @@ void printSize(int arr[]) {
 (C) Problems for which a proposed solution can be verified for correctness in polynomial time.
 (D) The hardest problems in computer science that have no solution.
 (E) Problems that can be solved deterministically in polynomial time.
-
 
 </details>
 
@@ -3083,7 +3068,6 @@ void printSize(int arr[]) {
 ---
 > 💡 **考後檢討互動：**
 > 這是為你特製的弱點打擊測驗！請試著作答 `Mock_Exam_2.md`，寫完後再回來對照解答。如果你對這些解釋還有任何疑問，我們隨時可以再深入討論喔！
-
 
 </details>
 
@@ -3170,7 +3154,6 @@ int main() {
 (D) It acts as a fast cache for recently translated addresses, replacing the TLB.
 (E) It increases the speed of disk I/O operations during page faults.
 
-
 </details>
 
 <details>
@@ -3223,8 +3206,6 @@ int main() {
 - **核心概念：** Multilevel Page Table 多層次分頁表的優點。
 - **解題步驟：** 單層分頁表會佔用極大的連續實體記憶體空間。多層次分頁表允許分頁表本身也能夠被分頁（不需要連續儲存），且未使用的區段不需要建立對應的子分頁表，這大大**減少了儲存分頁表所需的記憶體空間**。增加速度是 TLB 的功勞，不是多層分頁表。
 
-
 </details>
 
 ---
-

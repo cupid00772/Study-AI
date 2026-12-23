@@ -1,0 +1,548 @@
+=== Page 1 ===
+Chapter 4.   Stacks
+Instructor: Kuen-Liang Sue
+IM/NCU
+2
+Outline
+Basic Stack Operations
+Stack Linked List Implementation
+Stack Applications
+Stack Abstract Data Type Implementation
+Stack ADT ─ Array Implementation
+
+=== Page 2 ===
+3
+Stacks
+A linear list 
+Top
+all additions and deletions are restricted to one end
+LIFO
+Data input as {5, 10, 15, 20} 
+Removed as {20, 15, 10, 5}
+That’s why stacks are known as the last in-first 
+out data structure
+4
+Stack
+Figure 4-1 Stack
+
+=== Page 3 ===
+5
+Basic Stack Operations
+There are three basic stack operations
+Push
+Insert data into the stack
+Pop
+Remove data from a stack 
+Return the data to the calling module
+Stack top
+Returns the data at the top of the stack 
+Without deleting the data from the stack
+6
+Basic Stack Operations ─ Push
+Push
+Adds an item at the top of the stack
+As shown in Figure 4-2
+The only potential problem 
+Must ensure that there is room for the new item
+Overflow
+If there is not enough room
+
+=== Page 4 ===
+7
+Basic Stack Operations ─ Push
+Figure 4-2 Push stack operation
+8
+Basic Stack Operations ─ Pop
+Pop
+Remove the item at the top of the stack 
+Return it to the user
+As shown in Figure 4-3
+Underflow
+if pop is called when the stack is empty
+
+=== Page 5 ===
+9
+Basic Stack Operations ─ Pop
+Figure 4-3 Pop stack operation
+10
+Basic Stack Operations ─Stack Top
+Stack Top
+Copies the data at the top of the stack
+Return the data to the user 
+but dose not delete it  
+As shown in Figure 4-4
+Underflow
+if Top is called when the stack is empty
+
+=== Page 6 ===
+11
+Basic Stack Operations ─Stack Top
+Figure 4-4 Stack top operation
+12
+Stack example for three operations
+Figure 4-5 Stack example
+
+=== Page 7 ===
+13
+Stack example for three operations
+Figure 4-5 Stack example (continued)
+14
+Stack Linked List Implementation
+Data structure
+Need two different structures
+Head
+Data node
+Head contains
+metadata
+pointer to the top of the stack
+Data node contains
+Data
+pointer to the next node
+
+=== Page 8 ===
+15
+Stack Linked List Implementation
+Figure 4-6 Conceptual and physical stack implementations
+16
+Stack Head and Stack Data Node 
+The stack head has two attributes:
+Top pointer
+A count of the number of elements in the stack
+The rest of the data structure is 
+A typical linked list data node
+Shown in Figure 4-7
+
+=== Page 9 ===
+17
+Stack Head
+Figure 4-7 Stack data structure
+18
+Stack Algorithms
+8 stack operations 
+sufficient to solve any basic stack problem
+4 most common stack operations in Fig4-8
+Create stack
+Push stack 
+Pop stack 
+Destroy stack
+
+=== Page 10 ===
+19
+Stack Algorithms
+Figure 4-8 Linked list stack operations
+20
+Stack Algorithms
+Figure 4-8 Linked list stack operations (continued)
+
+=== Page 11 ===
+21
+The most common operations 
+Create Stack
+Initializes the metadata for the stack structure
+Algorithm 4-1 Create stack
+22
+The most common operations
+ Push Stack
+Find memory for the node
+Assign the data
+Set the next pointer
+Update the stack top pointer
+Add 1 to stack count 
+ Push stack operation shown in Fig.4-9 
+pNew
+A new pointer 
+• to identify the data to be inserted into the stack
+
+=== Page 12 ===
+23
+Push Stack
+Figure 4-9 Push stack example
+24
+Push Stack
+Analyze the insertion algorithm
+Three different conditions shown in Fig. 4-8
+Insert into an empty stack
+Insert into a stack with data
+Insert into a stack when the available memory is 
+exhausted
+The logic for the third case
+Passing back an overflow Boolean rather than 
+handling the overflow
+
+=== Page 13 ===
+25
+Algorithm 4-2 Push stack design
+26
+The most common operations
+Pop stack
+Return data back to the calling algorithm
+the data at the top of the stack
+Delete the node 
+Recycle the node
+The pop operations shown in Fig. 4-10
+
+=== Page 14 ===
+27
+Pop Stack
+Figure 4-10 Pop stack
+28
+Pop Stack Algorithm
+Algorithm 4-3 Pop stack
+
+=== Page 15 ===
+29
+Pop Stack Algorithm
+Algorithm 4-3 Pop stack (continued)
+30
+The most common operations
+Stack Top
+Return the data back to the calling module 
+without deleting the top node
+the data at the top of the stack
+Usage
+To see what will be deleted before stack is popped
+Shown in Algorithm 4-4
+
+=== Page 16 ===
+31
+Stack Top
+Algorithm 4-4 Stack top pseudocode
+32
+The most common operations
+Empty stack
+To implement the concept of data hiding
+The calling program may not access to the stack 
+head node
+To provide a way to check whether stack is empty
+Shown in Algorithm 4-5
+
+=== Page 17 ===
+33
+Empty Stack
+Algorithm 4-5 Empty stack
+34
+The most common operations
+Full stack 
+Another implementation of data hiding 
+Algorithm 4-6 Full stack
+
+=== Page 18 ===
+35
+The most common operations
+Stack Count
+Return the number of elements in the stack
+Anther implementation of the data-hiding 
+principle of structured programming
+Shown in Algorithm 4-7 
+36
+Stack Count
+Algorithm 4-7 Stack count
+
+=== Page 19 ===
+37
+The most common operations
+Destroy stack
+Delete all data in a stack
+Algorithm 4-8 Destroy stack
+38
+Stack Applications
+Classified into four categories:
+Reversing data 
+Parsing data
+Postponing data usage
+Backtracking steps
+
+=== Page 20 ===
+39
+Stack Applications
+Reversing Data
+Requires
+A given set of data be reordered so that
+• The first and the last elements are exchanged
+• All of the positions between first and last being relatively 
+exchanged
+Two different reversing applications:
+Reverse a list
+Convert decimal to binary
+40
+Reversing Data
+Reverse a list
+read a list of integers and print them in reverse
+Algorithm 4-9 Reverse a number series
+
+=== Page 21 ===
+41
+Reversing a list
+Algorithm 4-9 Reverse a number series (continued)
+42
+Reversing Data
+Convert Decimal to Binary
+From a decimal number to a binary number
+The code has a problem
+It creates the binary number backward
+
+=== Page 22 ===
+43
+Convert Decimal to Binary
+Resolve the backward problem by using a stack
+Algorithm 4-10 Convert decimal to binary
+44
+Algorithm 4-10 Convert decimal to binary (continued)
+
+=== Page 23 ===
+45
+Stack Applications
+Parsing 
+Break data into independent pieces 
+for further processing
+One common programming problem 
+unmatched parentheses in a algebraic expression
+• The opening parenthesis can be missing
+• The closing parenthesis can be missing
+• These two errors are shown in Figure 4-11
+46
+Unmatched parentheses
+Figure 4-11 Unmatched parentheses examples
+
+=== Page 24 ===
+47
+Parsing
+In Algorithm 4-11
+parse a source program to ensure
+all of the parentheses are properly paired
+Algorithm 4-11 Parse parentheses 
+48
+Parsing
+Algorithm 4-11 Parse parentheses (continued)
+
+=== Page 25 ===
+49
+Stack Applications
+Postponement
+The use of data is postponed for a while
+A stack can be useful for the situation
+Infix to Postfix transformation
+3 formats for an arithmetic expression :
+Infix, postfix, and prefix 
+50
+Infix to Postfix transformation
+The disadvantage of the infix
+Need to use parentheses 
+to control the evaluation of the operators
+In the postfix and prefix notations
+Do not need parentheses 
+Each provides only one evaluation rule
+
+=== Page 26 ===
+51
+Infix to Postfix transformation
+Manual Transformation
+52
+Infix to Postfix transformation
+More complex example
+
+=== Page 27 ===
+53
+Infix to Postfix transformation
+Algorithmic transformation
+Easily implemented with a stack
+Simple example
+More complex expression (correct)
+More complex expression (correct)
+54
+Algorithmic transformation
+Precedence rule
+Used when we convert infix into postfix
+Two conditions:
+If token is operant 
+• Output it directly
+if token is operator 
+• If its priority higher than that at the top of the stack
+ Push it into the stack 
+• If its priority lower or equal to that at the top of the stack
+ Pop the stack till lower priority at the top of the stack
+ Push the token into stack
+
+=== Page 28 ===
+55
+Algorithmic transformation
+One more example
+The priority of operators
+56
+Algorithmic transformation
+Figure 4-12 Infix transformations
+
+=== Page 29 ===
+57
+Figure 4-12 Infix transformations (continued)
+58
+Infix to Postfix transformation
+Algorithm 4-12 Convert infix to postfix
+
+=== Page 30 ===
+59
+Algorithm 4-12 Convert infix to postfix (continued)
+60
+Algorithm 4-12 Convert infix to postfix (continued)
+Infix to Postfix transformation
+
+=== Page 31 ===
+61
+Algorithm 4-12 Analysis
+Analysis 
+If the stack is empty
+the operator is pushed into stack and continue
+If the new operator’s priority is lower than or equal 
+to that of the operator at the top 
+Token at the top of the stack is moved to output string 
+Loop to recheck the operator at the top of stack 
+Table 4-1 traces each step of the conversion
+62
+Infix to Postfix transformation
+Table 4-1 Example: convert infix to postfix
+
+=== Page 32 ===
+63
+Evaluating Postfix Expressions
+For example
+Assume a=2, b=4, and c=6
+Postpone the use of the operands
+not the operators 
+When we find an operator
+pop the two operands at the top  
+Figure 4-13 traces the operation
+64
+Evaluating Postfix Expressions
+ Note: we push the 
+operand values into 
+the stack, not the 
+operand names
+Figure 4-13 Evaluation of postfix 
+expression
+
+=== Page 33 ===
+65
+Evaluating Postfix Expressions
+Algorithm 4-13 Evaluation of postfix expression
+66
+Evaluating Postfix Expressions
+Algorithm 4-13 Evaluation of postfix expression (continued)
+
+=== Page 34 ===
+67
+Stack Applications
+Backtracking
+Found in applications such as
+Computer gaming
+Decision analysis
+Expert systems
+Two backtracking applications
+Goal seeking 
+Eight queens problem  
+68
+Backtracking Applications
+Goal Seeking
+Every time we get to a decision point
+we need to remember where it is 
+So that we can get back to it if necessary
+Figure 4-14 Backtracking example
+
+=== Page 35 ===
+69
+Goal Seeking
+Stack tracing of the path to our goal
+Figure 4-15 Backtracking stack operation
+70
+Goal Seeking
+Algorithm 4-14 Print path to goal (seekGoal)
+
+=== Page 36 ===
+71
+Algorithm 4-14 Print path to goal (seekGoal continued)
+72
+Backtracking Applications
+Eight Queens Problem
+A classic chess problem requires :
+Place eight queens on the chessboard
+No queen can capture another queen
+Figure 4-16 Four queens solution
+
+=== Page 37 ===
+73
+Eight Queens Problem
+Figure 4-17 Four queens step-by-step solution
+74
+Eight Queens Problem
+Figure 4-17 Four queens step-by-step solution (continued)
+
+=== Page 38 ===
+75
+Eight Queens Problem
+If we can’t place a queen in the next row
+backtracking to the last positioned queen 
+A solution is shown in Figure 4-15
+Algorithm 4-15 Eight queens problem
+76
+Algorithm 4-15 Eight queens problem (continued)
+
+=== Page 39 ===
+77
+Eight Queens Problem
+Generalize the solution
+Place a queen in a position in a row
+Examine all positions in the next row
+To see if a queen can placed there
+If we cannot place a queen in the next row
+Backtrack to the last positioned queen
+Try to position her in the next column
+Go to step2 again
+Section 4-4 has implementation in C++
+78
+Stack Abstract Data Type Implementation
+Stack is an abstract data type
+Can put in a library and call whenever we need it
+Use a linked list for implementation 
+Shown in Figure 4-19
+
+=== Page 40 ===
+79
+Abstract data type (ADT)
+Figure 4-19 Stack ADT structural concept
+80
+Stack ADT Implementation
+Implement the known procedures 
+Create stack
+Push stack
+Pop stack
+Stack top
+Empty stack
+Full stack
+Stack count
+Destroy stack
+
+=== Page 41 ===
+81
+Stack ADT ─ Array Implementation
+When to use array implementation ?
+If a stack’s maximum size can be calculated 
+before the program is written
+Array implement is more efficient
+Data structure
+One additional metadata element is required
+ the maximum number of elements in the stack
+As shown in Figure 4-20 
+82
+Stack ADT ─ Array Implementation
+Figure 4-20 Stack array implementation
+
+=== Page 42 ===
+83
+Array Data Structure
+Differences in the data structure
+The stack top is an index rather than a pointer
+Must store the maximum number of elements
+Don’t need next fields
+Shown in Algorithm 4-16
+84
+Array Data Structure
+Algorithm 4-16 Stack array definition

@@ -1,33 +1,41 @@
 ---
-description: 完整模擬考與錯題檢討流程，包含自動出題、檢討釐清，並將核心概念同步整理至 Review Dashboard 進行分類
+description: 完整模擬考與錯題檢討閉環流程：雙軌出題 (.md + .exam.json) ➡️ 信心盲檢作答 ➡️ 客觀檢討 ➡️ 記憶衰減狀態與 Review Dashboard／閃卡同步
 ---
 
-# 完整模擬考與檢討總結流程 (Comprehensive Exam & Review Workflow)
+# 完整模擬考與檢討總結流程 (Comprehensive Exam & Review Workflow v2.0)
 
-這個 Workflow 用於建立一個從「自動出題 ➡️ 錯題檢討 ➡️ 觀念萃取與分類紀錄」的完整閉環，確保每次考試的錯誤都能轉化為考前複習的精華筆記。
+本 Workflow 建立從「**考情對齊出題 ➡️ Task Commander / 本機作答 ➡️ 信心盲檢檢討 ➡️ 記憶衰減狀態與閃卡同步**」的完整閉環，確保每次作答與錯誤都轉化為可追蹤的抗遺忘資產。
 
-## Step 1: 啟動出題 (Mock Exam Generation)
+## Step 1: 啟動雙軌出題 (Mock Exam Generation)
 
-- **必須動作**：首先使用 `view_file` 讀取 `Mock Exam Generator` Skill (`.agent/skills/mock-exam-generator/SKILL.md`) 的指示。
-- 根據使用者指定的要求（如科目、難度、範圍），產生對應的模擬考卷 (`Mock_Exam_X.md`) 與解答卷 (`Answers_X.md`)。
-- **暫停等待**：產出考卷與解答後，請在此暫停，等待使用者作答完畢並提供需要檢討的題號或疑問。
+- **必讀規範**：先讀取 `Mock Exam Generator` Skill (`./.agent/skills/mock-exam-generator/SKILL.md`) 與其 `references/`（台聯大科目必讀 `ust_a4_nthu_cs_profile.md` 與 `exam_json_schema.md`）。
+- 檢查目標科目 `Learning_Status.md` 中超過記憶半衰期的章節，自動混入 20%–30% 間隔複習回馬槍題目。
+- 同步產出：
+  1. 考卷 Markdown (`Mock_Exam_X.md`)
+  2. 解答 Markdown (`Answers_X.md`)
+  3. Task Commander 互動 JSON (`Mock_Exam_X.exam.json`)
+- 更新 `./academic_tracker.json` 讓 Task Commander「刷題戰情室」立即載入。
+- **暫停等待**：提醒使用者作答時不翻閱公式表，並標註每題信心狀態（`會寫 / 靠猜 / 忘記公式`），等待交卷或回報檢討。
 
-## Step 2: 錯題檢討與觀念釐清 (Review & Explanation)
+## Step 2: 錯題與信心盲區檢討 (Objective Review & Root-Cause Diagnosis)
 
-- 當使用者回報錯題（例如「第 6 題看不懂」、「第 11 題靠矇的」）時，針對這些題目進行詳細的觀念拆解。
-- 解說時必須嚴格遵守全局指令：
-  - 客觀理性，不使用過度的讚美與恭維。
-  - 將複雜概念結構化輸出（善用標題、清單或比較表格）。
+- 檢視使用者回報的錯題、靠猜題與忘記公式題，區分根本原因：
+  - **觀念混淆**（例：P vs NP、BST Successor vs Predecessor）
+  - **記憶遺忘**（例：公式背錯、冷門網路協定功能、GRE 學術單字）
+  - **零容錯粗心**（例：微積分抄錯上下限、多寫 $\pm$ 號、看漏 `->next`）
+- 解說原則：保持客觀理性、避免過度誇讚，以結構化表格、逐步推導與比較對照呈現。
 
-## Step 3: 觀念萃取與 Dashboard 分類同步 (Dashboard Synchronization)
+## Step 3: 記憶衰減狀態與 Dashboard / 閃卡同步 (Closed-Loop Sync)
 
-- 檢討完成後，將剛才解說過的核心知識點、易錯陷阱或比較表格進行「精華萃取」。
-- 將這些萃取出的概念，寫入並分類到 `./Review_Dashboard` 目錄下對應的科目檔案中。
-  - **計算機概論**的內容請附加到 `CS_Review.md`。
-  - **微積分**的內容請附加到 `Calculus_Review.md`。
-  - 若遇到新科目，請依照 `[Subject]_Review.md` 的命名規則在同目錄下建立新檔案。
-- 寫入格式：請以對應的考卷名稱作為二級標題（例如 `## Mock Exam X 復盤 (日期)`），並使用三級標題 `### 📌 [觀念名稱]` 將各個考點分開，保持檔案結構的條理清晰。
+1. **更新學習狀態表**：同步覆寫目標科目 `Learning_Status.md` 與 `./Test_Bank/Exam_paper/Transfer/Consolidated_Learning_Status.md`（更新燈號、上次複習日、半衰期、下次抽考日與易錯盲點）。
+2. **萃取觀念至 Review Dashboard**：
+   - 計算機概論 → `./Review_Dashboard/CS_Review.md`
+   - 微積分 → `./Review_Dashboard/Calculus_Review.md`
+   - 英文 → `./Review_Dashboard/English_Review.md`
+   - 其他科目 → `./Review_Dashboard/[Subject]_Review.md`
+   - 格式：`## Mock Exam X 復盤 (YYYY-MM-DD)` 下以 `### 📌 [觀念名稱]` 分條收錄。
+3. **主動回憶閃卡連動**：將本回易忘定義、公式、學術單字與陷阱口訣，精煉寫入 `./Review_Dashboard/Active_Recall_Flashcards.md`。
 
-## Step 4: 結案回報
+## Step 4: 客觀結案回報
 
-- 更新 Dashboard 完成後，向使用者客觀地回報已將哪些觀念同步至哪個檔案，完成本次測驗與檢討的閉環。
+- 列出本次實得/預估分數（若為台聯大則換算清大資工加權貢獻）、已更新的記憶半衰期與下次抽考日，以及同步完成的檔案路徑清單。

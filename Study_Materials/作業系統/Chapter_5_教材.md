@@ -2,7 +2,7 @@
 
 > 📚 **課程名稱**：作業系統 (Operating Systems)
 > 📖 **對應章節**：Chapter 5 Deadlocks (System Model ~ Recovery from Deadlock)
-> 👨‍🏫 **授課教師**：NCU CSIE / IM 恐龍書經典教材體系
+> 👨‍🏫 **授課教師**：陳以錚 教授 (NCU IM)
 > 📄 **參考講義**：[OS-ch05.ppt](file:///c:/Users/Cupid/Downloads/Study-space/Reference/NCU_Classes/作業系統/OS-ch05.ppt)
 > 🔖 **先修觀念**：[Chapter 2 行程五狀態與同步](./Chapter_2_教材.md)、[Chapter 4 多執行緒與競爭條件](./Chapter_4_教材.md)、圖論（有向圖、環檢測）、矩陣與向量代數
 

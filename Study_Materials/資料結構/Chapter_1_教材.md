@@ -3,7 +3,7 @@
 > 📚 **課程名稱**：資料結構 (Data Structures)
 > 📖 **對應章節**：Chapter 1 Introduction (1-1 Pseudocode ~ 1-4 Algorithm Efficiency)
 > 👨‍🏫 **授課教師**：Kuen-Liang Sue (NCU IM)
-> 📄 **參考講義**：[DS_Ch1.pdf](file:///c:/Users/Cupid/Downloads/Study-space/Reference/NCU_Classes/資料結構/DS_Ch1.pdf)
+> 📄 **參考講義**：[DS_Ch1.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch1.pdf)（全 25 頁 / 50 投影片 / Slide 1 ~ 50）
 > 🔖 **先修觀念**：基礎 C/C++ 語法、指標概念、高中數學級數求和與對數運算
 
 ---
@@ -14,22 +14,22 @@
 flowchart LR
     Root(["Chapter 1: 導論與演算法分析"])
   
-    Root --> S1["1-1 虛擬碼 (Pseudocode) 規範"]
+    Root --> S1["1-1 虛擬碼 (Pseudocode) 規範<br>📄 Slide 3 ~ 16 (PDF P.2 ~ P.8)"]
     S1 --> S1_1["演算法標頭 Header 結構<br>(Purpose, Pre/Post-condition, Return)"]
     S1 --> S1_2["三大基本控制結構<br>(Sequence, Selection, Iteration)"]
     S1 --> S1_3["參數傳遞與變數命名<br>(pass by val/ref, Intelligent names)"]
   
-    Root --> S2["1-2 抽象資料型態 (ADT) 概念"]
+    Root --> S2["1-2 抽象資料型態 (ADT) 概念<br>📄 Slide 17 ~ 26 (PDF P.9 ~ P.13)"]
     S2 --> S2_1["程式典範演進<br>(Spaghetti -> Modular -> OOP)"]
     S2 --> S2_2["資料分類<br>(Atomic vs. Composite Data)"]
     S2 --> S2_3["資料結構 vs. ADT<br>(封裝 Encapsulation & 資訊隱藏 Information Hiding)"]
   
-    Root --> S3["1-3 ADT 設計模型與樣板"]
+    Root --> S3["1-3 ADT 設計模型與樣板<br>📄 Slide 27 ~ 32 (PDF P.14 ~ P.16)"]
     S3 --> S3_1["黑盒子架構<br>(內部資料結構 + 操作介面)"]
     S3 --> S3_2["隱藏指標實作技術<br>(Pointer to Hidden Structure)"]
     S3 --> S3_3["C++ Class Templates<br>(泛型元素 TYPE 與鍵值 KTYPE)"]
   
-    Root --> S4["1-4 演算法效率與 Big-O 分析"]
+    Root --> S4["1-4 演算法效率與 Big-O 分析<br>📄 Slide 33 ~ 50 (PDF P.17 ~ P.25)"]
     S4 --> S4_1["迴圈型態分析<br>(Linear, Logarithmic, Nested, Dependent)"]
     S4 --> S4_2["Big-O 漸進記號簡化規則<br>(係數化為 1、捨棄次要項)"]
     S4 --> S4_3["經典演算法實例<br>(矩陣相加 O(n²)、矩陣相乘 O(n³))"]
@@ -46,10 +46,10 @@ flowchart LR
 
 ### 🎯 本章學習進度檢核 (完成後打勾，建立成就反饋)
 
-- [ ] [1-1 虛擬碼 (Pseudocode) 規範](#sec-1)
-- [ ] [1-2 抽象資料型態 (ADT) 概念](#sec-2)
-- [ ] [1-3 ADT 設計模型與樣板](#sec-3)
-- [ ] [1-4 演算法效率與 Big-O 分析](#sec-4)
+- [ ] [1-1 虛擬碼 (Pseudocode) 規範 📄 (Slide 3 ~ 16 / PDF P.2 ~ P.8)](#sec-1)
+- [ ] [1-2 抽象資料型態 (ADT) 概念 📄 (Slide 17 ~ 26 / PDF P.9 ~ P.13)](#sec-2)
+- [ ] [1-3 ADT 設計模型與樣板 📄 (Slide 27 ~ 32 / PDF P.14 ~ P.16)](#sec-3)
+- [ ] [1-4 演算法效率與 Big-O 分析 📄 (Slide 33 ~ 50 / PDF P.17 ~ P.25)](#sec-4)
 
 ---
 
@@ -57,11 +57,13 @@ flowchart LR
 
 <a id="sec-1"></a>
 
-### 1-1 虛擬碼 (Pseudocode) 的標準規範
+### 1-1 虛擬碼 (Pseudocode) 的標準規範 📄 [Slide 3 ~ 16 / PDF P.2 ~ P.8]
+
+> 📍 **講義對應範圍**：[DS_Ch1.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch1.pdf) Slide 3 ~ 16 (PDF P.2 ~ P.8)
 
 虛擬碼（Pseudocode）是一種介於自然語言（英語）與高階程式語言之間的結構化演算法描述工具。其目的在於**精確傳達演算法邏輯**，同時免除特定語言繁瑣的語法細節。
 
-#### 1. 演算法標頭 (Algorithm Header) 的構成要素
+#### 1. 演算法標頭 (Algorithm Header) 的構成要素 (Slide 5 ~ 10, 15 ~ 16 / PDF P.3 ~ P.5, P.8)
 
 每個合格的演算法都必須具備完整的標頭，讓調用者即使不閱讀內部原始碼，也能正確呼叫：
 
@@ -78,7 +80,7 @@ flowchart LR
 > * **Return Value**：透過 `return` 關鍵字將單一數值直接交還給呼叫端表達式（如 `pos = Search(...)`）。
 > * **Output Parameter**：透過傳參考（`ref`）將多個運算結果帶回外部變數，常用於需要回傳多個值或更新大體積結構時。
 
-#### 2. 結構化程式設計的三大控制結構 (Control Constructs)
+#### 2. 結構化程式設計的三大控制結構 (Control Constructs) (Slide 13 ~ 14 / PDF P.7)
 
 理論已證實（Böhm-Jacopini 定理），任何演算法皆可且僅可由以下三種結構組合而成：
 
@@ -86,7 +88,7 @@ flowchart LR
 2. **選擇結構 (Selection)**：根據條件判斷執行不同分支（如 `if-else`, `switch-case`）。
 3. **重複結構 (Iteration / Loop)**：在滿足特定終止條件前重複執行特定程式區塊（如 `while`, `for`）。
 
-#### 3. 變數命名規範 (Intelligent Data Names)
+#### 3. 變數命名規範 (Intelligent Data Names) (Slide 11 ~ 12 / PDF P.6)
 
 * **禁止使用單字母變數**（如 `a`, `b`, `x`，但慣用的迴圈計數器 `i`, `j`, `k` 除外）。
 * **禁止使用過度通用且缺乏語意的名稱**（Generic names，如 `count`, `sum`, `total`, `row`, `column`, `file`）。
@@ -97,21 +99,23 @@ flowchart LR
 
 <a id="sec-2"></a>
 
-### 1-2 抽象資料型態 (The Abstract Data Type, ADT)
+### 1-2 抽象資料型態 (The Abstract Data Type, ADT) 📄 [Slide 17 ~ 26 / PDF P.9 ~ P.13]
 
-#### 1. 程式設計典範的演進歷史
+> 📍 **講義對應範圍**：[DS_Ch1.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch1.pdf) Slide 17 ~ 26 (PDF P.9 ~ P.13)
+
+#### 1. 程式設計典範的演進歷史 (Slide 17 / PDF P.9)
 
 1. **義大利麵條式程式碼 (Spaghetti Code)**：早期組合語言或非結構化 Basic，大量使用 `GOTO` 無條件跳躍，邏輯破碎難以除錯與維護。
 2. **模組化程式設計 (Modular Programming, 1970s)**：將程式依功能拆解為多個獨立函式（Functions），內部維持結構化線性程式碼。
 3. **物件導向程式設計 (Object-Oriented Programming, OOP)**：以「物件（Object）」為核心，將資料屬性與對應的操作方法封裝在一起。
 
-#### 2. 資料分類：原子資料 vs. 複合資料
+#### 2. 資料分類：原子資料 vs. 複合資料 (Slide 18 ~ 21 / PDF P.9 ~ P.11)
 
 * **原子資料 (Atomic Data)**：被視為單一、不可再分割的實體（如整數 `int`、浮點數 `float`、字元 `char`）。
 * **複合資料 (Composite Data)**：由多個原子或複合資料組合而成的實體（如電話號碼包含「國碼+區碼+本碼」；學生記錄包含「學號+姓名+成績清單」）。
 * **資料結構 (Data Structure)**：原子與複合資料型態的**聚合體**，並在元素之間定義了明確的邏輯關係。
 
-#### 3. ADT 的正式定義與核心理念
+#### 3. ADT 的正式定義與核心理念 (Slide 22 ~ 26 / PDF P.11 ~ P.13)
 
 > **正式定義**：ADT 是一種將**資料宣告（Data Declaration）**與**作用於該資料的所有有意義操作（Operations）**打包在一起的程式抽象機制。
 
@@ -123,9 +127,11 @@ flowchart LR
 
 <a id="sec-3"></a>
 
-### 1-3 ADT 模型與 C++ 樣板 (Templates)
+### 1-3 ADT 模型與 C++ 樣板 (Templates) 📄 [Slide 27 ~ 32 / PDF P.14 ~ P.16]
 
-#### 1. ADT 黑盒子模型 (Black Box Model)
+> 📍 **講義對應範圍**：[DS_Ch1.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch1.pdf) Slide 27 ~ 32 (PDF P.14 ~ P.16)
+
+#### 1. ADT 黑盒子模型 (Black Box Model) (Slide 27 ~ 30 / PDF P.14 ~ P.15)
 
 ```
        ┌────────────────────────────────────────────────────────┐
@@ -146,7 +152,7 @@ flowchart LR
 * **公開介面 (Interface)**：使用者唯一能看見與操作的僅有函式原型（函式名稱與參數列表）。
 * **指標指向隱藏結構 (Pointer to Hidden Structure)**：在 C/C++ 實作中，外部呼叫者通常僅持有一個不透明指標（Opaque Pointer，如 `FILE*` 或 `void*`），內部節點配置與指標指向均無法直接竄改。
 
-#### 2. C++ Class Templates（泛型機制）
+#### 2. C++ Class Templates（泛型機制） (Slide 31 ~ 32 / PDF P.16)
 
 為了讓 ADT 不依賴於特定資料型態，現代實作採用泛型樣板：
 
@@ -158,11 +164,13 @@ flowchart LR
 
 <a id="sec-4"></a>
 
-### 1-4 演算法效率與 Big-O 漸進分析 (Algorithm Efficiency)
+### 1-4 演算法效率與 Big-O 漸進分析 (Algorithm Efficiency) 📄 [Slide 33 ~ 50 / PDF P.17 ~ P.25]
+
+> 📍 **講義對應範圍**：[DS_Ch1.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch1.pdf) Slide 33 ~ 50 (PDF P.17 ~ P.25)
 
 **Algorithmics（演算法學）**：系統性研究演算法設計技巧與效率分析的學門。演算法時間效率分析主要聚焦於**迴圈執行次數隨資料規模 $n$ 的增長趨勢**。
 
-#### 1. 基本迴圈型態分析
+#### 1. 基本迴圈型態分析 (Slide 34 ~ 39 / PDF P.17 ~ P.20)
 
 | 迴圈型態                                     | 程式碼特徵                                                   | 執行次數與關係式                                                                |  Big-O 複雜度  |
 | :------------------------------------------- | :----------------------------------------------------------- | :------------------------------------------------------------------------------ | :-------------: |
@@ -173,7 +181,7 @@ flowchart LR
 | **獨立二次迴圈 (Quadratic)**           | 兩層獨立的線性迴圈：`for i=0..n: for j=0..n`               | 總次數$= n \times n = n^2$                                                    |   $O(n^2)$   |
 | **獨立三次迴圈 (Cubic)**               | 三層獨立的線性迴圈：`for i..n: for j..n: for k..n`         | 總次數$= n \times n \times n = n^3$                                           |   $O(n^3)$   |
 
-#### 2. Big-O 記號的推導化簡步驟
+#### 2. Big-O 記號的推導化簡步驟 (Slide 40 ~ 42 / PDF P.20 ~ P.21)
 
 給定精確執行次數函數 $f(n)$，求其漸進上界（Big-O）標準步驟：
 
@@ -181,7 +189,7 @@ flowchart LR
 2. **捨棄次要低階項**：保留增長率最高的主導項（Dominant Term），其餘全部捨棄（保留 $n^2$）。
 3. **得簡記形式**：$f(n) = O(n^2)$。
 
-#### 3. 常見時間複雜度階層大小比較
+#### 3. 常見時間複雜度階層大小比較 (Slide 43 ~ 44 / PDF P.22)
 
 當 $n \to \infty$ 時的增長速率（由慢至快，即**演算法由優至劣**）：
 
@@ -203,7 +211,7 @@ $$
 
 <a id="sec-5"></a>
 
-### 範例一：矩陣相加 (Matrix Addition)
+### 範例一：矩陣相加 (Matrix Addition) 📄 [Slide 45 ~ 46 / PDF P.23]
 
 設有兩大小皆為 $n \times n$ 的方陣 $A$ 與 $B$，將其相加存入 $C$：
 
@@ -223,7 +231,7 @@ for (int i = 0; i < n; i++) {           // 外層迴圈執行 n 次
 
 <a id="sec-6"></a>
 
-### 範例二：標準矩陣乘法 (Matrix Multiplication)
+### 範例二：標準矩陣乘法 (Matrix Multiplication) 📄 [Slide 47 ~ 50 / PDF P.24 ~ P.25]
 
 設兩 $n \times n$ 矩陣 $A$ 與 $B$ 相乘，$C_{ij} = \sum_{k=0}^{n-1} A_{ik} B_{kj}$：
 
@@ -734,23 +742,28 @@ $O(n \log n)$ 與 $O(n^2)$ 的差距在大規模資料下極為顯著（本例�
 
 ## 📊 重點速記表 (Summary Table)
 
-| 觀念類別             | 關鍵術語 / 概念     | 核心定義與規格                                          | 常見錯誤或考點                                |
-| :------------------- | :------------------ | :------------------------------------------------------ | :-------------------------------------------- |
-| **虛擬碼**     | Header 標頭規範     | 包含 Name, Purpose, Precondition, Postcondition, Return | Precondition 即使為空也必須寫明 None          |
-| **虛擬碼**     | 控制結構            | Sequence (循序), Selection (選擇), Iteration (迴圈)     | 僅此三種即可表達任何演算法（Böhm-Jacopini）  |
-| **虛擬碼**     | 引數傳遞            | `val` (傳值) vs. `ref` (傳參考/指標)                | 欲修改外部資料或回傳多值必須使用`ref`       |
-| **ADT**        | 抽象資料型態定義    | 資料宣告 + 有意義的操作集合 (Data + Operations)         | 隱藏「How」，僅暴露「What」                   |
-| **資料分類**   | Atomic vs Composite | 原子資料不可分割；複合資料由原子/複合資料聚合而成       | 電話號碼、地址屬於複合資料                    |
-| **演算法效率** | 線性迴圈            | 步進為加減固定常數$\implies O(n)$                     | 迴圈次數與資料規模成正比                      |
-| **演算法效率** | 對數迴圈            | 步進為乘除固定常數$c>1 \implies O(\log n)$            | 底數不影響 Big-O 階層                         |
-| **演算法效率** | 相依二次迴圈        | 內層終止條件相依於外層變數$\implies \sum i = O(n^2)$  | 係數$\frac{1}{2}$ 在 Big-O 分析中被常數捨棄 |
-| **經典算力**   | 矩陣加法 vs 乘法    | 加法雙層迴圈$O(n^2)$；標準乘法三層迴圈 $O(n^3)$     | 矩陣乘法極耗算力，促成 Strassen 演算法發展    |
+| 觀念類別             | 關鍵術語 / 概念     | 講義出處 | 核心定義與規格                                          | 常見錯誤或考點                                |
+| :------------------- | :------------------ | :---: | :------------------------------------------------------ | :-------------------------------------------- |
+| **虛擬碼**     | Header 標頭規範     | 1-1 / Slide 5~10 (P.3~5) | 包含 Name, Purpose, Precondition, Postcondition, Return | Precondition 即使為空也必須寫明 None          |
+| **虛擬碼**     | 控制結構            | 1-1 / Slide 13~14 (P.7) | Sequence (循序), Selection (選擇), Iteration (迴圈)     | 僅此三種即可表達任何演算法（Böhm-Jacopini）  |
+| **虛擬碼**     | 引數傳遞            | 1-1 / Slide 6~9, 16 (P.3~5, P.8) | `val` (傳值) vs. `ref` (傳參考/指標)                | 欲修改外部資料或回傳多值必須使用`ref`       |
+| **ADT**        | 抽象資料型態定義    | 1-2 / Slide 22~26 (P.11~13) | 資料宣告 + 有意義的操作集合 (Data + Operations)         | 隱藏「How」，僅暴露「What」                   |
+| **資料分類**   | Atomic vs Composite | 1-2 / Slide 19~20 (P.10) | 原子資料不可分割；複合資料由原子/複合資料聚合而成       | 電話號碼、地址屬於複合資料                    |
+| **演算法效率** | 線性迴圈            | 1-4 / Slide 34 (P.17) | 步進為加減固定常數$\implies O(n)$                     | 迴圈次數與資料規模成正比                      |
+| **演算法效率** | 對數迴圈            | 1-4 / Slide 35~36 (P.18) | 步進為乘除固定常數$c>1 \implies O(\log n)$            | 底數不影響 Big-O 階層                         |
+| **演算法效率** | 相依二次迴圈        | 1-4 / Slide 38 (P.19) | 內層終止條件相依於外層變數$\implies \sum i = O(n^2)$  | 係數$\frac{1}{2}$ 在 Big-O 分析中被常數捨棄 |
+| **經典算力**   | 矩陣加減乘          | 1-4 / Slide 45~50 (P.23~25) | 加法雙層迴圈$O(n^2)$；標準乘法三層迴圈 $O(n^3)$     | 矩陣乘法極耗算力，促成 Strassen 演算法發展    |
 
 ---
 
 ## 🗂️ 考前速查卡片 (Flashcards)
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+| 正面 (問題) | 背面 (答案) |
+| :--- | :--- |
+| 演算法標頭（Header）沒有前提條件時可以省略 `Precondition` 嗎？ | **不可以**！必須明寫 `Precondition: None`（Slide 5~10 / P.3~5），且需要透過參數回傳多值時須標記 `ref`（Slide 16 / P.8）。 |
+| ADT 英文定義的兩個核心組成是什麼？為何能達到資訊隱藏？ | 由 **資料宣告 (Data Declaration)** 與 **有意義的操作 (Operations)** 打包構成；外部僅透過公開介面與不透明指標操作，隱藏內部儲存結構（Slide 22~30 / P.11~15）。 |
+| 為什麼 `for (i = n; i >= 1; i /= 2)` 與 `for (j = 0; j < i; j++)` 巢狀合併是 $O(n)$ 而非 $O(n \log n)$？ | 內層執行次數隨外層幾何遞減：$\sum n/2^k = 2n = O(n)$；分析相依巢狀迴圈務必列出求和級數驗證。 |
+| Big-O 推導簡化的兩個標準動作是什麼？ | (1) **各項係數化為 1**；(2) **捨棄增長較慢的低階項**，僅保留主導項（Slide 40~42 / P.20~21）。 |
 
 ---
 
@@ -775,4 +788,4 @@ $O(n \log n)$ 與 $O(n^2)$ 的差距在大規模資料下極為顯著（本例�
 
 * 🔙 **課程教材總覽**：[資料結構教材目錄 (_INDEX.md)](./_INDEX.md)
 * ⏭️ **下一章節**：[Chapter 2: Search Algorithms &amp; Hashing (搜尋與雜湊)](./Chapter_2_教材.md)
-* 📂 **原始講義檔案**：[DS_Ch1.pdf](file:///c:/Users/Cupid/Downloads/Study-space/Reference/NCU_Classes/資料結構/DS_Ch1.pdf)
+* 📂 **原始講義檔案**：[DS_Ch1.pdf](./../../Reference/NCU_Classes/資料結構/DS_Ch1.pdf)（全 25 頁 / 50 投影片 / Slide 1 ~ 50）
