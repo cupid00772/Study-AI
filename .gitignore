@@ -38,6 +38,7 @@ _Tools/.eeclass_config.json
 .env.local
 .env.*.local
 task-commander/.env
+.agent/skills/wt-thundershow-submitter/submitter_profile.json
 task-commander/.env.local
 task-commander/.env.*.local
 task-commander/cloud-config.local.json
