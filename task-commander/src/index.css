@@ -9897,3 +9897,19 @@ html.is-web .sidebar-brand {
     font-size: 0.88rem;
   }
 }
+
+/* 背景／遮蔽時暫停無限循環 CSS 動畫，避免 GPU compositor 無效重繪 */
+html.doc-hidden *,
+html.doc-hidden *::before,
+html.doc-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-popup-card.is-ringing,
+  .alert-pulse-badge.is-ringing,
+  .alert-bell-wiggle,
+  .focus-alarm-bell.is-ringing {
+    animation: none !important;
+  }
+}

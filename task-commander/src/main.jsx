@@ -3,10 +3,15 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import RootEntry from './RootEntry.jsx';
 
-// 提前標記平台 class 避免首幀背景閃爍
+// 提前標記平台 class 避免首幀背景閃爍，並於背景／遮蔽時暫停無限 CSS 動畫降低 GPU 負載
 if (typeof document !== 'undefined') {
   const isElectron = Boolean(window.electronAPI?.isElectron);
   document.documentElement.classList.add(isElectron ? 'is-electron' : 'is-web');
+  const syncDocVisibility = () => {
+    document.documentElement.classList.toggle('doc-hidden', Boolean(document.hidden));
+  };
+  syncDocVisibility();
+  document.addEventListener('visibilitychange', syncDocVisibility);
 }
 
 // 僅於非 Electron 正式網頁版註冊 PWA Service Worker 與動態模組失效自動復原

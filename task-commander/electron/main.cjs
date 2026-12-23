@@ -10,11 +10,11 @@ app.setAppUserModelId('com.cupid.task-commander');
 // 允許背景自動彈出的警告視窗直接播放簡短警告音效（不受瀏覽器自動播放手勢限制）
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
-// 防止 Windows 11 / Chromium 誤判遮蔽或將 Renderer 降級為 Idle (Priority 4) / EcoQoS 造成捲動與 UI 嚴重卡頓
-// （與 VS Code / Antigravity / Discord 相同之 Electron 桌面端關鍵旗標）
+// 防止 Windows 11 將可見但未聚焦的 Renderer 降級為 Idle (Priority 4) / EcoQoS 造成捲動卡頓；
+// 保留原生 CalculateNativeWinOcclusion，讓視窗被全螢幕遊戲完全遮蔽時可停止 GPU 合成重繪。
 app.commandLine.appendSwitch(
   'disable-features',
-  'CalculateNativeWinOcclusion,UseEcoQoSForBackgroundProcess,DropInputEventsWhilePaintHolding'
+  'UseEcoQoSForBackgroundProcess,DropInputEventsWhilePaintHolding'
 );
 
 // 徹底關閉原生選單列，防止 Windows 在無邊框模式下產生空白白色橫條
@@ -1648,7 +1648,7 @@ function createStickyWindow(noteId) {
       preload: path.join(__dirname, 'preload.cjs'),
       nodeIntegration: false,
       contextIsolation: true,
-      backgroundThrottling: false,
+      backgroundThrottling: true,
     },
   });
 
@@ -1740,7 +1740,7 @@ function createDailyWindow() {
       preload: path.join(__dirname, 'preload.cjs'),
       nodeIntegration: false,
       contextIsolation: true,
-      backgroundThrottling: false,
+      backgroundThrottling: true,
     },
   });
 
