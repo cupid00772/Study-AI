@@ -190,6 +190,117 @@ export function computeAcademicAlerts(trackerData = {}, alertConfig = {}) {
   };
 }
 
+export const DEFAULT_CURRENT_SEMESTER = '115-1';
+export const LONG_TERM_SEMESTER = '長期/轉學考';
+
+export const COURSE_ALIAS_MAP = {
+  NCU_Economics: '經濟學',
+  NCU_Statistics: '統計學',
+  Prob_Stat: '統計學',
+  '機率與統計': '統計學',
+  NCU_OS: '作業系統',
+  '資料結構': '資料與檔案結構',
+  '台聯大計算機概論': '計算機概論',
+};
+
+export function normalizeCourseAlias(courseName, relPath = '') {
+  const raw = String(courseName || '').trim();
+  const normPath = String(relPath || '').replace(/\\/g, '/');
+
+  if (COURSE_ALIAS_MAP[raw]) return COURSE_ALIAS_MAP[raw];
+
+  if (raw === 'Transfer' || normPath.startsWith('Test_Bank/Exam_paper/Transfer/')) {
+    if (/\/微積分\/|Calculus/i.test(normPath)) return '微積分';
+    if (/\/計算機概論\/|\/CS\/|CS_/i.test(normPath)) return '計算機概論';
+    if (/\/UST_Transfer_English\/|English|\/英文\//i.test(normPath)) return '英文';
+    if (/\/機率與統計\//.test(normPath)) return '統計學';
+    return '台聯大/台大轉學考';
+  }
+
+  return raw || '未分類科目';
+}
+
+export function getCurrentSemester(trackerData = {}) {
+  const sem = String(trackerData?.current_semester || '').trim();
+  return sem || DEFAULT_CURRENT_SEMESTER;
+}
+
+export function inferItemSemester(item, courseSemesterMap = null, currentSemester = DEFAULT_CURRENT_SEMESTER) {
+  if (item?.semester && String(item.semester).trim()) {
+    return String(item.semester).trim();
+  }
+  const courseName = String(item?.course || item?.name || '').trim();
+  if (courseName && courseSemesterMap?.has(courseName)) {
+    return courseSemesterMap.get(courseName);
+  }
+  const pathText = String(item?.path || '');
+  if (
+    /Transfer|轉學考|微積分|計算機概論|UST_Transfer_English|NTU_11\d|NTU_Calculus/i.test(courseName) ||
+    /Transfer|NTU_11\d|NTU_Calculus|UST_English|ust_english|notability_/i.test(pathText)
+  ) {
+    return LONG_TERM_SEMESTER;
+  }
+  return currentSemester;
+}
+
+export function buildCourseSemesterMap(trackerData = {}) {
+  const currentSemester = getCurrentSemester(trackerData);
+  const map = new Map();
+  for (const c of trackerData?.courses || []) {
+    if (!c?.name) continue;
+    map.set(c.name, c.semester || (c.category === '重點專題' || /轉學考/.test(c.name) ? LONG_TERM_SEMESTER : currentSemester));
+  }
+  for (const s of trackerData?.vault_subjects || []) {
+    if (!s?.name) continue;
+    if (s.semester) map.set(s.name, s.semester);
+  }
+  return map;
+}
+
+export function buildArchivedCourseSet(trackerData = {}) {
+  const set = new Set();
+  for (const c of trackerData?.courses || []) {
+    if (c?.name && c.archived) set.add(c.name);
+  }
+  for (const s of trackerData?.vault_subjects || []) {
+    if (s?.name && s.archived) set.add(s.name);
+  }
+  return set;
+}
+
+export function isItemArchived(item, archivedCourseSet = null) {
+  if (item?.archived === true) return true;
+  if (item?.archived === false) return false;
+  const courseName = String(item?.course || item?.name || '').trim();
+  return Boolean(courseName && archivedCourseSet?.has(courseName));
+}
+
+export function collectSemesterOptions(trackerData = {}) {
+  const currentSemester = getCurrentSemester(trackerData);
+  const set = new Set([currentSemester, LONG_TERM_SEMESTER]);
+  if (Array.isArray(trackerData?.semesters)) {
+    for (const s of trackerData.semesters) {
+      if (s && String(s).trim()) set.add(String(s).trim());
+    }
+  }
+  for (const c of trackerData?.courses || []) {
+    if (c?.semester) set.add(String(c.semester).trim());
+  }
+  for (const s of trackerData?.vault_subjects || []) {
+    if (s?.semester) set.add(String(s.semester).trim());
+  }
+  for (const d of trackerData?.deliverables || []) {
+    if (d?.semester) set.add(String(d.semester).trim());
+  }
+  return Array.from(set).sort((a, b) => {
+    if (a === currentSemester) return -1;
+    if (b === currentSemester) return 1;
+    if (a === LONG_TERM_SEMESTER) return 1;
+    if (b === LONG_TERM_SEMESTER) return -1;
+    return b.localeCompare(a);
+  });
+}
+
 export function openExternalUrl(url) {
   if (!url) return;
   if (window.electronAPI?.openExternalPath) {

@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-23T23:43:28.064216+08:00",
+  "last_updated": "2026-12-24T17:00:00+08:00",
   "academic_year": "115",
   "courses": [
     {
@@ -16,7 +16,9 @@
       "schedule": "週一 09:00 - 12:00 (一234)",
       "eeclass_id": "41725",
       "instructor": "張李治華",
-      "description": "Mankiw 經濟學原理，涵蓋市場供需、價格彈性、市場福利、租稅無謂損失與國際貿易。"
+      "description": "Mankiw 經濟學原理，涵蓋市場供需、價格彈性、市場福利、租稅無謂損失與國際貿易。",
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "course-stats",
@@ -31,7 +33,9 @@
       "schedule": "週三 09:00 - 12:00 (三234)",
       "eeclass_id": "41741",
       "instructor": "黃子菱",
-      "description": "敘述統計、機率導論、離散與連續隨機變數分配、抽樣分配與區間估計。"
+      "description": "敘述統計、機率導論、離散與連續隨機變數分配、抽樣分配與區間估計。",
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "course-sl",
@@ -46,7 +50,9 @@
       "schedule": "週四 12:00 - 13:00 (四Z) / 週五 12:00 - 13:00 (五Z)",
       "eeclass_id": "42168",
       "instructor": "蔡志豐",
-      "description": "中央大學全校共同必修服務學習課程（畢業門檻 0 學分）。"
+      "description": "中央大學全校共同必修服務學習課程（畢業門檻 0 學分）。",
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "course-ds",
@@ -61,7 +67,9 @@
       "schedule": "週五 09:00 - 12:00 (五234)",
       "eeclass_id": "41261",
       "instructor": "蘇坤良",
-      "description": "資料組織、陣列、鏈結串列、堆疊、佇列、樹、圖形結構與高階搜尋/排序演算法。"
+      "description": "資料組織、陣列、鏈結串列、堆疊、佇列、樹、圖形結構與高階搜尋/排序演算法。",
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "course-os",
@@ -76,7 +84,9 @@
       "schedule": "週四 09:00 - 12:00 (四234)",
       "eeclass_id": "41265",
       "instructor": "陳以錚",
-      "description": "深入探討程序管理、CPU 排程、記憶體管理、虛擬記憶體與檔案系統架構。"
+      "description": "深入探討程序管理、CPU 排程、記憶體管理、虛擬記憶體與檔案系統架構。",
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "course-geo",
@@ -91,7 +101,9 @@
       "schedule": "週一 13:00 - 15:00 (一56)",
       "eeclass_id": "41079",
       "instructor": "陳洲生",
-      "description": "地球物理原理與校園實地觀測，包含直流電阻率法與暫態電磁法 (TEM) 實習。"
+      "description": "地球物理原理與校園實地觀測，包含直流電阻率法與暫態電磁法 (TEM) 實習。",
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "course-logic",
@@ -106,7 +118,9 @@
       "schedule": "週三 14:00 - 16:00 (三67)",
       "eeclass_id": "40254",
       "instructor": "黃崇修",
-      "description": "邏輯推論形式、論證分析、日常思維謬誤剖析與批判性思考訓練。"
+      "description": "邏輯推論形式、論證分析、日常思維謬誤剖析與批判性思考訓練。",
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "course-passport",
@@ -120,7 +134,9 @@
       "schedule": "自主認證 / 彈性安排",
       "eeclass_id": "30025",
       "instructor": "許文錦",
-      "description": "中央大學管理學院國際學習護照：EMI英語優等獎與國際菁英獎自主認證（0 學分）。"
+      "description": "中央大學管理學院國際學習護照：EMI英語優等獎與國際菁英獎自主認證（0 學分）。",
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "course-mentor",
@@ -134,7 +150,9 @@
       "schedule": "定期導聚 / 自主安排",
       "eeclass_id": "42869",
       "instructor": "蘇雅惠",
-      "description": "中央大學資訊管理學系導師輔導、職涯諮詢與班級事務聯絡（0 學分）。"
+      "description": "中央大學資訊管理學系導師輔導、職涯諮詢與班級事務聯絡（0 學分）。",
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "course-transfer",
@@ -147,7 +165,9 @@
       "location": "Study Space",
       "schedule": "自主安排",
       "instructor": "自主衝刺",
-      "description": "微積分(B)、計算機概論、機率與統計歷屆試題檢討與模擬考衝刺。"
+      "description": "微積分(B)、計算機概論、機率與統計歷屆試題檢討與模擬考衝刺。",
+      "semester": "長期/轉學考",
+      "archived": false
     }
   ],
   "assignments": [
@@ -337,7 +357,7 @@
       "title": "Midterm Assignment (Due: Oct. 17, Noon)",
       "dueDate": "2026-10-17",
       "status": "completed",
-      "grade": "",
+      "grade": "60",
       "description": "來自 eeclass 之作業任務：Midterm Assignment (Due: Oct. 17, Noon)",
       "difficulty": "Medium",
       "xp": 500,
@@ -351,7 +371,7 @@
       "title": "Midterm Assignment (Make-up Submission)",
       "dueDate": "2026-10-31",
       "status": "completed",
-      "grade": "60",
+      "grade": "0",
       "description": "來自 eeclass 之作業任務：Midterm Assignment (Make-up Submission) (成績：60)",
       "difficulty": "Medium",
       "xp": 500,
@@ -539,6 +559,167 @@
   ],
   "deliverables": [
     {
+      "id": "del-auto-1798102397852-9s5y0",
+      "title": "Chapter 3 教材",
+      "course": "台聯大計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_3_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_3_教材.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "台聯大計算機概論",
+        "自動收錄"
+      ]
+    },
+    {
+      "id": "del-auto-1798102383026-1kskn",
+      "title": "Chapter 8 教材",
+      "course": "台聯大計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_8_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_8_教材.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "台聯大計算機概論",
+        "自動收錄"
+      ]
+    },
+    {
+      "id": "del-auto-1798102380261-fw851",
+      "title": "Chapter 6 教材",
+      "course": "台聯大計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_6_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_6_教材.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "台聯大計算機概論",
+        "自動收錄"
+      ]
+    },
+    {
+      "id": "del-auto-1798102360749-cz8mu",
+      "title": "Chapter 5 教材",
+      "course": "台聯大計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_5_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_5_教材.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "台聯大計算機概論",
+        "自動收錄"
+      ]
+    },
+    {
+      "id": "del-auto-1798102340372-53qkh",
+      "title": "Chapter 1 教材",
+      "course": "台聯大計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_1_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_1_教材.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "台聯大計算機概論",
+        "自動收錄"
+      ]
+    },
+    {
+      "id": "del-auto-1798102292432-8w8du",
+      "title": "Chapter 4 教材",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_4_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_4_教材.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "台聯大計算機概論",
+        "自動收錄"
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
+    },
+    {
+      "id": "del-auto-1798102290742-js3wq",
+      "title": "Chapter 2 教材",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_2_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_2_教材.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "台聯大計算機概論",
+        "自動收錄"
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
+    },
+    {
+      "id": "del-auto-1798102250431-1jjgp",
+      "title": "Chapter 9 教材",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_9_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_9_教材.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "台聯大計算機概論",
+        "自動收錄"
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
+    },
+    {
+      "id": "del-auto-1798102247399-mhs3o",
+      "title": "Chapter 7 教材",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_7_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_7_教材.md 之學習資料。",
+      "tags": [
+        "AI認證",
+        "台聯大計算機概論",
+        "自動收錄"
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
+    },
+    {
       "id": "del-os-final-mock-01-ans",
       "title": "NCU 115-1 作業系統期末全真模擬考卷 #01 解答與評分標準",
       "course": "作業系統",
@@ -554,7 +735,9 @@
         "作業系統",
         "詳解",
         "Ch6-Ch8"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-final-mock-01",
@@ -573,7 +756,9 @@
         "期末考",
         "模擬考",
         "Ch6-Ch8"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-final-mock01-rescue",
@@ -592,7 +777,9 @@
         "期末考",
         "錯題檢討",
         "急救手冊"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1797764418414-7syat",
@@ -611,7 +798,9 @@
         "期末考",
         "詳解",
         "盲區補強"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1797764418414-fbtgq",
@@ -630,12 +819,14 @@
         "期末考",
         "模擬考",
         "盲區補強"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1797335554867-xq24c",
       "title": "Mock Exam Final 01",
-      "course": "NCU_Statistics",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Statistics/Mock_Exam_Final_01.md",
@@ -647,12 +838,14 @@
         "AI認證",
         "NCU_Statistics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1797335739742-jx0n5",
       "title": "Answers Final 01",
-      "course": "NCU_Statistics",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Statistics/Answers_Final_01.md",
@@ -664,12 +857,14 @@
         "AI認證",
         "NCU_Statistics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1797335554867-71zb8",
       "title": "Learning Status",
-      "course": "NCU_Statistics",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Statistics/Learning_Status.md",
@@ -681,7 +876,9 @@
         "AI認證",
         "NCU_Statistics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch21-hw-solution",
@@ -700,7 +897,9 @@
         "經濟學",
         "CH21",
         "消費者選擇"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-final-recite-html",
@@ -720,7 +919,9 @@
         "互動背誦",
         "HTML",
         "AI認證"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-final-recite-md",
@@ -739,7 +940,9 @@
         "速記卡",
         "Markdown",
         "AI認證"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-ch7",
@@ -756,7 +959,9 @@
         "AI認證",
         "資料結構",
         "教材"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch13",
@@ -773,7 +978,9 @@
         "AI認證",
         "經濟學",
         "教材"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch21",
@@ -790,12 +997,14 @@
         "AI認證",
         "經濟學",
         "教材"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1796579639218-74cdy",
       "title": "CH10 test Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/CH10_test_Solution.md",
@@ -807,12 +1016,14 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1796579639218-a61g1",
       "title": "CH11 test Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/CH11_test_Solution.md",
@@ -824,7 +1035,9 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-stats-final-assignment-sol",
@@ -843,7 +1056,9 @@
         "期末作業",
         "詳解",
         "Ch5-Ch7"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ust116-cs-notability-01",
@@ -862,7 +1077,9 @@
         "模擬考",
         "Notability",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-cs-notability-01-ans",
@@ -881,7 +1098,9 @@
         "詳解",
         "Notability",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-calc-notability-02",
@@ -900,7 +1119,9 @@
         "模擬考",
         "Notability",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-calc-notability-02-ans",
@@ -919,7 +1140,9 @@
         "詳解",
         "Notability",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-calc-notability-01",
@@ -938,7 +1161,9 @@
         "模擬考",
         "Notability",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-calc-notability-01-ans",
@@ -957,7 +1182,9 @@
         "詳解",
         "Notability",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-econ-ch10",
@@ -974,7 +1201,9 @@
         "AI認證",
         "經濟學",
         "教材"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch11",
@@ -991,7 +1220,9 @@
         "AI認證",
         "經濟學",
         "教材"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-ch5",
@@ -1008,12 +1239,14 @@
         "AI認證",
         "資料結構",
         "教材"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795560142575-qon5q",
       "title": "Calculus Learning Status 2026 06",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/archive/2026_06_115_final/Calculus_Learning_Status_2026_06.md",
@@ -1025,12 +1258,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795560142575-iliny",
       "title": "Consolidated Learning Status 2026 06",
-      "course": "Transfer",
+      "course": "台聯大/台大轉學考",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/archive/2026_06_115_final/Consolidated_Learning_Status_2026_06.md",
@@ -1042,12 +1277,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795560142575-ywtgh",
       "title": "CS Learning Status 2026 06",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/archive/2026_06_115_final/CS_Learning_Status_2026_06.md",
@@ -1059,12 +1296,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795560142575-v3exe",
       "title": "English Learning Status 2026 06",
-      "course": "Transfer",
+      "course": "英文",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/archive/2026_06_115_final/English_Learning_Status_2026_06.md",
@@ -1076,12 +1315,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194438-qlti7",
       "title": "Trees 教材",
-      "course": "資料結構",
+      "course": "資料與檔案結構",
       "category": "Study_Materials",
       "type": "notes",
       "path": "Study_Materials/資料結構/Trees_教材.md",
@@ -1093,12 +1334,14 @@
         "AI認證",
         "資料結構",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-m1f45",
       "title": "CH1 CH2 test Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/CH1_CH2_test_Solution.md",
@@ -1110,12 +1353,14 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-pr30v",
       "title": "CH2 CH3 test Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/CH2_CH3_test_Solution.md",
@@ -1127,12 +1372,14 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-vhn6v",
       "title": "CH4 test Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/CH4_test_Solution.md",
@@ -1144,12 +1391,14 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-bbhjo",
       "title": "CH5 test Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/CH5_test_Solution.md",
@@ -1161,12 +1410,14 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-nd1fe",
       "title": "CH6 test Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/CH6_test_Solution.md",
@@ -1178,12 +1429,14 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-f4y2h",
       "title": "CH7 test Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/CH7_test_Solution.md",
@@ -1195,12 +1448,14 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-qrvd7",
       "title": "CH8 test Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/CH8_test_Solution.md",
@@ -1212,12 +1467,14 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-nf29t",
       "title": "CH9 test Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/CH9_test_Solution.md",
@@ -1229,12 +1486,14 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-nk5ap",
       "title": "ECON CH1 CH9 Master Solution",
-      "course": "NCU_Economics",
+      "course": "經濟學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/NCU_Economics/ECON_CH1_CH9_Master_Solution.md",
@@ -1246,12 +1505,14 @@
         "AI認證",
         "NCU_Economics",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-hmalg",
       "title": "Answers CommonDist",
-      "course": "Prob_Stat",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Prob_Stat/Answers_CommonDist.md",
@@ -1263,12 +1524,14 @@
         "AI認證",
         "Prob_Stat",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-54dux",
       "title": "Answers Morning Warmup",
-      "course": "Prob_Stat",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Prob_Stat/Answers_Morning_Warmup.md",
@@ -1280,12 +1543,14 @@
         "AI認證",
         "Prob_Stat",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-5cos5",
       "title": "Answers Progressive",
-      "course": "Prob_Stat",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Prob_Stat/Answers_Progressive.md",
@@ -1297,12 +1562,14 @@
         "AI認證",
         "Prob_Stat",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-owlnx",
       "title": "Answers Targeted",
-      "course": "Prob_Stat",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Prob_Stat/Answers_Targeted.md",
@@ -1314,12 +1581,14 @@
         "AI認證",
         "Prob_Stat",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-2ia1g",
       "title": "Learning Status",
-      "course": "Prob_Stat",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Prob_Stat/Learning_Status.md",
@@ -1331,12 +1600,14 @@
         "AI認證",
         "Prob_Stat",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-vpo9g",
       "title": "Mock Exam Progressive",
-      "course": "Prob_Stat",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Prob_Stat/Mock_Exam_Progressive.md",
@@ -1348,12 +1619,14 @@
         "AI認證",
         "Prob_Stat",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-xz3tn",
       "title": "Mock Exam Targeted",
-      "course": "Prob_Stat",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Prob_Stat/Mock_Exam_Targeted.md",
@@ -1365,12 +1638,14 @@
         "AI認證",
         "Prob_Stat",
         "自動收錄"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-29xfy",
       "title": "115 Answer",
-      "course": "Transfer",
+      "course": "台聯大/台大轉學考",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/115_Answer.md",
@@ -1382,12 +1657,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-70c67",
       "title": "CS01",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/2026_UST_Transfer_exam_paper/CS/CS01.pdf",
@@ -1399,12 +1676,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-riyrp",
       "title": "CS02",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/2026_UST_Transfer_exam_paper/CS/CS02.pdf",
@@ -1416,12 +1695,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-nwylk",
       "title": "CS03",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/2026_UST_Transfer_exam_paper/CS/CS03.pdf",
@@ -1433,12 +1714,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-rzkyy",
       "title": "CS04",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/2026_UST_Transfer_exam_paper/CS/CS04.pdf",
@@ -1450,12 +1733,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-w6xrk",
       "title": "CS05",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/2026_UST_Transfer_exam_paper/CS/CS05.pdf",
@@ -1467,12 +1752,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-1t5s3",
       "title": "CS06",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/2026_UST_Transfer_exam_paper/CS/CS06.pdf",
@@ -1484,12 +1771,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-yxp9f",
       "title": "Consolidated Learning Status",
-      "course": "Transfer",
+      "course": "台聯大/台大轉學考",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Consolidated_Learning_Status.md",
@@ -1501,12 +1790,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-ttf02",
       "title": "Chapter 1 Maclaurin Limits Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_1_Maclaurin_Limits_Answers.md",
@@ -1518,12 +1809,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-j1c5i",
       "title": "Chapter 1 Maclaurin Limits Exam",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_1_Maclaurin_Limits_Exam.md",
@@ -1535,12 +1828,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-mw2j5",
       "title": "Chapter 1 Sweep Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_1_Sweep_Answers.md",
@@ -1552,12 +1847,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-xu76u",
       "title": "Chapter 1 Sweep Exam",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_1_Sweep_Exam.md",
@@ -1569,12 +1866,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-minwr",
       "title": "Chapter 2 Sweep Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_2_Sweep_Answers.md",
@@ -1586,12 +1885,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-ep5cp",
       "title": "Chapter 2 Sweep Exam",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_2_Sweep_Exam.md",
@@ -1603,12 +1904,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-t5zes",
       "title": "Chapter 3 Sweep Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_3_Sweep_Answers.md",
@@ -1620,12 +1923,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-m02x9",
       "title": "Chapter 3 Sweep Exam",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_3_Sweep_Exam.md",
@@ -1637,12 +1942,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-az5mm",
       "title": "Chapter 4 Sweep Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_4_Sweep_Answers.md",
@@ -1654,12 +1961,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-q8kaz",
       "title": "Chapter 4 Sweep Exam",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_4_Sweep_Exam.md",
@@ -1671,12 +1980,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-gqwol",
       "title": "Chapter 5 Sweep Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_5_Sweep_Answers.md",
@@ -1688,12 +1999,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-kztoa",
       "title": "Chapter 5 Sweep Exam",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_5_Sweep_Exam.md",
@@ -1705,12 +2018,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-af87m",
       "title": "Chapter 6 Sweep Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_6_Sweep_Answers.md",
@@ -1722,12 +2037,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-h4cm9",
       "title": "Chapter 6 Sweep Exam",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_6_Sweep_Exam.md",
@@ -1739,12 +2056,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-1kltl",
       "title": "Chapter 7 Sweep Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_7_Sweep_Answers.md",
@@ -1756,12 +2075,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-jdjz8",
       "title": "Chapter 7 Sweep Exam",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_7_Sweep_Exam.md",
@@ -1773,12 +2094,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-05oy8",
       "title": "Chapter 8 Sweep Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_8_Sweep_Answers.md",
@@ -1790,12 +2113,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-lmft2",
       "title": "Chapter 8 Sweep Exam",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_8_Sweep_Exam.md",
@@ -1807,12 +2132,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-ud1zt",
       "title": "Chapter 9 Sweep Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_9_Sweep_Answers.md",
@@ -1824,12 +2151,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-i856n",
       "title": "Chapter 9 Sweep Exam",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/Sweeps/微積分/Chapter_9_Sweep_Exam.md",
@@ -1841,12 +2170,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-khhud",
       "title": "Answers A",
-      "course": "Transfer",
+      "course": "英文",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/UST_Transfer_English/Answers_A.md",
@@ -1858,12 +2189,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-j4gv2",
       "title": "Learning Status",
-      "course": "Transfer",
+      "course": "英文",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/UST_Transfer_English/Learning_Status.md",
@@ -1875,12 +2208,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-zqxgi",
       "title": "Mock Exam A",
-      "course": "Transfer",
+      "course": "英文",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/UST_Transfer_English/Mock_Exam_A.md",
@@ -1892,12 +2227,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-dlj6s",
       "title": "Answers 1",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Answers_1.md",
@@ -1909,12 +2246,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-b84iv",
       "title": "Answers 2",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Answers_2.md",
@@ -1926,12 +2265,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-a5aqn",
       "title": "Learning Status",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Learning_Status.md",
@@ -1943,12 +2284,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-5g8m2",
       "title": "Mock Exam 2",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Mock_Exam_2.md",
@@ -1960,12 +2303,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-37j0k",
       "title": "Targeted Answers 1",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Targeted_Answers_1.md",
@@ -1977,12 +2322,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-4q891",
       "title": "Targeted Answers 2",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Targeted_Answers_2.md",
@@ -1994,12 +2341,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-5gkdx",
       "title": "Targeted Exam 1",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Targeted_Exam_1.md",
@@ -2011,12 +2360,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-3zlzj",
       "title": "Targeted Exam 2",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Targeted_Exam_2.md",
@@ -2028,12 +2379,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-xjvmy",
       "title": "Vector Analysis",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Vector_Analysis.md",
@@ -2045,12 +2398,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-bww7u",
       "title": "Vector Analysis Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Vector_Analysis_Answers.md",
@@ -2062,12 +2417,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-56o6z",
       "title": "Vector Analysis Mock Exam Answers",
-      "course": "Transfer",
+      "course": "微積分",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/微積分/Vector_Analysis_Mock_Exam_Answers.md",
@@ -2079,12 +2436,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-bw1vq",
       "title": "Answers 1",
-      "course": "Transfer",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/機率與統計/Answers_1.md",
@@ -2096,12 +2455,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-zz1ap",
       "title": "Answers 2",
-      "course": "Transfer",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/機率與統計/Answers_2.md",
@@ -2113,12 +2474,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-zoibg",
       "title": "Answers 3",
-      "course": "Transfer",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/機率與統計/Answers_3.md",
@@ -2130,12 +2493,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-0m8q4",
       "title": "Learning Status",
-      "course": "Transfer",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/機率與統計/Learning_Status.md",
@@ -2147,12 +2512,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-awp05",
       "title": "Mock Exam 1",
-      "course": "Transfer",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/機率與統計/Mock_Exam_1.md",
@@ -2164,12 +2531,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-umth3",
       "title": "Mock Exam 2",
-      "course": "Transfer",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/機率與統計/Mock_Exam_2.md",
@@ -2181,12 +2550,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-p7i1k",
       "title": "Mock Exam 3",
-      "course": "Transfer",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/機率與統計/Mock_Exam_3.md",
@@ -2198,12 +2569,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-fvhcd",
       "title": "Quiz Study Guide",
-      "course": "Transfer",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/機率與統計/Quiz_Study_Guide.md",
@@ -2215,12 +2588,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-ia77r",
       "title": "Answers 1",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Answers_1.md",
@@ -2232,12 +2607,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-lf5rw",
       "title": "Answers 3",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Answers_3.md",
@@ -2249,12 +2626,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-pv4hd",
       "title": "Answers 4",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Answers_4.md",
@@ -2266,12 +2645,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-6huxu",
       "title": "Answers 5",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Answers_5.md",
@@ -2283,12 +2664,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-apgv0",
       "title": "Answers 6",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Answers_6.md",
@@ -2300,12 +2683,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-2mk5p",
       "title": "Answers 7",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Answers_7.md",
@@ -2317,12 +2702,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-25f48",
       "title": "Answers 8",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Answers_8.md",
@@ -2334,12 +2721,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-0b27e",
       "title": "Learning Status",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Learning_Status.md",
@@ -2351,12 +2740,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-9dg0p",
       "title": "Mock Exam 3",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Mock_Exam_3.md",
@@ -2368,12 +2759,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-kq3my",
       "title": "Mock Exam 4",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Mock_Exam_4.md",
@@ -2385,12 +2778,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-01dts",
       "title": "Mock Exam 5",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Mock_Exam_5.md",
@@ -2402,12 +2797,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-sfxb6",
       "title": "Mock Exam 6",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Mock_Exam_6.md",
@@ -2419,12 +2816,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-9jc6z",
       "title": "Mock Exam 7",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Mock_Exam_7.md",
@@ -2436,12 +2835,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-qd08t",
       "title": "Mock Exam 8",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Mock_Exam_8.md",
@@ -2453,12 +2854,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-poz5q",
       "title": "Targeted Answers 1",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Targeted_Answers_1.md",
@@ -2470,12 +2873,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-w7nj2",
       "title": "Targeted Answers 2",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Targeted_Answers_2.md",
@@ -2487,12 +2892,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-6onp9",
       "title": "Targeted Exam 1",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Targeted_Exam_1.md",
@@ -2504,12 +2911,14 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-auto-1795522194439-i174l",
       "title": "Targeted Exam 2",
-      "course": "Transfer",
+      "course": "計算機概論",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Transfer/計算機概論/Targeted_Exam_2.md",
@@ -2521,7 +2930,9 @@
         "AI認證",
         "Transfer",
         "自動收錄"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-os-ch1-notes",
@@ -2539,7 +2950,9 @@
         "作業系統",
         "Dual-mode",
         "中斷"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-ch2-notes",
@@ -2557,7 +2970,9 @@
         "作業系統",
         "System Call",
         "Microkernel"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-ch3-notes",
@@ -2576,7 +2991,9 @@
         "PCB",
         "Context Switch",
         "IPC"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-ch4-notes",
@@ -2595,7 +3012,9 @@
         "Threads",
         "並行性",
         "Concurrency"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-ch5-notes",
@@ -2614,7 +3033,9 @@
         "Synchronization",
         "Semaphore",
         "臨界區"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-stats-ch1-notes",
@@ -2632,7 +3053,9 @@
         "統計學",
         "敘述統計",
         "四分位距"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-stats-ch2-notes",
@@ -2650,7 +3073,9 @@
         "統計學",
         "條件機率",
         "貝氏定理"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-stats-ch3-notes",
@@ -2669,7 +3094,9 @@
         "二項分配",
         "卜瓦松分配",
         "期望值"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-stats-ch4-notes",
@@ -2688,7 +3115,9 @@
         "常態分配",
         "Z值",
         "指數分配"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch1-notes",
@@ -2706,7 +3135,9 @@
         "經濟學",
         "機會成本",
         "十大原理"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch2-notes",
@@ -2724,7 +3155,9 @@
         "經濟學",
         "PPF",
         "生產可能曲線"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch3-notes",
@@ -2743,7 +3176,9 @@
         "比較利益",
         "絕對利益",
         "貿易利得"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch4-notes",
@@ -2761,7 +3196,9 @@
         "經濟學",
         "供需法則",
         "市場均衡"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch5-notes",
@@ -2780,7 +3217,9 @@
         "彈性",
         "中點法",
         "總收益"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch6-notes",
@@ -2799,7 +3238,9 @@
         "價格上限",
         "價格下限",
         "租稅歸宿"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch7-notes",
@@ -2818,7 +3259,9 @@
         "消費者剩餘",
         "生產者剩餘",
         "市場福利"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch8-notes",
@@ -2837,7 +3280,9 @@
         "無謂損失",
         "DWL",
         "拉弗曲線"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch9-notes",
@@ -2856,7 +3301,9 @@
         "國際貿易",
         "關稅",
         "進口配額"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-recite-html",
@@ -2875,7 +3322,9 @@
         "福利經濟學",
         "HTML",
         "互動背誦"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-ch1-notes",
@@ -2894,7 +3343,9 @@
         "虛擬碼",
         "ADT",
         "Big-O"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-ch2-notes",
@@ -2913,7 +3364,9 @@
         "搜尋演算法",
         "雜湊",
         "碰撞解決"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-ch3-notes",
@@ -2932,7 +3385,9 @@
         "鏈結串列",
         "期末考",
         "Linked List"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-recite-html",
@@ -2951,7 +3406,9 @@
         "互動表",
         "HTML",
         "考點速查"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-recite-md",
@@ -2968,7 +3425,9 @@
         "期中考",
         "速記卡",
         "Markdown"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-cs-mock1",
@@ -2986,7 +3445,9 @@
         "模擬考",
         "管線化",
         "快取"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-cs-mock-master",
@@ -3004,7 +3465,9 @@
         "計算機概論",
         "高頻題",
         "Master"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-calc-mock1",
@@ -3022,7 +3485,9 @@
         "微積分",
         "極限",
         "級數"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-calc-vector",
@@ -3040,12 +3505,14 @@
         "微積分",
         "格林定理",
         "司托克定理"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-stat-mock-warmup",
       "title": "機率與統計 晨間暖身衝刺測驗卷",
-      "course": "機率與統計",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Prob_Stat/Mock_Exam_Morning_Warmup.md",
@@ -3057,12 +3524,14 @@
         "暖身題",
         "機率與統計",
         "每日衝刺"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-stat-mock-commondist",
       "title": "機率與統計 常見機率分配專題模擬試卷",
-      "course": "機率與統計",
+      "course": "統計學",
       "category": "Test_Bank",
       "type": "exam",
       "path": "Test_Bank/Exam_paper/Prob_Stat/Mock_Exam_CommonDist.md",
@@ -3075,7 +3544,9 @@
         "機率與統計",
         "機率分配",
         "常態分配"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-calc-ntu112-sol",
@@ -3093,7 +3564,9 @@
         "轉學考",
         "微積分B",
         "歷屆解答"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-calc-ntu113-sol",
@@ -3111,7 +3584,9 @@
         "轉學考",
         "微積分B",
         "歷屆解答"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-calc-ntu-master",
@@ -3129,7 +3604,9 @@
         "歷屆合輯",
         "微積分B",
         "觀念索引"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-cs-105-sol",
@@ -3147,7 +3624,9 @@
         "計算機概論",
         "轉學考",
         "歷屆解答"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust-115-answers",
@@ -3165,7 +3644,9 @@
         "評分規準",
         "詳解",
         "115"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-geo-tem-report",
@@ -3183,7 +3664,9 @@
         "地球物理",
         "TEM",
         "成果"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-geo-dc-report",
@@ -3201,7 +3684,9 @@
         "Wenner",
         "直流法",
         "成果"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch8-sol",
@@ -3220,7 +3705,9 @@
         "小考",
         "詳解",
         "DWL"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-master-sol",
@@ -3240,7 +3727,9 @@
         "全真詳解",
         "期中考",
         "Mankiw"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch1-2-sol",
@@ -3259,7 +3748,9 @@
         "十大原理",
         "機會成本",
         "作業詳解"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch2-3-sol",
@@ -3278,7 +3769,9 @@
         "PPF",
         "比較利益",
         "貿易利得"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch4-sol",
@@ -3297,7 +3790,9 @@
         "供需法則",
         "市場均衡",
         "作業詳解"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch5-sol",
@@ -3316,7 +3811,9 @@
         "中點法",
         "彈性",
         "總收益"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch6-sol",
@@ -3335,7 +3832,9 @@
         "價格上限",
         "價格下限",
         "租稅歸宿"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch7-sol",
@@ -3354,7 +3853,9 @@
         "消費者剩餘",
         "生產者剩餘",
         "市場福利"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch9-sol",
@@ -3373,7 +3874,9 @@
         "國際貿易",
         "關稅",
         "無謂損失"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-ch6",
@@ -3392,7 +3895,9 @@
         "期末考",
         "分頁與分段",
         "TLB"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-ch7",
@@ -3411,7 +3916,9 @@
         "期末考",
         "虛擬記憶體",
         "Thrashing"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-ch8",
@@ -3430,7 +3937,9 @@
         "期末考",
         "磁碟排程",
         "RAID"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-ch4",
@@ -3449,7 +3958,9 @@
         "期末考",
         "堆疊",
         "運算式解析"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch19",
@@ -3468,7 +3979,9 @@
         "期末考",
         "勞動經濟學",
         "人力資本"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch20",
@@ -3487,7 +4000,9 @@
         "期末考",
         "所得不均",
         "政治哲學"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch28",
@@ -3506,7 +4021,9 @@
         "期末考",
         "總體經濟學",
         "失業率"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-final-recite-html",
@@ -3527,7 +4044,9 @@
         "互動背誦",
         "HTML",
         "AI認證"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-final-recite-md",
@@ -3546,7 +4065,9 @@
         "速記卡",
         "Markdown",
         "AI認證"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-os-index",
@@ -3564,7 +4085,9 @@
         "作業系統",
         "總目錄",
         "索引導航"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-stats-ch5-notes",
@@ -3583,7 +4106,9 @@
         "離散分配",
         "二項分配",
         "卜瓦松分配"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-stats-index",
@@ -3601,7 +4126,9 @@
         "統計學",
         "總目錄",
         "索引導航"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-final-recite-html",
@@ -3622,7 +4149,9 @@
         "互動背誦",
         "HTML",
         "AI認證"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-final-recite-md",
@@ -3641,7 +4170,9 @@
         "速記卡",
         "Markdown",
         "AI認證"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-index",
@@ -3660,7 +4191,9 @@
         "總目錄",
         "索引導航",
         "張李治華"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-readme",
@@ -3678,7 +4211,9 @@
         "資料與檔案結構",
         "課程導讀",
         "期中考範圍"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ds-index",
@@ -3696,7 +4231,9 @@
         "資料與檔案結構",
         "總目錄",
         "索引導航"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-calc-ntu114-sol",
@@ -3714,7 +4251,9 @@
         "微積分B",
         "歷屆試題",
         "全真詳解"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-econ-ch12-sol",
@@ -3733,7 +4272,9 @@
         "期末考",
         "稅制設計",
         "作業詳解"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch22-sol",
@@ -3752,7 +4293,9 @@
         "期末考",
         "資訊不對稱",
         "作業詳解"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch28-sol",
@@ -3771,7 +4314,9 @@
         "期末考",
         "失業",
         "作業詳解"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-final-master-sol",
@@ -3790,7 +4335,9 @@
         "期末考",
         "總合輯",
         "作業詳解"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch12",
@@ -3809,7 +4356,9 @@
         "期末考",
         "稅制設計",
         "章節教材"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-econ-ch22",
@@ -3828,7 +4377,9 @@
         "期末考",
         "個經前沿",
         "章節教材"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ust116-report-6yr",
@@ -3846,7 +4397,9 @@
         "台聯大116",
         "清大資工",
         "考情分析"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-flashcards",
@@ -3864,7 +4417,9 @@
         "台聯大116",
         "閃卡",
         "抗遺忘"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-calc-diag-01",
@@ -3882,7 +4437,9 @@
         "微積分",
         "台聯大116",
         "喚醒診斷"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-calc-diag-01-ans",
@@ -3900,7 +4457,9 @@
         "微積分",
         "詳解",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-cs-diag-01",
@@ -3918,7 +4477,9 @@
         "計算機概論",
         "台聯大116",
         "喚醒診斷"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-cs-diag-01-ans",
@@ -3936,7 +4497,9 @@
         "計算機概論",
         "詳解",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-eng-diag-01",
@@ -3954,7 +4517,9 @@
         "英文",
         "台聯大116",
         "喚醒診斷"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-eng-diag-01-ans",
@@ -3972,7 +4537,9 @@
         "英文",
         "詳解",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-stats-ch6-notes",
@@ -3992,7 +4559,9 @@
         "連續分配",
         "常態分配",
         "指數分配"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-stats-ch7-notes",
@@ -4012,7 +4581,9 @@
         "抽樣分配",
         "中央極限定理",
         "標準誤"
-      ]
+      ],
+      "semester": "115-1",
+      "archived": false
     },
     {
       "id": "del-ust116-calc-notability-bank",
@@ -4031,7 +4602,9 @@
         "題庫",
         "Notability",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-cs-notability-bank",
@@ -4050,7 +4623,9 @@
         "題庫",
         "Notability",
         "台聯大116"
-      ]
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
     },
     {
       "id": "del-ust116-eng-ust-bank",
@@ -4068,101 +4643,306 @@
         "英文",
         "題庫",
         "台聯大116"
+      ],
+      "semester": "長期/轉學考",
+      "archived": false
+    },
+    {
+      "id": "del-ust116-cs-notes-index",
+      "title": "台聯大 A4 計算機概論 完整講義總覽 (_INDEX + 近10屆256題考頻矩陣)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/_INDEX.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "統整 47 份 Notability 筆記與 105–115 近 10 屆台聯大 A4 計概考古題（256 題完整互斥考頻矩陣）、115 失誤急救索引、170 處原筆記勘誤高危提醒與 20 條考前必背清單。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "總覽"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch1",
+      "title": "Ch1 資料表示與數位邏輯 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_1_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋進制、補數溢位、IEEE 754、數碼文字碼、Parity/CRC/Hamming、布林與 K-map、萬用閘/SR Latch、RCL 與多媒體壓縮（9 節、27 題 Python 驗算、20 處勘誤、105–115 歷屆 36 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch1"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch2",
+      "title": "Ch2 計算機組織與記憶體階層 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_2_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋 Von Neumann、匯流排/定址、RISC/CISC 與 Pipeline、SRAM/DRAM/SSD、Cache Tag/Index/Offset 與 2D 陣列 Miss、MMIO、DMA/中斷、磁碟與 RAID 0–6、MCU/Thumb-2（9 節、23 題 Python 驗算、15 處勘誤、歷屆 23 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch2"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch3",
+      "title": "Ch3 作業系統 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_3_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋 OS 演進與 VM、Process 五態/PCB、fork()（含 111 Q24=1296）、排班與 RMS、Peterson/Bakery、Deadlock 與 Banker's Algorithm、Paging/TLB/EMAT 與虛擬記憶體/Belady's Anomaly（9 節、27 題 Python 驗算、24 處勘誤、歷屆 24 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch3"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch4",
+      "title": "Ch4 C/C++ 程式追蹤、OOP 與 Java (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_4_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋 C 指標/字串/巨集、static/volatile/遞迴、C++ 建構解構/std::move/RVO/預設參數與 const T& 重載、virtual 動態綁定、Java 對照與 Scheme 追蹤（9 節、24 題 gcc/g++/javac/Python 驗算、25 處勘誤、歷屆 44 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch4"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch5",
+      "title": "Ch5 資料結構 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_5_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋 ADT/陣列、Linked List 先連後斷（115 Q8 急救）、Stack/Catalan、Circular Queue、二元樹/走訪還原/LCRS、BST Successor（115 Q11 急救）、Heap/Ternary Heap、Graph、Hashing（115 Q9）、AVL/Huffman/B-Tree（10 節、28 題 Python 驗算、29 處勘誤、歷屆 32 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch5"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch6",
+      "title": "Ch6 演算法、複雜度與計算理論 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_6_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋漸近分析、經典遞迴/Ackermann（ERR-014/165）、Master Theorem 延伸、二分搜尋、全排序追蹤、MST/最短路徑（Floyd k 外層）、Huffman、P vs NP 終極抗遺忘專章（115 Q19+ERR-168）與圖靈機（9 節、25 題 Python 驗算、17 處勘誤、歷屆 31 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch6"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch7",
+      "title": "Ch7 計算機網路原理 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_7_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋拓樸/設備/OSI vs TCP-IP、實體層與 5G/Wi-Fi、Ethernet Preamble（115 Q7 急救）/CSMA-CA、CIDR 子網切割、NAT（115 Q18 急救）與 IPv6 nibble、ARP/ICMP、TCP/UDP/SCTP 與應用層 Port 總表（9 節、24 題 Python ipaddress 驗算、19 處勘誤、歷屆 31 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch7"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch8",
+      "title": "Ch8 資料庫系統與資訊安全 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_8_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋 ANSI/SPARC、ERD/EER、正規化 1NF–BCNF、SQL 與關聯式代數、B-Tree Index/ACID/2PL、NoSQL/CAP、CIANA 與攻擊防禦、RSA/Hybrid/AES（批判剖析 114 Q19）、數位簽章/MAC/區塊鏈（9 節、26 題 sqlite3/Python 驗算、20 處勘誤、歷屆 16 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch8"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch9",
+      "title": "Ch9 系統軟體、軟工、圖學與 AI 專題 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_9_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋 Assembler/Linker/Loader、Compiler vs Interpreter（113 Q1）、SDLC/UML/白黑箱測試、GoF 設計模式（Factory Method 113 Q6）、Gouraud/Phong/全域光照、AI/電商與邏輯推演（6 節、18 題 Python 驗算、4 處勘誤、歷屆 19 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch9"
       ]
     }
   ],
   "announcements": [
     {
       "id": "ann-dash-1",
-      "date": "12-23",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178745",
-      "isHot": true,
-      "title": "Important Notice：Statistics Final Grades Now Available",
-      "author": "邱鼎超",
-      "course": "統計學",
-      "content": "各位同學好:\n統計學期末作業與期末考成績已調整完畢，總成績也已更新。\n請至「成績計算」中的「統計學總成績」欄位查看。\n（最後 總成績請以「統計學總成績」欄位為準 ，並非「總成績」欄位）\n若對成績有疑問，請留言與助教聯繫，謝謝！\nDear students,\nThe Statistics final assignment and final exam scores have been adjusted, and the overall grades have been updated.\nPlease check your grade in the \"統計學總成績\" (Statistics Overall Grade) column under \"成績計算\" (Grade Calculation).\n(Your final overall grade is the one shown in the \"統計學總成績\" column , not the \"總成績\" (Overall Grade) column.)\nIf you have any questions about your grade, please leave a message for the TA. Thank you!",
-      "fullDate": "2026-12-23",
       "bulletinId": "178745",
+      "date": "12-23",
+      "fullDate": "2026-12-23",
+      "course": "統計學",
+      "title": "Important Notice：Statistics Final Grades Now Available",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178745",
+      "author": "邱鼎超",
+      "content": "各位同學好:\n統計學期末作業與期末考成績已調整完畢，總成績也已更新。\n請至「成績計算」中的「統計學總成績」欄位查看。\n（最後 總成績請以「統計學總成績」欄位為準 ，並非「總成績」欄位）\n若對成績有疑問，請留言與助教聯繫，謝謝！\nDear students,\nThe Statistics final assignment and final exam scores have been adjusted, and the overall grades have been updated.\nPlease check your grade in the \"統計學總成績\" (Statistics Overall Grade) column under \"成績計算\" (Grade Calculation).\n(Your final overall grade is the one shown in the \"統計學總成績\" column , not the \"總成績\" (Overall Grade) column.)\nIf you have any questions about your grade, please leave a message for the TA. Thank you!",
       "attachments": []
     },
     {
       "id": "ann-dash-2",
-      "date": "12-23",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178727",
-      "isHot": true,
-      "title": "補充說明:公布於eeclass之總成績即為通識地球物理最終學期成績，請同學查閱。",
-      "author": "陳洲生",
-      "course": "通識地球物理",
-      "content": "通識地球物理學期成績之計算包括:\n實習報告(地震與地電共3次60%)+期中(20%)+期末(20%)\n已明示於開課第一天之講義；公布於eeclass之總成績即為最終之學期成績。\n有關期末點名僅供學期成績不及格者可否調整之參考。\n若成績分數有疑問者請於12/28(星期一)前於eeclass私人留言\n陳老師",
-      "fullDate": "2026-12-23",
       "bulletinId": "178727",
+      "date": "12-23",
+      "fullDate": "2026-12-23",
+      "course": "通識地球物理",
+      "title": "補充說明:公布於eeclass之總成績即為通識地球物理最終學期成績，請同學查閱。",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178727",
+      "author": "陳洲生",
+      "content": "通識地球物理學期成績之計算包括:\n實習報告(地震與地電共3次60%)+期中(20%)+期末(20%)\n已明示於開課第一天之講義；公布於eeclass之總成績即為最終之學期成績。\n有關期末點名僅供學期成績不及格者可否調整之參考。\n若成績分數有疑問者請於12/28(星期一)前於eeclass私人留言\n陳老師",
       "attachments": []
     },
     {
       "id": "ann-dash-3",
-      "date": "12-23",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
-      "isHot": true,
-      "title": "學期總成績公告",
-      "author": "何明哲",
-      "course": "經濟學",
-      "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
-      "fullDate": "2026-12-23",
       "bulletinId": "178658",
+      "date": "12-23",
+      "fullDate": "2026-12-23",
+      "course": "經濟學",
+      "title": "學期總成績公告",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
+      "author": "何明哲",
+      "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
       "attachments": [
         "學期成績.pdf"
       ]
     },
     {
       "id": "ann-dash-4",
-      "date": "12-22",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178560",
-      "isHot": true,
-      "title": "通識地球物理學期成績公布於eeclass之總成績，請同學查閱。",
-      "author": "陳洲生",
-      "course": "通識地球物理",
-      "content": "成績分數之計算: 實習報告(地震與地電共3次 6 0 % )+ 期中( 20% )+ 期末( 20% )\n成績分數有疑問者 請於12/28(星期一)前 eeclass 私人留言\n陳老師",
-      "fullDate": "2026-12-22",
       "bulletinId": "178560",
+      "date": "12-22",
+      "fullDate": "2026-12-22",
+      "course": "通識地球物理",
+      "title": "通識地球物理學期成績公布於eeclass之總成績，請同學查閱。",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178560",
+      "author": "陳洲生",
+      "content": "成績分數之計算: 實習報告(地震與地電共3次 6 0 % )+ 期中( 20% )+ 期末( 20% )\n成績分數有疑問者 請於12/28(星期一)前 eeclass 私人留言\n陳老師",
       "attachments": []
     },
     {
       "id": "ann-dash-5",
-      "date": "12-22",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178496",
-      "isHot": true,
-      "title": "Important Notice: Final Assignment and Final Exam Grades",
-      "author": "邱鼎超",
-      "course": "統計學",
-      "content": "各位同學好：\n期末作業與期末考的成績已經公布，請儘速查看。\n若對成績有疑問，請於 12/23（三）下午 1:30–5:00 至 志希館 314 查閱試卷。\n期末作業若是寫在自己的筆記本上，想領回的同學也請於同一時段前來領取。\n祝大家期末順利，謝謝！\nDear students,\nGrades for the final assignment and the final exam have been released. Please check them as soon as possible.\nIf you have any questions about your grades, please come to Room 314, Zhixi Hall (志希館) on Wednesday, December 23, between 1:30 and 5:00 p.m. to review your papers.\nIf you wrote your final assignment in your own notebook and would like it back, you may pick it up during the same time slot.\nGood luck with the rest of your finals, and thank you!",
-      "fullDate": "2026-12-22",
       "bulletinId": "178496",
+      "date": "12-22",
+      "fullDate": "2026-12-22",
+      "course": "統計學",
+      "title": "Important Notice: Final Assignment and Final Exam Grades",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178496",
+      "author": "邱鼎超",
+      "content": "各位同學好：\n期末作業與期末考的成績已經公布，請儘速查看。\n若對成績有疑問，請於 12/23（三）下午 1:30–5:00 至 志希館 314 查閱試卷。\n期末作業若是寫在自己的筆記本上，想領回的同學也請於同一時段前來領取。\n祝大家期末順利，謝謝！\nDear students,\nGrades for the final assignment and the final exam have been released. Please check them as soon as possible.\nIf you have any questions about your grades, please come to Room 314, Zhixi Hall (志希館) on Wednesday, December 23, between 1:30 and 5:00 p.m. to review your papers.\nIf you wrote your final assignment in your own notebook and would like it back, you may pick it up during the same time slot.\nGood luck with the rest of your finals, and thank you!",
+      "attachments": []
+    },
+    {
+      "id": "ann-41261-178150",
+      "bulletinId": "178150",
+      "date": "12-18",
+      "fullDate": "2026-12-18",
+      "course": "資料與檔案結構",
+      "title": "期末考成績與閱卷公告",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178150",
+      "author": "廖柏廉",
+      "content": "同學們好：\n助教已在作業區公告了大家的期末考成績，現開放兩個時段給同學查看考卷，分別是：\n12/28(一) 14:00-16:00\n12/30(三) 14:00-16:00\n請同學在以下的Excel表單中進行登記，需要注意的是：\n1.有登記閱卷的同學務必準時前來。\n2.若登記後臨時有困難或有其他問題的同學請即時寄信給兩位助教。\n3.若有未登記閱卷或未改約時間者，將視為放棄本次閱卷權益，期末考成績即以公告分數定案並計算學期成績上傳學校，此後將無法接受再次閱卷，請同學們自行斟酌掌握。\n閱卷登記連結\n祝 寒假快樂\n助教",
       "attachments": []
     },
     {
       "id": "ann-41079-178117",
-      "date": "12-18",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178117",
-      "isHot": true,
-      "title": "通識地球物理-期末考考前提醒",
-      "author": "陳品瑞",
-      "course": "通識地球物理",
-      "content": "各位同學，您好:\n2026/12/21 13:00-14:00(UTC+8)\n將進行通識地球物理學 期末考\n使用ee-class線上測驗\n考試題目 每題5分 ， 全對才給分\n助教 強烈建議 各位同學\n一定要試做 模擬考題 ， 熟悉如何操作\n模擬考題是讓各位熟悉如何操作，裡面答案不一定正確\n考試當天操作系統 不能接受任何切換視窗 (包含 LINE訊息彈出也會直接中斷考試 )\n強烈不建議使用單機雙螢幕考試 ，按到螢幕外會被記切換視窗 直接中斷考試\n當天 13:50會發email 提醒尚未繳交同學交卷\n當天助教會在上課教室，如果考試當天有任何問題\n可以到上課教室 綜教館122\n聯絡信箱: perry720851@gmail.com",
-      "fullDate": "2026-12-18",
       "bulletinId": "178117",
+      "date": "12-18",
+      "fullDate": "2026-12-18",
+      "course": "通識地球物理",
+      "title": "通識地球物理-期末考考前提醒",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178117",
+      "author": "陳品瑞",
+      "content": "各位同學，您好:\n2026/12/21 13:00-14:00(UTC+8)\n將進行通識地球物理學 期末考\n使用ee-class線上測驗\n考試題目 每題5分 ， 全對才給分\n助教 強烈建議 各位同學\n一定要試做 模擬考題 ， 熟悉如何操作\n模擬考題是讓各位熟悉如何操作，裡面答案不一定正確\n考試當天操作系統 不能接受任何切換視窗 (包含 LINE訊息彈出也會直接中斷考試 )\n強烈不建議使用單機雙螢幕考試 ，按到螢幕外會被記切換視窗 直接中斷考試\n當天 13:50會發email 提醒尚未繳交同學交卷\n當天助教會在上課教室，如果考試當天有任何問題\n可以到上課教室 綜教館122\n聯絡信箱: perry720851@gmail.com",
       "attachments": []
     },
     {
       "id": "ann-41725-177941",
-      "date": "12-17",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177941",
-      "isHot": false,
-      "title": "經濟學期末考注意事項",
-      "author": "何明哲",
-      "course": "經濟學",
-      "content": "本次期末考之教室分配名單已附於附件，請務必先行確認\n考試當天將於各教室公告座位表，請依規定入座\n考試時間：\n12/21(一) 9:00～11:50\n考試注意事項如下：\n請攜帶 學生證 及 書寫工具\n除上述物品外，其餘物品請於考試前放置於講台\n手機請調整為 靜音模式 ，並不得使用\n本次考試 教室 為：\n- 志希館 I_204\n- 管理二館 I1_105\n請同學遵守考場規定，預祝考試順利\n若有疑問歡迎隨時詢問\n1.\n2.",
-      "fullDate": "2026-12-17",
       "bulletinId": "177941",
+      "date": "12-17",
+      "fullDate": "2026-12-17",
+      "course": "經濟學",
+      "title": "經濟學期末考注意事項",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177941",
+      "author": "何明哲",
+      "content": "本次期末考之教室分配名單已附於附件，請務必先行確認\n考試當天將於各教室公告座位表，請依規定入座\n考試時間：\n12/21(一) 9:00～11:50\n考試注意事項如下：\n請攜帶 學生證 及 書寫工具\n除上述物品外，其餘物品請於考試前放置於講台\n手機請調整為 靜音模式 ，並不得使用\n本次考試 教室 為：\n- 志希館 I_204\n- 管理二館 I1_105\n請同學遵守考場規定，預祝考試順利\n若有疑問歡迎隨時詢問\n1.\n2.",
       "attachments": [
         "I1-105學生名單.pdf",
         "I-204學生名單.pdf"
@@ -4170,153 +4950,140 @@
     },
     {
       "id": "ann-41725-177482",
-      "date": "12-15",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177482",
-      "isHot": false,
-      "title": "CH13 練習題",
-      "author": "何明哲",
-      "course": "經濟學",
-      "content": "本份習題供同學們練習，無須繳交。",
-      "fullDate": "2026-12-15",
       "bulletinId": "177482",
+      "date": "12-15",
+      "fullDate": "2026-12-15",
+      "course": "經濟學",
+      "title": "CH13 練習題",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177482",
+      "author": "何明哲",
+      "content": "本份習題供同學們練習，無須繳交。",
       "attachments": [
         "CH13練習題.pdf"
       ]
     },
     {
       "id": "ann-41725-177211",
-      "date": "12-13",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177211",
-      "isHot": true,
-      "title": "期末考試範圍",
-      "author": "張李治華",
-      "course": "經濟學",
-      "content": "Ch10~13 , Ch19~22, Ch28\n惟通用全書的概念會重複出現, 並不在此限",
-      "fullDate": "2026-12-13",
       "bulletinId": "177211",
+      "date": "12-13",
+      "fullDate": "2026-12-13",
+      "course": "經濟學",
+      "title": "期末考試範圍",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177211",
+      "author": "張李治華",
+      "content": "Ch10~13 , Ch19~22, Ch28\n惟通用全書的概念會重複出現, 並不在此限",
       "attachments": []
     },
     {
       "id": "ann-41261-177076",
-      "date": "12-11",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177076",
-      "isHot": true,
-      "title": "【修正版】期末考時程及考試範圍公告",
-      "author": "羅泓勛",
-      "course": "資料與檔案結構",
-      "content": "【修正版】期末考時程及考試範圍公告\n考試開始時間：12/18（五）09:00，建議提前到達試場查看當天考試座位\n期末考考試範圍為第三章自 3-4（含）以後，以及第四章、第五章、第七章。\n第六章不列入考試範圍。\n考試地點：\n(1) 管二館I1-017 教室：學號108403204～114403060\n(2) 管二館I1-006 教室：學號114403061～115423085\n教室分配如附件所示，請自行確認\n詳細座位表會於考試當天公布至教室前方\n考試開始30分鐘後可以提早繳卷離場，且不再允許入場考試\n座位表考試當天公布，請提前到教室查閱，依座位表就坐9點準時開始考試\n請勿使用翻譯機、字典，也不可攜帶計算機，並請將手機關機\n為維持考場秩序，避免誤會，到達試場後請將包包、課本、隨身物放置教室前集中\n考試期間離場後不得再入場，故考前請記得先上洗手間\n考慮考試公平性，本次考試需事先請假，並持醫院之住院證明，始得補考\n作答嚴禁參考其他同學的答案，被發現者將收回其考卷，該科學期成績以0分計算\n繳卷時，請將「題目卷」及「答案卷」一起繳回，若有違反，以0分計算\n不可以使用鉛筆作答\n教室分配： https://docs.google.com/spreadsheets/d/1bQ33NZRfX44pshKbaqRQA0KIMO53SaWw_tmWaCqsJVo/edit?usp=sharing\n祝考試順利！\n助教",
-      "fullDate": "2026-12-11",
       "bulletinId": "177076",
+      "date": "12-11",
+      "fullDate": "2026-12-11",
+      "course": "資料與檔案結構",
+      "title": "【修正版】期末考時程及考試範圍公告",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177076",
+      "author": "羅泓勛",
+      "content": "【修正版】期末考時程及考試範圍公告\n考試開始時間：12/18（五）09:00，建議提前到達試場查看當天考試座位\n期末考考試範圍為第三章自 3-4（含）以後，以及第四章、第五章、第七章。\n第六章不列入考試範圍。\n考試地點：\n(1) 管二館I1-017 教室：學號108403204～114403060\n(2) 管二館I1-006 教室：學號114403061～115423085\n教室分配如附件所示，請自行確認\n詳細座位表會於考試當天公布至教室前方\n考試開始30分鐘後可以提早繳卷離場，且不再允許入場考試\n座位表考試當天公布，請提前到教室查閱，依座位表就坐9點準時開始考試\n請勿使用翻譯機、字典，也不可攜帶計算機，並請將手機關機\n為維持考場秩序，避免誤會，到達試場後請將包包、課本、隨身物放置教室前集中\n考試期間離場後不得再入場，故考前請記得先上洗手間\n考慮考試公平性，本次考試需事先請假，並持醫院之住院證明，始得補考\n作答嚴禁參考其他同學的答案，被發現者將收回其考卷，該科學期成績以0分計算\n繳卷時，請將「題目卷」及「答案卷」一起繳回，若有違反，以0分計算\n不可以使用鉛筆作答\n教室分配： https://docs.google.com/spreadsheets/d/1bQ33NZRfX44pshKbaqRQA0KIMO53SaWw_tmWaCqsJVo/edit?usp=sharing\n祝考試順利！\n助教",
       "attachments": []
     },
     {
       "id": "ann-41261-177068",
-      "date": "12-11",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177068",
-      "isHot": true,
-      "title": "期末考公告更正",
-      "author": "黃毓芳",
-      "course": "資料與檔案結構",
-      "content": "同學們好，\n剛剛發佈的期末考公告範圍跟座位分配連結有誤！\n已更新並重新寄信通知，請同學務必以新的公告為準。\n助教",
-      "fullDate": "2026-12-11",
       "bulletinId": "177068",
+      "date": "12-11",
+      "fullDate": "2026-12-11",
+      "course": "資料與檔案結構",
+      "title": "期末考公告更正",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177068",
+      "author": "黃毓芳",
+      "content": "同學們好，\n剛剛發佈的期末考公告範圍跟座位分配連結有誤！\n已更新並重新寄信通知，請同學務必以新的公告為準。\n助教",
       "attachments": []
     },
     {
       "id": "ann-41261-176969",
-      "date": "12-10",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176969",
-      "isHot": true,
-      "title": "第六章講義已上線",
-      "author": "蘇坤良",
-      "course": "資料與檔案結構",
-      "content": "第六章講義已上線，預習複習兩相宜，請多加利用。 下載",
-      "fullDate": "2026-12-10",
       "bulletinId": "176969",
+      "date": "12-10",
+      "fullDate": "2026-12-10",
+      "course": "資料與檔案結構",
+      "title": "第六章講義已上線",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176969",
+      "author": "蘇坤良",
+      "content": "第六章講義已上線，預習複習兩相宜，請多加利用。 下載",
       "attachments": []
     },
     {
       "id": "ann-41741-176822",
-      "date": "12-09",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176822",
-      "isHot": false,
-      "title": "Important Notice: Final Exam on December 16 and Flexible Week (December 23)",
-      "author": "謝嘉盈",
-      "course": "統計學",
-      "content": "各位同學好：\n期末考與後續安排如下：\n下週三（12/16）：期末考。 請記得攜帶計算機。\n作業補交： 未能在今日上課前繳交作業者，仍有補交機會，繳交的成績以原得分的 60% 計算。需補交者， 請在 12/16 當天交給助教。\n第 16 週（12/23）：彈性週。 當天不用到教室上課。對成績有疑問的同學，請在下午 1:30–5:00 到志希館 314 討論。\n祝大家考試順利，加油！\nDear Students,\nPlease note the following arrangements for the final exam and the remainder of the semester:\nNext Wednesday (December 16): Final exam. Please remember to bring a calculator.\nLate assignment submissions: If you were unable to submit the final assignment before today's class, you may still submit it late. Late submissions will receive 60% of the original score. Please hand your assignment to the TA on December 16.\nWeek 16 (December 23): Flexible discussion week. There will be no class. If you have any questions about your grades, please come to Room I314, Zhi-Xi Building, between 1:30 PM and 5:00 PM.\nGood luck on your exam!",
-      "fullDate": "2026-12-09",
       "bulletinId": "176822",
+      "date": "12-09",
+      "fullDate": "2026-12-09",
+      "course": "統計學",
+      "title": "Important Notice: Final Exam on December 16 and Flexible Week (December 23)",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176822",
+      "author": "謝嘉盈",
+      "content": "各位同學好：\n期末考與後續安排如下：\n下週三（12/16）：期末考。 請記得攜帶計算機。\n作業補交： 未能在今日上課前繳交作業者，仍有補交機會，繳交的成績以原得分的 60% 計算。需補交者， 請在 12/16 當天交給助教。\n第 16 週（12/23）：彈性週。 當天不用到教室上課。對成績有疑問的同學，請在下午 1:30–5:00 到志希館 314 討論。\n祝大家考試順利，加油！\nDear Students,\nPlease note the following arrangements for the final exam and the remainder of the semester:\nNext Wednesday (December 16): Final exam. Please remember to bring a calculator.\nLate assignment submissions: If you were unable to submit the final assignment before today's class, you may still submit it late. Late submissions will receive 60% of the original score. Please hand your assignment to the TA on December 16.\nWeek 16 (December 23): Flexible discussion week. There will be no class. If you have any questions about your grades, please come to Room I314, Zhi-Xi Building, between 1:30 PM and 5:00 PM.\nGood luck on your exam!",
       "attachments": [
         "I204_統計學期末考座位表.pdf"
       ]
     },
     {
       "id": "ann-41725-176615",
-      "date": "12-08",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176615",
-      "isHot": false,
-      "title": "作業CH21",
-      "author": "何明哲",
-      "course": "經濟學",
-      "content": "CH21 作業已發布於測驗中， 共有一個測驗\n繳交期限為 12 /13 的晚上23:30 ， 在時限內完成以原始分數計算\n作業補交從 12/13 的 晚上23:30 開放至 12 /16 的晚上21:00\n在補交期限內以原始分數的 80% 計算\n超過補交時間後，分數以 0分 計算，請各位同學留意繳交時間\n繳交時間以ee-class上傳的時間為主\n若有疑問可以寫信詢問助教",
-      "fullDate": "2026-12-08",
       "bulletinId": "176615",
+      "date": "12-08",
+      "fullDate": "2026-12-08",
+      "course": "經濟學",
+      "title": "作業CH21",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176615",
+      "author": "何明哲",
+      "content": "CH21 作業已發布於測驗中， 共有一個測驗\n繳交期限為 12 /13 的晚上23:30 ， 在時限內完成以原始分數計算\n作業補交從 12/13 的 晚上23:30 開放至 12 /16 的晚上21:00\n在補交期限內以原始分數的 80% 計算\n超過補交時間後，分數以 0分 計算，請各位同學留意繳交時間\n繳交時間以ee-class上傳的時間為主\n若有疑問可以寫信詢問助教",
       "attachments": [
         "作業(CH21).pdf"
       ]
     },
     {
       "id": "ann-41261-176194",
-      "date": "12-03",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176194",
-      "isHot": true,
-      "title": "程式作業成績與複查公告",
-      "author": "廖柏廉",
-      "course": "資料與檔案結構",
-      "content": "同學們好：\n程式作業的成績已經公告在作業區，如果對成績有疑慮的同學，可以於下方表單登記複查，時間地點參見表單！\n表單連結： https://docs.google.com/spreadsheets/d/1BhKGNKAOJbdFDnWe4nN_vpXxpFyiwzYQefJuL2Ejc-M/edit?usp=sharing\n助教",
-      "fullDate": "2026-12-03",
       "bulletinId": "176194",
-      "attachments": []
-    },
-    {
-      "id": "ann-41261-175997",
-      "date": "12-02",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175997",
-      "isHot": true,
-      "title": "第七章講義已上線",
-      "author": "蘇坤良",
+      "date": "12-03",
+      "fullDate": "2026-12-03",
       "course": "資料與檔案結構",
-      "content": "第七章講義已上線，預習複習兩相宜，請多加利用。 下載\nPS. 因應課程進度調整，6,7兩章順序對調。",
-      "fullDate": "2026-12-02",
-      "bulletinId": "175997",
+      "title": "程式作業成績與複查公告",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176194",
+      "author": "廖柏廉",
+      "content": "同學們好：\n程式作業的成績已經公告在作業區，如果對成績有疑慮的同學，可以於下方表單登記複查，時間地點參見表單！\n表單連結： https://docs.google.com/spreadsheets/d/1BhKGNKAOJbdFDnWe4nN_vpXxpFyiwzYQefJuL2Ejc-M/edit?usp=sharing\n助教",
       "attachments": []
     },
     {
       "id": "ann-41079-175951",
-      "date": "12-02",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175951",
-      "isHot": true,
-      "title": "期末考將在12/21(13:00-14:00）舉行，請準備應考。",
-      "author": "陳洲生",
-      "course": "通識地球物理",
-      "content": "期末考試方式與\n期中考試相同:採 遠距 eeclass測驗;複選 20\n題;每題 5 分。\n考試 範圍:\n重力, 地熱, 地齡, 地殻;\n期中考前佔比10% 。\n順祝 考試順利!\n此外，通識地球物理教學評量(詳附件)，請踴躍填寫。",
-      "fullDate": "2026-12-02",
       "bulletinId": "175951",
+      "date": "12-02",
+      "fullDate": "2026-12-02",
+      "course": "通識地球物理",
+      "title": "期末考將在12/21(13:00-14:00）舉行，請準備應考。",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175951",
+      "author": "陳洲生",
+      "content": "期末考試方式與\n期中考試相同:採 遠距 eeclass測驗;複選 20\n題;每題 5 分。\n考試 範圍:\n重力, 地熱, 地齡, 地殻;\n期中考前佔比10% 。\n順祝 考試順利!\n此外，通識地球物理教學評量(詳附件)，請踴躍填寫。",
       "attachments": [
         "1151教學評量海報.jpg"
       ]
     },
     {
       "id": "ann-41725-175832",
-      "date": "12-01",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175832",
-      "isHot": false,
-      "title": "作業CH10、作業CH11",
-      "author": "何明哲",
-      "course": "經濟學",
-      "content": "CH10、CH11 作業 皆 已發布於測驗中， 共有二個測驗\n繳交期限為 12 /6 的晚上23:30 ， 在時限內完成以原始分數計算\n作業補交從 12/6 的 晚上23:30 開放至 12 /9 的晚上21:00\n在補交期限內以原始分數的 80% 計算\n超過補交時間後，分數以 0分 計算，請各位同學留意繳交時間\n繳交時間以ee-class上傳的時間為主\n若有疑問可以寫信詢問助教\n1.\n2.",
-      "fullDate": "2026-12-01",
       "bulletinId": "175832",
+      "date": "12-01",
+      "fullDate": "2026-12-01",
+      "course": "經濟學",
+      "title": "作業CH10、作業CH11",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175832",
+      "author": "何明哲",
+      "content": "CH10、CH11 作業 皆 已發布於測驗中， 共有二個測驗\n繳交期限為 12 /6 的晚上23:30 ， 在時限內完成以原始分數計算\n作業補交從 12/6 的 晚上23:30 開放至 12 /9 的晚上21:00\n在補交期限內以原始分數的 80% 計算\n超過補交時間後，分數以 0分 計算，請各位同學留意繳交時間\n繳交時間以ee-class上傳的時間為主\n若有疑問可以寫信詢問助教\n1.\n2.",
       "attachments": [
         "作業(CH11).pdf",
         "作業(CH10).pdf"
@@ -4324,56 +5091,69 @@
     },
     {
       "id": "ann-41741-175823",
-      "date": "12-01",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175823",
-      "isHot": false,
-      "title": "Important Notice: Final Assignment and No In-Person Class Tomorrow (December 2)",
-      "author": "黃子菱",
-      "course": "統計學",
-      "content": "各位同學好：\n依據課堂上的投票結果，本週與下週的課程安排調整如下：\n本週三（12/02）： 進行期末作業，無需到校上課\n下週三（12/09）： 為期末考前一週，將於課堂上進行期末作業解題\n作業可採手寫方式完成，也可使用平板完成後列印繳交，只要列印後的作業內容及解題過程清楚可辨識即可。\n請大家於下次上課前完成期末作業，並 於 12/09 上課前繳交 紙本作業 。\n由於下週三將於課堂上進行作業解題，為維持評分的公平性， 逾期繳交者，作業成績將以原得分的 60% 計算 ，請大家務必留意繳交期限。\n本次作業占學期總成績的 15%，部分期末考題目也將參考作業內容出題。\n希望大家善用本週的時間，透過作業練習檢視自己的學習情形。加油!\nDear Students,\nBased on the voting results in class, the course schedule for this week and next week has been adjusted as follows:\nThis Wednesday (December 2): You will work on the final assignment. There will be no in-person class.\nNext Wednesday (December 9): As this is one week before the final exam, we will go through the solutions to the final assignment.\nPlease complete the final assignment before our next class and submit a hard copy before class begins on December 9 .\nSince we will go through the solutions in class next Wednesday, to ensure fairness, late submissions will receive only 60% of the original score. Please make sure to submit your assignment on time.\nThis assignment accounts for 15% of your final course grade, and some questions on the final exam will be based on the assignment. I hope you make good use of your time this week to assess your understanding of the course materials through the assignment and better prepare for the final exam. Good luck!",
-      "fullDate": "2026-12-01",
       "bulletinId": "175823",
+      "date": "12-01",
+      "fullDate": "2026-12-01",
+      "course": "統計學",
+      "title": "Important Notice: Final Assignment and No In-Person Class Tomorrow (December 2)",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175823",
+      "author": "黃子菱",
+      "content": "各位同學好：\n依據課堂上的投票結果，本週與下週的課程安排調整如下：\n本週三（12/02）： 進行期末作業，無需到校上課\n下週三（12/09）： 為期末考前一週，將於課堂上進行期末作業解題\n作業可採手寫方式完成，也可使用平板完成後列印繳交，只要列印後的作業內容及解題過程清楚可辨識即可。\n請大家於下次上課前完成期末作業，並 於 12/09 上課前繳交 紙本作業 。\n由於下週三將於課堂上進行作業解題，為維持評分的公平性， 逾期繳交者，作業成績將以原得分的 60% 計算 ，請大家務必留意繳交期限。\n本次作業占學期總成績的 15%，部分期末考題目也將參考作業內容出題。\n希望大家善用本週的時間，透過作業練習檢視自己的學習情形。加油!\nDear Students,\nBased on the voting results in class, the course schedule for this week and next week has been adjusted as follows:\nThis Wednesday (December 2): You will work on the final assignment. There will be no in-person class.\nNext Wednesday (December 9): As this is one week before the final exam, we will go through the solutions to the final assignment.\nPlease complete the final assignment before our next class and submit a hard copy before class begins on December 9 .\nSince we will go through the solutions in class next Wednesday, to ensure fairness, late submissions will receive only 60% of the original score. Please make sure to submit your assignment on time.\nThis assignment accounts for 15% of your final course grade, and some questions on the final exam will be based on the assignment. I hope you make good use of your time this week to assess your understanding of the course materials through the assignment and better prepare for the final exam. Good luck!",
       "attachments": [
         "2026 Statistics—Final Assignment.pdf"
       ]
     },
     {
       "id": "ann-42168-175300",
-      "date": "11-25",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175300",
-      "isHot": false,
-      "title": "11/26 打掃同學請於中午 12:00 集合",
-      "author": "蔡志豐",
-      "course": "服務學習課程",
-      "content": "以下同學請注意：\n114403025 巫映陞\n114403203 簡士侑\n115403019 蔡奇軒\n115403025 何愷哲\n請於明天（11/26）中午 12:00 前往資管系系辦，並於進門後的沙發區集合，等待助教說明。請務必準時出席，謝謝！",
-      "fullDate": "2026-11-25",
       "bulletinId": "175300",
+      "date": "11-25",
+      "fullDate": "2026-11-25",
+      "course": "服務學習課程",
+      "title": "11/26 打掃同學請於中午 12:00 集合",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175300",
+      "author": "蔡志豐",
+      "content": "以下同學請注意：\n114403025 巫映陞\n114403203 簡士侑\n115403019 蔡奇軒\n115403025 何愷哲\n請於明天（11/26）中午 12:00 前往資管系系辦，並於進門後的沙發區集合，等待助教說明。請務必準時出席，謝謝！",
       "attachments": []
     },
     {
       "id": "ann-42168-174400",
-      "date": "11-18",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/174400",
-      "isHot": false,
-      "title": "第10組、第11組請於明天（11月19日）中午 12:00 前往資管系系辦",
-      "author": "蔡志豐",
-      "course": "服務學習課程",
-      "content": "第10組、第11組的同學請注意：\n請於明天（11月19日）中午 12:00 前往資管系系辦，並於進門後的沙發區集合，等待助教說明。\n請務必準時出席，謝謝！\n第十一組\n115403508 李昕恩\n115403511 曾品宸\n115403001 錢宜沛\n115403516 黃楚竣\n115403021 曾胤軒\n第十二組\n110403511 趙子安\n113403201 張翔安\n114403001 邵詠文\n114403005 許蕙群",
-      "fullDate": "2026-11-18",
       "bulletinId": "174400",
+      "date": "11-18",
+      "fullDate": "2026-11-18",
+      "course": "服務學習課程",
+      "title": "第10組、第11組請於明天（11月19日）中午 12:00 前往資管系系辦",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/174400",
+      "author": "蔡志豐",
+      "content": "第10組、第11組的同學請注意：\n請於明天（11月19日）中午 12:00 前往資管系系辦，並於進門後的沙發區集合，等待助教說明。\n請務必準時出席，謝謝！\n第十一組\n115403508 李昕恩\n115403511 曾品宸\n115403001 錢宜沛\n115403516 黃楚竣\n115403021 曾胤軒\n第十二組\n110403511 趙子安\n113403201 張翔安\n114403001 邵詠文\n114403005 許蕙群",
       "attachments": []
     },
     {
       "id": "ann-41079-173899",
-      "date": "11-12",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/173899",
-      "isHot": true,
-      "title": "通識地球物理-期中考考前提醒(一定要看完)",
-      "author": "陳品瑞",
-      "course": "通識地球物理",
-      "content": "各位同學，您好:\n2026/11/16 13:00-14:00(UTC+8)\n將進行通識地球物理學 期中考\n使用ee-class線上測驗\n考試題目 每題5分 ， 全對才給分\n助教 強烈建議 各位同學\n一定要試做 模擬考題 ， 熟悉如何操作\n模擬考題是讓各位熟悉如何操作，裡面答案不一定正確\n考試當天操作系統 不能接受任何切換視窗 (包含 LINE訊息彈出也會直接中斷考試 )\n強烈不建議使用單機雙螢幕考試 ，按到螢幕外會被記切換視窗 直接中斷考試\n當天助教會在上課教室，如果考試當天有任何問題\n可以到上課教室 綜教館122\n聯絡信箱: perry720851@gmail.com",
-      "fullDate": "2026-11-12",
       "bulletinId": "173899",
+      "date": "11-12",
+      "fullDate": "2026-11-12",
+      "course": "通識地球物理",
+      "title": "通識地球物理-期中考考前提醒(一定要看完)",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/173899",
+      "author": "陳品瑞",
+      "content": "各位同學，您好:\n2026/11/16 13:00-14:00(UTC+8)\n將進行通識地球物理學 期中考\n使用ee-class線上測驗\n考試題目 每題5分 ， 全對才給分\n助教 強烈建議 各位同學\n一定要試做 模擬考題 ， 熟悉如何操作\n模擬考題是讓各位熟悉如何操作，裡面答案不一定正確\n考試當天操作系統 不能接受任何切換視窗 (包含 LINE訊息彈出也會直接中斷考試 )\n強烈不建議使用單機雙螢幕考試 ，按到螢幕外會被記切換視窗 直接中斷考試\n當天助教會在上課教室，如果考試當天有任何問題\n可以到上課教室 綜教館122\n聯絡信箱: perry720851@gmail.com",
+      "attachments": []
+    },
+    {
+      "id": "ann-41261-175997",
+      "bulletinId": "175997",
+      "date": "12-02",
+      "fullDate": "2026-12-02",
+      "course": "資料與檔案結構",
+      "title": "第七章講義已上線",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175997",
+      "author": "蘇坤良",
+      "content": "第七章講義已上線，預習複習兩相宜，請多加利用。 下載\nPS. 因應課程進度調整，6,7兩章順序對調。",
       "attachments": []
     },
     {
@@ -4639,15 +5419,6 @@
       "title": "通識地球物理期中考試訂於11/16(星期一)13:00-14:00",
       "course": "通識地球物理",
       "content": "國立中央大學通識地球物理期中筆試訂於 11/16 (星期一) 13:00 - 14:00 舉行，請準時應試。"
-    },
-    {
-      "id": "ann-ee-1030",
-      "date": "2026-10-30",
-      "link": "https://ncueeclass.ncu.edu.tw",
-      "isHot": true,
-      "title": "期中考時程公告",
-      "course": "教務處",
-      "content": "115 學年度第一學期期中評量週時程公告，各科評量日程由各授課教師排定辦理。"
     }
   ],
   "calendar_events": [
@@ -4757,50 +5528,50 @@
       {
         "id": "evt-1",
         "date": "01-17",
-        "icon": "Briefcase",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3531/?courseId=41265&_lock=courseId&ajaxAuth=d7095488a11d250c9f84f45380166272",
+        "course": "中央修習科目",
         "type": "homework",
+        "icon": "Briefcase",
         "title": "115學年度第一學期AI融入課程學習成效問卷 (作業系統 Operating systems)",
-        "course": "中央修習科目"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3531/?courseId=41265&_lock=courseId&ajaxAuth=9f62ed62674cd96369cb4df7361ab57c"
       },
       {
         "id": "evt-2",
         "date": "01-30",
-        "icon": "Briefcase",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=003c3e948059adf28b6e49fec24371d8",
+        "course": "中央修習科目",
         "type": "homework",
+        "icon": "Briefcase",
         "title": "1151 英語授課課程 自我學習評估調查表National Central University Self-assessment (統計學 Statistics)",
-        "course": "中央修習科目"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=69cf9084810a8e75cee9406fe568f2da"
       }
     ],
     "latest_announcements": [
       {
         "id": "ann-dash-1",
         "date": "12-23",
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178745",
-        "isHot": true,
-        "title": "Important Notice：Statistics Final Grades Now Available",
         "course": "統計學",
+        "title": "Important Notice：Statistics Final Grades Now Available",
+        "isHot": true,
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178745",
         "content": "各位同學好:\n統計學期末作業與期末考成績已調整完畢，總成績也已更新。\n請至「成績計算」中的「統計學總成績」欄位查看。\n（最後 總成績請以「統計學總成績」欄位為準 ，並非「總成績」欄位）\n若對成績有疑問，請留言與助教聯繫，謝謝！\nDear students,\nThe Statistics final assignment and final exam scores have been adjusted, and the overall grades have been updated.\nPlease check your grade in the \"統計學總成績\" (Statistics Ove",
         "attachments": []
       },
       {
         "id": "ann-dash-2",
         "date": "12-23",
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178727",
-        "isHot": true,
-        "title": "補充說明:公布於eeclass之總成績即為通識地球物理最終學期成績，請同學查閱。",
         "course": "通識地球物理",
+        "title": "補充說明:公布於eeclass之總成績即為通識地球物理最終學期成績，請同學查閱。",
+        "isHot": true,
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178727",
         "content": "通識地球物理學期成績之計算包括:\n實習報告(地震與地電共3次60%)+期中(20%)+期末(20%)\n已明示於開課第一天之講義；公布於eeclass之總成績即為最終之學期成績。\n有關期末點名僅供學期成績不及格者可否調整之參考。\n若成績分數有疑問者請於12/28(星期一)前於eeclass私人留言\n陳老師",
         "attachments": []
       },
       {
         "id": "ann-dash-3",
         "date": "12-23",
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
-        "isHot": true,
-        "title": "學期總成績公告",
         "course": "經濟學",
+        "title": "學期總成績公告",
+        "isHot": true,
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
         "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
         "attachments": [
           "學期成績.pdf"
@@ -4809,20 +5580,20 @@
       {
         "id": "ann-dash-4",
         "date": "12-22",
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178560",
-        "isHot": true,
-        "title": "通識地球物理學期成績公布於eeclass之總成績，請同學查閱。",
         "course": "通識地球物理",
+        "title": "通識地球物理學期成績公布於eeclass之總成績，請同學查閱。",
+        "isHot": true,
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178560",
         "content": "成績分數之計算: 實習報告(地震與地電共3次 6 0 % )+ 期中( 20% )+ 期末( 20% )\n成績分數有疑問者 請於12/28(星期一)前 eeclass 私人留言\n陳老師",
         "attachments": []
       },
       {
         "id": "ann-dash-5",
         "date": "12-22",
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178496",
-        "isHot": true,
-        "title": "Important Notice: Final Assignment and Final Exam Grades",
         "course": "統計學",
+        "title": "Important Notice: Final Assignment and Final Exam Grades",
+        "isHot": true,
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178496",
         "content": "各位同學好：\n期末作業與期末考的成績已經公布，請儘速查看。\n若對成績有疑問，請於 12/23（三）下午 1:30–5:00 至 志希館 314 查閱試卷。\n期末作業若是寫在自己的筆記本上，想領回的同學也請於同一時段前來領取。\n祝大家期末順利，謝謝！\nDear students,\nGrades for the final assignment and the final exam have been released. Please check them as soon as possible.\nIf you have any questions about your grades, pleas",
         "attachments": []
       }
@@ -4836,5 +5607,10 @@
   "_deleted_deliverable_ids": [],
   "_ignored_deliverable_paths": [],
   "vault_subjects": [],
-  "_deleted_vault_subject_ids": []
+  "_deleted_vault_subject_ids": [],
+  "current_semester": "115-1",
+  "semesters": [
+    "115-1",
+    "長期/轉學考"
+  ]
 }

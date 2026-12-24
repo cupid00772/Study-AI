@@ -345,6 +345,8 @@ async function main() {
           key: 'tracker_courses',
           payload: {
             academic_year: tracker.academic_year || '115',
+            current_semester: tracker.current_semester || '115-1',
+            semesters: Array.isArray(tracker.semesters) ? tracker.semesters : undefined,
             courses: tracker.courses || [],
             calendar_events: tracker.calendar_events || [],
             updatedAt: tracker.last_updated || now,

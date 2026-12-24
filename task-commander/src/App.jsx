@@ -24,7 +24,13 @@ const CloudUnlockModal = lazy(() => import('./components/CloudUnlockModal'));
 import {
   computeAcademicAlerts,
   getLocalDateKey,
+  getCurrentSemester,
+  inferItemSemester,
+  buildCourseSemesterMap,
 } from './utils/academicUtils';
+import {
+  mergeArenaStatePayload,
+} from './utils/examArenaUtils';
 import {
   isTaskScheduledForDate,
   resetDailyTaskProgress,
@@ -58,6 +64,13 @@ import {
   hydrateFlashcardsFromWorkspace,
   persistFlashcardsStore,
 } from './services/flashcardStorageService';
+import {
+  getInitialArenaState,
+  hydrateArenaStateFromWorkspace,
+  persistArenaState,
+  writeLocalArenaState,
+  serializeArenaStateForDisk,
+} from './services/arenaStorageService';
 import {
   applyRemoteReadingPositions,
   getReadingPositionsPayload,
@@ -234,6 +247,7 @@ function App() {
   const [arenaSessionActive, setArenaSessionActive] = useState(false);
   const [arenaLaunchTarget, setArenaLaunchTarget] = useState(null);
   const [flashcardsStore, setFlashcardsStore] = useState(() => getInitialFlashcardsStore());
+  const [arenaState, setArenaState] = useState(() => getInitialArenaState());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     if (!isElectron && typeof window !== 'undefined' && window.innerWidth < 1024) return true;
     return localStorage.getItem('wt_sidebar_collapsed') === 'true';
@@ -369,6 +383,7 @@ function App() {
   const studyLogRef = useRef(studyLog);
   const nukeStatsRef = useRef(nukeStats);
   const flashcardsStoreRef = useRef(flashcardsStore);
+  const arenaStateRef = useRef(arenaState);
   const hasPromptedUnlockRef = useRef(false);
 
   useEffect(() => { trackerRef.current = trackerData; }, [trackerData]);
@@ -379,6 +394,7 @@ function App() {
   useEffect(() => { studyLogRef.current = studyLog; }, [studyLog]);
   useEffect(() => { nukeStatsRef.current = nukeStats; }, [nukeStats]);
   useEffect(() => { flashcardsStoreRef.current = flashcardsStore; }, [flashcardsStore]);
+  useEffect(() => { arenaStateRef.current = arenaState; }, [arenaState]);
   useEffect(() => { focusStateRef.current = focusState; }, [focusState]);
   useEffect(() => { appConfigRef.current = appConfig; }, [appConfig]);
   useEffect(() => { studyMinutesTodayRef.current = studyMinutesToday; }, [studyMinutesToday]);
@@ -610,6 +626,20 @@ function App() {
       return;
     }
 
+    if (key === SYNC_KEYS.ARENA_STATE) {
+      const merged = mergeArenaStatePayload(arenaStateRef.current, payload);
+      arenaStateRef.current = merged;
+      setArenaState(merged);
+      writeLocalArenaState(merged);
+      if (isElectron && window.electronAPI?.writeFileContent) {
+        window.electronAPI.writeFileContent({
+          relativePath: 'Test_Bank/Exam_paper/Transfer/exam_arena_history.json',
+          content: serializeArenaStateForDisk(merged),
+        }).catch(() => {});
+      }
+      return;
+    }
+
     if (key === SYNC_KEYS.READING_POSITIONS) {
       applyRemoteReadingPositions(payload);
       return;
@@ -667,6 +697,7 @@ function App() {
     if (docs[SYNC_KEYS.STICKY_NOTES]) applyRemoteDoc(SYNC_KEYS.STICKY_NOTES, docs[SYNC_KEYS.STICKY_NOTES]);
     if (docs[SYNC_KEYS.GRADUATION_CREDITS]) applyRemoteDoc(SYNC_KEYS.GRADUATION_CREDITS, docs[SYNC_KEYS.GRADUATION_CREDITS]);
     if (docs[SYNC_KEYS.FLASHCARDS]) applyRemoteDoc(SYNC_KEYS.FLASHCARDS, docs[SYNC_KEYS.FLASHCARDS]);
+    if (docs[SYNC_KEYS.ARENA_STATE]) applyRemoteDoc(SYNC_KEYS.ARENA_STATE, docs[SYNC_KEYS.ARENA_STATE]);
     let readingLocalHasNewer = false;
     if (docs[SYNC_KEYS.READING_POSITIONS]) {
       const mergedReading = applyRemoteReadingPositions(docs[SYNC_KEYS.READING_POSITIONS]);
@@ -708,6 +739,36 @@ function App() {
       }
       if (!docs[SYNC_KEYS.FLASHCARDS] && (flashcardsStoreRef.current?.cards?.length || 0) > 0) {
         await pushCloudDoc(SYNC_KEYS.FLASHCARDS, flashcardsStoreRef.current, { immediate: true });
+      }
+      const localArena = arenaStateRef.current;
+      const remoteArena = docs[SYNC_KEYS.ARENA_STATE];
+      const hasLocalArena = (localArena?.history?.length || 0) > 0
+        || (localArena?.mistakes?.length || 0) > 0
+        || Object.keys(localArena?.drafts || {}).length > 0
+        || Object.keys(localArena?.reviewDrafts || {}).length > 0;
+      const localArenaNewer = Boolean(
+        hasLocalArena && (
+          !remoteArena
+          || (localArena.history?.length || 0) > (remoteArena.history?.length || 0)
+          || Object.keys(localArena.drafts || {}).length > Object.keys(remoteArena.drafts || {}).length
+          || Object.keys(localArena.reviewDrafts || {}).length > Object.keys(remoteArena.reviewDrafts || {}).length
+          || Date.parse(localArena.updatedAt || '') > Date.parse(remoteArena.updatedAt || '')
+        )
+      );
+      if (localArenaNewer) {
+        await pushCloudDoc(SYNC_KEYS.ARENA_STATE, localArena, { immediate: true });
+      }
+    }
+
+    if (!isElectron && auth.canWrite) {
+      const localArena = arenaStateRef.current;
+      const remoteArena = docs[SYNC_KEYS.ARENA_STATE];
+      const hasLocalArena = (localArena?.history?.length || 0) > 0
+        || (localArena?.mistakes?.length || 0) > 0
+        || Object.keys(localArena?.drafts || {}).length > 0
+        || Object.keys(localArena?.reviewDrafts || {}).length > 0;
+      if (hasLocalArena && (!remoteArena || Date.parse(localArena.updatedAt || '') > Date.parse(remoteArena.updatedAt || ''))) {
+        await pushCloudDoc(SYNC_KEYS.ARENA_STATE, localArena, { immediate: true });
       }
     }
 
@@ -1111,6 +1172,16 @@ function App() {
         setFlashcardsStore(hydrated.store);
       }
 
+      // 載入刷題戰情室紀錄與未完成草稿（聯集合併，避免覆蓋本機資料）
+      const arenaHydrated = await hydrateArenaStateFromWorkspace({
+        isElectron,
+        currentState: arenaStateRef.current,
+      });
+      if (arenaHydrated?.state) {
+        arenaStateRef.current = arenaHydrated.state;
+        setArenaState(arenaHydrated.state);
+      }
+
       // 啟動雲端雙向同步與 Realtime 訂閱
       await syncFromCloud({ manual: false, localTrackerOverride: loadedLocalTracker });
       unsubRealtime = subscribeCloudRealtime((key, payload) => {
@@ -1246,6 +1317,35 @@ function App() {
     }
     return res;
   }, [isElectron, handleRequireUnlock]);
+
+  const handleUpdateArenaState = useCallback(async (nextStateOrUpdater, options = {}) => {
+    const prev = arenaStateRef.current;
+    const rawNext = typeof nextStateOrUpdater === 'function'
+      ? nextStateOrUpdater(prev)
+      : nextStateOrUpdater;
+    if (!rawNext) return null;
+
+    const stamped = {
+      ...rawNext,
+      updatedAt: rawNext.updatedAt || new Date().toISOString(),
+    };
+    arenaStateRef.current = stamped;
+    setArenaState(stamped);
+
+    const res = await persistArenaState(stamped, {
+      isElectron,
+      immediateCloud: Boolean(options.immediateCloud),
+      cloudDelayMs: options.cloudDelayMs ?? 1200,
+      writeDisk: options.writeDisk !== false,
+    });
+    if (!res.diskOk && options.showErrors !== false) {
+      showToast(`寫入作答紀錄檔失敗：${res.diskError || '未知錯誤'}（已暫存於本機瀏覽器）`);
+    }
+    if (res?.cloudRes?.authRequired && options.promptUnlock) {
+      handleRequireUnlock();
+    }
+    return res;
+  }, [isElectron, handleRequireUnlock, showToast]);
 
   const handleOpenFlashcards = useCallback((action = null) => {
     setActiveTab('arena');
@@ -1584,6 +1684,8 @@ function App() {
       id: subjectData.id,
       name: subjectData.name,
       categories: subjectData.categories || ['Study_Materials', 'Test_Bank'],
+      semester: subjectData.semester || getCurrentSemester(trackerData),
+      archived: Boolean(subjectData.archived),
       color: subjectData.color || '#4285F4',
       icon: subjectData.icon || 'book',
       updatedAt: subjectData.updatedAt || new Date().toISOString(),
@@ -1619,6 +1721,84 @@ function App() {
     );
     showToast(existsIdx >= 0 ? `已更新成果庫科目「${cleaned.name}」` : `已新增成果庫科目「${cleaned.name}」`);
   }, [trackerData, persistTracker, showToast]);
+
+  const handleSetCurrentSemester = useCallback(async (nextSemester, { archivePrevious = false } = {}) => {
+    const trimmed = String(nextSemester || '').trim();
+    if (!trimmed) return;
+    const prevTracker = trackerRef.current || {};
+    const prevSem = getCurrentSemester(prevTracker);
+    const semSet = new Set([
+      ...(Array.isArray(prevTracker.semesters) ? prevTracker.semesters : []),
+      prevSem,
+      trimmed,
+    ]);
+    const courseSemMap = buildCourseSemesterMap(prevTracker);
+    let nextCourses = prevTracker.courses || [];
+    let nextDeliverables = prevTracker.deliverables || [];
+    let nextSubjects = prevTracker.vault_subjects || [];
+
+    if (archivePrevious && prevSem !== trimmed) {
+      nextCourses = nextCourses.map((c) => {
+        const sem = c.semester || courseSemMap.get(c.name) || prevSem;
+        return sem === prevSem ? { ...c, semester: sem, archived: true } : c;
+      });
+      nextDeliverables = nextDeliverables.map((d) => {
+        const sem = inferItemSemester(d, courseSemMap, prevSem);
+        return sem === prevSem ? { ...d, semester: sem, archived: true } : d;
+      });
+      nextSubjects = nextSubjects.map((s) => {
+        const sem = s.semester || prevSem;
+        return sem === prevSem ? { ...s, semester: sem, archived: true } : s;
+      });
+    }
+
+    const updated = {
+      ...prevTracker,
+      current_semester: trimmed,
+      semesters: Array.from(semSet),
+      courses: nextCourses,
+      deliverables: nextDeliverables,
+      vault_subjects: nextSubjects,
+      last_updated: new Date().toISOString(),
+    };
+    await persistTracker(updated);
+    showToast(
+      archivePrevious && prevSem !== trimmed
+        ? `已切換至「${trimmed}」，並將「${prevSem}」資料一鍵封存`
+        : `已切換目前學期為「${trimmed}」`,
+      { tone: 'success' }
+    );
+  }, [persistTracker, showToast]);
+
+  const handleToggleSemesterArchive = useCallback(async (semesterName, shouldArchive) => {
+    const targetSem = String(semesterName || '').trim();
+    if (!targetSem) return;
+    const prevTracker = trackerRef.current || {};
+    const curSem = getCurrentSemester(prevTracker);
+    const courseSemMap = buildCourseSemesterMap(prevTracker);
+
+    const nextCourses = (prevTracker.courses || []).map((c) => {
+      const sem = c.semester || courseSemMap.get(c.name) || curSem;
+      return sem === targetSem ? { ...c, semester: sem, archived: shouldArchive } : c;
+    });
+    const nextDeliverables = (prevTracker.deliverables || []).map((d) => {
+      const sem = inferItemSemester(d, courseSemMap, curSem);
+      return sem === targetSem ? { ...d, semester: sem, archived: shouldArchive } : d;
+    });
+    const nextSubjects = (prevTracker.vault_subjects || []).map((s) => {
+      const sem = s.semester || curSem;
+      return sem === targetSem ? { ...s, semester: sem, archived: shouldArchive } : s;
+    });
+
+    await persistTracker({
+      ...prevTracker,
+      courses: nextCourses,
+      deliverables: nextDeliverables,
+      vault_subjects: nextSubjects,
+      last_updated: new Date().toISOString(),
+    });
+    showToast(shouldArchive ? `已封存「${targetSem}」課程與教材` : `已還原「${targetSem}」課程與教材`);
+  }, [persistTracker, showToast]);
 
   const handleDeleteVaultSubject = useCallback(async (subject) => {
     if (!subject) return;
@@ -1924,6 +2104,11 @@ function App() {
     () => [...new Set((trackerData?.courses || []).map((c) => c.name).filter(Boolean))],
     [trackerData?.courses]
   );
+  const currentSemester = useMemo(
+    () => getCurrentSemester(trackerData),
+    [trackerData]
+  );
+
   const flashcardStats = useMemo(
     () => computeFlashcardStats(flashcardsStore, todayIso),
     [flashcardsStore, todayIso]
@@ -2049,7 +2234,7 @@ function App() {
               {!sidebarCollapsed && (
                 <div className="sidebar-brand-text">
                   <div className="sidebar-title">Task Commander</div>
-                  <div className="sidebar-sub">NCU 115-1 學習中樞</div>
+                  <div className="sidebar-sub">NCU {currentSemester} 學習中樞</div>
                 </div>
               )}
               <button
@@ -2269,6 +2454,8 @@ function App() {
                     flashcardsStore={flashcardsStore}
                     onUpdateFlashcards={handleUpdateFlashcards}
                     onResyncFlashcardsFromMd={handleResyncFlashcardsFromMd}
+                    arenaState={arenaState}
+                    onUpdateArenaState={handleUpdateArenaState}
                     launchTarget={arenaLaunchTarget}
                     onConsumeLaunchTarget={handleConsumeLaunchTarget}
                     onSessionActiveChange={setArenaSessionActive}
@@ -2335,6 +2522,7 @@ function App() {
                       exams={trackerData?.exams || EMPTY_ARRAY}
                       calendarEvents={trackerData?.calendar_events || EMPTY_ARRAY}
                       courses={trackerData?.courses || EMPTY_ARRAY}
+                      currentSemester={currentSemester}
                       onPreviewFile={handleOpenFileInViewer}
                       onCompleteExam={handleCompleteExam}
                       onDeleteExam={handleDeleteExam}
@@ -2372,6 +2560,10 @@ function App() {
                       deliverables={trackerData?.deliverables || EMPTY_ARRAY}
                       vaultSubjects={trackerData?.vault_subjects || EMPTY_ARRAY}
                       courses={trackerData?.courses || EMPTY_ARRAY}
+                      trackerData={trackerData}
+                      currentSemester={currentSemester}
+                      onSetCurrentSemester={handleSetCurrentSemester}
+                      onToggleSemesterArchive={handleToggleSemesterArchive}
                       onPreviewFile={handleOpenFileInViewer}
                       onSaveDeliverables={handleSaveDeliverables}
                       onAddDeliverable={handleAddDeliverable}

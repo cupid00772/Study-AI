@@ -16,9 +16,14 @@ export default function VaultSubjectModal({
   initialSubject = null,
   defaultCategory = null,
   existingNames = [],
+  currentSemester = '115-1',
+  semesterOptions = [],
 }) {
   const isEditing = Boolean(initialSubject);
   const [name, setName] = useState(initialSubject?.name || '');
+  const [semester, setSemester] = useState(initialSubject?.semester || currentSemester || '115-1');
+  const [isCustomSemester, setIsCustomSemester] = useState(false);
+  const [archived, setArchived] = useState(Boolean(initialSubject?.archived));
   const [categories, setCategories] = useState(() => {
     if (Array.isArray(initialSubject?.categories) && initialSubject.categories.length > 0) {
       return initialSubject.categories;
@@ -73,6 +78,8 @@ export default function VaultSubjectModal({
       name: trimmed,
       previousName: initialSubject?.name || null,
       categories,
+      semester: semester.trim() || currentSemester || '115-1',
+      archived: Boolean(archived),
       color,
       icon,
       updatedAt: new Date().toISOString(),
@@ -123,6 +130,55 @@ export default function VaultSubjectModal({
               autoFocus
               required
             />
+          </div>
+
+          <div className="setting-grid-2">
+            <div>
+              <label htmlFor="vault-subj-semester" className="setting-label">所屬學期／分組</label>
+              {!isCustomSemester ? (
+                <select
+                  id="vault-subj-semester"
+                  className="form-control"
+                  value={semester}
+                  onChange={(e) => {
+                    if (e.target.value === '__NEW__') {
+                      setIsCustomSemester(true);
+                      setSemester('');
+                    } else {
+                      setSemester(e.target.value);
+                    }
+                  }}
+                >
+                  {Array.from(new Set([currentSemester, '長期/轉學考', ...semesterOptions, semester].filter(Boolean))).map((sem) => (
+                    <option key={sem} value={sem}>{sem}</option>
+                  ))}
+                  <option value="__NEW__">+ 自訂學期（如 115-2）...</option>
+                </select>
+              ) : (
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  <input
+                    id="vault-subj-semester"
+                    type="text"
+                    className="form-control"
+                    placeholder="例如：115-2"
+                    value={semester}
+                    onChange={(e) => setSemester(e.target.value)}
+                  />
+                  <button type="button" className="btn btn-secondary btn-xs" onClick={() => { setIsCustomSemester(false); setSemester(currentSemester); }}>
+                    列表
+                  </button>
+                </div>
+              )}
+            </div>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', alignSelf: 'end', padding: '0.55rem 0.75rem', borderRadius: '10px', border: '1px solid var(--border-color)', background: 'var(--bg-input)', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={archived}
+                onChange={(e) => setArchived(e.target.checked)}
+                style={{ width: 15, height: 15, accentColor: 'var(--accent-primary)' }}
+              />
+              <span>封存此科目（隱藏於預設檢視）</span>
+            </label>
           </div>
 
           <div>

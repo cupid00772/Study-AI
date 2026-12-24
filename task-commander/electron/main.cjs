@@ -1260,6 +1260,37 @@ function setupNukeCounterWatcher() {
   }
 }
 
+const DELIVERABLE_COURSE_ALIASES = {
+  NCU_Economics: '經濟學',
+  NCU_Statistics: '統計學',
+  Prob_Stat: '統計學',
+  '機率與統計': '統計學',
+  NCU_OS: '作業系統',
+  '資料結構': '資料與檔案結構',
+  '台聯大計算機概論': '計算機概論',
+};
+
+function normalizeScannedCourse(rawCourse, relPath) {
+  const normPath = String(relPath || '').replace(/\\/g, '/');
+  if (DELIVERABLE_COURSE_ALIASES[rawCourse]) return DELIVERABLE_COURSE_ALIASES[rawCourse];
+  if (rawCourse === 'Transfer' || normPath.startsWith('Test_Bank/Exam_paper/Transfer/')) {
+    if (/\/微積分\/|Calculus/i.test(normPath)) return '微積分';
+    if (/\/計算機概論\/|\/CS\/|CS_/i.test(normPath)) return '計算機概論';
+    if (/\/UST_Transfer_English\/|English|\/英文\//i.test(normPath)) return '英文';
+    if (/\/機率與統計\//.test(normPath)) return '統計學';
+    return '台聯大/台大轉學考';
+  }
+  return rawCourse || '未分類科目';
+}
+
+function inferScannedSemester(course, relPath, currentSemester) {
+  const normPath = String(relPath || '').replace(/\\/g, '/');
+  if (/Transfer|轉學考|微積分|計算機概論|英文|NTU_11\d|NTU_Calculus/i.test(`${course} ${normPath}`)) {
+    return '長期/轉學考';
+  }
+  return currentSemester || '115-1';
+}
+
 function scanDeliverablesFiles() {
   const candidates = [];
   const scanDirs = [
@@ -1288,6 +1319,7 @@ function scanDeliverablesFiles() {
               course = parts[2] || '轉學考題庫';
             }
           }
+          course = normalizeScannedCourse(course, rel);
           candidates.push({ path: rel, filename: entry.name, ext, category: cat, course });
         }
       }
@@ -1394,11 +1426,14 @@ function autoIngestNewDeliverables() {
     if (scanned.length === 0) return [];
 
     const todayStr = getLocalDateKey();
+    const currentSemester = tracker.current_semester || '115-1';
     const added = scanned.map((f) => ({
       id: `del-auto-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       title: f.filename.replace(/\.[^/.]+$/, '').replace(/_/g, ' '),
       course: f.course,
       category: f.category,
+      semester: inferScannedSemester(f.course, f.path, currentSemester),
+      archived: false,
       type: f.category === 'Test_Bank' ? 'exam' : f.ext === 'html' ? 'recitation' : 'notes',
       path: f.path,
       format: f.ext,

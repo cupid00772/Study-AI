@@ -33,10 +33,20 @@ import {
   FilePlus2,
   SlidersHorizontal,
   Wand2,
+  Archive,
+  Calendar,
 } from 'lucide-react';
 import SlidingContainer from './SlidingContainer';
 import { resolveVaultSubjectIcon } from '../utils/vaultSubjectConfig';
 import { isAssetAvailableOnCloud } from '../services/cloudAssetService';
+import {
+  LONG_TERM_SEMESTER,
+  buildCourseSemesterMap,
+  buildArchivedCourseSet,
+  inferItemSemester,
+  isItemArchived,
+  collectSemesterOptions,
+} from '../utils/academicUtils';
 
 const ImportMaterialModal = lazy(() => import('./ImportMaterialModal'));
 const VaultSubjectModal = lazy(() => import('./VaultSubjectModal'));
@@ -117,6 +127,10 @@ const ArtifactVault = memo(function ArtifactVault({
   deliverables = [],
   vaultSubjects = [],
   courses = [],
+  trackerData = null,
+  currentSemester = '115-1',
+  onSetCurrentSemester,
+  onToggleSemesterArchive,
   onPreviewFile,
   onSaveDeliverables,
   onAddDeliverable,
@@ -136,8 +150,26 @@ const ArtifactVault = memo(function ArtifactVault({
     return Array.isArray(vaultSubjects) ? vaultSubjects : [];
   }, [vaultSubjects]);
 
+  const courseSemesterMap = useMemo(
+    () => buildCourseSemesterMap(trackerData || { current_semester: currentSemester, courses, vault_subjects: displayVaultSubjects }),
+    [trackerData, currentSemester, courses, displayVaultSubjects]
+  );
+  const archivedCourseSet = useMemo(
+    () => buildArchivedCourseSet(trackerData || { courses, vault_subjects: displayVaultSubjects }),
+    [trackerData, courses, displayVaultSubjects]
+  );
+  const semesterOptions = useMemo(
+    () => collectSemesterOptions(trackerData || { current_semester: currentSemester, courses, vault_subjects: displayVaultSubjects, deliverables: displayDeliverables }),
+    [trackerData, currentSemester, courses, displayVaultSubjects, displayDeliverables]
+  );
+
   // Explorer Navigation Path: [] for Root; [catKey] for Category; [catKey, courseName] for Course
   const [pathSegments, setPathSegments] = useState([]);
+  const [semesterScope, setSemesterScope] = useState('active'); // 'active' | 'current' | 'longterm' | 'archived' | 'all' | specific semester
+  const [expandedCatPills, setExpandedCatPills] = useState({});
+  const [isSemModalOpen, setIsSemModalOpen] = useState(false);
+  const [newSemInput, setNewSemInput] = useState('');
+  const [archivePrevOnSwitch, setArchivePrevOnSwitch] = useState(true);
   const [viewMode, setViewMode] = useState('grid');
   const [searchQuery, setSearchQuery] = useState('');
   const [formatFilter, setFormatFilter] = useState('ALL');
@@ -205,7 +237,28 @@ const ArtifactVault = memo(function ArtifactVault({
     return { icon: BookOpen, color: 'var(--gemini-blue)', customSubject: null };
   }, [customSubjectMap]);
 
-  // Compute Categorized Data (including empty Vault-only subjects!)
+  const matchesSemesterScope = useCallback((item) => {
+    if (semesterScope === 'all') return true;
+    const archived = isItemArchived(item, archivedCourseSet);
+    const sem = inferItemSemester(item, courseSemesterMap, currentSemester);
+    if (semesterScope === 'archived') return archived;
+    if (semesterScope === 'active') return !archived;
+    if (semesterScope === 'current') return !archived && sem === currentSemester;
+    if (semesterScope === 'longterm') return !archived && sem === LONG_TERM_SEMESTER;
+    return sem === semesterScope;
+  }, [semesterScope, archivedCourseSet, courseSemesterMap, currentSemester]);
+
+  const semesterFilteredDeliverables = useMemo(
+    () => displayDeliverables.filter(matchesSemesterScope),
+    [displayDeliverables, matchesSemesterScope]
+  );
+
+  const archivedCount = useMemo(
+    () => displayDeliverables.filter((d) => isItemArchived(d, archivedCourseSet)).length,
+    [displayDeliverables, archivedCourseSet]
+  );
+
+  // Compute Categorized Data (including empty Vault-only subjects matching current semester scope!)
   const categorizedData = useMemo(() => {
     const categories = {
       Study_Materials: { ...CATEGORY_CONFIG.Study_Materials, items: [], courses: {} },
@@ -216,6 +269,7 @@ const ArtifactVault = memo(function ArtifactVault({
     // Seed custom vault-only subjects first so 0-file folders remain visible
     displayVaultSubjects.forEach((subj) => {
       if (!subj?.name) return;
+      if (!matchesSemesterScope({ ...subj, course: subj.name })) return;
       const targetCats = Array.isArray(subj.categories) && subj.categories.length > 0
         ? subj.categories
         : ['Study_Materials', 'Test_Bank'];
@@ -226,7 +280,7 @@ const ArtifactVault = memo(function ArtifactVault({
       });
     });
 
-    displayDeliverables.forEach((item) => {
+    semesterFilteredDeliverables.forEach((item) => {
       const catKey = getItemCategory(item);
       const targetCat = categories[catKey] || categories.Misc_Custom;
       targetCat.items.push(item);
@@ -239,7 +293,7 @@ const ArtifactVault = memo(function ArtifactVault({
     });
 
     return categories;
-  }, [displayDeliverables, displayVaultSubjects]);
+  }, [semesterFilteredDeliverables, displayVaultSubjects, matchesSemesterScope]);
 
   // Vault subject names for modals (Vault subjects + deliverables courses + semester courses for convenience)
   const existingVaultSubjectNames = useMemo(() => {
@@ -257,7 +311,7 @@ const ArtifactVault = memo(function ArtifactVault({
   const currentCourseKey = pathSegments[1] || null;
 
   const scopedItems = useMemo(() => {
-    let items = displayDeliverables;
+    let items = semesterFilteredDeliverables;
 
     if (currentCategoryKey) {
       items = items.filter((d) => getItemCategory(d) === currentCategoryKey);
@@ -287,7 +341,7 @@ const ArtifactVault = memo(function ArtifactVault({
     }
 
     return items;
-  }, [displayDeliverables, currentCategoryKey, currentCourseKey, formatFilter, searchQuery, isElectron, cloudOnlyFilter, assetManifestVersion]);
+  }, [semesterFilteredDeliverables, currentCategoryKey, currentCourseKey, formatFilter, searchQuery, isElectron, cloudOnlyFilter, assetManifestVersion]);
 
   const navigateToRoot = () => {
     setPathSegments([]);
@@ -406,161 +460,204 @@ const ArtifactVault = memo(function ArtifactVault({
     }
   };
 
-  const totalCertifiedCount = displayDeliverables.filter((d) => d.certified !== false).length;
+  const totalCertifiedCount = semesterFilteredDeliverables.filter((d) => d.certified !== false).length;
   const totalCoursesCount = useMemo(() => {
     const set = new Set();
-    displayVaultSubjects.forEach((s) => { if (s?.name) set.add(s.name); });
-    displayDeliverables.forEach((d) => { if (d?.course) set.add(d.course); });
+    displayVaultSubjects.forEach((s) => {
+      if (s?.name && matchesSemesterScope({ ...s, course: s.name })) set.add(s.name);
+    });
+    semesterFilteredDeliverables.forEach((d) => { if (d?.course) set.add(d.course); });
     return set.size;
-  }, [displayVaultSubjects, displayDeliverables]);
+  }, [displayVaultSubjects, semesterFilteredDeliverables, matchesSemesterScope]);
 
   const currentCourseStyle = currentCourseKey ? resolveCourseStyle(currentCourseKey) : null;
 
   return (
     <div className="explorer-container">
-      {/* 1. File Explorer Toolbar & Breadcrumb */}
-      <div className="explorer-toolbar">
-        {/* Breadcrumbs */}
-        <div className="explorer-breadcrumbs">
-          <button
-            type="button"
-            className="btn btn-secondary btn-icon-circle"
-            onClick={navigateUp}
-            disabled={pathSegments.length === 0}
-            title="返回上一層資料夾"
-            aria-label="返回上一層資料夾"
-            style={{ width: 32, height: 32, opacity: pathSegments.length === 0 ? 0.4 : 1 }}
-          >
-            <ArrowLeft size={16} />
-          </button>
+      {/* 1. File Explorer Toolbar (2 clean rows so breadcrumbs & filters never squeeze narrow) */}
+      <div className="explorer-toolbar is-stacked">
+        {/* Row 1: Breadcrumbs + Primary Creation Actions */}
+        <div className="explorer-toolbar-row">
+          <div className="explorer-breadcrumbs">
+            <button
+              type="button"
+              className="btn btn-secondary btn-icon-circle"
+              onClick={navigateUp}
+              disabled={pathSegments.length === 0}
+              title="返回上一層資料夾"
+              aria-label="返回上一層資料夾"
+              style={{ width: 32, height: 32, opacity: pathSegments.length === 0 ? 0.4 : 1 }}
+            >
+              <ArrowLeft size={16} />
+            </button>
 
-          <button
-            className={`breadcrumb-pill ${pathSegments.length === 0 ? 'active' : ''}`}
-            onClick={navigateToRoot}
-          >
-            <Home size={14} /> 成果總庫 (Root)
-          </button>
+            <button
+              className={`breadcrumb-pill ${pathSegments.length === 0 ? 'active' : ''}`}
+              onClick={navigateToRoot}
+            >
+              <Home size={14} /> 成果總庫
+            </button>
 
-          {currentCategoryKey && (
-            <>
-              <span className="breadcrumb-separator"><ChevronRight size={14} /></span>
-              <button
-                className={`breadcrumb-pill ${!currentCourseKey ? 'active' : ''}`}
-                onClick={() => navigateToCategory(currentCategoryKey)}
-              >
-                <FolderOpen size={14} style={{ color: CATEGORY_CONFIG[currentCategoryKey]?.color }} />
-                {CATEGORY_CONFIG[currentCategoryKey]?.shortLabel || currentCategoryKey}
-              </button>
-            </>
-          )}
+            {currentCategoryKey && (
+              <>
+                <span className="breadcrumb-separator"><ChevronRight size={14} /></span>
+                <button
+                  className={`breadcrumb-pill ${!currentCourseKey ? 'active' : ''}`}
+                  onClick={() => navigateToCategory(currentCategoryKey)}
+                >
+                  <FolderOpen size={14} style={{ color: CATEGORY_CONFIG[currentCategoryKey]?.color }} />
+                  {CATEGORY_CONFIG[currentCategoryKey]?.shortLabel || currentCategoryKey}
+                </button>
+              </>
+            )}
 
-          {currentCourseKey && (
-            <>
-              <span className="breadcrumb-separator"><ChevronRight size={14} /></span>
-              <button className="breadcrumb-pill active">
-                <BookOpen size={14} />
-                {currentCourseKey}
-              </button>
-            </>
-          )}
-        </div>
-
-        {/* Right Search & Action Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <div className="search-input-wrapper" style={{ width: '205px' }}>
-            <Search size={15} className="search-icon" />
-            <input
-              type="text"
-              className="search-input"
-              placeholder={currentCourseKey ? `搜尋 ${currentCourseKey}...` : '搜尋成果、標籤或科目...'}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{ padding: '0.4rem 0.75rem 0.4rem 2rem', fontSize: '0.82rem', width: '100%' }}
-            />
+            {currentCourseKey && (
+              <>
+                <span className="breadcrumb-separator"><ChevronRight size={14} /></span>
+                <button className="breadcrumb-pill active">
+                  <BookOpen size={14} />
+                  {currentCourseKey}
+                </button>
+              </>
+            )}
           </div>
 
-          <SlidingContainer
-            className="nav-pills"
-            activeKey={viewMode}
-            indicatorClassName="sliding-pill-indicator pill-slider"
-            style={{ padding: '2px' }}
-          >
-            <button
-              type="button"
-              className={`nav-pill-btn ${viewMode === 'grid' ? 'active' : ''}`}
-              onClick={() => setViewMode('grid')}
-              title="卡片網格檢視"
-              aria-label="卡片網格檢視"
-              aria-pressed={viewMode === 'grid'}
-              style={{ padding: '0.35rem 0.65rem' }}
-            >
-              <Grid size={15} />
-            </button>
-            <button
-              type="button"
-              className={`nav-pill-btn ${viewMode === 'list' ? 'active' : ''}`}
-              onClick={() => setViewMode('list')}
-              title="詳細資料清單檢視 (File Explorer 模式)"
-              aria-label="詳細資料清單檢視"
-              aria-pressed={viewMode === 'list'}
-              style={{ padding: '0.35rem 0.65rem' }}
-            >
-              <List size={15} />
-            </button>
-          </SlidingContainer>
+          <div className="explorer-actions-group">
+            {isElectron && (
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={handleScanWorkspace}
+                disabled={isScanning}
+                title="掃描 Study_Materials 與 Test_Bank 內尚未收錄的新教材或試卷"
+              >
+                <RefreshCw size={14} className={isScanning ? 'spin' : ''} /> 掃描
+              </button>
+            )}
 
-          {!isElectron && (
-            <button
-              className={`btn btn-sm ${cloudOnlyFilter ? 'btn-primary' : 'btn-secondary'}`}
-              onClick={() => setCloudOnlyFilter((p) => !p)}
-              title="只顯示已同步至雲端可直接閱讀的教材"
-              style={{ fontSize: '0.78rem', gap: '5px' }}
-            >
-              <Cloud size={14} /> {cloudOnlyFilter ? '僅雲端可讀' : '全部檔案'}
-            </button>
-          )}
-
-          {isElectron && (
             <button
               className="btn btn-secondary btn-sm"
-              onClick={handleScanWorkspace}
-              disabled={isScanning}
-              title="掃描 Study_Materials 與 Test_Bank 內尚未收錄的新教材或試卷"
+              onClick={() => { setEditingSubject(null); setIsSubjectModalOpen(true); }}
+              title="新增 AI 成果庫專屬科目資料夾（不影響課表）"
             >
-              <RefreshCw size={14} className={isScanning ? 'spin' : ''} /> 掃描
+              <FolderPlus size={14} /> 新增科目
             </button>
-          )}
 
-          <button
-            className="btn btn-secondary btn-sm"
-            onClick={() => { setEditingSubject(null); setIsSubjectModalOpen(true); }}
-            title="新增 AI 成果庫專屬科目資料夾（不影響課表）"
-          >
-            <FolderPlus size={14} /> 新增科目
-          </button>
+            <button
+              className="btn btn-secondary btn-sm"
+              onClick={() => setIsCreateNoteOpen(true)}
+              title="直接新建空白或模板 Markdown 筆記並編輯"
+            >
+              <FilePlus2 size={14} /> 新建筆記
+            </button>
 
-          <button
-            className="btn btn-secondary btn-sm"
-            onClick={() => setIsCreateNoteOpen(true)}
-            title="直接新建空白或模板 Markdown 筆記並編輯"
-          >
-            <FilePlus2 size={14} /> 新建筆記
-          </button>
+            <button
+              className="btn btn-secondary btn-sm"
+              onClick={() => setIsImportModalOpen(true)}
+            >
+              <Plus size={14} /> {isElectron ? '導入' : '上傳'}
+            </button>
 
-          <button
-            className="btn btn-secondary btn-sm"
-            onClick={() => setIsImportModalOpen(true)}
-          >
-            <Plus size={14} /> {isElectron ? '導入' : '上傳'}
-          </button>
+            <button
+              className="btn btn-primary btn-sm"
+              onClick={() => setIsAiGenOpen(true)}
+              title="直接使用 AI 依現有教材生成模擬考卷、重點整理或互動背誦卡"
+            >
+              <Wand2 size={14} /> AI 生題／教材
+            </button>
+          </div>
+        </div>
 
-          <button
-            className="btn btn-primary btn-sm"
-            onClick={() => setIsAiGenOpen(true)}
-            title="直接使用 AI 依現有教材生成模擬考卷、重點整理或互動背誦卡"
-          >
-            <Wand2 size={14} /> AI 生題／教材
-          </button>
+        {/* Row 2: Semester / Archive Scope + Search + View Switch */}
+        <div className="explorer-toolbar-row is-filters">
+          <div className="explorer-scope-group">
+            <Calendar size={14} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
+            <select
+              className="compact-filter-select"
+              aria-label="篩選學期或封存狀態"
+              value={semesterScope}
+              onChange={(e) => {
+                setSemesterScope(e.target.value);
+                setPathSegments([]);
+              }}
+            >
+              <option value="active">進行中（{currentSemester} + 長期）</option>
+              <option value="current">僅本學期：{currentSemester}</option>
+              <option value="longterm">長期：{LONG_TERM_SEMESTER}</option>
+              {semesterOptions
+                .filter((s) => s !== currentSemester && s !== LONG_TERM_SEMESTER)
+                .map((s) => (
+                  <option key={s} value={s}>歷史學期：{s}</option>
+                ))}
+              <option value="archived">已封存 ({archivedCount})</option>
+              <option value="all">全部資料 ({displayDeliverables.length})</option>
+            </select>
+
+            {(onSetCurrentSemester || onToggleSemesterArchive) && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setIsSemModalOpen(true)}
+                title="切換新學期或一鍵封存／還原舊學期教材"
+              >
+                <Archive size={13} /> 學期與封存
+              </button>
+            )}
+          </div>
+
+          <div className="explorer-filter-right">
+            <div className="search-input-wrapper explorer-search-box">
+              <Search size={15} className="search-icon" />
+              <input
+                type="text"
+                className="search-input"
+                placeholder={currentCourseKey ? `搜尋 ${currentCourseKey}...` : '搜尋成果、標籤或科目...'}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                style={{ padding: '0.4rem 0.75rem 0.4rem 2rem', fontSize: '0.82rem', width: '100%' }}
+              />
+            </div>
+
+            {!isElectron && (
+              <button
+                className={`btn btn-sm ${cloudOnlyFilter ? 'btn-primary' : 'btn-secondary'}`}
+                onClick={() => setCloudOnlyFilter((p) => !p)}
+                title="只顯示已同步至雲端可直接閱讀的教材"
+                style={{ fontSize: '0.78rem', gap: '5px' }}
+              >
+                <Cloud size={14} /> {cloudOnlyFilter ? '僅雲端可讀' : '全部檔案'}
+              </button>
+            )}
+
+            <SlidingContainer
+              className="nav-pills"
+              activeKey={viewMode}
+              indicatorClassName="sliding-pill-indicator pill-slider"
+              style={{ padding: '2px' }}
+            >
+              <button
+                type="button"
+                className={`nav-pill-btn ${viewMode === 'grid' ? 'active' : ''}`}
+                onClick={() => setViewMode('grid')}
+                title="卡片網格檢視"
+                aria-label="卡片網格檢視"
+                aria-pressed={viewMode === 'grid'}
+                style={{ padding: '0.35rem 0.65rem' }}
+              >
+                <Grid size={15} />
+              </button>
+              <button
+                type="button"
+                className={`nav-pill-btn ${viewMode === 'list' ? 'active' : ''}`}
+                onClick={() => setViewMode('list')}
+                title="詳細資料清單檢視 (File Explorer 模式)"
+                aria-label="詳細資料清單檢視"
+                aria-pressed={viewMode === 'list'}
+                style={{ padding: '0.35rem 0.65rem' }}
+              >
+                <List size={15} />
+              </button>
+            </SlidingContainer>
+          </div>
         </div>
       </div>
 
@@ -672,19 +769,55 @@ const ArtifactVault = memo(function ArtifactVault({
                       </div>
 
                       <div className="folder-preview-pills">
-                        {courseKeys.map((cName) => (
-                          <span
-                            key={cName}
-                            className="badge-chip"
-                            style={{ fontSize: '0.72rem', background: 'var(--bg-input)' }}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              navigateToCourse(cat.key, cName);
-                            }}
-                          >
-                            {cName} ({cat.courses[cName].length})
-                          </span>
-                        ))}
+                        {(() => {
+                          const isExpanded = Boolean(expandedCatPills[cat.key]);
+                          const MAX_PREVIEW_PILLS = 5;
+                          const shownKeys = isExpanded ? courseKeys : courseKeys.slice(0, MAX_PREVIEW_PILLS);
+                          const hiddenCount = courseKeys.length - shownKeys.length;
+                          return (
+                            <>
+                              {shownKeys.map((cName) => (
+                                <span
+                                  key={cName}
+                                  className="badge-chip"
+                                  style={{ fontSize: '0.72rem', background: 'var(--bg-input)' }}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    navigateToCourse(cat.key, cName);
+                                  }}
+                                >
+                                  {cName} ({cat.courses[cName].length})
+                                </span>
+                              ))}
+                              {hiddenCount > 0 && (
+                                <button
+                                  type="button"
+                                  className="badge-chip"
+                                  style={{ fontSize: '0.72rem', background: 'var(--bg-panel-active)', color: 'var(--accent-primary)', border: 'none', cursor: 'pointer' }}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setExpandedCatPills((prev) => ({ ...prev, [cat.key]: true }));
+                                  }}
+                                >
+                                  +{hiddenCount} 科
+                                </button>
+                              )}
+                              {isExpanded && courseKeys.length > MAX_PREVIEW_PILLS && (
+                                <button
+                                  type="button"
+                                  className="badge-chip"
+                                  style={{ fontSize: '0.72rem', background: 'var(--bg-input)', color: 'var(--text-muted)', border: 'none', cursor: 'pointer' }}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setExpandedCatPills((prev) => ({ ...prev, [cat.key]: false }));
+                                  }}
+                                >
+                                  收合
+                                </button>
+                              )}
+                            </>
+                          );
+                        })()}
                       </div>
 
                       {previewItems.length > 0 && (
@@ -743,7 +876,7 @@ const ArtifactVault = memo(function ArtifactVault({
               </div>
 
               <div className="vault-grid">
-                {displayDeliverables.slice(0, 4).map((item) => {
+                {semesterFilteredDeliverables.slice(0, 4).map((item) => {
                   const typeInfo = TYPE_CONFIG[item.type] || { label: item.type, color: 'badge-blue', icon: FileText };
                   const IconComponent = typeInfo.icon;
                   const editable = isTextEditableDeliverable(item);
@@ -908,8 +1041,14 @@ const ArtifactVault = memo(function ArtifactVault({
                         <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
                           {courseName}
                         </div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                           <span><strong>{cItems.length}</strong> 份學習資料</span>
+                          {(semesterScope === 'all' || semesterScope === 'archived' || isItemArchived(styleCfg.customSubject || { course: courseName }, archivedCourseSet)) && (
+                            <span style={{ fontSize: '0.67rem', color: 'var(--accent-amber)', fontWeight: 700 }}>
+                              • {courseSemesterMap.get(courseName) || inferItemSemester(cItems[0], courseSemesterMap, currentSemester)}
+                              {isItemArchived(styleCfg.customSubject || { course: courseName }, archivedCourseSet) ? ' (已封存)' : ''}
+                            </span>
+                          )}
                           {styleCfg.customSubject && (
                             <span style={{ fontSize: '0.67rem', color: styleCfg.color, fontWeight: 700 }}>• 自訂科目</span>
                           )}
@@ -1245,10 +1384,10 @@ const ArtifactVault = memo(function ArtifactVault({
               <div className="explorer-list-view">
                 <div className="explorer-list-header">
                   <div>資料名稱 / 成果標題</div>
-                  <div>所屬科目</div>
-                  <div>類型</div>
-                  <div>認證狀態</div>
-                  <div>更新時間</div>
+                  <div className="explorer-col-course">所屬科目</div>
+                  <div className="explorer-col-type">類型</div>
+                  <div className="explorer-col-cert">認證狀態</div>
+                  <div className="explorer-col-date">更新時間</div>
                   <div style={{ textAlign: 'right' }}>操作</div>
                 </div>
 
@@ -1263,11 +1402,11 @@ const ArtifactVault = memo(function ArtifactVault({
                       className="explorer-list-row"
                       onClick={() => onPreviewFile(item)}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', overflow: 'hidden' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', overflow: 'hidden', minWidth: 0 }}>
                         <div className="vault-icon-badge" style={{ width: 32, height: 32, flexShrink: 0 }}>
                           <IconComponent size={16} />
                         </div>
-                        <div style={{ overflow: 'hidden' }}>
+                        <div style={{ overflow: 'hidden', minWidth: 0 }}>
                           <div style={{ fontWeight: 700, color: 'var(--text-main)', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }} title={item.title}>
                             {item.title}
                           </div>
@@ -1277,15 +1416,15 @@ const ArtifactVault = memo(function ArtifactVault({
                         </div>
                       </div>
 
-                      <div>
+                      <div className="explorer-col-course">
                         <span className="badge-chip badge-blue" style={{ fontSize: '0.74rem' }}>{item.course}</span>
                       </div>
 
-                      <div>
+                      <div className="explorer-col-type">
                         <span className={`badge-chip ${typeInfo.color}`} style={{ fontSize: '0.74rem' }}>{typeInfo.label}</span>
                       </div>
 
-                      <div>
+                      <div className="explorer-col-cert">
                         {item.certified !== false ? (
                           <span className="badge-certified" style={{ fontSize: '0.72rem' }}>
                             <ShieldCheck size={12} /> AI 認證
@@ -1295,7 +1434,7 @@ const ArtifactVault = memo(function ArtifactVault({
                         )}
                       </div>
 
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                      <div className="explorer-col-date" style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                         {item.updatedAt || '最近'}
                       </div>
 
@@ -1362,6 +1501,8 @@ const ArtifactVault = memo(function ArtifactVault({
             initialSubject={editingSubject}
             defaultCategory={currentCategoryKey}
             existingNames={existingVaultSubjectNames}
+            currentSemester={currentSemester}
+            semesterOptions={semesterOptions}
             onSave={handleSaveSubjectAndNavigate}
             onDelete={(subj) => {
               onDeleteVaultSubject?.(subj);
@@ -1376,6 +1517,8 @@ const ArtifactVault = memo(function ArtifactVault({
           <EditMaterialModal
             item={editingDeliverable}
             existingCourses={existingVaultSubjectNames}
+            currentSemester={currentSemester}
+            semesterOptions={semesterOptions}
             onClose={() => setEditingDeliverable(null)}
             onSave={(updated) => onUpdateDeliverable?.(updated)}
             onDelete={(item, opts) => onDeleteDeliverable?.(item, opts)}
@@ -1409,6 +1552,116 @@ const ArtifactVault = memo(function ArtifactVault({
           />
         )}
       </Suspense>
+
+      {isSemModalOpen && (
+        <div className="modal-overlay" onClick={() => setIsSemModalOpen(false)}>
+          <div
+            className="modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-label="學期切換與教材封存管理"
+            style={{ maxWidth: '500px' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.9rem' }}>
+              <div>
+                <h2 className="modal-title" style={{ margin: 0, fontSize: '1.08rem' }}>學期切換與舊教材封存</h2>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  目前學期：<strong>{currentSemester}</strong> · 封存不搬動實體檔案，零斷鏈
+                </div>
+              </div>
+              <button type="button" className="btn btn-secondary btn-xs" onClick={() => setIsSemModalOpen(false)}>關閉</button>
+            </div>
+
+            {onSetCurrentSemester && (
+              <div style={{ padding: '12px', borderRadius: '12px', background: 'var(--bg-input)', border: '1px solid var(--border-color)', marginBottom: '12px' }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: 700, marginBottom: '8px' }}>切換至新學期</div>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="例如：115-2"
+                    value={newSemInput}
+                    onChange={(e) => setNewSemInput(e.target.value)}
+                    style={{ flex: 1, minWidth: '140px' }}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    disabled={!newSemInput.trim()}
+                    onClick={() => {
+                      const next = newSemInput.trim();
+                      if (!next) return;
+                      onSetCurrentSemester(next, { archivePrevious: archivePrevOnSwitch });
+                      setNewSemInput('');
+                      setSemesterScope('active');
+                      setPathSegments([]);
+                      setIsSemModalOpen(false);
+                    }}
+                  >
+                    切換學期
+                  </button>
+                </div>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '8px', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={archivePrevOnSwitch}
+                    onChange={(e) => setArchivePrevOnSwitch(e.target.checked)}
+                    style={{ accentColor: 'var(--accent-primary)' }}
+                  />
+                  <span>同時一鍵封存「{currentSemester}」的課程與教材（仍可於「已封存」查詢）</span>
+                </label>
+              </div>
+            )}
+
+            {onToggleSemesterArchive && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>各學期封存狀態</div>
+                {semesterOptions.map((sem) => {
+                  const itemsInSem = displayDeliverables.filter(
+                    (d) => inferItemSemester(d, courseSemesterMap, currentSemester) === sem
+                  );
+                  const semArchivedCount = itemsInSem.filter((d) => isItemArchived(d, archivedCourseSet)).length;
+                  const allArchived = itemsInSem.length > 0 && semArchivedCount === itemsInSem.length;
+                  return (
+                    <div
+                      key={sem}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '9px 12px',
+                        borderRadius: '10px',
+                        border: '1px solid var(--border-color)',
+                        background: 'var(--bg-panel)',
+                      }}
+                    >
+                      <div>
+                        <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>
+                          {sem}
+                          {sem === currentSemester && <span className="badge-chip badge-blue" style={{ marginLeft: '6px', fontSize: '0.68rem' }}>目前</span>}
+                          {allArchived && <span className="badge-chip" style={{ marginLeft: '6px', fontSize: '0.68rem' }}>已封存</span>}
+                        </div>
+                        <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>
+                          共 {itemsInSem.length} 份資料（已封存 {semArchivedCount} 份）
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-xs"
+                        onClick={() => onToggleSemesterArchive(sem, !allArchived)}
+                      >
+                        {allArchived ? '還原顯示' : '一鍵封存'}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {toastMessage && (
         <div className="explorer-toast">

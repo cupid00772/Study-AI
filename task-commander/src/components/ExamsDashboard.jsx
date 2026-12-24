@@ -20,13 +20,15 @@ export default function ExamsDashboard({
   exams = [],
   calendarEvents = [],
   courses = [],
+  currentSemester = '115-1',
   onPreviewFile,
   onCompleteExam,
   onDeleteExam,
   onAddExam,
   onNavigateVault,
 }) {
-  const [filterChip, setFilterChip] = useState('upcoming'); // 'upcoming' | 'all' | 'completed' | courseName
+  const [statusFilter, setStatusFilter] = useState('upcoming'); // 'upcoming' | 'all' | 'completed'
+  const [courseFilter, setCourseFilter] = useState('ALL');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const { dialogRef: addExamDialogRef } = useModalA11y({
     isOpen: isAddModalOpen,
@@ -57,11 +59,11 @@ export default function ExamsDashboard({
   }, [resolvedCalendarEvents]);
 
   const nextOfficialExam = upcomingOfficialExams[0] || {
-    title: '115-1 統一期末考試週',
-    startDate: '2026-12-21',
-    endDate: '2026-12-24',
-    daysLeft: diffDaysFromToday('2026-12-21'),
-    description: '國立中央大學 115 學年度第一學期全校統一期末考試週',
+    title: `${currentSemester} 統一期末考試週`,
+    startDate: '',
+    endDate: '',
+    daysLeft: null,
+    description: `國立中央大學 ${currentSemester} 學期考試週`,
   };
 
   const courseNames = useMemo(
@@ -81,12 +83,12 @@ export default function ExamsDashboard({
 
   const sortedExams = useMemo(() => {
     const filtered = resolvedExams.filter((ex) => {
+      if (courseFilter !== 'ALL' && ex.course !== courseFilter) return false;
       const daysLeft = diffDaysFromToday(ex.date);
       const isDone = ex.status === 'completed' || (daysLeft !== null && daysLeft < 0);
-      if (filterChip === 'upcoming') return !isDone;
-      if (filterChip === 'completed') return isDone;
-      if (filterChip === 'all') return true;
-      return ex.course === filterChip;
+      if (statusFilter === 'upcoming') return !isDone;
+      if (statusFilter === 'completed') return isDone;
+      return true;
     });
 
     return [...filtered].sort((a, b) => {
@@ -97,7 +99,7 @@ export default function ExamsDashboard({
       if (doneA !== doneB) return doneA ? 1 : -1;
       return (da ?? 999) - (db ?? 999);
     });
-  }, [resolvedExams, filterChip]);
+  }, [resolvedExams, statusFilter, courseFilter]);
 
   const handleAddSubmit = (e) => {
     e.preventDefault();
@@ -122,7 +124,8 @@ export default function ExamsDashboard({
     setNewScope('');
     setCustomCourse('');
     setIsAddModalOpen(false);
-    setFilterChip('upcoming');
+    setStatusFilter('upcoming');
+    setCourseFilter('ALL');
   };
 
   return (
@@ -140,7 +143,9 @@ export default function ExamsDashboard({
             )}
           </div>
           <div style={{ fontSize: '0.86rem', fontWeight: 600 }}>
-            {nextOfficialExam.startDate} ～ {nextOfficialExam.endDate}
+            {nextOfficialExam.startDate
+              ? `${nextOfficialExam.startDate}${nextOfficialExam.endDate ? ` ～ ${nextOfficialExam.endDate}` : ''}`
+              : nextOfficialExam.description}
           </div>
           <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '3px' }}>
             凡列入本頁的真實考試與官方考週，進入<strong>考前 7 天</strong>時系統每日會自動彈出倒數與範圍警告。
@@ -159,36 +164,47 @@ export default function ExamsDashboard({
         </div>
       </div>
 
-      {/* Filter Pills */}
-      <SlidingContainer
-        className="nav-pills"
-        activeKey={filterChip}
-        deps={[courseNames.length, upcomingCount, completedCount]}
-        indicatorClassName="sliding-pill-indicator pill-slider"
-        style={{ padding: '3px', width: 'fit-content', flexWrap: 'wrap' }}
-      >
-        <button type="button" className={`nav-pill-btn ${filterChip === 'upcoming' ? 'active' : ''}`} onClick={() => setFilterChip('upcoming')} style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}>
-          即將考試 ({upcomingCount})
-        </button>
-        <button type="button" className={`nav-pill-btn ${filterChip === 'all' ? 'active' : ''}`} onClick={() => setFilterChip('all')} style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}>
-          全部 ({resolvedExams.length})
-        </button>
-        {courseNames.map((name) => (
-          <button key={name} type="button" className={`nav-pill-btn ${filterChip === name ? 'active' : ''}`} onClick={() => setFilterChip(name)} style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}>
-            {name}
+      {/* Filter Bar (compact status pills + course dropdown so 20+ courses never bloat vertically) */}
+      <div className="filter-bar">
+        <SlidingContainer
+          className="nav-pills"
+          activeKey={statusFilter}
+          deps={[upcomingCount, completedCount, resolvedExams.length]}
+          indicatorClassName="sliding-pill-indicator pill-slider"
+          style={{ padding: '3px', width: 'fit-content', flexWrap: 'wrap' }}
+        >
+          <button type="button" className={`nav-pill-btn ${statusFilter === 'upcoming' ? 'active' : ''}`} onClick={() => setStatusFilter('upcoming')} style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}>
+            即將考試 ({upcomingCount})
           </button>
-        ))}
-        <button type="button" className={`nav-pill-btn ${filterChip === 'completed' ? 'active' : ''}`} onClick={() => setFilterChip('completed')} style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}>
-          已結束 ({completedCount})
-        </button>
-      </SlidingContainer>
+          <button type="button" className={`nav-pill-btn ${statusFilter === 'all' ? 'active' : ''}`} onClick={() => setStatusFilter('all')} style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}>
+            全部 ({resolvedExams.length})
+          </button>
+          <button type="button" className={`nav-pill-btn ${statusFilter === 'completed' ? 'active' : ''}`} onClick={() => setStatusFilter('completed')} style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}>
+            已結束 ({completedCount})
+          </button>
+        </SlidingContainer>
+
+        {courseNames.length > 0 && (
+          <select
+            className="compact-filter-select"
+            aria-label="篩選考試科目"
+            value={courseFilter}
+            onChange={(e) => setCourseFilter(e.target.value)}
+          >
+            <option value="ALL">全部科目 ({courseNames.length})</option>
+            {courseNames.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+        )}
+      </div>
 
       {/* Exam List */}
       {sortedExams.length === 0 ? (
         <div className="bento-card" style={{ textAlign: 'center', padding: '3rem 1.5rem' }}>
           <Calendar size={32} style={{ color: 'var(--accent-primary)', margin: '0 auto 0.65rem', opacity: 0.7 }} />
           <div style={{ fontWeight: 700, marginBottom: '4px' }}>
-            {filterChip === 'upcoming' ? '目前尚未排入個別科目的即將考試' : '無符合條件的考試紀錄'}
+            {statusFilter === 'upcoming' ? '目前尚未排入個別科目的即將考試' : '無符合條件的考試紀錄'}
           </div>
           <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
             老師公布期末考或小考日期後，點擊上方「新增考試日程」，考前 7 天就會每天自動跳出倒數警告。

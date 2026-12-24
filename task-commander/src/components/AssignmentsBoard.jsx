@@ -313,25 +313,40 @@ export default function AssignmentsBoard({
             />
           </div>
 
-          <SlidingContainer
-            className="nav-pills"
-            activeKey={selectedCourse}
-            deps={[courseList.length]}
-            indicatorClassName="sliding-pill-indicator pill-slider"
-            style={{ padding: '3px', flexWrap: 'wrap' }}
-          >
-            {courseList.map((c) => (
-              <button
-                key={c}
-                type="button"
-                className={`nav-pill-btn ${selectedCourse === c ? 'active' : ''}`}
-                onClick={() => setSelectedCourse(c)}
-                style={{ fontSize: '0.78rem', padding: '0.35rem 0.75rem' }}
-              >
-                {c === 'ALL' ? `全部 (${cleanAssignments.length})` : c}
-              </button>
-            ))}
-          </SlidingContainer>
+          {courseList.length > 6 ? (
+            <select
+              className="compact-filter-select"
+              aria-label="篩選作業科目"
+              value={selectedCourse}
+              onChange={(e) => setSelectedCourse(e.target.value)}
+            >
+              {courseList.map((c) => (
+                <option key={c} value={c}>
+                  {c === 'ALL' ? `全部科目 (${cleanAssignments.length})` : c}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <SlidingContainer
+              className="nav-pills"
+              activeKey={selectedCourse}
+              deps={[courseList.length]}
+              indicatorClassName="sliding-pill-indicator pill-slider"
+              style={{ padding: '3px', flexWrap: 'wrap' }}
+            >
+              {courseList.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className={`nav-pill-btn ${selectedCourse === c ? 'active' : ''}`}
+                  onClick={() => setSelectedCourse(c)}
+                  style={{ fontSize: '0.78rem', padding: '0.35rem 0.75rem' }}
+                >
+                  {c === 'ALL' ? `全部 (${cleanAssignments.length})` : c}
+                </button>
+              ))}
+            </SlidingContainer>
+          )}
         </div>
 
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginLeft: 'auto' }}>

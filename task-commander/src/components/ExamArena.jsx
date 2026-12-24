@@ -68,6 +68,10 @@ import {
   parseConsolidatedLearningStatus,
   computeChapterUpdatesFromGrade,
   updateLearningStatusMarkdown,
+  createEmptyArenaState,
+  mergeArenaHistory,
+  buildAttemptRecord,
+  computeMistakesFromGrade,
 } from '../utils/examArenaUtils';
 import {
   computeFlashcardStats,
@@ -76,11 +80,6 @@ import {
   addCardsWithDedup,
   isCardLeech,
 } from '../utils/flashcardUtils';
-
-const LOCAL_HISTORY_KEY = 'tc_exam_arena_history_v1';
-const LOCAL_MISTAKES_KEY = 'tc_exam_arena_mistakes_v1';
-const LOCAL_DRAFTS_KEY = 'tc_exam_arena_drafts_v1';
-const LOCAL_REVIEW_DRAFT_KEY = 'tc_exam_arena_review_draft_v1';
 
 const MATH_SNIPPETS = [
   { label: '分數', insert: '\\frac{}{}', cursorBack: 3, title: '插入分數 \\frac{a}{b}' },
@@ -96,23 +95,6 @@ const MATH_SNIPPETS = [
   { label: 'Σ', insert: '\\sum_{n=1}^{\\infty}', cursorBack: 0, title: '插入無窮級數' },
   { label: '[a,b)', insert: '[, )', cursorBack: 3, title: '插入半開閉區間' },
 ];
-
-function readLocalJson(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeLocalJson(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // ignore quota errors
-  }
-}
 
 function formatAnswerForMathPreview(raw) {
   const s = String(raw || '').trim();
@@ -142,6 +124,8 @@ const ExamArena = memo(function ExamArena({
   flashcardsStore = null,
   onUpdateFlashcards,
   onResyncFlashcardsFromMd,
+  arenaState = null,
+  onUpdateArenaState,
   launchTarget = null,
   onConsumeLaunchTarget,
   onSessionActiveChange,
@@ -162,10 +146,29 @@ const ExamArena = memo(function ExamArena({
   });
   const [isLoadingBanks, setIsLoadingBanks] = useState(false);
 
-  const [history, setHistory] = useState(() => readLocalJson(LOCAL_HISTORY_KEY, []));
-  const [mistakeBank, setMistakeBank] = useState(() => readLocalJson(LOCAL_MISTAKES_KEY, []));
-  const [draftsMap, setDraftsMap] = useState(() => readLocalJson(LOCAL_DRAFTS_KEY, {}));
-  const [savedReviewDraft, setSavedReviewDraft] = useState(() => readLocalJson(LOCAL_REVIEW_DRAFT_KEY, null));
+  const safeArenaState = useMemo(
+    () => arenaState || createEmptyArenaState(),
+    [arenaState]
+  );
+  const history = useMemo(() => safeArenaState.history || [], [safeArenaState.history]);
+  const mistakeBank = useMemo(() => safeArenaState.mistakes || [], [safeArenaState.mistakes]);
+  const draftsMap = useMemo(() => safeArenaState.drafts || {}, [safeArenaState.drafts]);
+  const reviewDraftsMap = useMemo(() => safeArenaState.reviewDrafts || {}, [safeArenaState.reviewDrafts]);
+  const reviewDraftsList = useMemo(
+    () =>
+      Object.values(reviewDraftsMap).sort((a, b) =>
+        String(b?.savedAt || '').localeCompare(String(a?.savedAt || ''))
+      ),
+    [reviewDraftsMap]
+  );
+  const draftsList = useMemo(
+    () =>
+      Object.values(draftsMap).sort((a, b) =>
+        String(b?.savedAt || '').localeCompare(String(a?.savedAt || ''))
+      ),
+    [draftsMap]
+  );
+
   const [decayRows, setDecayRows] = useState([]);
   const [decayLoadError, setDecayLoadError] = useState('');
 
@@ -183,7 +186,14 @@ const ExamArena = memo(function ExamArena({
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [scratchpadOpen, setScratchpadOpen] = useState(false);
-  const [confirmModal, setConfirmModal] = useState(null); // null | 'exit' | 'submit'
+  const [confirmModal, setConfirmModal] = useState(null); // null | 'exit' | 'submit' | 'retake'
+  const [pendingDiscardReviewId, setPendingDiscardReviewId] = useState(null);
+  const [pendingDiscardDraftId, setPendingDiscardDraftId] = useState(null);
+
+  const activeSessionRef = useRef(activeSession);
+  useEffect(() => {
+    activeSessionRef.current = activeSession;
+  }, [activeSession]);
 
   const { dialogRef: confirmModalRef } = useModalA11y({
     isOpen: Boolean(confirmModal),
@@ -198,27 +208,106 @@ const ExamArena = memo(function ExamArena({
     };
   }, [activeSession, isFlashcardStudying, onSessionActiveChange]);
 
-  // Auto-persist unsynced review phase (including self-grades) so reloads never lose self-grading work
+  // Helper: persist a review draft + matching history row (cross-platform!)
+  const saveReviewSnapshot = useCallback(
+    async (session, { immediateCloud = false, promptUnlock = false, clearDraft = false } = {}) => {
+      if (!session || session.phase !== 'reviewing' || !session.exam || !onUpdateArenaState) return null;
+      const attemptId = session.attemptId || `att-${Date.now()}`;
+      const exam = session.exam;
+      const responses = session.responses || {};
+      const elapsedSeconds = session.elapsedSeconds || 0;
+      const grade = gradeExamSession(exam, responses);
+      const nowIso = new Date().toISOString();
+      const today = getTodayISO();
+
+      return onUpdateArenaState(
+        (prev) => {
+          const base = prev || createEmptyArenaState();
+          const existingAttempt = (base.history || []).find((h) => h.id === attemptId);
+          const attemptRecord = buildAttemptRecord({
+            id: attemptId,
+            exam,
+            relativePath: session.relativePath || '',
+            grade,
+            elapsedSeconds,
+            learningStatusSynced: Boolean(existingAttempt?.learningStatusSynced || session.synced),
+            date: existingAttempt?.date || today,
+            timestamp: existingAttempt?.timestamp || nowIso,
+            updatedAt: nowIso,
+          });
+          const nextHistory = mergeArenaHistory([attemptRecord], base.history || []);
+          const nextMistakes = computeMistakesFromGrade({
+            exam,
+            responses,
+            grade,
+            attemptId,
+            existingMistakes: base.mistakes || [],
+            today,
+          });
+
+          const nextDrafts = { ...(base.drafts || {}) };
+          const nextDeletedDrafts = { ...(base.deletedDrafts || {}) };
+          if (clearDraft && exam.id && nextDrafts[exam.id]) {
+            delete nextDrafts[exam.id];
+            nextDeletedDrafts[exam.id] = nowIso;
+          }
+
+          const nextReviewDrafts = { ...(base.reviewDrafts || {}) };
+          const nextDeletedReviewDrafts = { ...(base.deletedReviewDrafts || {}) };
+          if (session.synced && grade.pendingCount === 0) {
+            delete nextReviewDrafts[attemptId];
+            nextDeletedReviewDrafts[attemptId] = nowIso;
+          } else {
+            nextReviewDrafts[attemptId] = {
+              attemptId,
+              examId: exam.id || '',
+              examTitle: exam.title || '未命名試卷',
+              subject: exam.subject || '其他',
+              relativePath: session.relativePath || '',
+              examSnapshot: exam,
+              responses,
+              flaggedIds: session.flaggedIds || [],
+              eliminated: session.eliminated || {},
+              elapsedSeconds,
+              reviewFilter: session.reviewFilter || 'all',
+              pendingCount: grade.pendingCount,
+              savedAt: nowIso,
+            };
+          }
+
+          return {
+            ...base,
+            updatedAt: nowIso,
+            history: nextHistory,
+            mistakes: nextMistakes,
+            drafts: nextDrafts,
+            reviewDrafts: nextReviewDrafts,
+            deletedDrafts: nextDeletedDrafts,
+            deletedReviewDrafts: nextDeletedReviewDrafts,
+          };
+        },
+        { immediateCloud, cloudDelayMs: 900, promptUnlock }
+      );
+    },
+    [onUpdateArenaState]
+  );
+
+  // Auto-persist unsynced review phase (including partial self-grades) so reloads & other devices never lose progress
   useEffect(() => {
-    if (!activeSession || activeSession.phase !== 'reviewing') return;
-    if (activeSession.synced) {
-      setSavedReviewDraft(null);
-      try { localStorage.removeItem(LOCAL_REVIEW_DRAFT_KEY); } catch {}
-      return;
-    }
-    const payload = {
-      exam: activeSession.exam,
-      relativePath: activeSession.relativePath || '',
-      responses: activeSession.responses || {},
-      flaggedIds: activeSession.flaggedIds || [],
-      eliminated: activeSession.eliminated || {},
-      elapsedSeconds: activeSession.elapsedSeconds || 0,
-      reviewFilter: activeSession.reviewFilter || 'all',
-      savedAt: new Date().toISOString(),
-    };
-    setSavedReviewDraft(payload);
-    writeLocalJson(LOCAL_REVIEW_DRAFT_KEY, payload);
-  }, [activeSession]);
+    if (!activeSession || activeSession.phase !== 'reviewing' || activeSession.synced) return undefined;
+    const timer = window.setTimeout(() => {
+      saveReviewSnapshot(activeSession, { immediateCloud: false });
+    }, 850);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    activeSession?.phase,
+    activeSession?.attemptId,
+    activeSession?.responses,
+    activeSession?.reviewFilter,
+    activeSession?.synced,
+    saveReviewSnapshot,
+  ]);
 
   const fileInputRef = useRef(null);
   const answerTextareaRef = useRef(null);
@@ -244,17 +333,6 @@ const ExamArena = memo(function ExamArena({
       }
 
       if (window.electronAPI?.readFileContent) {
-        const histRes = await window.electronAPI.readFileContent(ARENA_PATHS.HISTORY_JSON);
-        if (histRes?.success && histRes.content) {
-          try {
-            const parsed = JSON.parse(histRes.content);
-            if (Array.isArray(parsed.history)) out.history = parsed.history;
-            if (Array.isArray(parsed.mistakes)) out.mistakes = parsed.mistakes;
-          } catch {
-            // ignore malformed history
-          }
-        }
-
         const statusRes = await window.electronAPI.readFileContent(ARENA_PATHS.CONSOLIDATED_STATUS);
         if (statusRes?.success && statusRes.content) {
           out.decayRows = parseConsolidatedLearningStatus(statusRes.content);
@@ -302,25 +380,6 @@ const ExamArena = memo(function ExamArena({
       out.exams = [];
     }
 
-    if (manifestFiles[ARENA_PATHS.HISTORY_JSON]) {
-      const histRes = await fetchCloudAssetText(ARENA_PATHS.HISTORY_JSON);
-      if (histRes?.success && histRes.content) {
-        try {
-          const parsed = JSON.parse(histRes.content);
-          const localHist = readLocalJson(LOCAL_HISTORY_KEY, []);
-          const localMist = readLocalJson(LOCAL_MISTAKES_KEY, []);
-          if (Array.isArray(parsed.history) && parsed.history.length >= localHist.length) {
-            out.history = parsed.history;
-          }
-          if (Array.isArray(parsed.mistakes) && parsed.mistakes.length >= localMist.length) {
-            out.mistakes = parsed.mistakes;
-          }
-        } catch {
-          // ignore malformed cloud history
-        }
-      }
-    }
-
     if (manifestFiles[ARENA_PATHS.CONSOLIDATED_STATUS]) {
       const statusRes = await fetchCloudAssetText(ARENA_PATHS.CONSOLIDATED_STATUS);
       if (statusRes?.success && statusRes.content) {
@@ -337,14 +396,6 @@ const ExamArena = memo(function ExamArena({
     if (!payload) return;
     if (payload.exams) setExams(payload.exams);
     setExamLoadError(payload.examError || '');
-    if (payload.history) {
-      setHistory(payload.history);
-      writeLocalJson(LOCAL_HISTORY_KEY, payload.history);
-    }
-    if (payload.mistakes) {
-      setMistakeBank(payload.mistakes);
-      writeLocalJson(LOCAL_MISTAKES_KEY, payload.mistakes);
-    }
     if (payload.decayRows) {
       setDecayRows(payload.decayRows);
       setDecayLoadError('');
@@ -438,46 +489,101 @@ const ExamArena = memo(function ExamArena({
     };
   }, [isElectron, loadWorkspaceArenaData]);
 
-  // Persist drafts automatically during taking phase
-  const saveDraftForSession = useCallback((session) => {
-    if (!session || session.phase !== 'taking' || !session.exam?.id) return;
-    const examId = session.exam.id;
-    setDraftsMap((prev) => {
-      const next = {
-        ...prev,
-        [examId]: {
-          examId,
-          currentIndex: session.currentIndex,
-          responses: session.responses,
-          flaggedIds: session.flaggedIds || [],
-          eliminated: session.eliminated || {},
-          secondsLeft: session.secondsLeft,
-          elapsedSeconds: session.elapsedSeconds,
-          savedAt: new Date().toISOString(),
+  // Persist unfinished taking drafts automatically (local + cross-platform cloud)
+  const saveDraftForSession = useCallback(
+    (session, { immediateCloud = false, promptUnlock = false } = {}) => {
+      if (!session || session.phase !== 'taking' || !session.exam?.id || !onUpdateArenaState) return undefined;
+      const exam = session.exam;
+      const examId = exam.id;
+      const isSynthetic = !session.relativePath || examId.startsWith('mistake-retry-') || examId.startsWith('bank-drill-');
+      const nowIso = new Date().toISOString();
+      return onUpdateArenaState(
+        (prev) => {
+          const base = prev || createEmptyArenaState();
+          return {
+            ...base,
+            updatedAt: nowIso,
+            drafts: {
+              ...(base.drafts || {}),
+              [examId]: {
+                examId,
+                examTitle: exam.title || '',
+                subject: exam.subject || '',
+                relativePath: session.relativePath || '',
+                examSnapshot: isSynthetic ? exam : null,
+                currentIndex: session.currentIndex,
+                responses: session.responses,
+                flaggedIds: session.flaggedIds || [],
+                eliminated: session.eliminated || {},
+                secondsLeft: session.secondsLeft,
+                elapsedSeconds: session.elapsedSeconds,
+                savedAt: nowIso,
+              },
+            },
+          };
         },
-      };
-      writeLocalJson(LOCAL_DRAFTS_KEY, next);
-      return next;
-    });
-  }, []);
+        { immediateCloud, cloudDelayMs: 1400, promptUnlock }
+      );
+    },
+    [onUpdateArenaState]
+  );
 
-  const clearDraftForExam = useCallback((examId) => {
-    if (!examId) return;
-    setDraftsMap((prev) => {
-      if (!prev[examId]) return prev;
-      const next = { ...prev };
-      delete next[examId];
-      writeLocalJson(LOCAL_DRAFTS_KEY, next);
-      return next;
-    });
-  }, []);
+  const clearDraftForExam = useCallback(
+    (examId, { immediateCloud = false } = {}) => {
+      if (!examId || !onUpdateArenaState) return undefined;
+      const nowIso = new Date().toISOString();
+      return onUpdateArenaState(
+        (prev) => {
+          const base = prev || createEmptyArenaState();
+          const nextDrafts = { ...(base.drafts || {}) };
+          delete nextDrafts[examId];
+          return {
+            ...base,
+            updatedAt: nowIso,
+            drafts: nextDrafts,
+            deletedDrafts: {
+              ...(base.deletedDrafts || {}),
+              [examId]: nowIso,
+            },
+          };
+        },
+        { immediateCloud }
+      );
+    },
+    [onUpdateArenaState]
+  );
 
-  // Debounced autosave of responses/flags/scratchpad while taking
+  const discardReviewDraft = useCallback(
+    (attemptId, { immediateCloud = true } = {}) => {
+      if (!attemptId || !onUpdateArenaState) return undefined;
+      const nowIso = new Date().toISOString();
+      return onUpdateArenaState(
+        (prev) => {
+          const base = prev || createEmptyArenaState();
+          const nextReviewDrafts = { ...(base.reviewDrafts || {}) };
+          delete nextReviewDrafts[attemptId];
+          return {
+            ...base,
+            updatedAt: nowIso,
+            reviewDrafts: nextReviewDrafts,
+            deletedReviewDrafts: {
+              ...(base.deletedReviewDrafts || {}),
+              [attemptId]: nowIso,
+            },
+          };
+        },
+        { immediateCloud }
+      );
+    },
+    [onUpdateArenaState]
+  );
+
+  // Debounced autosave of responses/flags/scratchpad while taking (syncs cross-platform)
   useEffect(() => {
     if (!activeSession || activeSession.phase !== 'taking') return undefined;
     const timer = window.setTimeout(() => {
-      saveDraftForSession(activeSession);
-    }, 600);
+      saveDraftForSession(activeSession, { immediateCloud: false });
+    }, 900);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -489,39 +595,43 @@ const ExamArena = memo(function ExamArena({
     saveDraftForSession,
   ]);
 
-  // Persist history & mistakes
-  const persistArenaStore = useCallback(
-    async (nextHistory, nextMistakes) => {
-      setHistory(nextHistory);
-      setMistakeBank(nextMistakes);
-      writeLocalJson(LOCAL_HISTORY_KEY, nextHistory);
-      writeLocalJson(LOCAL_MISTAKES_KEY, nextMistakes);
+  // Flush unfinished taking or reviewing session immediately when hiding/closing tab
+  useEffect(() => {
+    const flushNow = () => {
+      const cur = activeSessionRef.current;
+      if (!cur) return;
+      if (cur.phase === 'taking') {
+        saveDraftForSession(cur, { immediateCloud: true });
+      } else if (cur.phase === 'reviewing' && !cur.synced) {
+        saveReviewSnapshot(cur, { immediateCloud: true });
+      }
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flushNow();
+    };
+    window.addEventListener('beforeunload', flushNow);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('beforeunload', flushNow);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [saveDraftForSession, saveReviewSnapshot]);
 
-      const serialized = JSON.stringify(
-        {
+  // Persist history & mistakes via unified cross-platform store
+  const persistArenaStore = useCallback(
+    async (nextHistory, nextMistakes, options = {}) => {
+      if (!onUpdateArenaState) return null;
+      return onUpdateArenaState(
+        (prev) => ({
+          ...(prev || createEmptyArenaState()),
           updatedAt: new Date().toISOString(),
           history: nextHistory,
           mistakes: nextMistakes,
-        },
-        null,
-        2
+        }),
+        { immediateCloud: true, promptUnlock: options.promptUnlock !== false }
       );
-
-      if (isElectron && window.electronAPI?.writeFileContent) {
-        await window.electronAPI.writeFileContent({
-          relativePath: ARENA_PATHS.HISTORY_JSON,
-          content: serialized,
-        });
-      } else {
-        const auth = await getCloudAuthState();
-        if (auth?.canWrite) {
-          await uploadTextAssetToCloud(serialized, ARENA_PATHS.HISTORY_JSON, (nextManifest) =>
-            pushCloudDoc(SYNC_KEYS.ASSET_MANIFEST, nextManifest)
-          );
-        }
-      }
     },
-    [isElectron]
+    [onUpdateArenaState]
   );
 
   // Countdown timer when taking an exam
@@ -544,19 +654,20 @@ const ExamArena = memo(function ExamArena({
 
   // Start or resume an exam
   const startExamSession = useCallback(
-    (examData, relativePath = '', { resumeDraft = false } = {}) => {
+    (examData, relativePath = '', { resumeDraft = false, attemptId = null } = {}) => {
       const timeMins = Number(examData.timeLimitMinutes || 60);
       const draft = resumeDraft && examData?.id ? draftsMap[examData.id] : null;
       if (!resumeDraft && examData?.id) {
-        clearDraftForExam(examData.id);
+        clearDraftForExam(examData.id, { immediateCloud: true });
       }
       setConfirmModal(null);
       setNavFilter('all');
       setMobileNavOpen(false);
       setScratchpadOpen(false);
       setActiveSession({
+        attemptId: attemptId || `att-${Date.now()}`,
         exam: examData,
-        relativePath,
+        relativePath: relativePath || draft?.relativePath || '',
         phase: 'taking',
         currentIndex: draft ? Math.min(draft.currentIndex || 0, Math.max(0, (examData.questions?.length || 1) - 1)) : 0,
         responses: draft?.responses || {},
@@ -570,6 +681,57 @@ const ExamArena = memo(function ExamArena({
       });
     },
     [draftsMap, clearDraftForExam]
+  );
+
+  const resumeReviewDraft = useCallback(
+    (draft) => {
+      if (!draft) return;
+      const matchedEntry = exams.find(
+        (e) =>
+          (draft.relativePath && e.relativePath === draft.relativePath) ||
+          (draft.examId && e.data?.id === draft.examId)
+      );
+      const examObj = draft.examSnapshot || matchedEntry?.data || null;
+      if (!examObj) {
+        notify('找不到對應的試卷原檔，請先點擊「重新掃描」或確認雲端教材已同步');
+        return;
+      }
+      setConfirmModal(null);
+      setActiveSession({
+        attemptId: draft.attemptId || `att-${Date.now()}`,
+        exam: examObj,
+        relativePath: draft.relativePath || matchedEntry?.relativePath || '',
+        phase: 'reviewing',
+        currentIndex: 0,
+        responses: draft.responses || {},
+        flaggedIds: draft.flaggedIds || [],
+        eliminated: draft.eliminated || {},
+        secondsLeft: 0,
+        elapsedSeconds: draft.elapsedSeconds || 0,
+        timerPaused: true,
+        reviewFilter: draft.reviewFilter || (draft.pendingCount > 0 ? 'pending' : 'all'),
+        synced: false,
+      });
+    },
+    [exams, notify]
+  );
+
+  const resumeTakingDraftEntry = useCallback(
+    (draft) => {
+      if (!draft) return;
+      const matchedEntry = exams.find(
+        (e) =>
+          (draft.relativePath && e.relativePath === draft.relativePath) ||
+          (draft.examId && e.data?.id === draft.examId)
+      );
+      const examObj = draft.examSnapshot || matchedEntry?.data || null;
+      if (!examObj) {
+        notify('找不到此未完成考卷的原檔，請先點擊「重新掃描」或等待雲端教材同步');
+        return;
+      }
+      startExamSession(examObj, draft.relativePath || matchedEntry?.relativePath || '', { resumeDraft: true });
+    },
+    [exams, notify, startExamSession]
   );
 
   // Import local .exam.json
@@ -695,36 +857,47 @@ const ExamArena = memo(function ExamArena({
     [activeSession, updateQuestionResponse]
   );
 
-  // Submit active exam -> transition to reviewing phase
+  // Submit active exam -> transition to reviewing phase AND immediately preserve record + cross-platform draft
   const handleSubmitExam = useCallback(() => {
     setConfirmModal(null);
-    setActiveSession((prev) => {
-      if (!prev) return prev;
-      if (prev.exam?.id) clearDraftForExam(prev.exam.id);
-      const questions = prev.exam?.questions || [];
-      const nextResponses = { ...prev.responses };
+    const prev = activeSessionRef.current;
+    if (!prev || !prev.exam) return;
 
-      for (const q of questions) {
-        if (q.type === 'fill') {
-          const resp = nextResponses[q.id] || {};
-          if (!resp.selfGrade && resp.answer) {
-            const suggested = suggestFillSelfGrade(q, resp.answer);
-            if (suggested) {
-              nextResponses[q.id] = { ...resp, selfGrade: suggested };
-            }
+    const questions = prev.exam?.questions || [];
+    const nextResponses = { ...prev.responses };
+
+    for (const q of questions) {
+      if (q.type === 'fill') {
+        const resp = nextResponses[q.id] || {};
+        if (!resp.selfGrade && resp.answer) {
+          const suggested = suggestFillSelfGrade(q, resp.answer);
+          if (suggested) {
+            nextResponses[q.id] = { ...resp, selfGrade: suggested };
           }
         }
       }
+    }
 
-      return {
-        ...prev,
-        phase: 'reviewing',
-        responses: nextResponses,
-        timerPaused: true,
-        reviewFilter: 'all',
-      };
-    });
-  }, [clearDraftForExam]);
+    const attemptId = prev.attemptId || `att-${Date.now()}`;
+    const reviewSession = {
+      ...prev,
+      attemptId,
+      phase: 'reviewing',
+      responses: nextResponses,
+      timerPaused: true,
+      reviewFilter: 'all',
+      synced: false,
+    };
+
+    setActiveSession(reviewSession);
+    saveReviewSnapshot(reviewSession, { immediateCloud: true, promptUnlock: true, clearDraft: true });
+    const g = gradeExamSession(prev.exam, nextResponses);
+    notify(
+      g.pendingCount > 0
+        ? `已保留作答紀錄（尚有 ${g.pendingCount} 題待自評，可隨時跨裝置繼續自評）`
+        : '已儲存本次作答紀錄！可再點右上角同步狀態表與閃卡庫'
+    );
+  }, [saveReviewSnapshot, notify]);
 
   // Keyboard shortcuts during taking phase
   useEffect(() => {
@@ -783,83 +956,83 @@ const ExamArena = memo(function ExamArena({
     return gradeExamSession(activeSession.exam, activeSession.responses);
   }, [activeSession]);
 
-  // Save attempt, update mistake bank, and write back to Learning_Status.md + Active_Recall_Flashcards.md
+  // Save attempt (even when partial / ungraded!), update mistake bank, and when fully graded sync Learning_Status.md + Flashcards
   const handleSyncReviewToWorkspace = useCallback(async () => {
     if (!activeSession || !currentGrade) return;
     setIsSyncingResults(true);
     try {
       const { exam, responses, elapsedSeconds } = activeSession;
+      const attemptId = activeSession.attemptId || `att-${Date.now()}`;
       const today = getTodayISO();
+      const nowIso = new Date().toISOString();
+      const hasPending = currentGrade.pendingCount > 0;
 
-      const attemptRecord = {
-        id: `att-${Date.now()}`,
-        examId: exam.id,
-        examTitle: exam.title,
-        subject: exam.subject || '其他',
-        mode: exam.mode || 'mock',
-        date: today,
-        timestamp: new Date().toISOString(),
-        earnedPoints: currentGrade.earnedPoints,
-        maxPoints: currentGrade.maxPoints,
-        percentage: currentGrade.percentage,
-        elapsedSeconds: elapsedSeconds || 0,
-        correctCount: currentGrade.correctCount,
-        wrongCount: currentGrade.wrongCount,
-        blindSpotCount: currentGrade.blindSpotQuestions.length,
-        confidentCorrect: currentGrade.confidenceStats.confidentCorrect,
-        guessedCorrect: currentGrade.confidenceStats.guessedCorrect,
-        forgotCount: currentGrade.confidenceStats.forgotCount,
-      };
+      // Always save attempt record + already-graded mistakes + review draft (if pending) across platforms!
+      const saveRes = await onUpdateArenaState?.((prev) => {
+        const base = prev || createEmptyArenaState();
+        const existingAttempt = (base.history || []).find((h) => h.id === attemptId);
+        const attemptRecord = buildAttemptRecord({
+          id: attemptId,
+          exam,
+          relativePath: activeSession.relativePath || '',
+          grade: currentGrade,
+          elapsedSeconds: elapsedSeconds || 0,
+          status: hasPending ? 'partial_review' : 'graded',
+          learningStatusSynced: !hasPending,
+          date: existingAttempt?.date || today,
+          timestamp: existingAttempt?.timestamp || nowIso,
+          updatedAt: nowIso,
+        });
+        const nextHistory = mergeArenaHistory([attemptRecord], base.history || []);
+        const nextMistakes = computeMistakesFromGrade({
+          exam,
+          responses,
+          grade: currentGrade,
+          attemptId,
+          existingMistakes: base.mistakes || [],
+          today,
+        });
 
-      const nextHistory = [attemptRecord, ...history].slice(0, 120);
-
-      const mistakeMap = new Map(mistakeBank.map((m) => [m.key, m]));
-      for (const q of exam.questions || []) {
-        const g = currentGrade.perQuestion[q.id];
-        const resp = responses[q.id] || {};
-        const key = `${exam.subject || '其他'}::${q.chapter || ''}::${q.id}`;
-
-        if (g?.isBlindSpot) {
-          const existing = mistakeMap.get(key);
-          const reasons = [];
-          if (g.status === 'wrong') reasons.push('答錯');
-          if (g.status === 'partial') reasons.push('部分對');
-          if (resp.confidence === 'guessed') reasons.push('靠猜');
-          if (resp.confidence === 'forgot') reasons.push('忘記公式/定義');
-          if (reasons.length === 0) reasons.push('待檢核');
-
-          mistakeMap.set(key, {
-            key,
+        const nextReviewDrafts = { ...(base.reviewDrafts || {}) };
+        const nextDeletedReviewDrafts = { ...(base.deletedReviewDrafts || {}) };
+        if (hasPending) {
+          nextReviewDrafts[attemptId] = {
+            attemptId,
+            examId: exam.id || '',
+            examTitle: exam.title || '未命名試卷',
             subject: exam.subject || '其他',
-            examTitle: exam.title,
-            chapter: q.chapter || '未分類',
-            subtopic: q.subtopic || '',
-            question: q,
-            passage: q.passageId
-              ? (exam.passages || []).find((p) => p.id === q.passageId) || null
-              : null,
-            lastUserAnswer: resp.answer || '',
-            reasons: [...new Set(reasons)],
-            missCount: (existing?.missCount || 0) + 1,
-            lastMissedAt: today,
-            resolved: false,
-          });
-        } else if (g?.status === 'correct' && resp.confidence === 'confident') {
-          if (mistakeMap.has(key)) {
-            mistakeMap.set(key, {
-              ...mistakeMap.get(key),
-              resolved: true,
-              resolvedAt: today,
-            });
-          }
+            relativePath: activeSession.relativePath || '',
+            examSnapshot: exam,
+            responses,
+            flaggedIds: activeSession.flaggedIds || [],
+            eliminated: activeSession.eliminated || {},
+            elapsedSeconds: elapsedSeconds || 0,
+            reviewFilter: activeSession.reviewFilter || 'all',
+            pendingCount: currentGrade.pendingCount,
+            savedAt: nowIso,
+          };
+        } else {
+          delete nextReviewDrafts[attemptId];
+          nextDeletedReviewDrafts[attemptId] = nowIso;
         }
+
+        return {
+          ...base,
+          updatedAt: nowIso,
+          history: nextHistory,
+          mistakes: nextMistakes,
+          reviewDrafts: nextReviewDrafts,
+          deletedReviewDrafts: nextDeletedReviewDrafts,
+        };
+      }, { immediateCloud: true, promptUnlock: true });
+
+      if (hasPending) {
+        const cloudNote = !isElectron && saveRes?.cloudRes?.authRequired
+          ? '（唯讀模式僅暫存本機，解鎖後自動同步）'
+          : '（已跨平台保存）';
+        notify(`已儲存紀錄（尚有 ${currentGrade.pendingCount} 題待自評）${cloudNote}，日後可於「作答紀錄」繼續自評`);
+        return;
       }
-
-      const nextMistakes = Array.from(mistakeMap.values()).sort((a, b) =>
-        String(b.lastMissedAt || '').localeCompare(String(a.lastMissedAt || ''))
-      );
-
-      await persistArenaStore(nextHistory, nextMistakes);
 
       let syncedFilesCount = 0;
       if (isElectron && window.electronAPI?.readFileContent && window.electronAPI?.writeFileContent) {
@@ -977,18 +1150,18 @@ const ExamArena = memo(function ExamArena({
         }
       }
 
-      setActiveSession((prev) => (prev ? { ...prev, synced: true } : prev));
+      setActiveSession((prev) => (prev ? { ...prev, attemptId, synced: true } : prev));
       notify(
         syncedFilesCount > 0
           ? `已儲存成績並同步更新 ${syncedFilesCount} 份狀態表／閃卡庫`
           : isElectron
-            ? '已儲存本次作答紀錄與錯題本'
-            : '已儲存至本機瀏覽器（若需同步回寫雲端狀態表，請先點鎖頭解鎖編輯）'
+            ? '已儲存本次作答紀錄與錯題本（跨平台同步完成）'
+            : '已儲存至本機（若需同步至雲端與狀態表，請先點鎖頭解鎖編輯）'
       );
     } finally {
       setIsSyncingResults(false);
     }
-  }, [activeSession, currentGrade, history, mistakeBank, persistArenaStore, isElectron, notify, onUpdateFlashcards]);
+  }, [activeSession, currentGrade, onUpdateArenaState, isElectron, notify, onUpdateFlashcards]);
 
   // Launch Mistake Retry Session
   const startMistakeRetrySession = useCallback(
@@ -1751,7 +1924,7 @@ const ExamArena = memo(function ExamArena({
                     type="button"
                     className="arena-btn-danger-ghost"
                     onClick={() => {
-                      if (exam?.id) clearDraftForExam(exam.id);
+                      if (exam?.id) clearDraftForExam(exam.id, { immediateCloud: true });
                       setConfirmModal(null);
                       setActiveSession(null);
                       notify('已放棄本次未交卷進度');
@@ -1763,10 +1936,10 @@ const ExamArena = memo(function ExamArena({
                     type="button"
                     className="arena-btn-primary"
                     onClick={() => {
-                      saveDraftForSession(activeSession);
+                      saveDraftForSession(activeSession, { immediateCloud: true, promptUnlock: true });
                       setConfirmModal(null);
                       setActiveSession(null);
-                      notify('已自動暫存作答進度，隨時可回試卷庫繼續作答');
+                      notify('已暫存並同步作答進度，可跨裝置繼續作答');
                     }}
                   >
                     <Save size={14} /> 暫存並離開
@@ -1913,7 +2086,17 @@ const ExamArena = memo(function ExamArena({
               <button
                 type="button"
                 className="arena-btn-ghost"
-                onClick={() => setActiveSession(null)}
+                onClick={() => {
+                  if (!synced) {
+                    saveReviewSnapshot(activeSession, { immediateCloud: true });
+                    notify(
+                      currentGrade.pendingCount > 0
+                        ? `已保留作答紀錄與待自評進度（尚有 ${currentGrade.pendingCount} 題），可隨時繼續自評`
+                        : '已保留作答紀錄與復盤進度'
+                    );
+                  }
+                  setActiveSession(null);
+                }}
               >
                 <ChevronLeft size={16} />
                 返回戰情室
@@ -1936,17 +2119,17 @@ const ExamArena = memo(function ExamArena({
               <button
                 type="button"
                 className="arena-btn-secondary"
-                onClick={() => startExamSession(exam, activeSession.relativePath)}
+                onClick={() => setConfirmModal('retake')}
               >
                 <RotateCcw size={14} /> 重寫本卷
               </button>
               <button
                 type="button"
                 className={`arena-btn-primary ${synced ? 'is-synced' : ''}`}
-                disabled={isSyncingResults || currentGrade.pendingCount > 0}
+                disabled={isSyncingResults}
                 title={
                   currentGrade.pendingCount > 0
-                    ? `請先完成剩餘 ${currentGrade.pendingCount} 題填充/計算題自評再同步`
+                    ? `立即保存目前得分與已評題目（尚有 ${currentGrade.pendingCount} 題可日後跨裝置續評）`
                     : '儲存成績、更新錯題本並回寫 Learning_Status.md 與閃卡庫'
                 }
                 onClick={handleSyncReviewToWorkspace}
@@ -1956,7 +2139,9 @@ const ExamArena = memo(function ExamArena({
                   ? '同步寫回中...'
                   : synced
                     ? '已同步至狀態表與閃卡庫'
-                    : '儲存並同步寫回狀態表＋閃卡'}
+                    : currentGrade.pendingCount > 0
+                      ? `儲存紀錄（待自評 ${currentGrade.pendingCount} 題，可續評）`
+                      : '儲存並同步寫回狀態表＋閃卡'}
               </button>
             </div>
           </div>
@@ -2019,7 +2204,7 @@ const ExamArena = memo(function ExamArena({
           <div className="arena-pending-banner">
             <AlertTriangle size={16} style={{ flexShrink: 0 }} />
             <span>
-              本卷尚有 <strong>{currentGrade.pendingCount} 題</strong> 填充／計算題等待你對照詳解進行步驟自評，完成後即可一鍵同步寫回學習狀態表與閃卡庫。
+              本卷尚有 <strong>{currentGrade.pendingCount} 題</strong> 填充／計算題尚未自評。作答紀錄<strong>已自動保留並跨平台同步</strong>，你可先點右上角「儲存紀錄」或直接返回，日後隨時從「作答紀錄」繼續自評。
             </span>
           </div>
         )}
@@ -2211,6 +2396,42 @@ const ExamArena = memo(function ExamArena({
             );
           })}
         </div>
+
+        {confirmModal === 'retake' && (
+          <div className="arena-modal-backdrop" onClick={() => setConfirmModal(null)}>
+            <div
+              ref={confirmModalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="重寫本卷確認"
+              tabIndex={-1}
+              className="arena-confirm-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="arena-confirm-head">
+                <h3>重新作答本卷？</h3>
+                <button type="button" className="arena-icon-btn" onClick={() => setConfirmModal(null)} aria-label="關閉視窗">
+                  <X size={16} />
+                </button>
+              </div>
+              <p className="arena-confirm-desc">
+                目前的作答紀錄已保留在「作答紀錄」中（若未評完亦可日後續評）。確定要另開一次全新計時作答嗎？
+              </p>
+              <div className="arena-confirm-actions">
+                <button type="button" className="arena-btn-ghost" onClick={() => setConfirmModal(null)}>
+                  取消
+                </button>
+                <button
+                  type="button"
+                  className="arena-btn-primary"
+                  onClick={() => startExamSession(exam, activeSession.relativePath)}
+                >
+                  <RotateCcw size={14} /> 另開重寫
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -2310,47 +2531,90 @@ const ExamArena = memo(function ExamArena({
       </section>
       )}
 
-      {!hideHubChrome && savedReviewDraft?.exam && (
-        <div className="arena-review-resume-banner" role="status">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <AlertTriangle size={16} style={{ color: 'var(--accent-primary)', flexShrink: 0 }} />
-            <span>
-              有尚未同步的復盤自評草稿：<strong>{savedReviewDraft.exam.title}</strong>
-            </span>
+      {!hideHubChrome && draftsList.length > 0 && (
+        <div className="arena-review-resume-banner is-draft" role="status">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '0.86rem' }}>
+              <Clock size={15} style={{ color: 'var(--accent-blue)', flexShrink: 0 }} />
+              <span>有 {draftsList.length} 份尚未寫完的考卷草稿（跨平台已同步）</span>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {draftsList.map((d) => {
+                const matched = exams.find(
+                  (e) => (d.relativePath && e.relativePath === d.relativePath) || (d.examId && e.data?.id === d.examId)
+                );
+                const title = d.examTitle || matched?.data?.title || d.examId;
+                const answered = Object.values(d.responses || {}).filter((r) => String(r?.answer || '').trim() !== '').length;
+                const totalQ = d.examSnapshot?.questions?.length || matched?.data?.questions?.length || '?';
+                return (
+                  <div key={d.examId} className="arena-resume-row">
+                    <span className="arena-resume-title">
+                      {d.subject ? `[${d.subject}] ` : ''}{title}
+                      <small className="arena-resume-meta"> · 已答 {answered}/{totalQ} 題</small>
+                    </span>
+                    <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+                      <button
+                        type="button"
+                        className="arena-btn-primary"
+                        style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+                        onClick={() => resumeTakingDraftEntry(d)}
+                      >
+                        <Play size={12} /> 繼續作答
+                      </button>
+                      <button
+                        type="button"
+                        className="arena-btn-ghost"
+                        style={{ padding: '5px 9px', fontSize: '0.78rem' }}
+                        onClick={() => setPendingDiscardDraftId(d.examId)}
+                      >
+                        刪除
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="arena-btn-primary"
-              onClick={() => {
-                setActiveSession({
-                  exam: savedReviewDraft.exam,
-                  relativePath: savedReviewDraft.relativePath || '',
-                  phase: 'reviewing',
-                  currentIndex: 0,
-                  responses: savedReviewDraft.responses || {},
-                  flaggedIds: savedReviewDraft.flaggedIds || [],
-                  eliminated: savedReviewDraft.eliminated || {},
-                  secondsLeft: 0,
-                  elapsedSeconds: savedReviewDraft.elapsedSeconds || 0,
-                  timerPaused: true,
-                  reviewFilter: savedReviewDraft.reviewFilter || 'all',
-                  synced: false,
-                });
-              }}
-            >
-              繼續復盤與同步
-            </button>
-            <button
-              type="button"
-              className="arena-btn-ghost"
-              onClick={() => {
-                setSavedReviewDraft(null);
-                try { localStorage.removeItem(LOCAL_REVIEW_DRAFT_KEY); } catch {}
-              }}
-            >
-              清除草稿
-            </button>
+        </div>
+      )}
+
+      {!hideHubChrome && reviewDraftsList.length > 0 && (
+        <div className="arena-review-resume-banner" role="status">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '0.86rem' }}>
+              <AlertTriangle size={16} style={{ color: 'var(--accent-primary)', flexShrink: 0 }} />
+              <span>有 {reviewDraftsList.length} 份待自評／尚未同步狀態表的考卷紀錄（跨平台已同步）</span>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {reviewDraftsList.map((rd) => (
+                <div key={rd.attemptId} className="arena-resume-row">
+                  <span className="arena-resume-title">
+                    {rd.subject ? `[${rd.subject}] ` : ''}{rd.examTitle}
+                    <small className="arena-resume-meta">
+                      {rd.pendingCount > 0 ? ` · 待自評 ${rd.pendingCount} 題` : ' · 待同步狀態表'}
+                    </small>
+                  </span>
+                  <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+                    <button
+                      type="button"
+                      className="arena-btn-primary"
+                      style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+                      onClick={() => resumeReviewDraft(rd)}
+                    >
+                      繼續自評與同步
+                    </button>
+                    <button
+                      type="button"
+                      className="arena-btn-ghost"
+                      style={{ padding: '5px 9px', fontSize: '0.78rem' }}
+                      onClick={() => setPendingDiscardReviewId(rd.attemptId)}
+                    >
+                      清除
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
@@ -2416,18 +2680,33 @@ const ExamArena = memo(function ExamArena({
         </div>
 
         <div className="arena-toolbar-right">
-          <div className="arena-subject-pills">
-            {subjectFilterOptions.map((subj) => (
-              <button
-                key={subj}
-                type="button"
-                className={`arena-pill-btn ${subjectFilter === subj ? 'active' : ''}`}
-                onClick={() => setSubjectFilter(subj)}
-              >
-                {subj === 'ALL' ? '全部科目' : subj}
-              </button>
-            ))}
-          </div>
+          {subjectFilterOptions.length > 5 ? (
+            <select
+              className="arena-subject-select"
+              aria-label="篩選科目"
+              value={subjectFilter}
+              onChange={(e) => setSubjectFilter(e.target.value)}
+            >
+              {subjectFilterOptions.map((subj) => (
+                <option key={subj} value={subj}>
+                  {subj === 'ALL' ? '全部科目' : subj}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <div className="arena-subject-pills">
+              {subjectFilterOptions.map((subj) => (
+                <button
+                  key={subj}
+                  type="button"
+                  className={`arena-pill-btn ${subjectFilter === subj ? 'active' : ''}`}
+                  onClick={() => setSubjectFilter(subj)}
+                >
+                  {subj === 'ALL' ? '全部科目' : subj}
+                </button>
+              ))}
+            </div>
+          )}
 
           <button
             type="button"
@@ -2827,32 +3106,60 @@ const ExamArena = memo(function ExamArena({
                     <th>日期</th>
                     <th>科目</th>
                     <th>試卷名稱</th>
+                    <th>狀態</th>
                     <th>得分</th>
                     <th>耗時</th>
                     <th>會寫對 / 靠猜對 / 遺忘</th>
                     <th>盲區題數</th>
+                    <th>操作</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredHistory.map((h) => (
-                    <tr key={h.id}>
-                      <td>{h.date}</td>
-                      <td><span className="arena-chip">{h.subject}</span></td>
-                      <td>{h.examTitle}</td>
-                      <td>
-                        <strong>{h.earnedPoints}/{h.maxPoints}</strong> ({h.percentage}%)
-                      </td>
-                      <td>{formatSeconds(h.elapsedSeconds)}</td>
-                      <td>
-                        {h.confidentCorrect} / {h.guessedCorrect} / {h.forgotCount}
-                      </td>
-                      <td>
-                        <span className={`arena-chip ${h.blindSpotCount > 0 ? 'danger' : ''}`}>
-                          {h.blindSpotCount} 題
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
+                  {filteredHistory.map((h) => {
+                    const pendingCnt = Number(h.pendingCount || 0);
+                    const rd = reviewDraftsMap[h.id] || null;
+                    const isPartial = h.status === 'partial_review' || pendingCnt > 0;
+                    return (
+                      <tr key={h.id}>
+                        <td>{h.date}</td>
+                        <td><span className="arena-chip">{h.subject}</span></td>
+                        <td>{h.examTitle}</td>
+                        <td>
+                          {isPartial ? (
+                            <span className="arena-chip warning">待自評 {pendingCnt} 題</span>
+                          ) : (
+                            <span className="arena-chip success">已完成</span>
+                          )}
+                        </td>
+                        <td>
+                          <strong>{h.earnedPoints}/{h.maxPoints}</strong> ({h.percentage}%)
+                        </td>
+                        <td>{formatSeconds(h.elapsedSeconds)}</td>
+                        <td>
+                          {h.confidentCorrect} / {h.guessedCorrect} / {h.forgotCount}
+                        </td>
+                        <td>
+                          <span className={`arena-chip ${h.blindSpotCount > 0 ? 'danger' : ''}`}>
+                            {h.blindSpotCount} 題
+                          </span>
+                        </td>
+                        <td>
+                          {rd ? (
+                            <button
+                              type="button"
+                              className="arena-btn-secondary"
+                              style={{ padding: '4px 10px', fontSize: '0.75rem' }}
+                              onClick={() => resumeReviewDraft(rd)}
+                            >
+                              繼續自評
+                            </button>
+                          ) : (
+                            <span style={{ color: 'var(--text-dim)', fontSize: '0.75rem' }}>—</span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -2860,6 +3167,62 @@ const ExamArena = memo(function ExamArena({
         </div>
         );
       })()}
+
+      {pendingDiscardDraftId && (
+        <div className="arena-modal-backdrop" onClick={() => setPendingDiscardDraftId(null)}>
+          <div className="arena-confirm-modal" role="dialog" aria-modal="true" aria-label="刪除未完成考卷草稿" onClick={(e) => e.stopPropagation()}>
+            <div className="arena-confirm-head">
+              <h3>刪除此未完成考卷草稿？</h3>
+              <button type="button" className="arena-icon-btn" onClick={() => setPendingDiscardDraftId(null)} aria-label="關閉視窗">
+                <X size={16} />
+              </button>
+            </div>
+            <p className="arena-confirm-desc">刪除後會同步從其他裝置移除此份未寫完的草稿。</p>
+            <div className="arena-confirm-actions">
+              <button type="button" className="arena-btn-ghost" onClick={() => setPendingDiscardDraftId(null)}>取消</button>
+              <button
+                type="button"
+                className="arena-btn-danger-ghost"
+                onClick={() => {
+                  clearDraftForExam(pendingDiscardDraftId, { immediateCloud: true });
+                  setPendingDiscardDraftId(null);
+                  notify('已刪除此未完成考卷草稿');
+                }}
+              >
+                確認刪除
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {pendingDiscardReviewId && (
+        <div className="arena-modal-backdrop" onClick={() => setPendingDiscardReviewId(null)}>
+          <div className="arena-confirm-modal" role="dialog" aria-modal="true" aria-label="清除待自評草稿" onClick={(e) => e.stopPropagation()}>
+            <div className="arena-confirm-head">
+              <h3>清除此待自評草稿？</h3>
+              <button type="button" className="arena-icon-btn" onClick={() => setPendingDiscardReviewId(null)} aria-label="關閉視窗">
+                <X size={16} />
+              </button>
+            </div>
+            <p className="arena-confirm-desc">已寫入「作答紀錄」的得分摘要不會被刪除，但清除後將無法再回到逐題自評畫面。</p>
+            <div className="arena-confirm-actions">
+              <button type="button" className="arena-btn-ghost" onClick={() => setPendingDiscardReviewId(null)}>取消</button>
+              <button
+                type="button"
+                className="arena-btn-danger-ghost"
+                onClick={() => {
+                  discardReviewDraft(pendingDiscardReviewId, { immediateCloud: true });
+                  setPendingDiscardReviewId(null);
+                  notify('已清除待自評草稿');
+                }}
+              >
+                確認清除
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* AI Exam Generator Modal (lazy-mounted only when opened) */}
       {isGenModalOpen && (

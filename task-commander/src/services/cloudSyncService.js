@@ -21,6 +21,7 @@ export const SYNC_KEYS = {
   FLASHCARDS: 'user_flashcards',
   READING_POSITIONS: 'user_reading_positions',
   HTML_STATES: 'user_html_states',
+  ARENA_STATE: 'user_arena_state',
   ASSET_MANIFEST: 'asset_manifest',
 };
 
@@ -122,6 +123,8 @@ export function splitTrackerToBuckets(tracker = {}) {
   return {
     [SYNC_KEYS.COURSES]: {
       academic_year: tracker.academic_year || '115',
+      current_semester: tracker.current_semester || '115-1',
+      semesters: Array.isArray(tracker.semesters) ? tracker.semesters : undefined,
       courses: Array.isArray(tracker.courses) ? tracker.courses : [],
       calendar_events: Array.isArray(tracker.calendar_events) ? tracker.calendar_events : [],
       updatedAt: tracker.last_updated || now,
@@ -517,6 +520,8 @@ export function assembleTrackerFromBuckets(baseTracker = {}, remoteDocs = {}, is
   if (rCourses && Array.isArray(rCourses.courses) && rCourses.courses.length > 0) {
     if (!isElectronLocalFirst || parseTimeMs(rCourses.updatedAt) >= parseTimeMs(localBuckets[SYNC_KEYS.COURSES].updatedAt)) {
       next.academic_year = rCourses.academic_year || next.academic_year;
+      if (rCourses.current_semester) next.current_semester = rCourses.current_semester;
+      if (Array.isArray(rCourses.semesters)) next.semesters = rCourses.semesters;
       next.courses = rCourses.courses;
       if (Array.isArray(rCourses.calendar_events) && rCourses.calendar_events.length > 0) {
         next.calendar_events = rCourses.calendar_events;

@@ -1,3 +1,5 @@
+export const ARENA_STATE_SCHEMA_VERSION = 2;
+
 export const ARENA_PATHS = {
   HISTORY_JSON: 'Test_Bank/Exam_paper/Transfer/exam_arena_history.json',
   CONSOLIDATED_STATUS: 'Test_Bank/Exam_paper/Transfer/Consolidated_Learning_Status.md',
@@ -451,4 +453,371 @@ export function buildFlashcardAppendBlock(exam, blindSpotQuestions = []) {
     ...rows,
     '',
   ].join('\n');
+}
+
+// ============================================================================
+// Cross-platform Arena State Persistence & Union Merge Helpers
+// ============================================================================
+
+function parseIsoMs(val) {
+  if (!val) return 0;
+  const ms = Date.parse(String(val));
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+export function createEmptyArenaState() {
+  return {
+    schemaVersion: ARENA_STATE_SCHEMA_VERSION,
+    updatedAt: null,
+    history: [],
+    mistakes: [],
+    drafts: {},
+    reviewDrafts: {},
+    deletedDrafts: {},
+    deletedReviewDrafts: {},
+  };
+}
+
+function normalizeReviewDraftEntry(entry) {
+  if (!entry || typeof entry !== 'object') return null;
+  const examObj = entry.exam || entry.examSnapshot || null;
+  const examId = String(entry.examId || examObj?.id || '').trim();
+  const attemptId = String(entry.attemptId || (examId ? `rev-${examId}` : '')).trim();
+  if (!attemptId) return null;
+  const savedAt = entry.savedAt || new Date().toISOString();
+  const isSynthetic = !entry.relativePath || String(examId).startsWith('mistake-retry-') || String(examId).startsWith('bank-drill-');
+  return {
+    attemptId,
+    examId,
+    examTitle: entry.examTitle || examObj?.title || '未命名試卷',
+    subject: entry.subject || examObj?.subject || '其他',
+    relativePath: entry.relativePath || '',
+    // Keep exam snapshot so cross-device resume works even when .exam.json isn't present locally
+    examSnapshot: entry.examSnapshot || (isSynthetic ? examObj : null) || examObj || null,
+    responses: entry.responses && typeof entry.responses === 'object' ? entry.responses : {},
+    flaggedIds: Array.isArray(entry.flaggedIds) ? entry.flaggedIds : [],
+    eliminated: entry.eliminated && typeof entry.eliminated === 'object' ? entry.eliminated : {},
+    elapsedSeconds: Number(entry.elapsedSeconds || 0),
+    reviewFilter: entry.reviewFilter || 'all',
+    pendingCount: Number.isFinite(Number(entry.pendingCount)) ? Number(entry.pendingCount) : 0,
+    savedAt,
+  };
+}
+
+function normalizeTakingDraftEntry(entry, fallbackExamId = '') {
+  if (!entry || typeof entry !== 'object') return null;
+  const examId = String(entry.examId || entry.examSnapshot?.id || fallbackExamId || '').trim();
+  if (!examId) return null;
+  const savedAt = entry.savedAt || new Date().toISOString();
+  const isSynthetic = !entry.relativePath || examId.startsWith('mistake-retry-') || examId.startsWith('bank-drill-');
+  return {
+    examId,
+    examTitle: entry.examTitle || entry.examSnapshot?.title || '',
+    subject: entry.subject || entry.examSnapshot?.subject || '',
+    relativePath: entry.relativePath || '',
+    examSnapshot: entry.examSnapshot || (isSynthetic && entry.exam ? entry.exam : null),
+    currentIndex: Math.max(0, Number(entry.currentIndex || 0)),
+    responses: entry.responses && typeof entry.responses === 'object' ? entry.responses : {},
+    flaggedIds: Array.isArray(entry.flaggedIds) ? entry.flaggedIds : [],
+    eliminated: entry.eliminated && typeof entry.eliminated === 'object' ? entry.eliminated : {},
+    secondsLeft: typeof entry.secondsLeft === 'number' ? entry.secondsLeft : undefined,
+    elapsedSeconds: Number(entry.elapsedSeconds || 0),
+    savedAt,
+  };
+}
+
+export function normalizeArenaStatePayload(raw = {}) {
+  if (!raw || typeof raw !== 'object') return createEmptyArenaState();
+  const history = Array.isArray(raw.history) ? raw.history.filter((h) => h && h.id) : [];
+  const mistakes = Array.isArray(raw.mistakes) ? raw.mistakes.filter((m) => m && m.key) : [];
+
+  const drafts = {};
+  if (raw.drafts && typeof raw.drafts === 'object' && !Array.isArray(raw.drafts)) {
+    for (const [k, v] of Object.entries(raw.drafts)) {
+      const norm = normalizeTakingDraftEntry(v, k);
+      if (norm) drafts[norm.examId] = norm;
+    }
+  }
+
+  const reviewDrafts = {};
+  if (raw.reviewDrafts && typeof raw.reviewDrafts === 'object' && !Array.isArray(raw.reviewDrafts)) {
+    for (const [, v] of Object.entries(raw.reviewDrafts)) {
+      const norm = normalizeReviewDraftEntry(v);
+      if (norm) reviewDrafts[norm.attemptId] = norm;
+    }
+  }
+  // Backward-compat: migrate legacy single reviewDraft object
+  if (raw.legacyReviewDraft && typeof raw.legacyReviewDraft === 'object') {
+    const norm = normalizeReviewDraftEntry(raw.legacyReviewDraft);
+    if (norm && !reviewDrafts[norm.attemptId]) {
+      reviewDrafts[norm.attemptId] = norm;
+    }
+  }
+
+  const deletedDrafts = raw.deletedDrafts && typeof raw.deletedDrafts === 'object' ? { ...raw.deletedDrafts } : {};
+  const deletedReviewDrafts = raw.deletedReviewDrafts && typeof raw.deletedReviewDrafts === 'object' ? { ...raw.deletedReviewDrafts } : {};
+
+  return {
+    schemaVersion: ARENA_STATE_SCHEMA_VERSION,
+    updatedAt: raw.updatedAt || null,
+    history,
+    mistakes,
+    drafts,
+    reviewDrafts,
+    deletedDrafts,
+    deletedReviewDrafts,
+  };
+}
+
+export function mergeArenaHistory(localList = [], remoteList = [], maxItems = 200) {
+  const byId = new Map();
+  const getTime = (item) => parseIsoMs(item?.updatedAt || item?.timestamp || item?.date);
+
+  const ingest = (list, isRemote) => {
+    for (const item of list || []) {
+      if (!item || !item.id) continue;
+      const existing = byId.get(item.id);
+      if (!existing) {
+        byId.set(item.id, item);
+      } else {
+        const tNew = getTime(item);
+        const tOld = getTime(existing);
+        if (tNew > tOld) {
+          byId.set(item.id, { ...existing, ...item });
+        } else if (tNew === tOld) {
+          const newGraded = item.status === 'graded' || (Number(item.pendingCount ?? 0) === 0 && Number(existing.pendingCount ?? 0) > 0);
+          const oldGraded = existing.status === 'graded' || (Number(existing.pendingCount ?? 0) === 0 && Number(item.pendingCount ?? 0) > 0);
+          if (newGraded && !oldGraded) {
+            byId.set(item.id, { ...existing, ...item });
+          } else if (isRemote && !oldGraded && item.learningStatusSynced && !existing.learningStatusSynced) {
+            byId.set(item.id, { ...existing, ...item });
+          }
+        }
+      }
+    }
+  };
+
+  ingest(localList, false);
+  ingest(remoteList, true);
+
+  return Array.from(byId.values())
+    .sort((a, b) => getTime(b) - getTime(a))
+    .slice(0, maxItems);
+}
+
+export function mergeArenaMistakes(localList = [], remoteList = []) {
+  const byKey = new Map();
+  const getTime = (item) => parseIsoMs(item?.updatedAt || item?.resolvedAt || item?.lastMissedAt);
+
+  const ingest = (list) => {
+    for (const item of list || []) {
+      if (!item || !item.key) continue;
+      const existing = byKey.get(item.key);
+      if (!existing) {
+        byKey.set(item.key, item);
+      } else {
+        const tNew = getTime(item);
+        const tOld = getTime(existing);
+        const mergedAttemptIds = Array.from(
+          new Set([
+            ...(Array.isArray(existing.recordedAttemptIds) ? existing.recordedAttemptIds : []),
+            ...(Array.isArray(item.recordedAttemptIds) ? item.recordedAttemptIds : []),
+          ])
+        ).slice(-50);
+        const missCount = Math.max(
+          Number(existing.missCount || 0),
+          Number(item.missCount || 0),
+          mergedAttemptIds.length
+        );
+        const winner = tNew >= tOld ? { ...existing, ...item } : { ...item, ...existing };
+        byKey.set(item.key, {
+          ...winner,
+          missCount,
+          recordedAttemptIds: mergedAttemptIds,
+        });
+      }
+    }
+  };
+
+  ingest(localList);
+  ingest(remoteList);
+
+  return Array.from(byKey.values()).sort((a, b) =>
+    String(b.lastMissedAt || '').localeCompare(String(a.lastMissedAt || ''))
+  );
+}
+
+function mergeTombstoneMaps(localMap = {}, remoteMap = {}, maxEntries = 200) {
+  const merged = {};
+  const keys = new Set([...Object.keys(localMap || {}), ...Object.keys(remoteMap || {})]);
+  for (const k of keys) {
+    const tL = parseIsoMs(localMap?.[k]);
+    const tR = parseIsoMs(remoteMap?.[k]);
+    const maxT = Math.max(tL, tR);
+    if (maxT > 0) merged[k] = new Date(maxT).toISOString();
+  }
+  const sorted = Object.entries(merged)
+    .sort((a, b) => parseIsoMs(b[1]) - parseIsoMs(a[1]))
+    .slice(0, maxEntries);
+  return Object.fromEntries(sorted);
+}
+
+function mergeTimestampedMap(localMap = {}, remoteMap = {}, tombstones = {}, maxEntries = 50) {
+  const merged = {};
+  const keys = new Set([...Object.keys(localMap || {}), ...Object.keys(remoteMap || {})]);
+  for (const k of keys) {
+    const tombMs = parseIsoMs(tombstones?.[k]);
+    const lEntry = localMap?.[k] || null;
+    const rEntry = remoteMap?.[k] || null;
+    const tL = parseIsoMs(lEntry?.savedAt);
+    const tR = parseIsoMs(rEntry?.savedAt);
+
+    let winner = null;
+    if (lEntry && rEntry) {
+      winner = tR > tL ? rEntry : lEntry;
+    } else {
+      winner = lEntry || rEntry;
+    }
+    if (!winner) continue;
+    const winnerMs = parseIsoMs(winner.savedAt);
+    if (tombMs > 0 && tombMs >= winnerMs) continue;
+    merged[k] = winner;
+  }
+
+  const sorted = Object.entries(merged)
+    .sort((a, b) => parseIsoMs(b[1]?.savedAt) - parseIsoMs(a[1]?.savedAt))
+    .slice(0, maxEntries);
+  return Object.fromEntries(sorted);
+}
+
+export function mergeArenaStatePayload(localRaw = {}, remoteRaw = {}) {
+  const local = normalizeArenaStatePayload(localRaw);
+  const remote = normalizeArenaStatePayload(remoteRaw);
+
+  const deletedDrafts = mergeTombstoneMaps(local.deletedDrafts, remote.deletedDrafts);
+  const deletedReviewDrafts = mergeTombstoneMaps(local.deletedReviewDrafts, remote.deletedReviewDrafts);
+
+  const history = mergeArenaHistory(local.history, remote.history);
+  const mistakes = mergeArenaMistakes(local.mistakes, remote.mistakes);
+  const drafts = mergeTimestampedMap(local.drafts, remote.drafts, deletedDrafts, 40);
+  const reviewDrafts = mergeTimestampedMap(local.reviewDrafts, remote.reviewDrafts, deletedReviewDrafts, 40);
+
+  const maxMs = Math.max(parseIsoMs(local.updatedAt), parseIsoMs(remote.updatedAt));
+  return {
+    schemaVersion: ARENA_STATE_SCHEMA_VERSION,
+    updatedAt: maxMs > 0 ? new Date(maxMs).toISOString() : new Date().toISOString(),
+    history,
+    mistakes,
+    drafts,
+    reviewDrafts,
+    deletedDrafts,
+    deletedReviewDrafts,
+  };
+}
+
+export function buildAttemptRecord({
+  id,
+  exam,
+  relativePath = '',
+  grade,
+  elapsedSeconds = 0,
+  status = null,
+  learningStatusSynced = false,
+  date = null,
+  timestamp = null,
+  updatedAt = null,
+}) {
+  const nowIso = updatedAt || new Date().toISOString();
+  const pendingCount = Number(grade?.pendingCount || 0);
+  const resolvedStatus = status || (pendingCount > 0 ? 'partial_review' : 'graded');
+  return {
+    id: id || `att-${Date.now()}`,
+    examId: exam?.id || '',
+    examTitle: exam?.title || '未命名試卷',
+    subject: exam?.subject || '其他',
+    mode: exam?.mode || 'mock',
+    relativePath: relativePath || '',
+    date: date || getTodayISO(),
+    timestamp: timestamp || nowIso,
+    updatedAt: nowIso,
+    earnedPoints: grade?.earnedPoints ?? 0,
+    maxPoints: grade?.maxPoints ?? 0,
+    percentage: grade?.percentage ?? 0,
+    elapsedSeconds: elapsedSeconds || 0,
+    correctCount: grade?.correctCount ?? 0,
+    partialCount: grade?.partialCount ?? 0,
+    wrongCount: grade?.wrongCount ?? 0,
+    pendingCount,
+    blindSpotCount: grade?.blindSpotQuestions?.length ?? 0,
+    confidentCorrect: grade?.confidenceStats?.confidentCorrect ?? 0,
+    guessedCorrect: grade?.confidenceStats?.guessedCorrect ?? 0,
+    forgotCount: grade?.confidenceStats?.forgotCount ?? 0,
+    status: resolvedStatus, // 'partial_review' | 'graded'
+    learningStatusSynced: Boolean(learningStatusSynced),
+  };
+}
+
+export function computeMistakesFromGrade({
+  exam,
+  responses = {},
+  grade,
+  attemptId,
+  existingMistakes = [],
+  today = getTodayISO(),
+}) {
+  const nowIso = new Date().toISOString();
+  const mistakeMap = new Map((existingMistakes || []).map((m) => [m.key, m]));
+
+  for (const q of exam?.questions || []) {
+    const g = grade?.perQuestion?.[q.id];
+    if (!g || g.status === 'pending') continue; // Wait until self-graded before treating as mistake/resolved
+    const resp = responses[q.id] || {};
+    const key = `${exam?.subject || '其他'}::${q.chapter || ''}::${q.id}`;
+
+    if (g.isBlindSpot) {
+      const existing = mistakeMap.get(key);
+      const prevIds = Array.isArray(existing?.recordedAttemptIds) ? existing.recordedAttemptIds : [];
+      const alreadyCounted = Boolean(attemptId && prevIds.includes(attemptId));
+      const nextIds = attemptId && !alreadyCounted ? [...prevIds, attemptId].slice(-50) : prevIds;
+
+      const reasons = [];
+      if (g.status === 'wrong') reasons.push('答錯');
+      if (g.status === 'partial') reasons.push('部分對');
+      if (resp.confidence === 'guessed') reasons.push('靠猜');
+      if (resp.confidence === 'forgot') reasons.push('忘記公式/定義');
+      if (reasons.length === 0) reasons.push('待檢核');
+
+      mistakeMap.set(key, {
+        key,
+        subject: exam?.subject || '其他',
+        examTitle: exam?.title || '',
+        chapter: q.chapter || '未分類',
+        subtopic: q.subtopic || '',
+        question: q,
+        passage: q.passageId
+          ? (exam?.passages || []).find((p) => p.id === q.passageId) || null
+          : null,
+        lastUserAnswer: resp.answer || '',
+        reasons: [...new Set(reasons)],
+        missCount: alreadyCounted ? (existing?.missCount || 1) : (existing?.missCount || 0) + 1,
+        recordedAttemptIds: nextIds,
+        lastMissedAt: today,
+        updatedAt: nowIso,
+        resolved: false,
+      });
+    } else if (g.status === 'correct' && resp.confidence === 'confident') {
+      if (mistakeMap.has(key)) {
+        mistakeMap.set(key, {
+          ...mistakeMap.get(key),
+          resolved: true,
+          resolvedAt: today,
+          updatedAt: nowIso,
+        });
+      }
+    }
+  }
+
+  return Array.from(mistakeMap.values()).sort((a, b) =>
+    String(b.lastMissedAt || '').localeCompare(String(a.lastMissedAt || ''))
+  );
 }

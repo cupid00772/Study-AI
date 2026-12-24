@@ -6,6 +6,8 @@ import { useModalA11y } from '../hooks/useModalA11y';
 export default function EditMaterialModal({
   item,
   existingCourses = [],
+  currentSemester = '115-1',
+  semesterOptions = [],
   onClose,
   onSave,
   onDelete,
@@ -31,6 +33,9 @@ export default function EditMaterialModal({
     Array.isArray(item?.tags) ? item.tags.join(', ') : ''
   );
   const [isCertified, setIsCertified] = useState(item?.certified !== false);
+  const [semester, setSemester] = useState(item?.semester || currentSemester || '115-1');
+  const [isCustomSemester, setIsCustomSemester] = useState(false);
+  const [archived, setArchived] = useState(Boolean(item?.archived));
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [trashLocalFile, setTrashLocalFile] = useState(false);
 
@@ -52,6 +57,8 @@ export default function EditMaterialModal({
       title: title.trim(),
       category,
       course: finalCourse,
+      semester: semester.trim() || currentSemester || '115-1',
+      archived: Boolean(archived),
       type,
       summary: summary.trim(),
       tags,
@@ -202,6 +209,57 @@ export default function EditMaterialModal({
               onChange={(e) => setSummary(e.target.value)}
               placeholder="簡要描述此學習資料的章節範圍與重點..."
             />
+          </div>
+
+          <div className="setting-grid-2">
+            <div>
+              <label className="setting-label">所屬學期／分組</label>
+              {!isCustomSemester ? (
+                <select
+                  className="form-control"
+                  value={semester}
+                  onChange={(e) => {
+                    if (e.target.value === '__NEW__') {
+                      setIsCustomSemester(true);
+                      setSemester('');
+                    } else {
+                      setSemester(e.target.value);
+                    }
+                  }}
+                >
+                  {Array.from(new Set([currentSemester, '長期/轉學考', ...semesterOptions, semester].filter(Boolean))).map((sem) => (
+                    <option key={sem} value={sem}>{sem}</option>
+                  ))}
+                  <option value="__NEW__">+ 自訂學期（如 115-2）...</option>
+                </select>
+              ) : (
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="例如：115-2"
+                    value={semester}
+                    onChange={(e) => setSemester(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-xs"
+                    onClick={() => { setIsCustomSemester(false); setSemester(currentSemester); }}
+                  >
+                    列表
+                  </button>
+                </div>
+              )}
+            </div>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', alignSelf: 'end', padding: '0.55rem 0.75rem', background: 'var(--bg-input)', borderRadius: '10px', border: '1px solid var(--border-color)', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>
+              <input
+                type="checkbox"
+                checked={archived}
+                onChange={(e) => setArchived(e.target.checked)}
+                style={{ width: 15, height: 15, accentColor: 'var(--accent-primary)' }}
+              />
+              <span>封存此份資料</span>
+            </label>
           </div>
 
           <label style={{ display: 'flex', alignItems: 'center', gap: '9px', padding: '0.6rem 0.85rem', background: 'var(--bg-input)', borderRadius: '10px', border: '1px solid var(--border-color)', cursor: 'pointer', fontSize: '0.82rem', fontWeight: 600 }}>
