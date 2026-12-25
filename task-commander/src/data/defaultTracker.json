@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-24T15:30:05.745334+08:00",
+  "last_updated": "2026-12-25T01:08:31.749581+08:00",
   "academic_year": "115",
   "courses": [
     {
@@ -11,14 +11,14 @@
       "color": "#D96570",
       "serial": "94002",
       "credits": 3,
+      "archived": true,
       "category": "院訂必修",
       "location": "志希館 I-204",
       "schedule": "週一 09:00 - 12:00 (一234)",
+      "semester": "115-1",
       "eeclass_id": "41725",
       "instructor": "張李治華",
-      "description": "Mankiw 經濟學原理，涵蓋市場供需、價格彈性、市場福利、租稅無謂損失與國際貿易。",
-      "semester": "115-1",
-      "archived": false
+      "description": "Mankiw 經濟學原理，涵蓋市場供需、價格彈性、市場福利、租稅無謂損失與國際貿易。"
     },
     {
       "id": "course-stats",
@@ -28,14 +28,14 @@
       "color": "#1BA0E2",
       "serial": "94018",
       "credits": 3,
+      "archived": true,
       "category": "院訂必修",
       "location": "志希館 I-204",
       "schedule": "週三 09:00 - 12:00 (三234)",
+      "semester": "115-1",
       "eeclass_id": "41741",
       "instructor": "黃子菱",
-      "description": "敘述統計、機率導論、離散與連續隨機變數分配、抽樣分配與區間估計。",
-      "semester": "115-1",
-      "archived": false
+      "description": "敘述統計、機率導論、離散與連續隨機變數分配、抽樣分配與區間估計。"
     },
     {
       "id": "course-sl",
@@ -45,14 +45,14 @@
       "color": "#34A853",
       "serial": "08021",
       "credits": 0,
+      "archived": true,
       "category": "校共同必修",
       "location": "管二館 I1-105",
       "schedule": "週四 12:00 - 13:00 (四Z) / 週五 12:00 - 13:00 (五Z)",
+      "semester": "115-1",
       "eeclass_id": "42168",
       "instructor": "蔡志豐",
-      "description": "中央大學全校共同必修服務學習課程（畢業門檻 0 學分）。",
-      "semester": "115-1",
-      "archived": false
+      "description": "中央大學全校共同必修服務學習課程（畢業門檻 0 學分）。"
     },
     {
       "id": "course-ds",
@@ -62,14 +62,14 @@
       "color": "#9B72CF",
       "serial": "43005",
       "credits": 3,
+      "archived": true,
       "category": "系訂必修",
       "location": "管二館 I1-017",
       "schedule": "週五 09:00 - 12:00 (五234)",
+      "semester": "115-1",
       "eeclass_id": "41261",
       "instructor": "蘇坤良",
-      "description": "資料組織、陣列、鏈結串列、堆疊、佇列、樹、圖形結構與高階搜尋/排序演算法。",
-      "semester": "115-1",
-      "archived": false
+      "description": "資料組織、陣列、鏈結串列、堆疊、佇列、樹、圖形結構與高階搜尋/排序演算法。"
     },
     {
       "id": "course-os",
@@ -79,14 +79,14 @@
       "color": "#4285F4",
       "serial": "43009",
       "credits": 3,
+      "archived": true,
       "category": "系訂必修",
       "location": "志希館 I-204",
       "schedule": "週四 09:00 - 12:00 (四234)",
+      "semester": "115-1",
       "eeclass_id": "41265",
       "instructor": "陳以錚",
-      "description": "深入探討程序管理、CPU 排程、記憶體管理、虛擬記憶體與檔案系統架構。",
-      "semester": "115-1",
-      "archived": false
+      "description": "深入探討程序管理、CPU 排程、記憶體管理、虛擬記憶體與檔案系統架構。"
     },
     {
       "id": "course-geo",
@@ -96,14 +96,14 @@
       "color": "#10B981",
       "serial": "09042",
       "credits": 2,
+      "archived": true,
       "category": "通識課程",
       "location": "通識大樓 O-122",
       "schedule": "週一 13:00 - 15:00 (一56)",
+      "semester": "115-1",
       "eeclass_id": "41079",
       "instructor": "陳洲生",
-      "description": "地球物理原理與校園實地觀測，包含直流電阻率法與暫態電磁法 (TEM) 實習。",
-      "semester": "115-1",
-      "archived": false
+      "description": "地球物理原理與校園實地觀測，包含直流電阻率法與暫態電磁法 (TEM) 實習。"
     },
     {
       "id": "course-logic",
@@ -113,14 +113,14 @@
       "color": "#F59E0B",
       "serial": "07005",
       "credits": 2,
+      "archived": true,
       "category": "核心通識",
       "location": "文二館 C2-101",
       "schedule": "週三 14:00 - 16:00 (三67)",
+      "semester": "115-1",
       "eeclass_id": "40254",
       "instructor": "黃崇修",
-      "description": "邏輯推論形式、論證分析、日常思維謬誤剖析與批判性思考訓練。",
-      "semester": "115-1",
-      "archived": false
+      "description": "邏輯推論形式、論證分析、日常思維謬誤剖析與批判性思考訓練。"
     },
     {
       "id": "course-passport",
@@ -129,14 +129,14 @@
       "name": "管院國際學習護照－資管系*",
       "color": "#8B5CF6",
       "credits": 0,
+      "archived": true,
       "category": "院推護照",
       "location": "管理學院",
       "schedule": "自主認證 / 彈性安排",
+      "semester": "115-1",
       "eeclass_id": "30025",
       "instructor": "許文錦",
-      "description": "中央大學管理學院國際學習護照：EMI英語優等獎與國際菁英獎自主認證（0 學分）。",
-      "semester": "115-1",
-      "archived": false
+      "description": "中央大學管理學院國際學習護照：EMI英語優等獎與國際菁英獎自主認證（0 學分）。"
     },
     {
       "id": "course-mentor",
@@ -145,14 +145,14 @@
       "name": "資訊管理學系導師班",
       "color": "#06B6D4",
       "credits": 0,
+      "archived": true,
       "category": "系訂輔導",
       "location": "資管系所",
       "schedule": "定期導聚 / 自主安排",
+      "semester": "115-1",
       "eeclass_id": "42869",
       "instructor": "蘇雅惠",
-      "description": "中央大學資訊管理學系導師輔導、職涯諮詢與班級事務聯絡（0 學分）。",
-      "semester": "115-1",
-      "archived": false
+      "description": "中央大學資訊管理學系導師輔導、職涯諮詢與班級事務聯絡（0 學分）。"
     },
     {
       "id": "course-transfer",
@@ -161,13 +161,13 @@
       "name": "台聯大/台大轉學考",
       "color": "#FBBC04",
       "credits": 0,
+      "archived": false,
       "category": "重點專題",
       "location": "Study Space",
       "schedule": "自主安排",
-      "instructor": "自主衝刺",
-      "description": "微積分(B)、計算機概論、機率與統計歷屆試題檢討與模擬考衝刺。",
       "semester": "長期/轉學考",
-      "archived": false
+      "instructor": "自主衝刺",
+      "description": "微積分(B)、計算機概論、機率與統計歷屆試題檢討與模擬考衝刺。"
     }
   ],
   "assignments": [
@@ -559,8 +559,103 @@
   ],
   "deliverables": [
     {
-      "id": "del-auto-1798102292432-8w8du",
-      "title": "Chapter 4 教材",
+      "id": "del-ust116-cs-notes-ch3",
+      "title": "Ch3 作業系統 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_3_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋 OS 演進與 VM、Process 五態/PCB、fork()（含 111 Q24=1296）、排班與 RMS、Peterson/Bakery、Deadlock 與 Banker's Algorithm、Paging/TLB/EMAT 與虛擬記憶體/Belady's Anomaly（9 節、27 題 Python 驗算、24 處勘誤、歷屆 24 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch3"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch8",
+      "title": "Ch8 資料庫系統與資訊安全 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_8_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋 ANSI/SPARC、ERD/EER、正規化 1NF–BCNF、SQL 與關聯式代數、B-Tree Index/ACID/2PL、NoSQL/CAP、CIANA 與攻擊防禦、RSA/Hybrid/AES（批判剖析 114 Q19）、數位簽章/MAC/區塊鏈（9 節、26 題 sqlite3/Python 驗算、20 處勘誤、歷屆 16 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch8"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch6",
+      "title": "Ch6 演算法、複雜度與計算理論 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_6_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋漸近分析、經典遞迴/Ackermann（ERR-014/165）、Master Theorem 延伸、二分搜尋、全排序追蹤、MST/最短路徑（Floyd k 外層）、Huffman、P vs NP 終極抗遺忘專章（115 Q19+ERR-168）與圖靈機（9 節、25 題 Python 驗算、17 處勘誤、歷屆 31 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch6"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch5",
+      "title": "Ch5 資料結構 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_5_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋 ADT/陣列、Linked List 先連後斷（115 Q8 急救）、Stack/Catalan、Circular Queue、二元樹/走訪還原/LCRS、BST Successor（115 Q11 急救）、Heap/Ternary Heap、Graph、Hashing（115 Q9）、AVL/Huffman/B-Tree（10 節、28 題 Python 驗算、29 處勘誤、歷屆 32 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch5"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch1",
+      "title": "Ch1 資料表示與數位邏輯 (台聯大 A4 計算機概論講義)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/Chapter_1_教材.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "涵蓋進制、補數溢位、IEEE 754、數碼文字碼、Parity/CRC/Hamming、布林與 K-map、萬用閘/SR Latch、RCL 與多媒體壓縮（9 節、27 題 Python 驗算、20 處勘誤、105–115 歷屆 36 題）。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch1"
+      ]
+    },
+    {
+      "id": "del-ust116-cs-notes-ch4",
+      "title": "Ch4 C/C++ 程式追蹤、OOP 與 Java (台聯大 A4 計算機概論講義)",
       "course": "計算機概論",
       "category": "Study_Materials",
       "type": "notes",
@@ -568,18 +663,20 @@
       "format": "md",
       "certified": true,
       "updatedAt": "2026-12-24",
-      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_4_教材.md 之學習資料。",
+      "summary": "涵蓋 C 指標/字串/巨集、static/volatile/遞迴、C++ 建構解構/std::move/RVO/預設參數與 const T& 重載、virtual 動態綁定、Java 對照與 Scheme 追蹤（9 節、24 題 gcc/g++/javac/Python 驗算、25 處勘誤、歷屆 44 題）。",
       "tags": [
         "AI認證",
-        "台聯大計算機概論",
-        "自動收錄"
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch4"
       ],
       "semester": "長期/轉學考",
       "archived": false
     },
     {
-      "id": "del-auto-1798102290742-js3wq",
-      "title": "Chapter 2 教材",
+      "id": "del-ust116-cs-notes-ch2",
+      "title": "Ch2 計算機組織與記憶體階層 (台聯大 A4 計算機概論講義)",
       "course": "計算機概論",
       "category": "Study_Materials",
       "type": "notes",
@@ -587,18 +684,20 @@
       "format": "md",
       "certified": true,
       "updatedAt": "2026-12-24",
-      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_2_教材.md 之學習資料。",
+      "summary": "涵蓋 Von Neumann、匯流排/定址、RISC/CISC 與 Pipeline、SRAM/DRAM/SSD、Cache Tag/Index/Offset 與 2D 陣列 Miss、MMIO、DMA/中斷、磁碟與 RAID 0–6、MCU/Thumb-2（9 節、23 題 Python 驗算、15 處勘誤、歷屆 23 題）。",
       "tags": [
         "AI認證",
-        "台聯大計算機概論",
-        "自動收錄"
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch2"
       ],
       "semester": "長期/轉學考",
       "archived": false
     },
     {
-      "id": "del-auto-1798102250431-1jjgp",
-      "title": "Chapter 9 教材",
+      "id": "del-ust116-cs-notes-ch9",
+      "title": "Ch9 系統軟體、軟工、圖學與 AI 專題 (台聯大 A4 計算機概論講義)",
       "course": "計算機概論",
       "category": "Study_Materials",
       "type": "notes",
@@ -606,18 +705,20 @@
       "format": "md",
       "certified": true,
       "updatedAt": "2026-12-24",
-      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_9_教材.md 之學習資料。",
+      "summary": "涵蓋 Assembler/Linker/Loader、Compiler vs Interpreter（113 Q1）、SDLC/UML/白黑箱測試、GoF 設計模式（Factory Method 113 Q6）、Gouraud/Phong/全域光照、AI/電商與邏輯推演（6 節、18 題 Python 驗算、4 處勘誤、歷屆 19 題）。",
       "tags": [
         "AI認證",
-        "台聯大計算機概論",
-        "自動收錄"
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch9"
       ],
       "semester": "長期/轉學考",
       "archived": false
     },
     {
-      "id": "del-auto-1798102247399-mhs3o",
-      "title": "Chapter 7 教材",
+      "id": "del-ust116-cs-notes-ch7",
+      "title": "Ch7 計算機網路原理 (台聯大 A4 計算機概論講義)",
       "course": "計算機概論",
       "category": "Study_Materials",
       "type": "notes",
@@ -625,11 +726,13 @@
       "format": "md",
       "certified": true,
       "updatedAt": "2026-12-24",
-      "summary": "自動偵測並收錄自 Study_Materials/台聯大計算機概論/Chapter_7_教材.md 之學習資料。",
+      "summary": "涵蓋拓樸/設備/OSI vs TCP-IP、實體層與 5G/Wi-Fi、Ethernet Preamble（115 Q7 急救）/CSMA-CA、CIDR 子網切割、NAT（115 Q18 急救）與 IPv6 nibble、ARP/ICMP、TCP/UDP/SCTP 與應用層 Port 總表（9 節、24 題 Python ipaddress 驗算、19 處勘誤、歷屆 31 題）。",
       "tags": [
         "AI認證",
-        "台聯大計算機概論",
-        "自動收錄"
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "Ch7"
       ],
       "semester": "長期/轉學考",
       "archived": false
@@ -652,7 +755,7 @@
         "Ch6-Ch8"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-final-mock-01",
@@ -673,7 +776,7 @@
         "Ch6-Ch8"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-final-mock01-rescue",
@@ -694,7 +797,7 @@
         "急救手冊"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1797764418414-7syat",
@@ -715,7 +818,7 @@
         "盲區補強"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1797764418414-fbtgq",
@@ -736,7 +839,7 @@
         "盲區補強"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1797335554867-xq24c",
@@ -755,7 +858,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1797335739742-jx0n5",
@@ -774,7 +877,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1797335554867-71zb8",
@@ -793,7 +896,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch21-hw-solution",
@@ -814,7 +917,7 @@
         "消費者選擇"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-final-recite-html",
@@ -836,7 +939,7 @@
         "AI認證"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-final-recite-md",
@@ -857,7 +960,7 @@
         "AI認證"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-ch7",
@@ -876,7 +979,7 @@
         "教材"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch13",
@@ -895,7 +998,7 @@
         "教材"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch21",
@@ -914,7 +1017,7 @@
         "教材"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1796579639218-74cdy",
@@ -933,7 +1036,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1796579639218-a61g1",
@@ -952,7 +1055,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-stats-final-assignment-sol",
@@ -973,7 +1076,7 @@
         "Ch5-Ch7"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ust116-cs-notability-01",
@@ -1118,7 +1221,7 @@
         "教材"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch11",
@@ -1137,7 +1240,7 @@
         "教材"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-ch5",
@@ -1156,7 +1259,7 @@
         "教材"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795560142575-qon5q",
@@ -1251,7 +1354,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-m1f45",
@@ -1270,7 +1373,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-pr30v",
@@ -1289,7 +1392,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-vhn6v",
@@ -1308,7 +1411,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-bbhjo",
@@ -1327,7 +1430,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-nd1fe",
@@ -1346,7 +1449,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-f4y2h",
@@ -1365,7 +1468,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-qrvd7",
@@ -1384,7 +1487,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-nf29t",
@@ -1403,7 +1506,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-nk5ap",
@@ -1422,7 +1525,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-hmalg",
@@ -1441,7 +1544,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-54dux",
@@ -1460,7 +1563,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-5cos5",
@@ -1479,7 +1582,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-owlnx",
@@ -1498,7 +1601,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-2ia1g",
@@ -1517,7 +1620,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-vpo9g",
@@ -1536,7 +1639,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-xz3tn",
@@ -1555,7 +1658,7 @@
         "自動收錄"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-auto-1795522194439-29xfy",
@@ -2867,7 +2970,7 @@
         "中斷"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-ch2-notes",
@@ -2887,7 +2990,7 @@
         "Microkernel"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-ch3-notes",
@@ -2908,7 +3011,7 @@
         "IPC"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-ch4-notes",
@@ -2929,7 +3032,7 @@
         "Concurrency"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-ch5-notes",
@@ -2950,7 +3053,7 @@
         "臨界區"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-stats-ch1-notes",
@@ -2970,7 +3073,7 @@
         "四分位距"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-stats-ch2-notes",
@@ -2990,7 +3093,7 @@
         "貝氏定理"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-stats-ch3-notes",
@@ -3011,7 +3114,7 @@
         "期望值"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-stats-ch4-notes",
@@ -3032,7 +3135,7 @@
         "指數分配"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch1-notes",
@@ -3052,7 +3155,7 @@
         "十大原理"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch2-notes",
@@ -3072,7 +3175,7 @@
         "生產可能曲線"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch3-notes",
@@ -3093,7 +3196,7 @@
         "貿易利得"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch4-notes",
@@ -3113,7 +3216,7 @@
         "市場均衡"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch5-notes",
@@ -3134,7 +3237,7 @@
         "總收益"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch6-notes",
@@ -3155,7 +3258,7 @@
         "租稅歸宿"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch7-notes",
@@ -3176,7 +3279,7 @@
         "市場福利"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch8-notes",
@@ -3197,7 +3300,7 @@
         "拉弗曲線"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch9-notes",
@@ -3218,7 +3321,7 @@
         "進口配額"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-recite-html",
@@ -3239,7 +3342,7 @@
         "互動背誦"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-ch1-notes",
@@ -3260,7 +3363,7 @@
         "Big-O"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-ch2-notes",
@@ -3281,7 +3384,7 @@
         "碰撞解決"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-ch3-notes",
@@ -3302,7 +3405,7 @@
         "Linked List"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-recite-html",
@@ -3323,7 +3426,7 @@
         "考點速查"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-recite-md",
@@ -3342,7 +3445,7 @@
         "Markdown"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-cs-mock1",
@@ -3441,7 +3544,7 @@
         "每日衝刺"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-stat-mock-commondist",
@@ -3461,7 +3564,7 @@
         "常態分配"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-calc-ntu112-sol",
@@ -3581,7 +3684,7 @@
         "成果"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-geo-dc-report",
@@ -3601,7 +3704,7 @@
         "成果"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch8-sol",
@@ -3622,7 +3725,7 @@
         "DWL"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-master-sol",
@@ -3644,7 +3747,7 @@
         "Mankiw"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch1-2-sol",
@@ -3665,7 +3768,7 @@
         "作業詳解"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch2-3-sol",
@@ -3686,7 +3789,7 @@
         "貿易利得"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch4-sol",
@@ -3707,7 +3810,7 @@
         "作業詳解"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch5-sol",
@@ -3728,7 +3831,7 @@
         "總收益"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch6-sol",
@@ -3749,7 +3852,7 @@
         "租稅歸宿"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch7-sol",
@@ -3770,7 +3873,7 @@
         "市場福利"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch9-sol",
@@ -3791,7 +3894,7 @@
         "無謂損失"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-ch6",
@@ -3812,7 +3915,7 @@
         "TLB"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-ch7",
@@ -3833,7 +3936,7 @@
         "Thrashing"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-ch8",
@@ -3854,7 +3957,7 @@
         "RAID"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-ch4",
@@ -3875,7 +3978,7 @@
         "運算式解析"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch19",
@@ -3896,7 +3999,7 @@
         "人力資本"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch20",
@@ -3917,7 +4020,7 @@
         "政治哲學"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch28",
@@ -3938,7 +4041,7 @@
         "失業率"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-final-recite-html",
@@ -3961,7 +4064,7 @@
         "AI認證"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-final-recite-md",
@@ -3982,7 +4085,7 @@
         "AI認證"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-os-index",
@@ -4002,7 +4105,7 @@
         "索引導航"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-stats-ch5-notes",
@@ -4023,7 +4126,7 @@
         "卜瓦松分配"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-stats-index",
@@ -4043,7 +4146,7 @@
         "索引導航"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-final-recite-html",
@@ -4066,7 +4169,7 @@
         "AI認證"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-final-recite-md",
@@ -4087,7 +4190,7 @@
         "AI認證"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-index",
@@ -4108,7 +4211,7 @@
         "張李治華"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-readme",
@@ -4128,7 +4231,7 @@
         "期中考範圍"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ds-index",
@@ -4148,7 +4251,7 @@
         "索引導航"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-calc-ntu114-sol",
@@ -4189,7 +4292,7 @@
         "作業詳解"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch22-sol",
@@ -4210,7 +4313,7 @@
         "作業詳解"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch28-sol",
@@ -4231,7 +4334,7 @@
         "作業詳解"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-final-master-sol",
@@ -4252,7 +4355,7 @@
         "作業詳解"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch12",
@@ -4273,7 +4376,7 @@
         "章節教材"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-econ-ch22",
@@ -4294,7 +4397,7 @@
         "章節教材"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ust116-report-6yr",
@@ -4476,7 +4579,7 @@
         "指數分配"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-stats-ch7-notes",
@@ -4498,7 +4601,7 @@
         "標準誤"
       ],
       "semester": "115-1",
-      "archived": false
+      "archived": true
     },
     {
       "id": "del-ust116-calc-notability-bank",
@@ -4561,6 +4664,25 @@
       ],
       "semester": "長期/轉學考",
       "archived": false
+    },
+    {
+      "id": "del-ust116-cs-notes-index",
+      "title": "台聯大 A4 計算機概論 完整講義總覽 (_INDEX + 近10屆256題考頻矩陣)",
+      "course": "計算機概論",
+      "category": "Study_Materials",
+      "type": "notes",
+      "path": "Study_Materials/台聯大計算機概論/_INDEX.md",
+      "format": "md",
+      "certified": true,
+      "updatedAt": "2026-12-24",
+      "summary": "統整 47 份 Notability 筆記與 105–115 近 10 屆台聯大 A4 計概考古題（256 題完整互斥考頻矩陣）、115 失誤急救索引、170 處原筆記勘誤高危提醒與 20 條考前必背清單。",
+      "tags": [
+        "AI認證",
+        "計算機概論",
+        "台聯大116",
+        "講義",
+        "總覽"
+      ]
     }
   ],
   "announcements": [
@@ -4870,15 +4992,15 @@
     },
     {
       "id": "ann-41261-175997",
-      "bulletinId": "175997",
       "date": "12-02",
-      "fullDate": "2026-12-02",
-      "course": "資料與檔案結構",
-      "title": "第七章講義已上線",
-      "isHot": true,
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/175997",
+      "isHot": true,
+      "title": "第七章講義已上線",
       "author": "蘇坤良",
+      "course": "資料與檔案結構",
       "content": "第七章講義已上線，預習複習兩相宜，請多加利用。 下載\nPS. 因應課程進度調整，6,7兩章順序對調。",
+      "fullDate": "2026-12-02",
+      "bulletinId": "175997",
       "attachments": []
     },
     {
@@ -5257,7 +5379,7 @@
         "type": "homework",
         "icon": "Briefcase",
         "title": "115學年度第一學期AI融入課程學習成效問卷 (作業系統 Operating systems)",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3531/?courseId=41265&_lock=courseId&ajaxAuth=9f62ed62674cd96369cb4df7361ab57c"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3531/?courseId=41265&_lock=courseId&ajaxAuth=1dbbe6987a5d2e32ab82bcb9ec1cf1c3"
       },
       {
         "id": "evt-2",
@@ -5266,7 +5388,7 @@
         "type": "homework",
         "icon": "Briefcase",
         "title": "1151 英語授課課程 自我學習評估調查表National Central University Self-assessment (統計學 Statistics)",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=69cf9084810a8e75cee9406fe568f2da"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=fb46e4f27315ccb37ccefaa4e66d1403"
       }
     ],
     "latest_announcements": [

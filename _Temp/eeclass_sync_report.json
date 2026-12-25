@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T23:43:28.079728+08:00",
+  "syncedAt": "2026-12-25T01:08:31.770642+08:00",
   "academicYear": "115",
   "coursesCount": 10,
   "newAnnouncementsCount": 0,
@@ -70,6 +70,19 @@
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/178496",
       "author": "邱鼎超",
       "content": "各位同學好：\n期末作業與期末考的成績已經公布，請儘速查看。\n若對成績有疑問，請於 12/23（三）下午 1:30–5:00 至 志希館 314 查閱試卷。\n期末作業若是寫在自己的筆記本上，想領回的同學也請於同一時段前來領取。\n祝大家期末順利，謝謝！\nDear students,\nGrades for the final assignment and the final exam have been released. Please check them as soon as possible.\nIf you have any questions about your grades, please come to Room 314, Zhixi Hall (志希館) on Wednesday, December 23, between 1:30 and 5:00 p.m. to review your papers.\nIf you wrote your final assignment in your own notebook and would like it back, you may pick it up during the same time slot.\nGood luck with the rest of your finals, and thank you!",
+      "attachments": []
+    },
+    {
+      "id": "ann-41261-178150",
+      "bulletinId": "178150",
+      "date": "12-18",
+      "fullDate": "2026-12-18",
+      "course": "資料與檔案結構",
+      "title": "期末考成績與閱卷公告",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178150",
+      "author": "廖柏廉",
+      "content": "同學們好：\n助教已在作業區公告了大家的期末考成績，現開放兩個時段給同學查看考卷，分別是：\n12/28(一) 14:00-16:00\n12/30(三) 14:00-16:00\n請同學在以下的Excel表單中進行登記，需要注意的是：\n1.有登記閱卷的同學務必準時前來。\n2.若登記後臨時有困難或有其他問題的同學請即時寄信給兩位助教。\n3.若有未登記閱卷或未改約時間者，將視為放棄本次閱卷權益，期末考成績即以公告分數定案並計算學期成績上傳學校，此後將無法接受再次閱卷，請同學們自行斟酌掌握。\n閱卷登記連結\n祝 寒假快樂\n助教",
       "attachments": []
     },
     {
@@ -154,34 +167,6 @@
       "author": "黃毓芳",
       "content": "同學們好，\n剛剛發佈的期末考公告範圍跟座位分配連結有誤！\n已更新並重新寄信通知，請同學務必以新的公告為準。\n助教",
       "attachments": []
-    },
-    {
-      "id": "ann-41261-176969",
-      "bulletinId": "176969",
-      "date": "12-10",
-      "fullDate": "2026-12-10",
-      "course": "資料與檔案結構",
-      "title": "第六章講義已上線",
-      "isHot": true,
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176969",
-      "author": "蘇坤良",
-      "content": "第六章講義已上線，預習複習兩相宜，請多加利用。 下載",
-      "attachments": []
-    },
-    {
-      "id": "ann-41741-176822",
-      "bulletinId": "176822",
-      "date": "12-09",
-      "fullDate": "2026-12-09",
-      "course": "統計學",
-      "title": "Important Notice: Final Exam on December 16 and Flexible Week (December 23)",
-      "isHot": false,
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/176822",
-      "author": "謝嘉盈",
-      "content": "各位同學好：\n期末考與後續安排如下：\n下週三（12/16）：期末考。 請記得攜帶計算機。\n作業補交： 未能在今日上課前繳交作業者，仍有補交機會，繳交的成績以原得分的 60% 計算。需補交者， 請在 12/16 當天交給助教。\n第 16 週（12/23）：彈性週。 當天不用到教室上課。對成績有疑問的同學，請在下午 1:30–5:00 到志希館 314 討論。\n祝大家考試順利，加油！\nDear Students,\nPlease note the following arrangements for the final exam and the remainder of the semester:\nNext Wednesday (December 16): Final exam. Please remember to bring a calculator.\nLate assignment submissions: If you were unable to submit the final assignment before today's class, you may still submit it late. Late submissions will receive 60% of the original score. Please hand your assignment to the TA on December 16.\nWeek 16 (December 23): Flexible discussion week. There will be no class. If you have any questions about your grades, please come to Room I314, Zhi-Xi Building, between 1:30 PM and 5:00 PM.\nGood luck on your exam!",
-      "attachments": [
-        "I204_統計學期末考座位表.pdf"
-      ]
     }
   ],
   "pendingAssignments": [],
@@ -192,7 +177,7 @@
       "title": "統計學期末考試",
       "date": "2026-12-16",
       "time": "09:00 - 12:00",
-      "daysLeft": -7,
+      "daysLeft": -9,
       "scope": "Ch5 ~ Ch7；需攜帶工程用計算機；附 I204 座位表（I204_統計學期末考座位表.pdf）"
     },
     {
@@ -201,7 +186,7 @@
       "title": "資料結構期末考試",
       "date": "2026-12-18",
       "time": "9:00",
-      "daysLeft": -5,
+      "daysLeft": -7,
       "scope": "Ch3 (3-4~3-6, Slide 68~115 / PDF P.34~58)、Ch4 (4-1~4-5, Slide 1~84 / PDF P.1~42)、Ch5 (5-1~5-4, Slide 1~80 / PDF P.1~40)、Ch7 (7-1~7-6, Slide 1~76 / PDF P.1~38)；不含 Ch6；不可攜帶計算機／字典，不可使用鉛筆作答"
     },
     {
@@ -210,7 +195,7 @@
       "title": "經濟學期末考",
       "date": "2026-12-21",
       "time": "9:00～11:50",
-      "daysLeft": -2,
+      "daysLeft": -4,
       "scope": "Ch10~13 , Ch19~22, Ch28  惟通用全書的概念會重複出現, 並不在此限"
     },
     {
@@ -219,7 +204,7 @@
       "title": "通識地球物理期末考試",
       "date": "2026-12-21",
       "time": "13:00 - 14:00",
-      "daysLeft": -2,
+      "daysLeft": -4,
       "scope": "eeclass 公告：12/21 (一) 13:00 - 14:00 舉行期末考"
     },
     {
@@ -228,7 +213,7 @@
       "title": "作業系統期末考",
       "date": "2026-12-24",
       "time": "9:10~?",
-      "daysLeft": 1,
+      "daysLeft": -1,
       "scope": "Ch6~Ch8"
     }
   ],
@@ -251,6 +236,12 @@
       "course": "經濟學",
       "filename": "I1-105學生名單.pdf",
       "path": "Reference/NCU_Classes/經濟學/I1-105學生名單.pdf",
+      "hasStudyDir": true
+    },
+    {
+      "course": "經濟學",
+      "filename": "學期成績.pdf",
+      "path": "Reference/NCU_Classes/經濟學/學期成績.pdf",
       "hasStudyDir": true
     },
     {

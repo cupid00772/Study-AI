@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "updatedAt": "2026-12-20T14:44:07.596Z",
   "history": [
     {
@@ -94,7 +95,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch10 外部性 (Externalities)::econ-f01-q2",
@@ -148,7 +150,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch10 外部性 (Externalities)::econ-f01-q3",
@@ -203,7 +206,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch11 公共財與共有資源 (Public Goods & Common Resources)::econ-f01-q4",
@@ -258,7 +262,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch11 公共財與共有資源 (Public Goods & Common Resources)::econ-f01-q5",
@@ -313,7 +318,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch11 公共財與共有資源 (Public Goods & Common Resources)::econ-f01-q6",
@@ -368,7 +374,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch12 稅制的設計 (Design of the Tax System)::econ-f01-q8",
@@ -423,7 +430,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch12 稅制的設計 (Design of the Tax System)::econ-f01-q9",
@@ -477,7 +485,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch13 生產成本 (The Costs of Production)::econ-f01-q10",
@@ -532,7 +541,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch13 生產成本 (The Costs of Production)::econ-f01-q11",
@@ -587,7 +597,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch13 生產成本 (The Costs of Production)::econ-f01-q12",
@@ -642,7 +653,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch13 生產成本 (The Costs of Production)::econ-f01-q13",
@@ -697,7 +709,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch13 生產成本 (The Costs of Production)::econ-f01-q14",
@@ -752,7 +765,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch19 所得與歧視 (Earnings & Discrimination)::econ-f01-q16",
@@ -806,7 +820,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch19 所得與歧視 (Earnings & Discrimination)::econ-f01-q17",
@@ -860,7 +875,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch19 所得與歧視 (Earnings & Discrimination)::econ-f01-q18",
@@ -915,7 +931,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch20 所得不均與貧窮 (Income Inequality & Poverty)::econ-f01-q19",
@@ -970,7 +987,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch20 所得不均與貧窮 (Income Inequality & Poverty)::econ-f01-q20",
@@ -1025,7 +1043,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch20 所得不均與貧窮 (Income Inequality & Poverty)::econ-f01-q21",
@@ -1080,7 +1099,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch20 所得不均與貧窮 (Income Inequality & Poverty)::econ-f01-q22",
@@ -1135,7 +1155,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch21 消費者選擇理論 (Theory of Consumer Choice)::econ-f01-q23",
@@ -1190,7 +1211,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch21 消費者選擇理論 (Theory of Consumer Choice)::econ-f01-q24",
@@ -1245,7 +1267,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch21 消費者選擇理論 (Theory of Consumer Choice)::econ-f01-q25",
@@ -1300,7 +1323,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch21 消費者選擇理論 (Theory of Consumer Choice)::econ-f01-q26",
@@ -1354,7 +1378,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch22 個體經濟學的前沿 (Frontiers of Microeconomics)::econ-f01-q27",
@@ -1408,7 +1433,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch22 個體經濟學的前沿 (Frontiers of Microeconomics)::econ-f01-q28",
@@ -1462,7 +1488,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch28 失業與勞動市場 (Unemployment)::econ-f01-q29",
@@ -1517,7 +1544,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch28 失業與勞動市場 (Unemployment)::econ-f01-q30",
@@ -1571,7 +1599,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch4 供給與需求的市場力量 (跨章通用回馬槍)::econ-f01-q31",
@@ -1625,7 +1654,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch5 彈性與其應用 (跨章通用回馬槍)::econ-f01-q32",
@@ -1680,7 +1710,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch8 課稅的成本與無謂損失 (跨章通用回馬槍)::econ-f01-q34",
@@ -1735,7 +1766,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "經濟學::Ch9 國際貿易 (跨章通用回馬槍)::econ-f01-q35",
@@ -1790,7 +1822,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-20",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "英文::2. 形近詞與高頻學術片語 (Confusing Words & Idioms)::drill-q-3-UST-ENG-034",
@@ -1844,7 +1877,8 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-01",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     },
     {
       "key": "英文::2. 形近詞與高頻學術片語 (Confusing Words & Idioms)::drill-q-7-UST-ENG-036",
@@ -1899,7 +1933,637 @@
       ],
       "missCount": 1,
       "lastMissedAt": "2026-12-01",
-      "resolved": false
+      "resolved": false,
+      "recordedAttemptIds": []
     }
-  ]
+  ],
+  "drafts": {},
+  "reviewDrafts": {
+    "rev-ncu-os-115-1-final-mock-01": {
+      "attemptId": "rev-ncu-os-115-1-final-mock-01",
+      "examId": "ncu-os-115-1-final-mock-01",
+      "examTitle": "NCU 115-1 作業系統期末全真模擬考卷 #01 (Ch6–Ch8 混合題型完整版)",
+      "subject": "作業系統",
+      "relativePath": "Test_Bank/Exam_paper/NCU_OS/Mock_Exam_Final_01.exam.json",
+      "examSnapshot": {
+        "schemaVersion": "1.0",
+        "id": "ncu-os-115-1-final-mock-01",
+        "title": "NCU 115-1 作業系統期末全真模擬考卷 #01 (Ch6–Ch8 混合題型完整版)",
+        "subject": "作業系統",
+        "track": "GENERAL_COURSEWORK",
+        "mode": "mock",
+        "createdAt": "2026-12-22",
+        "timeLimitMinutes": 80,
+        "totalPoints": 100,
+        "targetScore": 85,
+        "examWeight": 1,
+        "sourceMarkdown": "Test_Bank/Exam_paper/NCU_OS/Mock_Exam_Final_01.md",
+        "answerMarkdown": "Test_Bank/Exam_paper/NCU_OS/Answers_Final_01.md",
+        "instructions": "對應 2026-12-24 (四) 09:10 作業系統期末考（範圍 Ch6–Ch8，共 18 題，100 分，建議 80 分鐘）。Part I 為單選 10 題自動批改（30 分）；Part II 為計算／追蹤／申論 8 大題（70 分），請詳列推導步驟與單位後對照詳解自評。交卷前請於每題標註信心狀態（會寫 / 靠猜 / 忘記公式）。",
+        "passages": [],
+        "sections": [
+          {
+            "id": "os-f01-sec-1",
+            "title": "Part I: Conceptual & Trap-Check Multiple-Choice Questions（10 題 × 3 分 = 30 分）",
+            "description": "單選題（零容錯自動批改）：涵蓋 Ch6 主記憶體管理、Ch7 虛擬記憶體與 Ch8 大量儲存/RAID 高頻觀念與易錯陷阱。"
+          },
+          {
+            "id": "os-f01-sec-2",
+            "title": "Part II: Calculation, Address Translation & Algorithm Tracing（8 大題，共 70 分）",
+            "description": "混合手算與追蹤大題：請完整寫出推導步驟、表格與單位，交卷後對照詳解進行步驟自評。"
+          }
+        ],
+        "questions": [
+          {
+            "id": "os-f01-q1",
+            "number": 1,
+            "sectionId": "os-f01-sec-1",
+            "passageId": null,
+            "type": "mcq",
+            "points": 3,
+            "chapter": "Ch6 主記憶體管理策略 (Memory Management)",
+            "subtopic": "位址綁定三階段與 Logical/Physical 位址",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "Which of the following statements about **address binding** and **logical vs. physical addresses** is **CORRECT**?",
+            "options": [
+              {
+                "key": "A",
+                "text": "In load-time address binding, logical addresses and physical addresses are distinct, and a process can be freely relocated to another physical region during execution without hardware support."
+              },
+              {
+                "key": "B",
+                "text": "In compile-time address binding, the compiler generates relocatable code so that changing the starting physical address only requires reloading the program into memory."
+              },
+              {
+                "key": "C",
+                "text": "Logical (virtual) and physical addresses are identical in compile-time and load-time binding schemes, whereas they differ in execution-time binding, which requires hardware support such as an MMU."
+              },
+              {
+                "key": "D",
+                "text": "Dynamic relocation using a relocation (base) register and a limit register allows a user program to directly inspect its own physical addresses, while legal logical addresses satisfy `0 <= addr <= limit`."
+              }
+            ],
+            "answer": "C",
+            "acceptableAnswers": [
+              "C"
+            ],
+            "solution": "1. **(A) 錯**：Load-time binding 產生 relocatable code，邏輯與實體位址相同，且執行期間不可任意搬移。\n2. **(B) 錯**：Compile-time binding 產生 absolute code，改址必須**重新編譯**。\n3. **(C) 對**：僅 execution-time binding 下 logical ≠ physical，且需硬體 MMU 支援。\n4. **(D) 錯**：使用者程式看不到實體位址，且合法位址須滿足嚴格小於 **`0 <= addr < limit`**。",
+            "coreFormula": "Compile-time → absolute (重編); Load-time → relocatable (重載); Execution-time → MMU 動態重定位 (0 ≤ addr < limit)。",
+            "pitfall": "將 `addr <= limit` 當成合法邊界（實際 `addr == limit` 即觸發 Trap）。",
+            "mnemonic": "編譯絕、載入重、執行靠 MMU；Limit 嚴格小於不碰等。"
+          },
+          {
+            "id": "os-f01-q2",
+            "number": 2,
+            "sectionId": "os-f01-sec-1",
+            "passageId": null,
+            "type": "mcq",
+            "points": 3,
+            "chapter": "Ch6 主記憶體管理策略 (Memory Management)",
+            "subtopic": "Dynamic Loading vs. Dynamic Linking 與 Swapping",
+            "difficulty": "Medium",
+            "isSpacedRecall": false,
+            "prompt": "Which of the following statements regarding **dynamic loading**, **dynamic linking**, and **swapping** is **CORRECT**?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Dynamic loading does not require special operating system support because it is implemented through program design, whereas dynamic linking uses a stub and relies on the OS to check whether a shared library routine is already in the process's address space."
+              },
+              {
+                "key": "B",
+                "text": "Dynamic linking combines all system libraries into the executable binary image at compile time, making patching shared libraries easier without recompiling applications."
+              },
+              {
+                "key": "C",
+                "text": "If a process is swapped out to the backing store, it must always be swapped back into the exact same physical address regardless of which address-binding scheme is used."
+              },
+              {
+                "key": "D",
+                "text": "In swapping, the transfer time is fixed and independent of the size of the process being swapped, and pending I/O buffers in user space never pose a hazard during swap-out."
+              }
+            ],
+            "answer": "A",
+            "acceptableAnswers": [
+              "A"
+            ],
+            "solution": "1. **(A) 對**：Dynamic loading 由程式設計自行實作（無須 OS 特別支援）；Dynamic linking 藉 `stub` 與 OS 檢查共享函式庫是否已在位址空間。\n2. **(B) 錯**：編譯/載入時合併全部函式庫進二進位檔的是 Static linking。\n3. **(C) 錯**：是否需換回原實體位址取決於 address binding（execution-time binding 不必）。\n4. **(D) 錯**：Swap transfer time 與記憶體大小成正比，且 pending I/O 寫入換出空間會造成資料毀損。",
+            "coreFormula": "Dynamic Loading：程式設計實作、呼叫才載入；Dynamic Linking：stub + OS 支援共享函式庫。",
+            "pitfall": "混淆 Dynamic Loading 與 Dynamic Linking 誰需要 OS 特別支援。",
+            "mnemonic": "動態載入靠程式，動態連結靠 stub 加 OS。"
+          },
+          {
+            "id": "os-f01-q3",
+            "number": 3,
+            "sectionId": "os-f01-sec-1",
+            "passageId": null,
+            "type": "mcq",
+            "points": 3,
+            "chapter": "Ch6 主記憶體管理策略 (Memory Management)",
+            "subtopic": "連續配置、50% 規則、分段與分頁碎裂比較",
+            "difficulty": "Medium",
+            "isSpacedRecall": false,
+            "prompt": "Which of the following statements comparing **contiguous memory allocation**, **segmentation**, and **paging** is **FALSE**?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Under contiguous variable-partition allocation, the 50-percent rule observed in first-fit analysis estimates that given $N$ allocated blocks, roughly $0.5N$ blocks are lost to fragmentation—meaning about $1/3$ of memory may be unusable."
+              },
+              {
+                "key": "B",
+                "text": "Compaction can eliminate external fragmentation in variable-partition systems only when address binding is performed dynamically at execution time."
+              },
+              {
+                "key": "C",
+                "text": "Pure paging eliminates external fragmentation by dividing logical and physical memory into fixed-size blocks (pages and frames), though internal fragmentation may still occur in the last page of a process."
+              },
+              {
+                "key": "D",
+                "text": "Pure segmentation completely eliminates external fragmentation because segments correspond to logical units of a program, and segment lengths are fixed as powers of two."
+              }
+            ],
+            "answer": "D",
+            "acceptableAnswers": [
+              "D"
+            ],
+            "solution": "1. **(A) 對**：First-fit 50-percent rule：$0.5N / (N + 0.5N) = 1/3$。\n2. **(B) 對**：Compaction 僅能在 execution-time dynamic relocation 時執行。\n3. **(C) 對**：Paging 消除外部碎裂，但最後一頁仍有內部碎裂（平均半頁）。\n4. **(D) 錯**：Pure segmentation 的 segment 為變動長度邏輯單元，本質仍為 dynamic storage-allocation 問題，**會有外部碎裂**。",
+            "coreFormula": "50% Rule: $0.5N / (1.5N) = 1/3$；Paging → 內碎；Contiguous / Segmentation → 外碎。",
+            "pitfall": "誤把 Segmentation 當成不會有外部碎裂的固定長度配置。",
+            "mnemonic": "固定大小（Paging）怕內碎；變動長度（Contiguous/Segmentation）怕外碎。"
+          },
+          {
+            "id": "os-f01-q4",
+            "number": 4,
+            "sectionId": "os-f01-sec-1",
+            "passageId": null,
+            "type": "mcq",
+            "points": 3,
+            "chapter": "Ch6 主記憶體管理策略 (Memory Management)",
+            "subtopic": "TLB ASID 與進階分頁表結構",
+            "difficulty": "Hard",
+            "isSpacedRecall": true,
+            "prompt": "Which of the following statements about **page table hardware and advanced page table structures** is **CORRECT**?",
+            "options": [
+              {
+                "key": "A",
+                "text": "When a TLB entry does not contain an Address-Space Identifier (ASID), the OS may safely keep all TLB entries across context switches without flushing them because virtual page numbers are globally unique across processes."
+              },
+              {
+                "key": "B",
+                "text": "An inverted page table maintains one entry per real physical frame rather than per logical page of each process, which reduces page-table memory overhead but makes lookup slower (often accelerated by hashing) and complicates shared memory mapping."
+              },
+              {
+                "key": "C",
+                "text": "A hashed page table is designed primarily for 16-bit logical address spaces, where each hash-chain node stores only the physical frame number and no virtual page number comparison is needed."
+              },
+              {
+                "key": "D",
+                "text": "On a machine without a TLB, storing a single-level page table in main memory via PTBR requires only one memory access for each data/instruction fetch."
+              }
+            ],
+            "answer": "B",
+            "acceptableAnswers": [
+              "B"
+            ],
+            "solution": "1. **(A) 錯**：無 ASID 時，每次 context switch 必須 flush 整個 TLB 以防行程互看錯誤頁。\n2. **(B) 對**：Inverted Page Table 依實體 frame 數建單一表格，省空間但查表慢（需雜湊加速）且難支援共享記憶體。\n3. **(C) 錯**：Hashed Page Table 用於 `> 32-bit` 位址空間，節點含 `(VPN, frame#, next*)` 且須比對 VPN。\n4. **(D) 錯**：無 TLB 時單層分頁表需 **2 次**記憶體存取（查表 + 存取資料）。",
+            "coreFormula": "Inverted PT：每實體 Frame 1 項（空間 $\\propto$ 實體記憶體，不隨行程數膨脹）。",
+            "pitfall": "忘記無 ASID 必須 flush TLB，或誤以為倒置頁表容易做共享記憶體。",
+            "mnemonic": "無 ASID 要 flush；倒置頁表省空間但慢又難共享。"
+          },
+          {
+            "id": "os-f01-q5",
+            "number": 5,
+            "sectionId": "os-f01-sec-1",
+            "passageId": null,
+            "type": "mcq",
+            "points": 3,
+            "chapter": "Ch7 虛擬記憶體管理 (Virtual Memory)",
+            "subtopic": "Demand Paging、Copy-on-Write 與 vfork()",
+            "difficulty": "Medium",
+            "isSpacedRecall": false,
+            "prompt": "Which of the following statements about **demand paging**, **pure demand paging**, and **Copy-on-Write (COW)** is **FALSE**?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A lazy swapper that operates on pages rather than entire processes is called a pager, and pure demand paging starts a process with zero pages in memory so that every page is faulted in only on first reference."
+              },
+              {
+                "key": "B",
+                "text": "Hardware support for demand paging requires a page table with a valid–invalid bit, secondary memory (swap space), and the ability to restart an instruction after a page fault is resolved."
+              },
+              {
+                "key": "C",
+                "text": "Under Copy-on-Write (COW), parent and child processes initially share the same physical pages after `fork()`; a physical page copy is created only when either process attempts to modify that shared page."
+              },
+              {
+                "key": "D",
+                "text": "`vfork()` suspends the parent process and gives the child an immediate full physical copy of the parent's address space, making `vfork()` slower than traditional `fork()` when the child promptly calls `exec()`."
+              }
+            ],
+            "answer": "D",
+            "acceptableAnswers": [
+              "D"
+            ],
+            "solution": "1. **(A)(B)(C)** 皆正確（`OS-ch07.ppt` Slide 9, 14, 20）。\n2. **(D) 錯**：`vfork()` 暫停父行程，讓子行程直接使用父行程的位址空間（不先做完整複製），專為子行程隨即呼叫 `exec()` 設計，效率極高。",
+            "coreFormula": "Demand Paging 3 硬體條件：valid-invalid bit、secondary memory (swap)、instruction restart。",
+            "pitfall": "把 `vfork()` 誤解成比 `fork()` 更慢的完整複製。",
+            "mnemonic": "vfork 借空間不複製，專配 exec 飛快。"
+          },
+          {
+            "id": "os-f01-q6",
+            "number": 6,
+            "sectionId": "os-f01-sec-1",
+            "passageId": null,
+            "type": "mcq",
+            "points": 3,
+            "chapter": "Ch7 虛擬記憶體管理 (Virtual Memory)",
+            "subtopic": "Belady 異常與 Enhanced Second-Chance 優先順序",
+            "difficulty": "Hard",
+            "isSpacedRecall": true,
+            "prompt": "Which of the following statements regarding **page-replacement algorithms** is **CORRECT**?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Belady's anomaly occurs in LRU and Optimal algorithms when more frames are allocated, whereas FIFO is immune to it because FIFO is a stack algorithm."
+              },
+              {
+                "key": "B",
+                "text": "In the enhanced second-chance algorithm using ordered pair `(reference bit, modify bit)`, the preferred replacement priority order from best (evict first) to worst (evict last) is `(0, 0) → (0, 1) → (1, 0) → (1, 1)`."
+              },
+              {
+                "key": "C",
+                "text": "In the LFU (Least Frequently Used) replacement algorithm, a page with a very small reference count is kept in memory on the reasoning that it was probably just brought in and has yet to be used."
+              },
+              {
+                "key": "D",
+                "text": "Implementing exact LRU requires no special hardware support or table/stack maintenance overhead, making it cheaper to update on every memory reference than the Clock (second-chance) algorithm."
+              }
+            ],
+            "answer": "B",
+            "acceptableAnswers": [
+              "B"
+            ],
+            "solution": "1. **(A) 錯**：FIFO 會發生 Belady's anomaly；LRU 與 OPT 屬 stack algorithms，絕不會發生。\n2. **(B) 對**：`(0,0)` 未用且未改（最佳）→ `(0,1)` 未用但已改（需寫回）→ `(1,0)` 近期有用未改 → `(1,1)` 近期有用且已改（最糟）。\n3. **(C) 錯**：該論點屬於 **MFU**；LFU 是汰換計數**最小**者。\n4. **(D) 錯**：精確 LRU 硬體/指標維護成本遠高於 Clock。",
+            "coreFormula": "Enhanced Second-Chance `(R, M)` 淘汰順位：`(0,0) < (0,1) < (1,0) < (1,1)`。",
+            "pitfall": "混淆 `(0,1)` 與 `(1,0)` 優先權，或搞混 LFU 與 MFU 說法。",
+            "mnemonic": "增強時鐘先踢未用：(0,0)→(0,1)→(1,0)→(1,1)。"
+          },
+          {
+            "id": "os-f01-q7",
+            "number": 7,
+            "sectionId": "os-f01-sec-1",
+            "passageId": null,
+            "type": "mcq",
+            "points": 3,
+            "chapter": "Ch7 虛擬記憶體管理 (Virtual Memory)",
+            "subtopic": "Thrashing 處置、Global vs. Local 與 PFF",
+            "difficulty": "Medium",
+            "isSpacedRecall": false,
+            "prompt": "A multitasking system exhibits **very low CPU utilization** alongside **extremely high disk swap activity** because processes do not have enough frames to hold their active localities (**thrashing**). Which of the following actions or statements is **CORRECT**?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The OS should decrease the degree of multiprogramming (e.g., suspend or swap out one or more processes) so remaining processes receive enough frames to satisfy $\\sum WSS_i \\le m$; using local or priority replacement can also help contain thrashing."
+              },
+              {
+                "key": "B",
+                "text": "To raise CPU utilization immediately, the long-term scheduler should admit additional ready processes from disk into main memory."
+              },
+              {
+                "key": "C",
+                "text": "Global replacement guarantees consistent per-process execution times and completely prevents one process from stealing frames from another process."
+              },
+              {
+                "key": "D",
+                "text": "Under Page-Fault Frequency (PFF) control, if a process's actual page-fault rate falls below the lower threshold, the OS should allocate additional frames to that process."
+              }
+            ],
+            "answer": "A",
+            "acceptableAnswers": [
+              "A"
+            ],
+            "solution": "1. **(A) 對**：Thrashing 時總需求 $D = \\sum WSS_i > m$，正確處置為降低多元程式規劃度並輔以 local/priority replacement。\n2. **(B) 錯**：再加行程只會讓 Frame 更不足、惡性循環加劇。\n3. **(C) 錯**：一致性與防搶框是 **Local** replacement 的性質；Global 會互搶框。\n4. **(D) 錯**：PFF 頁錯率**過低**時應**收回** Frame，過高才增加。",
+            "coreFormula": "Thrashing 條件：$D = \\sum WSS_i > m$；解法：掛起行程降 degree of multiprogramming。",
+            "pitfall": "誤把低 CPU 使用率當成「可以再塞更多行程進去」。",
+            "mnemonic": "抖動降度別加人；PFF 高給低收。"
+          },
+          {
+            "id": "os-f01-q8",
+            "number": 8,
+            "sectionId": "os-f01-sec-1",
+            "passageId": null,
+            "type": "mcq",
+            "points": 3,
+            "chapter": "Ch7 虛擬記憶體管理 (Virtual Memory)",
+            "subtopic": "核心記憶體配置：Buddy System vs. Slab Allocator",
+            "difficulty": "Medium",
+            "isSpacedRecall": false,
+            "prompt": "Which of the following statements comparing **kernel memory allocation** strategies (**Buddy System** vs. **Slab Allocator**) is **CORRECT**?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The Buddy System eliminates internal fragmentation completely by allocating arbitrary byte-exact chunks, whereas the Slab Allocator suffers severe internal fragmentation from rounding every request up to the next power of two."
+              },
+              {
+                "key": "B",
+                "text": "The Buddy System prevents coalescing of adjacent free blocks to maximize security, whereas the Slab Allocator allocates kernel objects solely from non-contiguous virtual user pages."
+              },
+              {
+                "key": "C",
+                "text": "The Buddy System allocates memory in power-of-two units allowing rapid coalescing of unused buddies (with internal fragmentation as its drawback), while the Slab Allocator creates per-data-structure caches composed of physically contiguous slabs to provide fast allocation with no fragmentation."
+              },
+              {
+                "key": "D",
+                "text": "Neither the Buddy System nor the Slab Allocator can satisfy device I/O requests that require physically contiguous memory."
+              }
+            ],
+            "answer": "C",
+            "acceptableAnswers": [
+              "C"
+            ],
+            "solution": "1. **(A) 錯**：特徵對調。\n2. **(B) 錯**：Buddy 最大優勢即快速 coalesce；Slab 使用實體連續頁面。\n3. **(C) 對**：符合 `OS-ch07.ppt` Slide 56–59。\n4. **(D) 錯**：兩者皆支援實體連續核心記憶體配置。",
+            "coreFormula": "Buddy：2 的冪次、快合併、有內碎；Slab：Cache→Slab→Object、無碎裂、極快。",
+            "pitfall": "把 Buddy System 的「有內部碎裂」誤記給 Slab Allocator。",
+            "mnemonic": "Buddy 2 次方好合併但內碎；Slab 物件快取零碎裂極快。"
+          },
+          {
+            "id": "os-f01-q9",
+            "number": 9,
+            "sectionId": "os-f01-sec-1",
+            "passageId": null,
+            "type": "mcq",
+            "points": 3,
+            "chapter": "Ch8 大量儲存系統與磁碟排程 (Mass Storage & RAID)",
+            "subtopic": "磁碟結構、SCSI/FC、NAS/SAN 與磁帶",
+            "difficulty": "Medium",
+            "isSpacedRecall": false,
+            "prompt": "Which of the following statements regarding **mass-storage structure and attachment** is **FALSE**?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Low-level formatting divides a disk into sectors and creates a 1-dimensional array of logical blocks mapped sequentially from the outermost cylinder inward; bad sectors disrupt the simple logical-to-physical mapping."
+              },
+              {
+                "key": "B",
+                "text": "A SCSI bus can attach up to 16 devices (initiator and targets) on a cable, where each target can have up to 8 logical units (LUNs), and Fibre Channel (FC) switched fabric uses a 24-bit address space commonly used as the basis for SANs."
+              },
+              {
+                "key": "C",
+                "text": "NAS (Network-Attached Storage) provides remote file-system access over an IP network via protocols such as NFS and CIFS, whereas iSCSI carries block-level SCSI commands over an IP network."
+              },
+              {
+                "key": "D",
+                "text": "Magnetic tape provides random-access latency comparable to magnetic disks, which is why modern operating systems prefer magnetic tape over SSDs for active virtual-memory swap partitions."
+              }
+            ],
+            "answer": "D",
+            "acceptableAnswers": [
+              "D"
+            ],
+            "solution": "1. **(A)(B)(C)** 皆正確（`OS-ch08.ppt` Slide 10–13）。\n2. **(D) 錯**：磁帶隨機存取比 HDD **慢約 1,000 倍**（Slide 9），僅用於備份與冷資料封存。",
+            "coreFormula": "NAS = File-level (NFS/CIFS)；SAN/iSCSI = Block-level；Tape 隨機慢 ~1000×。",
+            "pitfall": "混淆 NAS（檔案層級）與 SAN/iSCSI（區塊層級）。",
+            "mnemonic": "NAS 走檔案，SAN/iSCSI 走區塊，磁帶慢千倍只做備份。"
+          },
+          {
+            "id": "os-f01-q10",
+            "number": 10,
+            "sectionId": "os-f01-sec-1",
+            "passageId": null,
+            "type": "mcq",
+            "points": 3,
+            "chapter": "Ch8 大量儲存系統與磁碟排程 (Mass Storage & RAID)",
+            "subtopic": "RAID 侷限、ZFS Checksum/Pool 與 Stable Storage",
+            "difficulty": "Hard",
+            "isSpacedRecall": true,
+            "prompt": "Which of the following statements regarding **RAID, ZFS, and stable-storage implementation** is **CORRECT**?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Standard RAID (such as RAID 1 or RAID 5) automatically detects and corrects silent data corruption caused by buggy firmware or bit flips in unchanged sectors without needing additional file-system checksums."
+              },
+              {
+                "key": "B",
+                "text": "Solaris ZFS stores checksums of all data and metadata (together with object pointers) to detect and repair silent corruption, and replaces fixed partitions/volumes with pooled storage shared across file systems; meanwhile, stable storage replicates writes across two independent physical blocks and declares a write complete only after both succeed."
+              },
+              {
+                "key": "C",
+                "text": "In stable-storage disk writes, a *partial failure* means the failure occurred before the write began so the previous block value on disk remains completely intact."
+              },
+              {
+                "key": "D",
+                "text": "Adding a hot-spare disk to a RAID array reduces the mean time to failure (MTTF) of each individual disk, thereby eliminating the need for backups or replication."
+              }
+            ],
+            "answer": "B",
+            "acceptableAnswers": [
+              "B"
+            ],
+            "solution": "1. **(A) 錯**：純 RAID 無法偵測/防止靜默資料毀損，只處理磁碟失效（Slide 33）。\n2. **(B) 對**：完全符合 `OS-ch08.ppt` Slide 33–37。\n3. **(C) 錯**：寫入前失敗、舊資料完好是 **total failure**；寫入途中毀損才是 **partial failure**。\n4. **(D) 錯**：Hot spare 縮短的是 **MTTR**（平均修復時間），不是改變單碟 MTTF。",
+            "coreFormula": "Stable Storage 寫入三結果：Successful / Partial (途中毀損) / Total (寫前失敗、舊值完好)。",
+            "pitfall": "把 Partial Failure 與 Total Failure 定義搞反，或誤以為 Hot Spare 提升單碟 MTTF。",
+            "mnemonic": "RAID 防壞碟不防咬錯位元；ZFS 靠 checksum；Hot spare 降 MTTR。"
+          },
+          {
+            "id": "os-f01-q11",
+            "number": 11,
+            "sectionId": "os-f01-sec-2",
+            "passageId": null,
+            "type": "calculation",
+            "points": 8,
+            "chapter": "Ch6 主記憶體管理策略 (Memory Management)",
+            "subtopic": "分段越界檢查、分頁內部碎裂與連續配置比較",
+            "difficulty": "Hard",
+            "isSpacedRecall": true,
+            "prompt": "**(a) (3 分)** 某系統採 Segmentation，`STLR = 4`，分段表為：`Seg 0: (base=250, limit=500)`、`Seg 1: (base=2300, limit=140)`、`Seg 2: (base=90, limit=100)`、`Seg 3: (base=1327, limit=580)`。判斷 `<0, 420>`、`<1, 140>`、`<2, 85>`、`<3, 600>`、`<4, 10>` 是否合法；合法者求實體位址，非法者說明 TRAP 原因。\n\n**(b) (3 分)** 32-bit 邏輯位址、頁面大小 `4 KB (4,096 B)`：(1) `105,310 bytes` 的行程需幾個分頁？內部碎裂多少 bytes？(2) 若 `page 3 → frame 0x1A`，求邏輯位址 `0x00003A4C` 的實體位址（十六進位）。\n\n**(c) (2 分)** 依序有五個空閒洞 `150, 500, 220, 300, 600 KB`，依序配置請求 `212, 417, 112, 426 KB`。比較 **First-fit**、**Best-fit**、**Worst-fit**，何者全部成功？失敗者體現何種碎裂？",
+            "options": [],
+            "answer": "(a) <0,420>→670; <1,140>→TRAP (d>=limit); <2,85>→175; <3,600>→TRAP (d>=limit); <4,10>→TRAP (s>=STLR) | (b) 26 pages, 內部碎裂 1,186 B; 實體位址 0x0001AA4C | (c) 僅 Best-fit 成功；First-fit/Worst-fit 皆剩 1,029 KB 卻失敗（外部碎裂）",
+            "acceptableAnswers": [
+              "0x0001AA4C",
+              "1186",
+              "Best-fit"
+            ],
+            "solution": "**(a)** 檢查 `s < STLR (=4)` 且 `0 <= d < limit`：`<0,420>` → `250+420=670`；`<1,140>` → `TRAP (140 >= 140)`；`<2,85>` → `90+85=175`；`<3,600>` → `TRAP (600 >= 580)`；`<4,10>` → `TRAP (s=4 >= STLR=4)`。\n\n**(b)** (1) `105,310 / 4,096 = 25` 餘 `2,910` → 共 **26 頁**，內部碎裂 = `4,096 - 2,910 = 1,186 B`。(2) `4 KB = 2^12`，低 12 bits（3 hex 位）為 offset：`0x00003A4C` → `p = 3`, `d = 0xA4C` → 拼接 `0x1A` 得 **`0x0001AA4C`**。\n\n**(c)** First-fit：`212→#1(288)`, `417→#4(183)`, `112→#0(38)`, `426→FAIL`；Best-fit：`212→#2(8)`, `417→#1(83)`, `112→#0(38)`, `426→#4(174)` **全部成功**；Worst-fit：`212→#4(388)`, `417→#1(83)`, `112→#4(276)`, `426→FAIL`。失敗者總空閒皆為 `1,029 KB >= 426 KB`，屬**外部碎裂**。",
+            "coreFormula": "Segmentation: `s < STLR` 且 `0 ≤ d < limit`; 實體位址 = `base + d`。",
+            "pitfall": "誤放過 `<1, 140>` 的 `d == limit` 邊界，或將 `25` 餘 `2,910` 少進 1 頁。",
+            "mnemonic": "分段雙檢嚴格小於；4KB 切低 3 個 hex 位。"
+          },
+          {
+            "id": "os-f01-q12",
+            "number": 12,
+            "sectionId": "os-f01-sec-2",
+            "passageId": null,
+            "type": "calculation",
+            "points": 9,
+            "chapter": "Ch6 主記憶體管理策略 (Memory Management)",
+            "subtopic": "多層分頁表、TLB EAT、TLB Reach 與 Inverted PT",
+            "difficulty": "Hard",
+            "isSpacedRecall": false,
+            "prompt": "**(a) (3 分)** 考慮 32-bit 邏輯位址、頁面大小 `4 KB`、PTE 大小 `4 bytes`：(1) 單層分頁表每行程佔多少 MB？(2) 若兩層分頁表的每個內層頁表恰好填滿一個 `4 KB` 分頁，寫出 `(p1, p2, d)` 位元切割。(3) 若 TLB 有 `128` 筆項目，求 `4 KB` 與 `16 KB` 頁面下的 **TLB Reach**。\n\n**(b) (3 分)** 記憶體存取時間 `100 ns`、TLB 查詢時間 `15 ns`、TLB 命中率 `90%`。分別計算**單層**與**兩層**分頁表的 **EAT**（`ns`）。\n\n**(c) (3 分)** 實體記憶體 `16 GB`、頁面大小 `4 KB`、每筆 Inverted PT 項目 `8 bytes`：(1) 整套系統 Inverted PT 佔多少 MB？(2) 說明其主要優點與兩項缺點／限制。",
+            "options": [],
+            "answer": "(a) 4 MB; (10, 10, 12); TLB Reach 512 KB (4KB頁) vs 2,048 KB = 2 MB (16KB頁) | (b) 單層 125 ns, 兩層 135 ns | (c) 32 MB（省空間但查表慢需 hash、難實作 shared memory）",
+            "acceptableAnswers": [
+              "4 MB",
+              "125 ns",
+              "135 ns",
+              "32 MB"
+            ],
+            "solution": "**(a)** (1) $2^{32}/2^{12} = 2^{20}$ 項 $\\times 4\\text{ B} = 4\\text{ MB}$。(2) $d=12$；內表項數 $=4096/4=2^{10} \\implies p_2=10$；$p_1=32-12-10=10$ → **`(10, 10, 12)`**。(3) TLB Reach $= 128 \\times 4\\text{ KB} = \\mathbf{512\\text{ KB}}$；$128 \\times 16\\text{ KB} = \\mathbf{2,048\\text{ KB}\\ (2\\text{ MB})}$。\n\n**(b)** 單層：$\\text{EAT}_1 = 0.90(15+100)+0.10(15+200) = 103.5+21.5 = \\mathbf{125\\text{ ns}}$；兩層：$\\text{EAT}_2 = 0.90(15+100)+0.10(15+300) = 103.5+31.5 = \\mathbf{135\\text{ ns}}$。\n\n**(c)** (1) Frame 數 $= 16\\text{ GB}/4\\text{ KB} = 2^{22}$；大小 $= 2^{22} \\times 8\\text{ B} = \\mathbf{32\\text{ MB}}$（全系統共一張）。(2) 優點：大幅節省分頁表記憶體；缺點：搜尋耗時（需 hash/TLB）與難以實作共享記憶體。",
+            "coreFormula": "k 層分頁表 EAT $= \\alpha(\\epsilon + t_m) + (1-\\alpha)(\\epsilon + (k+1)t_m)$；TLB Reach $= \\text{TLB entries} \\times \\text{Page size}$。",
+            "pitfall": "在 TLB Miss 項漏加查詢時間 $\\epsilon$，或誤把 Inverted PT 乘上行程數。",
+            "mnemonic": "k 層 miss 讀 k+1 次 RAM；Hit/Miss 兩項都要加 TLB 查詢時間。"
+          },
+          {
+            "id": "os-f01-q13",
+            "number": 13,
+            "sectionId": "os-f01-sec-2",
+            "passageId": null,
+            "type": "calculation",
+            "points": 10,
+            "chapter": "Ch7 虛擬記憶體管理 (Virtual Memory)",
+            "subtopic": "Page Fault 處理 6 步驟與 Dirty-ratio EAT 計算",
+            "difficulty": "Hard",
+            "isSpacedRecall": false,
+            "prompt": "**(a) (4 分)** 請依序寫出作業系統處理 `valid-invalid bit = i` 的 **Page Fault 6 大標準步驟**（須涵蓋檢查內部表格與指令重啟）。\n\n**(b) (6 分)** 某 Demand Paging 系統正常記憶體存取時間為 `100 ns`；Page Fault 時若 victim 為 **clean** 耗時 `4 ms`，若為 **dirty** 耗時 `12 ms`，且被置換頁有 **75%** 為 dirty（含全部 trap 與重啟開銷）。計算：\n1. 加權平均 Page Fault 服務時間（`ms` 與 `ns`）。\n2. $p = 10^{-4}$ 時之 **EAT**（`ns`）與 Slowdown 倍率。\n3. 若效能退化須**低於 `20%`**（`EAT < 120 ns`），最大容許 $p_{\\max}$ 為何（以及平均每幾次存取最多 1 次 Page Fault）？",
+            "options": [],
+            "answer": "(a) 6 步：Trap → 查內部表(非法則abort) → 取空框(或置換) → 排程磁碟讀入 → 更新頁表為 v → 重啟指令 | (b) S_avg = 10 ms = 10,000,000 ns; EAT = 1,099.99 ns (11.00x); p < 2.00 × 10^-6 (約 1 / 500,000)",
+            "acceptableAnswers": [
+              "10 ms",
+              "1099.99 ns",
+              "2e-6"
+            ],
+            "solution": "**(a)** 1. Trap to OS → 2. Check internal table（非法 abort；合法未載入繼續）→ 3. Find free frame（無則置換並視 dirty 寫回）→ 4. Schedule disk read（期間排給他行程）→ 5. Update page table (`valid-invalid bit = v`) → 6. Restart faulting instruction。\n\n**(b)** (1) $S_{\\text{avg}} = 0.25(4) + 0.75(12) = 1 + 9 = \\mathbf{10\\text{ ms} = 10^7\\text{ ns}}$。\n(2) $\\text{EAT} = (1 - 10^{-4})(100) + 10^{-4}(10^7) = 99.99 + 1000 = \\mathbf{1,099.99\\text{ ns}}$，Slowdown $\\approx \\mathbf{11.00\\times}$。\n(3) $100 + p(10^7 - 100) < 120 \\implies p < 20 / 9,999,900 \\approx \\mathbf{2.00 \\times 10^{-6}}$（約每 **500,000 次**存取最多 1 次 Page Fault，精確為 `499,995` 次）。",
+            "coreFormula": "$\\text{EAT} = (1-p)t_m + p S_{\\text{avg}}$；$1\\text{ ms} = 10^6\\text{ ns}$。",
+            "pitfall": "單位換算 `ms → ns` 寫錯 10 的次方，或漏寫 `valid bit` 更新 / 指令重啟步驟。",
+            "mnemonic": "1 ms = 10^6 ns；頁錯六步必含查內表與重啟指令。"
+          },
+          {
+            "id": "os-f01-q14",
+            "number": 14,
+            "sectionId": "os-f01-sec-2",
+            "passageId": null,
+            "type": "calculation",
+            "points": 10,
+            "chapter": "Ch7 虛擬記憶體管理 (Virtual Memory)",
+            "subtopic": "FIFO / LRU / OPT / Clock 追蹤與 Belady 異常",
+            "difficulty": "Hard",
+            "isSpacedRecall": true,
+            "prompt": "**(a) (8 分)** 參考字串 `2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2`（3 個初始空 Frames），分別追蹤並計算總 Page Faults：\n1. **FIFO**\n2. **LRU**\n3. **OPT**（後續皆不出現時優先踢較早載入者）\n4. **Clock (Second-Chance)**（新頁載入時 `ref=1` 且 `hand` 移下一格；Hit 設 `ref=1` 且 `hand` 不動；Miss 已滿時從 `hand` 掃描遇 `1` 清 `0` 前移、遇 `0` 替換設 `1` 並前移）\n\n**(b) (2 分)** 以 `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5` 計算 FIFO 在 `3 frames` 與 `4 frames` 的 Page Faults，說明現象名稱與為何 LRU/OPT 絕不會發生。",
+            "options": [],
+            "answer": "(a) FIFO = 9, LRU = 7, OPT = 6, Clock = 8 | (b) Belady's Anomaly: FIFO 3 frames = 9 → 4 frames = 10；LRU/OPT 屬 Stack Algorithms (滿足 Inclusion Property)",
+            "acceptableAnswers": [
+              "FIFO=9, LRU=7, OPT=6, Clock=8",
+              "9, 7, 6, 8"
+            ],
+            "solution": "**(a)**\n- **FIFO = 9**：汰換序（步5→12）：步5踢2、步6踢3、步7踢1、步9踢5、步11踢2、步12踢4（Hit：步3, 8, 10）。\n- **LRU = 7**：汰換序：步5踢3、步7踢1、步9踢2、步10踢4（Hit：步3, 6, 8, 11, 12）。\n- **OPT = 6**：汰換序：步5踢1、步7踢2、步10踢3（Hit：步3, 6, 8, 9, 11, 12）。\n- **Clock = 8**：汰換序：步5(`hand=0`全清0後踢2,`hand=1`)、步6踢3(`hand=2`)、步7踢1(`hand=0`)、步9(全清0後踢5,`hand=1`)、步11(步10 hit 2設1但`hand=1`,故清2後踢4,`hand=0`)（Hit：步3, 8, 10, 12）。\n\n**(b)** `1,2,3,4,1,2,5,1,2,3,4,5`：FIFO 3 frames = **9** faults，4 frames = **10** faults → **Belady's Anomaly**。LRU/OPT 為 Stack Algorithms，滿足 $S_n(t) \\subseteq S_{n+1}(t)$，增加 Frame 絕不讓 Hit 變 Miss。",
+            "coreFormula": "Stack Algorithm Inclusion Property：$S_n(t) \\subseteq S_{n+1}(t)$。",
+            "pitfall": "Clock 在 Hit 時誤移動 `hand` 指標，或在載入新頁時忘記把 `ref` 設為 `1`。",
+            "mnemonic": "FIFO 9、Clock 8、LRU 7、OPT 6；Clock Hit 只改 bit 不動針。"
+          },
+          {
+            "id": "os-f01-q15",
+            "number": 15,
+            "sectionId": "os-f01-sec-2",
+            "passageId": null,
+            "type": "calculation",
+            "points": 9,
+            "chapter": "Ch7 虛擬記憶體管理 (Virtual Memory)",
+            "subtopic": "Working Set、2D 陣列頁錯數與 Buddy System",
+            "difficulty": "Hard",
+            "isSpacedRecall": false,
+            "prompt": "**(a) (3 分)** 參考序列（`t = 1..16`）：`2, 6, 1, 5, 7, 7, 7, 5, 1, 6, 2, 3, 4, 4, 3, 4`，視窗大小 $\\Delta = 5$。求 $WS(5), WS(10), WS(16)$ 與其大小，並說明 $\\Delta$ 過小／過大影響與 Thrashing 條件。\n\n**(b) (3 分)** 頁面大小 `1 KB`、`int` 為 `4 bytes`，列優先陣列 `int data[256][256];`（每列 1 頁），僅配 **1 個空 Frame**。求先掃欄（Program A：`j` 外 `i` 內）與先掃列（Program B：`i` 外 `j` 內）各自的 Page Faults。\n\n**(c) (3 分)** Buddy System 初始 `512 KB` `[0, 512)`，依序：配置 `P1=50KB`、`P2=110KB`、`P3=20KB`，再釋放 `P1`、`P3`。列出每次區塊區間、內碎與最終空閒區塊清單。",
+            "options": [],
+            "answer": "(a) WS(5)={1,2,5,6,7} (5), WS(10)={1,5,6,7} (4), WS(16)={3,4} (2); D > m 則 Thrashing | (b) Program A = 65,536, Program B = 256 | (c) 最終空閒 [0,128) (128 KB) 與 [256,512) (256 KB)",
+            "acceptableAnswers": [
+              "65536",
+              "256",
+              "[0,128), [256,512)"
+            ],
+            "solution": "**(a)** $WS(5)=\\{1,2,5,6,7\\}$ (5)、$WS(10)=\\{1,5,6,7\\}$ (4)、$WS(16)=\\{3,4\\}$ (2)。$\\Delta$ 過小涵蓋不全當前 locality（過度換頁）；過大跨越數個 locality（浪費框數）。Thrashing：$D = \\sum WSS_i > m$。\n\n**(b)** 每列 `256 × 4 B = 1,024 B = 1 page`。Program A（Column-major）每次寫入換列換頁 → `256 × 256 = 65,536` faults；Program B（Row-major）每列僅首元缺頁 → `256` faults。\n\n**(c)** (1) `P1=50→64KB` 配 `[0,64)` (內碎14K)；(2) `P2=110→128KB` 配 `[128,256)` (內碎18K)；(3) `P3=20→32KB` 切 `[64,128)` 配 `[64,96)` (內碎12K)；(4) 釋放 `P1`：buddy `[64,128)` 仍有 `P3`，**不合併**；(5) 釋放 `P3`：與 `[96,128)` 合併成 `[64,128)`，再與 `[0,64)` 合併成 **`[0,128)` (128K)**，遇 `P2` 停止。最終空閒：`[0,128)` (128K) 與 `[256,512)` (256K)。",
+            "coreFormula": "Working Set $D = \\sum WSS_i > m$；Buddy 合併條件：兩個 buddy 必須**同大小且皆空閒**。",
+            "pitfall": "釋放 `P1` 時誤直接合併，或釋放 `P3` 後忘記做第二層連續合併至 `[0,128)`。",
+            "mnemonic": "列優先陣列要內層掃 j；Buddy 合併必查同級夥伴且可連鎖向上。"
+          },
+          {
+            "id": "os-f01-q16",
+            "number": 16,
+            "sectionId": "os-f01-sec-2",
+            "passageId": null,
+            "type": "calculation",
+            "points": 8,
+            "chapter": "Ch8 大量儲存系統與磁碟排程 (Mass Storage & RAID)",
+            "subtopic": "HDD 存取時間組成與隨機 vs. 連續 I/O 比較",
+            "difficulty": "Hard",
+            "isSpacedRecall": false,
+            "prompt": "HDD 規格（十進位：$1\\text{ KB}=10^3\\text{ B},\\ 1\\text{ MB}=10^6\\text{ B}$）：`10,000 RPM`、平均 seek time `6.00 ms`、controller overhead `0.20 ms`、有效傳輸率 `100 MB/s`。\n\n**(a) (4 分)** 求：(1) 旋轉一圈時間、(2) 平均旋轉延遲、(3) 平均存取時間（Positioning time）、(4) 單次連續讀取 `16 KB` 之總平均 I/O 時間（皆以 `ms` 計）。\n\n**(b) (4 分)** 若改為 **4 次不連續隨機 `4 KB` 讀取**，求總時間與倍率（對比單次 `16 KB`），並算出定位時間在單次 `16 KB` 讀取中的佔比，說明為何 SSD 遠勝 HDD。",
+            "options": [],
+            "answer": "(a) 6.00 ms, 3.00 ms, 9.00 ms, 9.36 ms | (b) 36.96 ms (約 3.95× 慢); 定位時間佔 96.15%; SSD 無機械移動部件故無 seek 與 rotational latency",
+            "acceptableAnswers": [
+              "9.36 ms",
+              "36.96 ms"
+            ],
+            "solution": "**(a)** (1) $60/10,000\\text{ s} = \\mathbf{6.00\\text{ ms}}$；(2) 半圈 $= \\mathbf{3.00\\text{ ms}}$；(3) $6.00 + 3.00 = \\mathbf{9.00\\text{ ms}}$；(4) 傳輸 $= 16,000/10^8\\text{ s} = 0.16\\text{ ms}$，總計 $= 9.00 + 0.16 + 0.20 = \\mathbf{9.36\\text{ ms}}$。\n\n**(b)** (1) 每次 `4 KB` 傳輸 $= 0.04\\text{ ms}$，單次 $= 9.00+0.04+0.20 = 9.24\\text{ ms}$，4 次 $= \\mathbf{36.96\\text{ ms}}$，倍率 $= 36.96/9.36 \\approx \\mathbf{3.95\\times}$。(2) 定位佔比 $= 9.00/9.36 \\approx \\mathbf{96.15\\%}$。SSD 為非揮發性電子記憶體，無磁頭與碟盤轉動，免除 seek time 與 rotational latency。",
+            "coreFormula": "Avg. Rotational Latency $= 30/\\text{RPM}$ 秒；Avg. I/O Time $= \\text{Seek} + \\text{Avg. Lat} + \\text{Size/Rate} + \\text{Controller}$。",
+            "pitfall": "被 `OS-ch08.ppt` Slide 5 排版筆誤 `1/(RPM*60)` 誤導，或忘記旋轉延遲要除以 2。",
+            "mnemonic": "平均轉延是半圈 30/RPM 秒；隨機 I/O 九成以上都花在定位。"
+          },
+          {
+            "id": "os-f01-q17",
+            "number": 17,
+            "sectionId": "os-f01-sec-2",
+            "passageId": null,
+            "type": "calculation",
+            "points": 9,
+            "chapter": "Ch8 大量儲存系統與磁碟排程 (Mass Storage & RAID)",
+            "subtopic": "FCFS / SSTF / SCAN / C-SCAN / LOOK / C-LOOK 追蹤",
+            "difficulty": "Hard",
+            "isSpacedRecall": true,
+            "prompt": "磁柱範圍 **`0–199`**，當前磁頭在 **`60`**（前一次在 **`48`**，即正往 **`199` 方向**移動），請求佇列：`95, 180, 34, 119, 11, 123, 62, 64`。\n\n依 Silberschatz 標準約定（**C-SCAN `199→0` 與 C-LOOK 最大→最小返回跳躍皆計入總距離**，等距取小磁柱號），分別求 **FCFS、SSTF、SCAN、C-SCAN、LOOK、C-LOOK** 之完整序列與總移動磁柱數。",
+            "options": [],
+            "answer": "FCFS=634, SSTF=226, SCAN=327, C-SCAN=372, LOOK=289, C-LOOK=312",
+            "acceptableAnswers": [
+              "634, 226, 327, 372, 289, 312"
+            ],
+            "solution": "- **FCFS (`634`)**：`60→95→180→34→119→11→123→62→64` (`35+85+146+85+108+112+61+2`)\n- **SSTF (`226`)**：`60→62→64→34→11→95→119→123→180` (`2+2+30+23+84+24+4+57`；注意在 `64` 時 `|34-64|=30 < |95-64|=31`！)\n- **SCAN (`327`)**：`60→62→64→95→119→123→180→199→34→11` (`139+188`)\n- **C-SCAN (`372`)**：`60→62→64→95→119→123→180→199→0→11→34` (`139+199+34`；若不計跳躍為 `173`)\n- **LOOK (`289`)**：`60→62→64→95→119→123→180→34→11` (`120+169`)\n- **C-LOOK (`312`)**：`60→62→64→95→119→123→180→11→34` (`120+169+23`；若不計跳躍為 `143`)",
+            "coreFormula": "SCAN/C-SCAN 必須摸到端點 `199`（與 `0`）；LOOK/C-LOOK 只走到最遠請求 `180`（與 `11`）。",
+            "pitfall": "在磁柱 `64` 沒算準距離 `30 vs 31` 而錯把 SSTF 下一站寫成 `95`。",
+            "mnemonic": "SCAN 摸底 0/199，LOOK 只看最遠請求；C 字頭單向回頭再掃。"
+          },
+          {
+            "id": "os-f01-q18",
+            "number": 18,
+            "sectionId": "os-f01-sec-2",
+            "passageId": null,
+            "type": "calculation",
+            "points": 7,
+            "chapter": "Ch8 大量儲存系統與磁碟排程 (Mass Storage & RAID)",
+            "subtopic": "RAID 容量/利用率、MTTDL 與 1+0 vs 0+1 機率證明",
+            "difficulty": "Hard",
+            "isSpacedRecall": false,
+            "prompt": "**(a) (3 分)** `8` 顆相同 `2 TB` 硬碟，求 **RAID 0、RAID 1、RAID 5、RAID 6、RAID 1+0** 的可用容量（TB）、空間利用率（%）與保證可同時容錯顆數（含最佳情況上限）。\n\n**(b) (2 分)** 單組 RAID 1 鏡像對，每顆 `MTTF = 200,000` 小時、`MTTR = 20` 小時，求 **MTTDL**（小時與約略年數，1 年 = 8,760 小時）。\n\n**(c) (2 分)** `4` 顆硬碟建立 **RAID 0+1** 與 **RAID 1+0**。若已有 1 顆硬碟故障尚未修復，其餘 3 顆隨機再壞 1 顆，推導兩者發生資料遺失的條件機率並比較可靠度。",
+            "options": [],
+            "answer": "(a) R0:16TB/100%/0, R1:8TB/50%/1(至4), R5:14TB/87.5%/1, R6:12TB/75%/2, R10:8TB/50%/1(至4) | (b) 10^9 hr ≈ 114,155.3 yr | (c) RAID 0+1 為 2/3，RAID 1+0 為 1/3（RAID 1+0 風險僅一半）",
+            "acceptableAnswers": [
+              "10^9",
+              "1/3",
+              "2/3"
+            ],
+            "solution": "**(a)** RAID 0: `16 TB / 100% / 0`；RAID 1: `8 TB / 50% / 1 (不同對最多4)`；RAID 5: `14 TB / 87.5% / 1`；RAID 6: `12 TB / 75.0% / 2`；RAID 1+0: `8 TB / 50% / 1 (不同對最多4)`。\n\n**(b)** $\\text{MTTDL} = \\frac{200,000^2}{2 \\times 20} = 10^9\\text{ hr} \\approx \\mathbf{114,155.3\\text{ yr}}$。\n\n**(c)** 設 4 碟為 `{A1,A2,B1,B2}` 且 `A1` 已壞：**RAID 0+1** 整條 Stripe `(A1,A2)` 失效，剩餘 3 顆中 `B1` 或 `B2` 任一壞即資料遺失 → **`2/3`**；**RAID 1+0** 僅鏡像對 `(A1,A2)` 失冗餘，唯獨 `A2` 壞才遺失 → **`1/3`**。故 **RAID 1+0** 更可靠。",
+            "coreFormula": "$\\text{MTTDL} = \\frac{\\text{MTTF}^2}{2\\times\\text{MTTR}}$；4 碟二壞機率：RAID 0+1 = `2/3`，RAID 1+0 = `1/3`。",
+            "pitfall": "MTTDL 分母漏乘 `2`（雙碟對稱暴露窗口），或寫反 RAID 1+0 與 0+1 的機率。",
+            "mnemonic": "RAID 1+0 先鏡再條風險 1/3；0+1 先條再鏡一壞倒整條風險 2/3。"
+          }
+        ]
+      },
+      "responses": {},
+      "flaggedIds": [],
+      "eliminated": {},
+      "elapsedSeconds": 2,
+      "reviewFilter": "all",
+      "pendingCount": 0,
+      "savedAt": "2026-12-24T08:46:05.341Z"
+    }
+  },
+  "deletedDrafts": {},
+  "deletedReviewDrafts": {}
 }
