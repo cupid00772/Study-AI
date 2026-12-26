@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-25T01:08:31.770642+08:00",
+  "syncedAt": "2026-12-26T03:58:19.048213+08:00",
   "academicYear": "115",
   "coursesCount": 10,
   "newAnnouncementsCount": 0,
@@ -7,6 +7,21 @@
   "recentAnnouncements": [
     {
       "id": "ann-dash-1",
+      "bulletinId": "178954",
+      "date": "12-25",
+      "fullDate": "2026-12-25",
+      "course": "經濟學",
+      "title": "學期總成績更新版",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178954",
+      "author": "張李治華",
+      "content": "各位同學大家好\n學期成績已異動完畢\n最低及格分為57分\n請各位同學仔細確認成績是否有誤\n若沒有疑問 代表你同意該成績登錄正確\n若有疑問 最遲請下周二前回信給助教\nRegards,\nJH",
+      "attachments": [
+        "Final.pdf"
+      ]
+    },
+    {
+      "id": "ann-dash-2",
       "bulletinId": "178745",
       "date": "12-23",
       "fullDate": "2026-12-23",
@@ -19,7 +34,7 @@
       "attachments": []
     },
     {
-      "id": "ann-dash-2",
+      "id": "ann-dash-3",
       "bulletinId": "178727",
       "date": "12-23",
       "fullDate": "2026-12-23",
@@ -30,21 +45,6 @@
       "author": "陳洲生",
       "content": "通識地球物理學期成績之計算包括:\n實習報告(地震與地電共3次60%)+期中(20%)+期末(20%)\n已明示於開課第一天之講義；公布於eeclass之總成績即為最終之學期成績。\n有關期末點名僅供學期成績不及格者可否調整之參考。\n若成績分數有疑問者請於12/28(星期一)前於eeclass私人留言\n陳老師",
       "attachments": []
-    },
-    {
-      "id": "ann-dash-3",
-      "bulletinId": "178658",
-      "date": "12-23",
-      "fullDate": "2026-12-23",
-      "course": "經濟學",
-      "title": "學期總成績公告",
-      "isHot": true,
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
-      "author": "何明哲",
-      "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
-      "attachments": [
-        "學期成績.pdf"
-      ]
     },
     {
       "id": "ann-dash-4",
@@ -130,6 +130,21 @@
       ]
     },
     {
+      "id": "ann-dash-4",
+      "bulletinId": "178658",
+      "date": "12-23",
+      "fullDate": "2026-12-23",
+      "course": "經濟學",
+      "title": "學期總成績公告",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
+      "author": "何明哲",
+      "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
+      "attachments": [
+        "學期成績.pdf"
+      ]
+    },
+    {
       "id": "ann-41725-177211",
       "bulletinId": "177211",
       "date": "12-13",
@@ -141,32 +156,6 @@
       "author": "張李治華",
       "content": "Ch10~13 , Ch19~22, Ch28\n惟通用全書的概念會重複出現, 並不在此限",
       "attachments": []
-    },
-    {
-      "id": "ann-41261-177076",
-      "bulletinId": "177076",
-      "date": "12-11",
-      "fullDate": "2026-12-11",
-      "course": "資料與檔案結構",
-      "title": "【修正版】期末考時程及考試範圍公告",
-      "isHot": true,
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177076",
-      "author": "羅泓勛",
-      "content": "【修正版】期末考時程及考試範圍公告\n考試開始時間：12/18（五）09:00，建議提前到達試場查看當天考試座位\n期末考考試範圍為第三章自 3-4（含）以後，以及第四章、第五章、第七章。\n第六章不列入考試範圍。\n考試地點：\n(1) 管二館I1-017 教室：學號108403204～114403060\n(2) 管二館I1-006 教室：學號114403061～115423085\n教室分配如附件所示，請自行確認\n詳細座位表會於考試當天公布至教室前方\n考試開始30分鐘後可以提早繳卷離場，且不再允許入場考試\n座位表考試當天公布，請提前到教室查閱，依座位表就坐9點準時開始考試\n請勿使用翻譯機、字典，也不可攜帶計算機，並請將手機關機\n為維持考場秩序，避免誤會，到達試場後請將包包、課本、隨身物放置教室前集中\n考試期間離場後不得再入場，故考前請記得先上洗手間\n考慮考試公平性，本次考試需事先請假，並持醫院之住院證明，始得補考\n作答嚴禁參考其他同學的答案，被發現者將收回其考卷，該科學期成績以0分計算\n繳卷時，請將「題目卷」及「答案卷」一起繳回，若有違反，以0分計算\n不可以使用鉛筆作答\n教室分配： https://docs.google.com/spreadsheets/d/1bQ33NZRfX44pshKbaqRQA0KIMO53SaWw_tmWaCqsJVo/edit?usp=sharing\n祝考試順利！\n助教",
-      "attachments": []
-    },
-    {
-      "id": "ann-41261-177068",
-      "bulletinId": "177068",
-      "date": "12-11",
-      "fullDate": "2026-12-11",
-      "course": "資料與檔案結構",
-      "title": "期末考公告更正",
-      "isHot": true,
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177068",
-      "author": "黃毓芳",
-      "content": "同學們好，\n剛剛發佈的期末考公告範圍跟座位分配連結有誤！\n已更新並重新寄信通知，請同學務必以新的公告為準。\n助教",
-      "attachments": []
     }
   ],
   "pendingAssignments": [],
@@ -177,7 +166,7 @@
       "title": "統計學期末考試",
       "date": "2026-12-16",
       "time": "09:00 - 12:00",
-      "daysLeft": -9,
+      "daysLeft": -10,
       "scope": "Ch5 ~ Ch7；需攜帶工程用計算機；附 I204 座位表（I204_統計學期末考座位表.pdf）"
     },
     {
@@ -186,7 +175,7 @@
       "title": "資料結構期末考試",
       "date": "2026-12-18",
       "time": "9:00",
-      "daysLeft": -7,
+      "daysLeft": -8,
       "scope": "Ch3 (3-4~3-6, Slide 68~115 / PDF P.34~58)、Ch4 (4-1~4-5, Slide 1~84 / PDF P.1~42)、Ch5 (5-1~5-4, Slide 1~80 / PDF P.1~40)、Ch7 (7-1~7-6, Slide 1~76 / PDF P.1~38)；不含 Ch6；不可攜帶計算機／字典，不可使用鉛筆作答"
     },
     {
@@ -195,7 +184,7 @@
       "title": "經濟學期末考",
       "date": "2026-12-21",
       "time": "9:00～11:50",
-      "daysLeft": -4,
+      "daysLeft": -5,
       "scope": "Ch10~13 , Ch19~22, Ch28  惟通用全書的概念會重複出現, 並不在此限"
     },
     {
@@ -204,7 +193,7 @@
       "title": "通識地球物理期末考試",
       "date": "2026-12-21",
       "time": "13:00 - 14:00",
-      "daysLeft": -4,
+      "daysLeft": -5,
       "scope": "eeclass 公告：12/21 (一) 13:00 - 14:00 舉行期末考"
     },
     {
@@ -213,7 +202,7 @@
       "title": "作業系統期末考",
       "date": "2026-12-24",
       "time": "9:10~?",
-      "daysLeft": -1,
+      "daysLeft": -2,
       "scope": "Ch6~Ch8"
     }
   ],

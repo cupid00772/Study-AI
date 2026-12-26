@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-25T01:08:31.749581+08:00",
+  "last_updated": "2026-12-26T03:58:19.030274+08:00",
   "academic_year": "115",
   "courses": [
     {
@@ -4688,6 +4688,21 @@
   "announcements": [
     {
       "id": "ann-dash-1",
+      "bulletinId": "178954",
+      "date": "12-25",
+      "fullDate": "2026-12-25",
+      "course": "經濟學",
+      "title": "學期總成績更新版",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178954",
+      "author": "張李治華",
+      "content": "各位同學大家好\n學期成績已異動完畢\n最低及格分為57分\n請各位同學仔細確認成績是否有誤\n若沒有疑問 代表你同意該成績登錄正確\n若有疑問 最遲請下周二前回信給助教\nRegards,\nJH",
+      "attachments": [
+        "Final.pdf"
+      ]
+    },
+    {
+      "id": "ann-dash-2",
       "bulletinId": "178745",
       "date": "12-23",
       "fullDate": "2026-12-23",
@@ -4700,7 +4715,7 @@
       "attachments": []
     },
     {
-      "id": "ann-dash-2",
+      "id": "ann-dash-3",
       "bulletinId": "178727",
       "date": "12-23",
       "fullDate": "2026-12-23",
@@ -4711,21 +4726,6 @@
       "author": "陳洲生",
       "content": "通識地球物理學期成績之計算包括:\n實習報告(地震與地電共3次60%)+期中(20%)+期末(20%)\n已明示於開課第一天之講義；公布於eeclass之總成績即為最終之學期成績。\n有關期末點名僅供學期成績不及格者可否調整之參考。\n若成績分數有疑問者請於12/28(星期一)前於eeclass私人留言\n陳老師",
       "attachments": []
-    },
-    {
-      "id": "ann-dash-3",
-      "bulletinId": "178658",
-      "date": "12-23",
-      "fullDate": "2026-12-23",
-      "course": "經濟學",
-      "title": "學期總成績公告",
-      "isHot": true,
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
-      "author": "何明哲",
-      "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
-      "attachments": [
-        "學期成績.pdf"
-      ]
     },
     {
       "id": "ann-dash-4",
@@ -4809,19 +4809,6 @@
       "attachments": [
         "CH13練習題.pdf"
       ]
-    },
-    {
-      "id": "ann-41725-177211",
-      "bulletinId": "177211",
-      "date": "12-13",
-      "fullDate": "2026-12-13",
-      "course": "經濟學",
-      "title": "期末考試範圍",
-      "isHot": true,
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177211",
-      "author": "張李治華",
-      "content": "Ch10~13 , Ch19~22, Ch28\n惟通用全書的概念會重複出現, 並不在此限",
-      "attachments": []
     },
     {
       "id": "ann-41261-177076",
@@ -4965,6 +4952,23 @@
       "attachments": []
     },
     {
+      "id": "ann-41725-175048",
+      "bulletinId": "175048",
+      "date": "11-23",
+      "fullDate": "2026-11-23",
+      "course": "經濟學",
+      "title": "作業CH12、作業CH22、作業CH28",
+      "isHot": false,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175048",
+      "author": "何明哲",
+      "content": "CH12、CH22 、CH28 作業 皆 已發布於測驗中， 共有三個測驗\n繳交期限為 11 /29 的晚上23:30 ， 在時限內完成以原始分數計算\n作業補交從 11/29 的 晚上23:30 開放至 12 /2 的晚上21:00\n在補交期限內以原始分數的 80% 計算\n超過補交時間後，分數以 0分 計算，請各位同學留意繳交時間\n繳交時間以ee-class上傳的時間為主\n若有疑問可以寫信詢問助教\n1.\n2.\n3.",
+      "attachments": [
+        "作業(CH12).pdf",
+        "作業(CH22).pdf",
+        "作業(CH28).pdf"
+      ]
+    },
+    {
       "id": "ann-42168-174400",
       "bulletinId": "174400",
       "date": "11-18",
@@ -4991,6 +4995,34 @@
       "attachments": []
     },
     {
+      "id": "ann-dash-4",
+      "bulletinId": "178658",
+      "date": "12-23",
+      "fullDate": "2026-12-23",
+      "course": "經濟學",
+      "title": "學期總成績公告",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
+      "author": "何明哲",
+      "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
+      "attachments": [
+        "學期成績.pdf"
+      ]
+    },
+    {
+      "id": "ann-41725-177211",
+      "bulletinId": "177211",
+      "date": "12-13",
+      "fullDate": "2026-12-13",
+      "course": "經濟學",
+      "title": "期末考試範圍",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177211",
+      "author": "張李治華",
+      "content": "Ch10~13 , Ch19~22, Ch28\n惟通用全書的概念會重複出現, 並不在此限",
+      "attachments": []
+    },
+    {
       "id": "ann-41261-175997",
       "date": "12-02",
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/175997",
@@ -5002,23 +5034,6 @@
       "fullDate": "2026-12-02",
       "bulletinId": "175997",
       "attachments": []
-    },
-    {
-      "id": "ann-41725-175048",
-      "date": "11-23",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175048",
-      "isHot": false,
-      "title": "作業CH12、作業CH22、作業CH28",
-      "author": "何明哲",
-      "course": "經濟學",
-      "content": "CH12、CH22 、CH28 作業 皆 已發布於測驗中， 共有三個測驗\n繳交期限為 11 /29 的晚上23:30 ， 在時限內完成以原始分數計算\n作業補交從 11/29 的 晚上23:30 開放至 12 /2 的晚上21:00\n在補交期限內以原始分數的 80% 計算\n超過補交時間後，分數以 0分 計算，請各位同學留意繳交時間\n繳交時間以ee-class上傳的時間為主\n若有疑問可以寫信詢問助教\n1.\n2.\n3.",
-      "fullDate": "2026-11-23",
-      "bulletinId": "175048",
-      "attachments": [
-        "作業(CH12).pdf",
-        "作業(CH22).pdf",
-        "作業(CH28).pdf"
-      ]
     },
     {
       "id": "ann-41261-174737",
@@ -5257,15 +5272,6 @@
       "title": "經濟學期中考注意事項",
       "course": "經濟學",
       "content": "期中評量注意事項：請攜帶學生證應試，範圍涵蓋 CH1 至 CH8/CH9 原理與計算。"
-    },
-    {
-      "id": "ann-ee-1106",
-      "date": "2026-11-06",
-      "link": "https://ncueeclass.ncu.edu.tw",
-      "isHot": true,
-      "title": "通識地球物理期中考試訂於11/16(星期一)13:00-14:00",
-      "course": "通識地球物理",
-      "content": "國立中央大學通識地球物理期中筆試訂於 11/16 (星期一) 13:00 - 14:00 舉行，請準時應試。"
     }
   ],
   "calendar_events": [
@@ -5379,7 +5385,7 @@
         "type": "homework",
         "icon": "Briefcase",
         "title": "115學年度第一學期AI融入課程學習成效問卷 (作業系統 Operating systems)",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3531/?courseId=41265&_lock=courseId&ajaxAuth=1dbbe6987a5d2e32ab82bcb9ec1cf1c3"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3531/?courseId=41265&_lock=courseId&ajaxAuth=3f3d704189277f8cd0941b8daf8fb9fe"
       },
       {
         "id": "evt-2",
@@ -5388,12 +5394,24 @@
         "type": "homework",
         "icon": "Briefcase",
         "title": "1151 英語授課課程 自我學習評估調查表National Central University Self-assessment (統計學 Statistics)",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=fb46e4f27315ccb37ccefaa4e66d1403"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=ad07cd922d5ed30288b491f84f7dbf55"
       }
     ],
     "latest_announcements": [
       {
         "id": "ann-dash-1",
+        "date": "12-25",
+        "course": "經濟學",
+        "title": "學期總成績更新版",
+        "isHot": true,
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178954",
+        "content": "各位同學大家好\n學期成績已異動完畢\n最低及格分為57分\n請各位同學仔細確認成績是否有誤\n若沒有疑問 代表你同意該成績登錄正確\n若有疑問 最遲請下周二前回信給助教\nRegards,\nJH",
+        "attachments": [
+          "Final.pdf"
+        ]
+      },
+      {
+        "id": "ann-dash-2",
         "date": "12-23",
         "course": "統計學",
         "title": "Important Notice：Statistics Final Grades Now Available",
@@ -5403,7 +5421,7 @@
         "attachments": []
       },
       {
-        "id": "ann-dash-2",
+        "id": "ann-dash-3",
         "date": "12-23",
         "course": "通識地球物理",
         "title": "補充說明:公布於eeclass之總成績即為通識地球物理最終學期成績，請同學查閱。",
@@ -5411,18 +5429,6 @@
         "link": "https://ncueeclass.ncu.edu.tw/bulletin/178727",
         "content": "通識地球物理學期成績之計算包括:\n實習報告(地震與地電共3次60%)+期中(20%)+期末(20%)\n已明示於開課第一天之講義；公布於eeclass之總成績即為最終之學期成績。\n有關期末點名僅供學期成績不及格者可否調整之參考。\n若成績分數有疑問者請於12/28(星期一)前於eeclass私人留言\n陳老師",
         "attachments": []
-      },
-      {
-        "id": "ann-dash-3",
-        "date": "12-23",
-        "course": "經濟學",
-        "title": "學期總成績公告",
-        "isHot": true,
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
-        "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
-        "attachments": [
-          "學期成績.pdf"
-        ]
       },
       {
         "id": "ann-dash-4",
