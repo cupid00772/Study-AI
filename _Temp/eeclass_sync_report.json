@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-26T03:58:19.048213+08:00",
+  "syncedAt": "2026-12-26T23:51:47.733538+08:00",
   "academicYear": "115",
   "coursesCount": 10,
   "newAnnouncementsCount": 0,
@@ -131,30 +131,30 @@
     },
     {
       "id": "ann-dash-4",
-      "bulletinId": "178658",
       "date": "12-23",
-      "fullDate": "2026-12-23",
-      "course": "經濟學",
-      "title": "學期總成績公告",
-      "isHot": true,
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
+      "isHot": true,
+      "title": "學期總成績公告",
       "author": "何明哲",
+      "course": "經濟學",
       "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
+      "fullDate": "2026-12-23",
+      "bulletinId": "178658",
       "attachments": [
         "學期成績.pdf"
       ]
     },
     {
       "id": "ann-41725-177211",
-      "bulletinId": "177211",
       "date": "12-13",
-      "fullDate": "2026-12-13",
-      "course": "經濟學",
-      "title": "期末考試範圍",
-      "isHot": true,
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/177211",
+      "isHot": true,
+      "title": "期末考試範圍",
       "author": "張李治華",
+      "course": "經濟學",
       "content": "Ch10~13 , Ch19~22, Ch28\n惟通用全書的概念會重複出現, 並不在此限",
+      "fullDate": "2026-12-13",
+      "bulletinId": "177211",
       "attachments": []
     }
   ],

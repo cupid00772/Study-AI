@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-26T03:58:19.030274+08:00",
+  "last_updated": "2026-12-26T23:51:47.719221+08:00",
   "academic_year": "115",
   "courses": [
     {
@@ -4996,30 +4996,30 @@
     },
     {
       "id": "ann-dash-4",
-      "bulletinId": "178658",
       "date": "12-23",
-      "fullDate": "2026-12-23",
-      "course": "經濟學",
-      "title": "學期總成績公告",
-      "isHot": true,
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/178658",
+      "isHot": true,
+      "title": "學期總成績公告",
       "author": "何明哲",
+      "course": "經濟學",
       "content": "附件為學期總成績。本週四開放同學前來查閱期末考考卷。\n對成績有疑慮者，請於開放時間內前來閱卷，事後不提供單獨閱卷或影像檔等服務。\n閱卷時間：12/24（四）10:00-12:00、13:00-16:00\n地點：志希館 I-716",
+      "fullDate": "2026-12-23",
+      "bulletinId": "178658",
       "attachments": [
         "學期成績.pdf"
       ]
     },
     {
       "id": "ann-41725-177211",
-      "bulletinId": "177211",
       "date": "12-13",
-      "fullDate": "2026-12-13",
-      "course": "經濟學",
-      "title": "期末考試範圍",
-      "isHot": true,
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/177211",
+      "isHot": true,
+      "title": "期末考試範圍",
       "author": "張李治華",
+      "course": "經濟學",
       "content": "Ch10~13 , Ch19~22, Ch28\n惟通用全書的概念會重複出現, 並不在此限",
+      "fullDate": "2026-12-13",
+      "bulletinId": "177211",
       "attachments": []
     },
     {
@@ -5385,7 +5385,7 @@
         "type": "homework",
         "icon": "Briefcase",
         "title": "115學年度第一學期AI融入課程學習成效問卷 (作業系統 Operating systems)",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3531/?courseId=41265&_lock=courseId&ajaxAuth=3f3d704189277f8cd0941b8daf8fb9fe"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3531/?courseId=41265&_lock=courseId&ajaxAuth=4b0d69c0e0cf1c8f45c03be3559dd6f6"
       },
       {
         "id": "evt-2",
@@ -5394,7 +5394,7 @@
         "type": "homework",
         "icon": "Briefcase",
         "title": "1151 英語授課課程 自我學習評估調查表National Central University Self-assessment (統計學 Statistics)",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=ad07cd922d5ed30288b491f84f7dbf55"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=cabd8d15930f7341cb55291696d66c28"
       }
     ],
     "latest_announcements": [
