@@ -13,8 +13,15 @@ import {
   FileText,
   Flame,
   FolderGit2,
+  ExternalLink,
+  CalendarClock,
 } from 'lucide-react';
-import { diffDaysFromToday } from '../utils/academicUtils';
+import {
+  diffDaysFromToday,
+  getSortedCalendarEvents,
+  openExternalUrl,
+  CALENDAR_CATEGORY_META,
+} from '../utils/academicUtils';
 
 export default function ExamsDashboard({
   exams = [],
@@ -29,6 +36,8 @@ export default function ExamsDashboard({
 }) {
   const [statusFilter, setStatusFilter] = useState('upcoming'); // 'upcoming' | 'all' | 'completed'
   const [courseFilter, setCourseFilter] = useState('ALL');
+  const [calStatusFilter, setCalStatusFilter] = useState('upcoming'); // 'upcoming' | 'all' | 'ended'
+  const [calCategoryFilter, setCalCategoryFilter] = useState('ALL');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const { dialogRef: addExamDialogRef } = useModalA11y({
     isOpen: isAddModalOpen,
@@ -45,6 +54,30 @@ export default function ExamsDashboard({
 
   const resolvedCalendarEvents = useMemo(() => (Array.isArray(calendarEvents) ? calendarEvents : []), [calendarEvents]);
   const resolvedExams = useMemo(() => (Array.isArray(exams) ? exams : []), [exams]);
+
+  const enrichedCalendarEvents = useMemo(
+    () => getSortedCalendarEvents(resolvedCalendarEvents),
+    [resolvedCalendarEvents]
+  );
+
+  const calCounts = useMemo(() => {
+    let upcoming = 0;
+    let ended = 0;
+    for (const ev of enrichedCalendarEvents) {
+      if (ev.status === 'ended') ended += 1;
+      else upcoming += 1;
+    }
+    return { upcoming, ended, total: enrichedCalendarEvents.length };
+  }, [enrichedCalendarEvents]);
+
+  const filteredCalendarEvents = useMemo(() => {
+    return enrichedCalendarEvents.filter((ev) => {
+      if (calStatusFilter === 'upcoming' && ev.status === 'ended') return false;
+      if (calStatusFilter === 'ended' && ev.status !== 'ended') return false;
+      if (calCategoryFilter !== 'ALL' && ev.category !== calCategoryFilter) return false;
+      return true;
+    });
+  }, [enrichedCalendarEvents, calStatusFilter, calCategoryFilter]);
 
   const upcomingOfficialExams = useMemo(() => {
     return resolvedCalendarEvents
@@ -295,6 +328,134 @@ export default function ExamsDashboard({
           })}
         </div>
       )}
+
+      {/* 中央大學 115 學年度選課與重要校曆日程 */}
+      <section className="bento-card ncu-calendar-section">
+        <div className="bento-card-header" style={{ flexWrap: 'wrap', gap: '10px', marginBottom: '0.85rem' }}>
+          <div className="bento-card-title">
+            <CalendarClock size={17} style={{ color: 'var(--accent-purple)' }} />
+            <span>中央大學 115 學年度選課與重要日程</span>
+            <span className="badge-chip badge-purple" style={{ fontSize: '0.7rem' }}>
+              官方同步 · {calCounts.upcoming} 項待辦／即將到來
+            </span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <SlidingContainer
+              className="nav-pills"
+              activeKey={calStatusFilter}
+              deps={[calCounts.upcoming, calCounts.total, calCounts.ended]}
+              indicatorClassName="sliding-pill-indicator pill-slider"
+              style={{ padding: '3px', width: 'fit-content' }}
+            >
+              <button
+                type="button"
+                className={`nav-pill-btn ${calStatusFilter === 'upcoming' ? 'active' : ''}`}
+                onClick={() => setCalStatusFilter('upcoming')}
+                style={{ fontSize: '0.76rem', padding: '0.3rem 0.72rem' }}
+              >
+                即將／進行中 ({calCounts.upcoming})
+              </button>
+              <button
+                type="button"
+                className={`nav-pill-btn ${calStatusFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setCalStatusFilter('all')}
+                style={{ fontSize: '0.76rem', padding: '0.3rem 0.72rem' }}
+              >
+                全部 ({calCounts.total})
+              </button>
+              <button
+                type="button"
+                className={`nav-pill-btn ${calStatusFilter === 'ended' ? 'active' : ''}`}
+                onClick={() => setCalStatusFilter('ended')}
+                style={{ fontSize: '0.76rem', padding: '0.3rem 0.72rem' }}
+              >
+                已結束 ({calCounts.ended})
+              </button>
+            </SlidingContainer>
+
+            <select
+              className="compact-filter-select"
+              aria-label="篩選校曆日程類別"
+              value={calCategoryFilter}
+              onChange={(e) => setCalCategoryFilter(e.target.value)}
+            >
+              <option value="ALL">全部類別</option>
+              {Object.entries(CALENDAR_CATEGORY_META).map(([key, meta]) => (
+                <option key={key} value={key}>{meta.label}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {filteredCalendarEvents.length === 0 ? (
+          <div className="empty-mini-inline">此篩選條件下無對應校曆項目</div>
+        ) : (
+          <div className="ncu-calendar-list">
+            {filteredCalendarEvents.map((ev) => {
+              const isEnded = ev.status === 'ended';
+              const isOngoing = ev.status === 'ongoing';
+              const isSoon = !isEnded && !isOngoing && ev.startDaysLeft !== null && ev.startDaysLeft <= 14;
+              const dateRange = ev.endDate && ev.endDate !== ev.startDate
+                ? `${ev.startDate} ～ ${ev.endDate.slice(5)}`
+                : ev.startDate;
+
+              return (
+                <div
+                  key={ev.id}
+                  className={`ncu-calendar-row ${isEnded ? 'is-ended' : ''} ${isOngoing ? 'is-ongoing' : ''}`}
+                  style={{ borderLeftColor: ev.categoryMeta.accentColor }}
+                >
+                  <div className="ncu-calendar-date-col">
+                    <div className="ncu-calendar-date-text">{dateRange}</div>
+                    {ev.timeNote && <div className="ncu-calendar-time-note">{ev.timeNote}</div>}
+                    <div style={{ marginTop: '4px' }}>
+                      {isEnded ? (
+                        <span className="badge-chip badge-green" style={{ fontSize: '0.68rem' }}>已結束</span>
+                      ) : isOngoing ? (
+                        <span className="badge-chip badge-pink" style={{ fontSize: '0.68rem' }}>
+                          {ev.endDaysLeft === 0 ? '今日截止' : `進行中 · 剩 ${ev.endDaysLeft} 天`}
+                        </span>
+                      ) : ev.startDaysLeft !== null ? (
+                        <span className={`badge-chip ${isSoon ? 'badge-amber' : 'badge-blue'}`} style={{ fontSize: '0.68rem' }}>
+                          <Clock size={10} /> {ev.startDaysLeft === 0 ? '今天' : `倒數 ${ev.startDaysLeft} 天`}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div className="ncu-calendar-main">
+                    <div className="ncu-calendar-title-row">
+                      <span className={`badge-chip ${ev.categoryMeta.badgeClass}`} style={{ fontSize: '0.68rem' }}>
+                        {ev.categoryMeta.label}
+                      </span>
+                      <span className="ncu-calendar-title">{ev.title}</span>
+                      {ev.scope && (
+                        <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>· {ev.scope}</span>
+                      )}
+                    </div>
+                    {ev.description && (
+                      <div className="ncu-calendar-desc">{ev.description}</div>
+                    )}
+                  </div>
+
+                  {ev.link && (
+                    <div style={{ flexShrink: 0 }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-xs"
+                        onClick={() => openExternalUrl(ev.link)}
+                        title={`前往官方頁面：${ev.link}`}
+                      >
+                        <ExternalLink size={12} /> 前往
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
       {/* Add Exam Modal */}
       {isAddModalOpen && (

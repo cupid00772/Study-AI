@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-28T03:43:23.696969+08:00",
+  "last_updated": "2026-12-29T07:20:03.014288+08:00",
   "academic_year": "115",
   "courses": [
     {
@@ -4983,15 +4983,15 @@
     },
     {
       "id": "ann-41079-173899",
-      "bulletinId": "173899",
       "date": "11-12",
-      "fullDate": "2026-11-12",
-      "course": "通識地球物理",
-      "title": "通識地球物理-期中考考前提醒(一定要看完)",
-      "isHot": true,
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/173899",
+      "isHot": true,
+      "title": "通識地球物理-期中考考前提醒(一定要看完)",
       "author": "陳品瑞",
+      "course": "通識地球物理",
       "content": "各位同學，您好:\n2026/11/16 13:00-14:00(UTC+8)\n將進行通識地球物理學 期中考\n使用ee-class線上測驗\n考試題目 每題5分 ， 全對才給分\n助教 強烈建議 各位同學\n一定要試做 模擬考題 ， 熟悉如何操作\n模擬考題是讓各位熟悉如何操作，裡面答案不一定正確\n考試當天操作系統 不能接受任何切換視窗 (包含 LINE訊息彈出也會直接中斷考試 )\n強烈不建議使用單機雙螢幕考試 ，按到螢幕外會被記切換視窗 直接中斷考試\n當天助教會在上課教室，如果考試當天有任何問題\n可以到上課教室 綜教館122\n聯絡信箱: perry720851@gmail.com",
+      "fullDate": "2026-11-12",
+      "bulletinId": "173899",
       "attachments": []
     },
     {
@@ -5277,103 +5277,390 @@
   "calendar_events": [
     {
       "id": "ncu-115-1-start",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
       "scope": "全校",
       "title": "115-1 註冊與開始上課日",
       "endDate": "2026-09-07",
       "isMajor": true,
       "category": "Milestone",
       "startDate": "2026-09-07",
-      "description": "國立中央大學 115 學年度第一學期全校學生註冊與開始上課"
+      "description": "國立中央大學 115 學年度第 1 學期全校學生註冊與開始上課"
     },
     {
       "id": "ncu-115-1-midterm",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
       "scope": "全校課程",
-      "title": "115-1 統一期中成績評量週",
+      "title": "115-1 期中成績評量週",
       "endDate": "2026-11-02",
       "isMajor": true,
       "category": "Official_Exam",
       "startDate": "2026-10-27",
-      "description": "國立中央大學 115 學年度第一學期統一期中評量週（已結束）"
+      "description": "115 學年度第 1 學期期中評量週（10/27–30、11/02，由各授課教師自行排定）"
     },
     {
       "id": "ncu-115-sports-day",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
       "scope": "全校",
       "title": "全校運動大會（全校停課）",
       "endDate": "2026-11-11",
       "isMajor": true,
       "category": "Holiday",
       "startDate": "2026-11-11",
-      "description": "國立中央大學全校運動大會，日間部全校停課"
+      "description": "國立中央大學全校運動會，全校停課 1 日"
+    },
+    {
+      "id": "ncu-115-2-mentor-counseling",
+      "link": "https://pdc.adm.ncu.edu.tw/p/406-1019-14756,r498.php?Lang=zh-tw",
+      "scope": "大學部學生",
+      "title": "115-2 導師輔導學生選課",
+      "endDate": "2026-12-18",
+      "isMajor": true,
+      "category": "Course_Selection",
+      "startDate": "2026-11-30",
+      "description": "導師密碼卡線上化，大學部學生選課前須完成導師輔導選課程序（Portal → 服務櫃台 → 學務專區 → 導師輔導）"
+    },
+    {
+      "id": "ncu-115-1-eval",
+      "link": "https://pdc.adm.ncu.edu.tw/p/406-1019-14756,r498.php?Lang=zh-tw",
+      "scope": "全校學生",
+      "title": "115-1 線上教學評量",
+      "endDate": "2026-12-19",
+      "isMajor": false,
+      "category": "Milestone",
+      "timeNote": "09:00 ~ 23:59",
+      "startDate": "2026-11-30",
+      "description": "115-1 學期線上教學評量填寫期間"
     },
     {
       "id": "ncu-115-2-course-selection",
+      "link": "https://cis.ncu.edu.tw/Course/",
       "scope": "全校學生",
-      "title": "115-2 次學期課程初選",
+      "title": "115-2 課程初選（網路初選）",
       "endDate": "2026-12-18",
       "isMajor": true,
-      "category": "Milestone",
+      "category": "Course_Selection",
+      "timeNote": "09:00 ~ 23:59",
       "startDate": "2026-12-11",
-      "description": "115 學年度第二學期網路選課初選階段"
+      "description": "115 學年度第 2 學期網路選課初選階段（選課系統 > 課程加退選 > 選課）；截止後批次分發一次"
     },
     {
       "id": "ncu-115-1-final",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
       "scope": "全校課程",
-      "title": "115-1 統一期末考試週",
+      "title": "115-1 期末成績評量週",
       "endDate": "2026-12-24",
       "isMajor": true,
       "category": "Official_Exam",
       "startDate": "2026-12-21",
-      "description": "國立中央大學 115 學年度第一學期全校統一期末考試週（各科期末筆試與綜合評量由授課教師排定）"
+      "description": "115 學年度第 1 學期期末成績評量週（由各授課教師自行排定日程）"
     },
     {
       "id": "ncu-115-winter-break",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
       "scope": "全校",
-      "title": "寒假開始（行憲紀念日）",
-      "endDate": "2027-02-22",
+      "title": "115 學年度寒假（含行憲紀念日）",
+      "endDate": "2027-02-14",
       "isMajor": true,
       "category": "Holiday",
       "startDate": "2026-12-25",
-      "description": "115 學年度寒假開始，同日逢行憲紀念日放假"
+      "description": "115 學年度寒假開始（12/25 行憲紀念日放假 1 日），至 2027/02/14 止，02/15 正式開學上課"
+    },
+    {
+      "id": "ncu-115-2-tuition-waiver",
+      "link": "https://pdc.adm.ncu.edu.tw/p/406-1019-14795,r497.php?Lang=zh-tw",
+      "scope": "舊生（符合資格者）",
+      "title": "115-2 舊生學雜費減免申請",
+      "endDate": "2027-01-15",
+      "isMajor": false,
+      "category": "Milestone",
+      "timeNote": "01/15 截止",
+      "startDate": "2026-12-14",
+      "description": "Portal → 服務櫃台 → 學務專區 → 就學補助 → 學雜費減免申請並繳件至生輔組（已繳費或辦貸款者無法補辦）"
+    },
+    {
+      "id": "ncu-115-1-grades-due",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
+      "scope": "全校課程",
+      "title": "115-1 教師繳交學期成績截止",
+      "endDate": "2027-01-15",
+      "isMajor": false,
+      "category": "Milestone",
+      "startDate": "2027-01-15",
+      "description": "115-1 學期教師繳交成績最終截止日；另個人通訊地址異動須於 01/09 前至學籍系統修訂"
+    },
+    {
+      "id": "ncu-115-2-student-loan",
+      "link": "https://pdc.adm.ncu.edu.tw/p/406-1019-14795,r497.php?Lang=zh-tw",
+      "scope": "申貸學生",
+      "title": "115-2 就學貸款受理與繳件",
+      "endDate": "2027-02-17",
+      "isMajor": false,
+      "category": "Milestone",
+      "timeNote": "02/17 截止",
+      "startDate": "2027-01-18",
+      "description": "02/17 前下載繳費單至臺銀申貸，並將撥款通知書第二聯繳至生輔組；延修生／研究生預估學分至 01/29 中午止"
+    },
+    {
+      "id": "ncu-115-2-tuition-payment",
+      "link": "https://eschool.firstbank.com.tw",
+      "scope": "全校舊生",
+      "title": "115-2 學雜費繳費單下載與繳費",
+      "endDate": "2027-02-14",
+      "isMajor": true,
+      "category": "Milestone",
+      "timeNote": "臨櫃至 02/12；ATM／刷卡／超商至 02/14",
+      "startDate": "2027-01-26",
+      "description": "01/26 起於 Portal 或第一銀行第 e 學雜費入口網下載繳費單；逾期未繳且未辦延緩註冊或休學者即令退學。每學期須同步至學籍系統確認學籍資料"
+    },
+    {
+      "id": "ncu-115-2-dorm-abandon",
+      "link": "https://pdc.adm.ncu.edu.tw/p/406-1019-14795,r497.php?Lang=zh-tw",
+      "scope": "住宿生",
+      "title": "放棄 115-2 住宿／退宿截止日",
+      "endDate": "2027-01-31",
+      "isMajor": false,
+      "category": "Milestone",
+      "timeNote": "退宿至 12:00 前",
+      "startDate": "2027-01-31",
+      "description": "不續住 115-2 宿舍者須於 01/31 前線上填寫放棄住宿切結書並於中午 12:00 前完成退宿，逾期將扣 1/7 學期住宿費"
+    },
+    {
+      "id": "ncu-115-2-minor-credit-transfer",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
+      "scope": "全校學生",
+      "title": "115-2 輔系／雙主修／學分學程／抵免申請",
+      "endDate": "2027-02-26",
+      "isMajor": false,
+      "category": "Milestone",
+      "startDate": "2027-02-01",
+      "description": "115-2 學期 02/01 開始；受理輔系、雙主修、第二專長、學分學程、學分抵免與抵修免修申請（實際受理時間依各系所公告為準）"
+    },
+    {
+      "id": "ncu-115-2-preselect-result",
+      "link": "https://cis.ncu.edu.tw/Course/",
+      "scope": "全校學生",
+      "title": "115-2 初選分發結果公告",
+      "endDate": "2027-02-02",
+      "isMajor": true,
+      "category": "Course_Selection",
+      "timeNote": "16:00 前公告",
+      "startDate": "2027-02-02",
+      "description": "至「選課系統 > 個人功能表 > 選課結果」查詢初選中選結果（課程密碼卡於 01/26 送交各系所辦公室）"
+    },
+    {
+      "id": "ncu-115-cny-holiday",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
+      "scope": "全校",
+      "title": "農曆春節連假（含小年夜、除夕及補假）",
+      "endDate": "2027-02-10",
+      "isMajor": true,
+      "category": "Holiday",
+      "startDate": "2027-02-04",
+      "description": "02/04 小年夜、02/05 除夕、02/06–08 春節、02/09–10 春節補假；另 01/08、01/25、02/03 為本校寒假補休日，教務處全面暫停服務"
+    },
+    {
+      "id": "ncu-115-2-add-drop",
+      "link": "https://cis.ncu.edu.tw/Course/",
+      "scope": "全校學生",
+      "title": "115-2 網路加退選（含校際選課）",
+      "endDate": "2027-02-24",
+      "isMajor": true,
+      "category": "Course_Selection",
+      "timeNote": "09:00 ~ 23:59（02/12 起每日 07:00~09:00 分發）",
+      "startDate": "2027-02-10",
+      "description": "02/10–11 開放選課尚未分發；02/12(五)–02/25(四) 每日 07:00~09:00 系統暫停進行分發（落選須重新加選）。大一～大三至少修 16 學分，減修須於加退選截止前申請；最後一日請勿加選可能衝堂／同課號課程"
     },
     {
       "id": "ncu-115-2-start",
+      "link": "https://pdc.adm.ncu.edu.tw/p/406-1019-14795,r497.php?Lang=zh-tw",
       "scope": "全校",
       "title": "115-2 註冊與開始上課日",
-      "endDate": "2027-02-23",
+      "endDate": "2027-02-15",
       "isMajor": true,
       "category": "Milestone",
-      "startDate": "2027-02-23",
-      "description": "115 學年度第二學期全校學生註冊、開始上課"
+      "timeNote": "週一正式開學",
+      "startDate": "2027-02-15",
+      "description": "國立中央大學 115 學年度第 2 學期全校學生註冊、正式開始上課；同日為休退學退還全額學雜費截止日（友善校園週 02/15–19）"
+    },
+    {
+      "id": "ncu-115-2-last-dispatch",
+      "link": "https://cis.ncu.edu.tw/Course/",
+      "scope": "全校學生",
+      "title": "115-2 加退選最後一次課程分發（不開放選課）",
+      "endDate": "2027-02-25",
+      "isMajor": true,
+      "category": "Course_Selection",
+      "timeNote": "07:00 ~ 09:00 分發",
+      "startDate": "2027-02-25",
+      "description": "當日僅執行最後一次分發、不開放網路加退選；若仍有衝堂或同課號課程將由系統全部強制退選"
+    },
+    {
+      "id": "ncu-115-2-manual-add-drop",
+      "link": "https://pdc.adm.ncu.edu.tw/p/406-1019-14756,r498.php?Lang=zh-tw",
+      "scope": "全校學生",
+      "title": "115-2 人工加退選申請",
+      "endDate": "2027-03-03",
+      "isMajor": true,
+      "category": "Course_Selection",
+      "timeNote": "02/26 09:00 ~ 03/03 17:00",
+      "startDate": "2027-02-26",
+      "description": "至選課系統印製申請表、任課教師簽章、繳交每次 100 元手續費（出納組現金或課務組悠遊卡）後送課務組；02/26 亦為台聯大校際選課收件、延緩註冊及兵役異動截止日"
+    },
+    {
+      "id": "ncu-115-2-confirm-selection",
+      "link": "https://cis.ncu.edu.tw/Course/",
+      "scope": "全校學生",
+      "title": "115-2 線上確認選課結果",
+      "endDate": "2027-03-04",
+      "isMajor": true,
+      "category": "Course_Selection",
+      "timeNote": "必辦線上確認",
+      "startDate": "2027-02-26",
+      "description": "至「選課系統 > 個人功能表 > 選課結果」完成確認；未於規定期限內確認者，以電腦系統為依據，不得有異議"
+    },
+    {
+      "id": "ncu-115-228-holiday",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
+      "scope": "全校",
+      "title": "和平紀念日暨補假",
+      "endDate": "2027-03-01",
+      "isMajor": false,
+      "category": "Holiday",
+      "startDate": "2027-02-28",
+      "description": "02/28 和平紀念日放假 1 日，03/01(一) 補假 1 日"
+    },
+    {
+      "id": "ncu-115-2-credit-fee",
+      "link": "https://pdc.adm.ncu.edu.tw/p/406-1019-14756,r498.php?Lang=zh-tw",
+      "scope": "研究生／延修生／師培等",
+      "title": "115-2 繳交學分費",
+      "endDate": "2027-03-23",
+      "isMajor": false,
+      "category": "Milestone",
+      "startDate": "2027-03-10",
+      "description": "須繳交學分費者（研究生、選讀學分生、師培課程、修習 9 學分以內延修生）至出納組網頁印製繳費單繳費"
+    },
+    {
+      "id": "ncu-116-dorm-apply",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
+      "scope": "大學部學生",
+      "title": "116 學年度大學部宿舍線上申請",
+      "endDate": "2027-03-29",
+      "isMajor": true,
+      "category": "Milestone",
+      "startDate": "2027-03-22",
+      "description": "116 學年度大學部宿舍線上申請期間；另 03/26 為休退學退還 2/3 學雜費截止日"
+    },
+    {
+      "id": "ncu-115-2-withdraw",
+      "link": "https://pdc.adm.ncu.edu.tw/p/406-1019-14756,r498.php?Lang=zh-tw",
+      "scope": "全校學生",
+      "title": "115-2 課程停修申請",
+      "endDate": "2027-05-07",
+      "isMajor": true,
+      "category": "Course_Selection",
+      "timeNote": "03/29 09:00 ~ 05/07 17:00",
+      "startDate": "2027-03-29",
+      "description": "至選課系統印製申請表，經任課教師與系主管簽章後送課務組；每學期限 1 科且不得低於最低應修學分，已減修者不得停修，成績單登錄 W"
+    },
+    {
+      "id": "ncu-115-2-spring-break",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
+      "scope": "全校",
+      "title": "兒童節／清明連假暨校際活動週停課",
+      "endDate": "2027-04-07",
+      "isMajor": true,
+      "category": "Holiday",
+      "startDate": "2027-04-04",
+      "description": "04/04 兒童節、04/05 清明節、04/06 兒童節補假、04/07(三) 校際活動週停課 1 日（不停班）"
     },
     {
       "id": "ncu-115-2-midterm",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
       "scope": "全校課程",
       "title": "115-2 期中成績評量週",
       "endDate": "2027-04-14",
       "isMajor": true,
       "category": "Official_Exam",
       "startDate": "2027-04-08",
-      "description": "115 學年度第二學期期中評量（各授課教師自行排定日程）"
+      "description": "115 學年度第 2 學期期中評量週（04/08–09、04/12–14，評量時間由各授課教師自行安排）"
+    },
+    {
+      "id": "ncu-115-2-summer-dorm",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
+      "scope": "大學部學生",
+      "title": "大學部暑宿線上申請",
+      "endDate": "2027-05-03",
+      "isMajor": false,
+      "category": "Milestone",
+      "startDate": "2027-04-26",
+      "description": "115 學年度大學部暑期住宿線上申請；另 04/30(五) 勞動節補假、05/01(六) 勞動節放假"
+    },
+    {
+      "id": "ncu-115-2-transfer-dept",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
+      "scope": "全校學生",
+      "title": "轉系所／校學士計畫申請",
+      "endDate": "2027-05-14",
+      "isMajor": false,
+      "category": "Milestone",
+      "startDate": "2027-05-01",
+      "description": "受理 116 學年度轉系所及校學士計畫（含異動）申請；另 05/07 為休退學退還 1/3 學雜費截止日"
+    },
+    {
+      "id": "ncu-116-1-counseling-eval",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
+      "scope": "全校學生",
+      "title": "116-1 導師輔導選課／教學評量／暑修第 1 期登記",
+      "endDate": "2027-05-29",
+      "isMajor": true,
+      "category": "Course_Selection",
+      "startDate": "2027-05-10",
+      "description": "導師輔導選課 05/10–05/28、115-2 線上教學評量 05/10–05/29、暑修第 1 期登記 05/10–05/20；05/14 校慶活動日"
+    },
+    {
+      "id": "ncu-116-1-preselect",
+      "link": "https://cis.ncu.edu.tw/Course/",
+      "scope": "全校學生",
+      "title": "116-1 次學期課程初選",
+      "endDate": "2027-05-28",
+      "isMajor": true,
+      "category": "Course_Selection",
+      "startDate": "2027-05-21",
+      "description": "116 學年度第 1 學期網路課程初選；05/21 大學部提前畢業申請截止、05/22 全校畢業典禮、05/28 第 2 學期休學申請截止"
     },
     {
       "id": "ncu-115-2-final",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
       "scope": "全校課程",
       "title": "115-2 期末成績評量週",
       "endDate": "2027-06-04",
       "isMajor": true,
       "category": "Official_Exam",
       "startDate": "2027-05-31",
-      "description": "115 學年度第二學期期末考試週"
+      "description": "115 學年度第 2 學期期末成績評量週（評量時間由各授課教師自行安排）"
     },
     {
       "id": "ncu-115-summer-break",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
       "scope": "全校",
-      "title": "暑假開始",
+      "title": "暑假開始（含暑修第 1 期開課）",
       "endDate": "2027-08-31",
       "isMajor": true,
       "category": "Holiday",
-      "startDate": "2027-06-21",
-      "description": "115 學年度暑假開始"
+      "startDate": "2027-06-07",
+      "description": "115 學年度暑假開始，同日暑修第 1 期上課（06/07–07/09）；06/09 校慶紀念日暨端午節放假 1 日；暑修第 2 期登記 06/14–06/24、上課 07/12–08/13"
+    },
+    {
+      "id": "ncu-115-2-grades-due",
+      "link": "https://pdc.adm.ncu.edu.tw/p/412-1019-1725.php?Lang=zh-tw",
+      "scope": "全校課程",
+      "title": "115-2 教師繳交學期成績截止",
+      "endDate": "2027-06-25",
+      "isMajor": false,
+      "category": "Milestone",
+      "startDate": "2027-06-25",
+      "description": "115 學年度第 2 學期教師繳交成績最終截止日；115-2 學期於 07/31 終了"
     }
   ],
   "eeclass_dashboard": {
@@ -5385,7 +5672,7 @@
         "type": "homework",
         "icon": "Briefcase",
         "title": "1151 英語授課課程 自我學習評估調查表National Central University Self-assessment (統計學 Statistics)",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=4e60e76000c98628ff43dfa4e41ff7dc"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=e7b5de4baa0ea6289ac762a59a2051db"
       }
     ],
     "latest_announcements": [

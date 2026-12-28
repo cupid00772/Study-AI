@@ -17,6 +17,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-1-NB-CALC-484",
+      "quiz": null,
       "fingerprint": "fp-56ae7f7806c188f4",
       "suspended": false,
       "srs": {
@@ -32,7 +33,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-27T07:44:15.409Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-7a132e86ee61",
@@ -50,6 +51,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-2-NB-CALC-481",
+      "quiz": null,
       "fingerprint": "fp-7a132e86ee61b122",
       "suspended": false,
       "srs": {
@@ -65,7 +67,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-27T07:44:15.409Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-e38b2073cf72",
@@ -84,6 +86,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-3-NB-CALC-479",
+      "quiz": null,
       "fingerprint": "fp-e38b2073cf721997",
       "suspended": false,
       "srs": {
@@ -99,7 +102,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-27T07:44:15.409Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-54bb90c0a2f5",
@@ -118,6 +121,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-4-NB-CALC-469",
+      "quiz": null,
       "fingerprint": "fp-54bb90c0a2f547fc",
       "suspended": false,
       "srs": {
@@ -133,7 +137,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-27T07:44:15.409Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-6898e2edc882",
@@ -152,6 +156,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch10 外部性 (Externalities)::econ-f01-q1",
+      "quiz": null,
       "fingerprint": "fp-6898e2edc882fe89",
       "suspended": false,
       "srs": {
@@ -167,7 +172,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.611Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-b001623249c5",
@@ -185,6 +190,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch10 外部性 (Externalities)::econ-f01-q2",
+      "quiz": null,
       "fingerprint": "fp-b001623249c529a6",
       "suspended": false,
       "srs": {
@@ -200,7 +206,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.611Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-9bf3f5012a16",
@@ -219,6 +225,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch10 外部性 (Externalities)::econ-f01-q3",
+      "quiz": null,
       "fingerprint": "fp-9bf3f5012a167f2d",
       "suspended": false,
       "srs": {
@@ -234,7 +241,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.611Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-8e9f4da12214",
@@ -253,6 +260,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch11 公共財與共有資源 (Public Goods & Common Resources)::econ-f01-q4",
+      "quiz": null,
       "fingerprint": "fp-8e9f4da12214634d",
       "suspended": false,
       "srs": {
@@ -268,7 +276,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.611Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-1f11c77fa009",
@@ -287,6 +295,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch11 公共財與共有資源 (Public Goods & Common Resources)::econ-f01-q5",
+      "quiz": null,
       "fingerprint": "fp-1f11c77fa009c173",
       "suspended": false,
       "srs": {
@@ -302,7 +311,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.611Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-1a00e1bd458c",
@@ -321,6 +330,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch11 公共財與共有資源 (Public Goods & Common Resources)::econ-f01-q6",
+      "quiz": null,
       "fingerprint": "fp-1a00e1bd458cd019",
       "suspended": false,
       "srs": {
@@ -336,7 +346,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.612Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-02a05afb2858",
@@ -355,6 +365,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch12 稅制的設計 (Design of the Tax System)::econ-f01-q8",
+      "quiz": null,
       "fingerprint": "fp-02a05afb2858551f",
       "suspended": false,
       "srs": {
@@ -370,7 +381,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.612Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-d16b1bafbc41",
@@ -388,6 +399,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch12 稅制的設計 (Design of the Tax System)::econ-f01-q9",
+      "quiz": null,
       "fingerprint": "fp-d16b1bafbc412733",
       "suspended": false,
       "srs": {
@@ -403,7 +415,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.612Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-bd69ebe69e3e",
@@ -422,6 +434,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch13 生產成本 (The Costs of Production)::econ-f01-q10",
+      "quiz": null,
       "fingerprint": "fp-bd69ebe69e3eba4a",
       "suspended": false,
       "srs": {
@@ -437,7 +450,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.612Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-d24aa497e404",
@@ -456,6 +469,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch13 生產成本 (The Costs of Production)::econ-f01-q11",
+      "quiz": null,
       "fingerprint": "fp-d24aa497e40446cb",
       "suspended": false,
       "srs": {
@@ -471,7 +485,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-737c18422a55",
@@ -490,6 +504,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch13 生產成本 (The Costs of Production)::econ-f01-q12",
+      "quiz": null,
       "fingerprint": "fp-737c18422a55f4e6",
       "suspended": false,
       "srs": {
@@ -505,7 +520,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-2027f2aae807",
@@ -524,6 +539,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch13 生產成本 (The Costs of Production)::econ-f01-q13",
+      "quiz": null,
       "fingerprint": "fp-2027f2aae807dd66",
       "suspended": false,
       "srs": {
@@ -539,7 +555,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-dc4caf46fcb1",
@@ -558,6 +574,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch13 生產成本 (The Costs of Production)::econ-f01-q14",
+      "quiz": null,
       "fingerprint": "fp-dc4caf46fcb12a1a",
       "suspended": false,
       "srs": {
@@ -573,7 +590,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-a22936bbeb5f",
@@ -591,6 +608,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch19 所得與歧視 (Earnings & Discrimination)::econ-f01-q16",
+      "quiz": null,
       "fingerprint": "fp-a22936bbeb5f356f",
       "suspended": false,
       "srs": {
@@ -606,7 +624,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-0c39c80a421a",
@@ -624,6 +642,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch19 所得與歧視 (Earnings & Discrimination)::econ-f01-q17",
+      "quiz": null,
       "fingerprint": "fp-0c39c80a421a083e",
       "suspended": false,
       "srs": {
@@ -639,7 +658,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-b69f8833075b",
@@ -658,6 +677,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch19 所得與歧視 (Earnings & Discrimination)::econ-f01-q18",
+      "quiz": null,
       "fingerprint": "fp-b69f8833075bf297",
       "suspended": false,
       "srs": {
@@ -673,7 +693,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-8b389ab28b4e",
@@ -692,6 +712,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch20 所得不均與貧窮 (Income Inequality & Poverty)::econ-f01-q19",
+      "quiz": null,
       "fingerprint": "fp-8b389ab28b4e864e",
       "suspended": false,
       "srs": {
@@ -707,7 +728,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-7f24c7e510c3",
@@ -726,6 +747,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch20 所得不均與貧窮 (Income Inequality & Poverty)::econ-f01-q20",
+      "quiz": null,
       "fingerprint": "fp-7f24c7e510c383a1",
       "suspended": false,
       "srs": {
@@ -741,7 +763,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-bff8c570c6cb",
@@ -760,6 +782,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch20 所得不均與貧窮 (Income Inequality & Poverty)::econ-f01-q21",
+      "quiz": null,
       "fingerprint": "fp-bff8c570c6cb1494",
       "suspended": false,
       "srs": {
@@ -775,7 +798,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-d5a0cd5c74fa",
@@ -794,6 +817,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch20 所得不均與貧窮 (Income Inequality & Poverty)::econ-f01-q22",
+      "quiz": null,
       "fingerprint": "fp-d5a0cd5c74fa5ae8",
       "suspended": false,
       "srs": {
@@ -809,7 +833,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-8b82a33de849",
@@ -828,6 +852,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch21 消費者選擇理論 (Theory of Consumer Choice)::econ-f01-q23",
+      "quiz": null,
       "fingerprint": "fp-8b82a33de849ac59",
       "suspended": false,
       "srs": {
@@ -843,7 +868,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-a89df53be408",
@@ -862,6 +887,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch21 消費者選擇理論 (Theory of Consumer Choice)::econ-f01-q24",
+      "quiz": null,
       "fingerprint": "fp-a89df53be4082627",
       "suspended": false,
       "srs": {
@@ -877,7 +903,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-0f80edbaa465",
@@ -896,6 +922,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch21 消費者選擇理論 (Theory of Consumer Choice)::econ-f01-q25",
+      "quiz": null,
       "fingerprint": "fp-0f80edbaa465e08e",
       "suspended": false,
       "srs": {
@@ -911,7 +938,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-458554823ceb",
@@ -929,6 +956,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch21 消費者選擇理論 (Theory of Consumer Choice)::econ-f01-q26",
+      "quiz": null,
       "fingerprint": "fp-458554823ceb7ea6",
       "suspended": false,
       "srs": {
@@ -944,7 +972,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-5b9cce52aacf",
@@ -962,6 +990,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch22 個體經濟學的前沿 (Frontiers of Microeconomics)::econ-f01-q27",
+      "quiz": null,
       "fingerprint": "fp-5b9cce52aacf9e76",
       "suspended": false,
       "srs": {
@@ -977,7 +1006,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-04a9f0bf2b05",
@@ -995,6 +1024,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch22 個體經濟學的前沿 (Frontiers of Microeconomics)::econ-f01-q28",
+      "quiz": null,
       "fingerprint": "fp-04a9f0bf2b05c233",
       "suspended": false,
       "srs": {
@@ -1010,7 +1040,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-ceb7d2f2fb17",
@@ -1029,6 +1059,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch28 失業與勞動市場 (Unemployment)::econ-f01-q29",
+      "quiz": null,
       "fingerprint": "fp-ceb7d2f2fb1760d6",
       "suspended": false,
       "srs": {
@@ -1044,7 +1075,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-f2822d8c8503",
@@ -1062,6 +1093,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch28 失業與勞動市場 (Unemployment)::econ-f01-q30",
+      "quiz": null,
       "fingerprint": "fp-f2822d8c85037928",
       "suspended": false,
       "srs": {
@@ -1077,7 +1109,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-6c5df6e055ab",
@@ -1095,6 +1127,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch4 供給與需求的市場力量 (跨章通用回馬槍)::econ-f01-q31",
+      "quiz": null,
       "fingerprint": "fp-6c5df6e055ab27ac",
       "suspended": false,
       "srs": {
@@ -1110,7 +1143,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-bf505de5d146",
@@ -1129,6 +1162,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch5 彈性與其應用 (跨章通用回馬槍)::econ-f01-q32",
+      "quiz": null,
       "fingerprint": "fp-bf505de5d14681e1",
       "suspended": false,
       "srs": {
@@ -1144,7 +1178,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-a611fc668bf9",
@@ -1163,6 +1197,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch8 課稅的成本與無謂損失 (跨章通用回馬槍)::econ-f01-q34",
+      "quiz": null,
       "fingerprint": "fp-a611fc668bf916a2",
       "suspended": false,
       "srs": {
@@ -1178,7 +1213,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-8e397d225b16",
@@ -1197,6 +1232,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "經濟學::Ch9 國際貿易 (跨章通用回馬槍)::econ-f01-q35",
+      "quiz": null,
       "fingerprint": "fp-8e397d225b16e6ce",
       "suspended": false,
       "srs": {
@@ -1212,7 +1248,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-20T14:44:07.613Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-6e7f7b8e26bc",
@@ -1230,6 +1266,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "英文::2. 形近詞與高頻學術片語 (Confusing Words & Idioms)::drill-q-3-UST-ENG-034",
+      "quiz": null,
       "fingerprint": "fp-6e7f7b8e26bc3dfa",
       "suspended": false,
       "srs": {
@@ -1245,7 +1282,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-01T13:55:14.925Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "fc-a66f34be36f4",
@@ -1264,6 +1301,7 @@
       ],
       "source": "exam_blindspot",
       "sourceRef": "英文::2. 形近詞與高頻學術片語 (Confusing Words & Idioms)::drill-q-7-UST-ENG-036",
+      "quiz": null,
       "fingerprint": "fp-a66f34be36f4c75a",
       "suspended": false,
       "srs": {
@@ -1279,7 +1317,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-01T13:55:14.925Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-cs-01",
@@ -1296,6 +1334,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CS-01",
+      "quiz": null,
       "fingerprint": "fp-7ac61b74f7c29690",
       "suspended": false,
       "srs": {
@@ -1311,7 +1350,7 @@
         "lastResponseMs": 2005
       },
       "createdAt": "2026-11-27T16:26:52.738Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-cs-02",
@@ -1328,6 +1367,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CS-02",
+      "quiz": null,
       "fingerprint": "fp-8229c27d80585281",
       "suspended": false,
       "srs": {
@@ -1343,7 +1383,7 @@
         "lastResponseMs": 18314
       },
       "createdAt": "2026-11-27T16:26:52.739Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-cs-03",
@@ -1360,6 +1400,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CS-03",
+      "quiz": null,
       "fingerprint": "fp-88faad9c9c31c068",
       "suspended": false,
       "srs": {
@@ -1375,7 +1416,7 @@
         "lastResponseMs": 218
       },
       "createdAt": "2026-11-27T16:26:52.739Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-cs-04",
@@ -1392,6 +1433,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CS-04",
+      "quiz": null,
       "fingerprint": "fp-09dcc349dac9816d",
       "suspended": false,
       "srs": {
@@ -1407,7 +1449,7 @@
         "lastResponseMs": 8313
       },
       "createdAt": "2026-11-27T16:26:52.740Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-cs-05",
@@ -1424,6 +1466,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CS-05",
+      "quiz": null,
       "fingerprint": "fp-cc14bf2870ba14bc",
       "suspended": false,
       "srs": {
@@ -1439,7 +1482,7 @@
         "lastResponseMs": 9401
       },
       "createdAt": "2026-11-27T16:26:52.740Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-cs-06",
@@ -1456,6 +1499,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CS-06",
+      "quiz": null,
       "fingerprint": "fp-6c296592f8451ca6",
       "suspended": false,
       "srs": {
@@ -1471,7 +1515,7 @@
         "lastResponseMs": 16750
       },
       "createdAt": "2026-11-27T16:26:52.740Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-cs-07",
@@ -1488,6 +1532,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CS-07",
+      "quiz": null,
       "fingerprint": "fp-08156cf010f5a994",
       "suspended": false,
       "srs": {
@@ -1503,7 +1548,7 @@
         "lastResponseMs": 15472
       },
       "createdAt": "2026-11-27T16:26:52.740Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-cs-08",
@@ -1520,6 +1565,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CS-08",
+      "quiz": null,
       "fingerprint": "fp-675a27777a7d4d83",
       "suspended": false,
       "srs": {
@@ -1535,7 +1581,7 @@
         "lastResponseMs": 80427
       },
       "createdAt": "2026-11-27T16:26:52.740Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-cs-09",
@@ -1552,6 +1598,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CS-09",
+      "quiz": null,
       "fingerprint": "fp-a95d4aeabf36a14e",
       "suspended": false,
       "srs": {
@@ -1567,7 +1614,7 @@
         "lastResponseMs": 10422
       },
       "createdAt": "2026-11-27T16:26:52.740Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-cs-10",
@@ -1584,6 +1631,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CS-10",
+      "quiz": null,
       "fingerprint": "fp-61a24cef5d1ed6e3",
       "suspended": false,
       "srs": {
@@ -1599,7 +1647,7 @@
         "lastResponseMs": 5448
       },
       "createdAt": "2026-11-27T16:26:52.741Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-ca-01",
@@ -1616,6 +1664,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CA-01",
+      "quiz": null,
       "fingerprint": "fp-064ae62918e4cedd",
       "suspended": false,
       "srs": {
@@ -1631,7 +1680,7 @@
         "lastResponseMs": 1470
       },
       "createdAt": "2026-11-27T16:26:52.741Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-ca-02",
@@ -1648,6 +1697,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CA-02",
+      "quiz": null,
       "fingerprint": "fp-c6579a829580c6be",
       "suspended": false,
       "srs": {
@@ -1663,7 +1713,7 @@
         "lastResponseMs": 42853
       },
       "createdAt": "2026-11-27T16:26:52.741Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-ca-03",
@@ -1680,6 +1730,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CA-03",
+      "quiz": null,
       "fingerprint": "fp-ae5ea20ba6aeec8f",
       "suspended": false,
       "srs": {
@@ -1695,7 +1746,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.741Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-ca-04",
@@ -1712,6 +1763,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CA-04",
+      "quiz": null,
       "fingerprint": "fp-8802f2bd4e79c529",
       "suspended": false,
       "srs": {
@@ -1727,7 +1779,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.741Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-ca-05",
@@ -1744,6 +1796,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CA-05",
+      "quiz": null,
       "fingerprint": "fp-0ed5f9d4e9f27150",
       "suspended": false,
       "srs": {
@@ -1759,7 +1812,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.741Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-ca-06",
@@ -1776,6 +1829,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CA-06",
+      "quiz": null,
       "fingerprint": "fp-ed9f58b1cdde86bd",
       "suspended": false,
       "srs": {
@@ -1791,7 +1845,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.741Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-ca-07",
@@ -1808,6 +1862,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "CA-07",
+      "quiz": null,
       "fingerprint": "fp-fde84ab21f85dabe",
       "suspended": false,
       "srs": {
@@ -1823,7 +1878,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.741Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-en-01",
@@ -1840,6 +1895,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "EN-01",
+      "quiz": null,
       "fingerprint": "fp-91553d41be351345",
       "suspended": false,
       "srs": {
@@ -1855,7 +1911,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.742Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-en-02",
@@ -1872,6 +1928,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "EN-02",
+      "quiz": null,
       "fingerprint": "fp-038c1497bc6d77f3",
       "suspended": false,
       "srs": {
@@ -1887,7 +1944,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.742Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-en-03",
@@ -1904,6 +1961,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "EN-03",
+      "quiz": null,
       "fingerprint": "fp-f88429ba9afb8a1e",
       "suspended": false,
       "srs": {
@@ -1919,7 +1977,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.742Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-en-04",
@@ -1936,6 +1994,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "EN-04",
+      "quiz": null,
       "fingerprint": "fp-533a39d1445006dd",
       "suspended": false,
       "srs": {
@@ -1951,7 +2010,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.742Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-en-05",
@@ -1968,6 +2027,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "EN-05",
+      "quiz": null,
       "fingerprint": "fp-737605cf3c8d8713",
       "suspended": false,
       "srs": {
@@ -1983,7 +2043,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.743Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-en-06",
@@ -2000,6 +2060,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "EN-06",
+      "quiz": null,
       "fingerprint": "fp-bef6bbf5f0970a91",
       "suspended": false,
       "srs": {
@@ -2015,7 +2076,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.743Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-en-07",
@@ -2032,6 +2093,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "EN-07",
+      "quiz": null,
       "fingerprint": "fp-8b4d4eccd8ee9a70",
       "suspended": false,
       "srs": {
@@ -2047,7 +2109,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.743Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     },
     {
       "id": "seed-en-08",
@@ -2064,6 +2126,7 @@
       ],
       "source": "seed_md",
       "sourceRef": "EN-08",
+      "quiz": null,
       "fingerprint": "fp-c0f7f7241c457050",
       "suspended": false,
       "srs": {
@@ -2079,7 +2142,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-11-27T16:26:52.743Z",
-      "updatedAt": "2026-12-28T07:53:54.087Z"
+      "updatedAt": "2026-12-28T23:19:54.176Z"
     }
   ],
   "deletedIds": [],
@@ -2100,5 +2163,5 @@
     }
   },
   "dailyGoal": 20,
-  "updatedAt": "2026-12-28T07:53:54.087Z"
+  "updatedAt": "2026-12-28T23:19:54.176Z"
 }

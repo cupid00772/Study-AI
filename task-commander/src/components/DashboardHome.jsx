@@ -31,6 +31,7 @@ import {
   computeAcademicAlerts,
   openExternalUrl,
   diffDaysFromToday,
+  getSortedCalendarEvents,
 } from '../utils/academicUtils';
 import {
   isTaskScheduledForDate,
@@ -151,6 +152,18 @@ const DashboardHome = memo(function DashboardHome({
     return events[0] || null;
   }, [trackerData?.calendar_events]);
 
+  // 近期中央大學選課與重要校曆日程（排除長假背景，聚焦行動節點）
+  const upcomingNcuMilestones = useMemo(() => {
+    return getSortedCalendarEvents(trackerData?.calendar_events)
+      .filter((ev) => ev.status !== 'ended' && ev.category !== 'Holiday' && ev.isMajor !== false)
+      .slice(0, 4);
+  }, [trackerData?.calendar_events]);
+
+  const nextCourseSelection = useMemo(() => {
+    return getSortedCalendarEvents(trackerData?.calendar_events)
+      .find((ev) => ev.status !== 'ended' && ev.category === 'Course_Selection') || null;
+  }, [trackerData?.calendar_events]);
+
   const dashboard = trackerData?.eeclass_dashboard || { recent_events: [], latest_announcements: [] };
   const recentEvents = dashboard.recent_events || [];
   const latestAnnouncements = dashboard.latest_announcements || [];
@@ -196,11 +209,20 @@ const DashboardHome = memo(function DashboardHome({
               )}
             </div>
             <div className="hero-status-sub">
-              {nextOfficialExam ? (
-                <>下一場全校考週：<strong>{nextOfficialExam.title}</strong>（{nextOfficialExam.startDate}，倒數 {nextOfficialExam.daysLeft} 天） · 考前 7 天起每日自動跳警告</>
-              ) : (
-                <>{window.electronAPI?.isElectron ? '系統匣背景守護中' : '雲端跨裝置即時同步'} · 今日已專注讀書 {studyMinutesToday} 分鐘</>
+              {nextCourseSelection && (
+                <>
+                  近期選課：<strong>{nextCourseSelection.title}</strong>（
+                  {nextCourseSelection.status === 'ongoing'
+                    ? `進行中，至 ${nextCourseSelection.endDate}`
+                    : `${nextCourseSelection.startDate}，倒數 ${nextCourseSelection.startDaysLeft} 天`}
+                  ）{nextOfficialExam ? ' · ' : ''}
+                </>
               )}
+              {nextOfficialExam ? (
+                <>下一場全校考週：<strong>{nextOfficialExam.title}</strong>（{nextOfficialExam.startDate}，倒數 {nextOfficialExam.daysLeft} 天）</>
+              ) : !nextCourseSelection ? (
+                <>{window.electronAPI?.isElectron ? '系統匣背景守護中' : '雲端跨裝置即時同步'} · 今日已專注讀書 {studyMinutesToday} 分鐘</>
+              ) : null}
             </div>
           </div>
         </div>
@@ -607,6 +629,63 @@ const DashboardHome = memo(function DashboardHome({
                 </button>
               </div>
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* ===== 3.2 中央大學選課與重要校曆日程快覽 ===== */}
+      {upcomingNcuMilestones.length > 0 && (
+        <section className="bento-card">
+          <div className="bento-card-header">
+            <div className="bento-card-title">
+              <Calendar size={16} style={{ color: 'var(--accent-purple)' }} />
+              <span>中央大學 115 學年度選課與重要日程</span>
+            </div>
+            <button type="button" className="link-btn" onClick={() => onNavigateTab('exams')}>
+              完整校曆與選課 <ArrowRight size={13} />
+            </button>
+          </div>
+          <div className="ncu-milestone-grid">
+            {upcomingNcuMilestones.map((ev) => {
+              const dateRange = ev.endDate && ev.endDate !== ev.startDate
+                ? `${ev.startDate.slice(5)} ～ ${ev.endDate.slice(5)}`
+                : ev.startDate;
+              const isUrgent = ev.status === 'ongoing' || (ev.startDaysLeft !== null && ev.startDaysLeft <= 7);
+              return (
+                <div
+                  key={ev.id}
+                  className={`ncu-milestone-card ${ev.status === 'ongoing' ? 'is-ongoing' : ''}`}
+                  style={{ borderLeftColor: ev.categoryMeta.accentColor }}
+                >
+                  <div className="ncu-milestone-top">
+                    <span className={`badge-chip ${ev.categoryMeta.badgeClass}`} style={{ fontSize: '0.68rem' }}>
+                      {ev.categoryMeta.label}
+                    </span>
+                    <span className={`badge-chip ${isUrgent ? 'badge-pink' : 'badge-amber'}`} style={{ fontSize: '0.68rem' }}>
+                      {ev.status === 'ongoing'
+                        ? (ev.endDaysLeft === 0 ? '今日截止' : `進行中 · 剩 ${ev.endDaysLeft} 天`)
+                        : ev.startDaysLeft === 0
+                          ? '今天'
+                          : `倒數 ${ev.startDaysLeft} 天`}
+                    </span>
+                  </div>
+                  <div className="ncu-milestone-title" title={ev.title}>{ev.title}</div>
+                  <div className="ncu-milestone-meta">
+                    <span>{dateRange}</span>
+                    {ev.timeNote && <span>· {ev.timeNote}</span>}
+                  </div>
+                  {ev.link && (
+                    <button
+                      type="button"
+                      className="ncu-milestone-link"
+                      onClick={() => openExternalUrl(ev.link)}
+                    >
+                      開啟官方連結 <ExternalLink size={11} />
+                    </button>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
       )}

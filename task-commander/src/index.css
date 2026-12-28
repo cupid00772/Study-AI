@@ -10298,6 +10298,151 @@ html.is-web .sidebar-brand {
   }
 }
 
+/* ===== NCU Academic Calendar & Course Selection Timeline ===== */
+.ncu-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.ncu-milestone-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-purple);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.ncu-milestone-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-highlight, var(--border-subtle));
+}
+
+.ncu-milestone-card.is-ongoing {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, transparent 100%), var(--bg-input);
+}
+
+.ncu-milestone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ncu-milestone-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.ncu-milestone-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ncu-milestone-link {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--accent-blue);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ncu-milestone-link:hover {
+  text-decoration: underline;
+}
+
+.ncu-calendar-section {
+  margin-top: 0.35rem;
+}
+
+.ncu-calendar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ncu-calendar-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-purple);
+  flex-wrap: wrap;
+}
+
+.ncu-calendar-row.is-ended {
+  opacity: 0.62;
+}
+
+.ncu-calendar-row.is-ongoing {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.06) 0%, transparent 100%), var(--bg-input);
+}
+
+.ncu-calendar-date-col {
+  min-width: 152px;
+  flex-shrink: 0;
+}
+
+.ncu-calendar-date-text {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.ncu-calendar-time-note {
+  font-size: 0.72rem;
+  color: var(--accent-blue);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.ncu-calendar-main {
+  flex: 1;
+  min-width: 220px;
+}
+
+.ncu-calendar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.ncu-calendar-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.ncu-calendar-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
 /* 背景／遮蔽時暫停無限循環 CSS 動畫，避免 GPU compositor 無效重繪 */
 html.doc-hidden *,
 html.doc-hidden *::before,

@@ -301,6 +301,53 @@ export function collectSemesterOptions(trackerData = {}) {
   });
 }
 
+export const CALENDAR_CATEGORY_META = {
+  Course_Selection: { label: '選課與課務', badgeClass: 'badge-purple', accentColor: 'var(--accent-purple)' },
+  Milestone: { label: '註冊與重要日程', badgeClass: 'badge-blue', accentColor: 'var(--accent-blue)' },
+  Official_Exam: { label: '全校考週', badgeClass: 'badge-pink', accentColor: 'var(--accent-danger)' },
+  Holiday: { label: '放假與休假', badgeClass: 'badge-green', accentColor: 'var(--accent-emerald)' },
+};
+
+export function enrichCalendarEvent(ev) {
+  if (!ev) return null;
+  const startDaysLeft = diffDaysFromToday(ev.startDate);
+  const effectiveEnd = ev.endDate || ev.startDate;
+  const endDaysLeft = diffDaysFromToday(effectiveEnd);
+  let status = 'upcoming';
+  if (endDaysLeft !== null && endDaysLeft < 0) {
+    status = 'ended';
+  } else if (startDaysLeft !== null && startDaysLeft <= 0 && (endDaysLeft === null || endDaysLeft >= 0)) {
+    status = 'ongoing';
+  }
+  const meta = CALENDAR_CATEGORY_META[ev.category] || {
+    label: ev.category || '校曆日程',
+    badgeClass: 'badge-blue',
+    accentColor: 'var(--accent-primary)',
+  };
+  return {
+    ...ev,
+    startDaysLeft,
+    endDaysLeft,
+    daysLeft: status === 'ongoing' ? 0 : startDaysLeft,
+    status,
+    categoryMeta: meta,
+  };
+}
+
+export function getSortedCalendarEvents(calendarEvents = []) {
+  return (Array.isArray(calendarEvents) ? calendarEvents : [])
+    .map(enrichCalendarEvent)
+    .filter(Boolean)
+    .sort((a, b) => {
+      const rank = { ongoing: 0, upcoming: 1, ended: 2 };
+      if (rank[a.status] !== rank[b.status]) return rank[a.status] - rank[b.status];
+      if (a.status === 'ended') {
+        return String(b.startDate || '').localeCompare(String(a.startDate || ''));
+      }
+      return String(a.startDate || '').localeCompare(String(b.startDate || ''));
+    });
+}
+
 export function openExternalUrl(url) {
   if (!url) return;
   if (window.electronAPI?.openExternalPath) {
