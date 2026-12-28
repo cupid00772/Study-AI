@@ -114,7 +114,7 @@ export function saveReadingPosition(filePath, snapshot, { immediateCloud = false
   persistLocalStore(nextPayload);
   pushCloudDoc(SYNC_KEYS.READING_POSITIONS, nextPayload, {
     immediate: immediateCloud,
-    delayMs: 1200,
+    delayMs: 700,
   });
 
   return entry;

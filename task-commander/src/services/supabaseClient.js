@@ -10,6 +10,28 @@ let cachedConfigSig = '';
 let runtimeElectronConfig = null;
 let authListeners = new Set();
 let authSubscription = null;
+let cachedAuthState = {
+  hydrated: false,
+  configured: false,
+  canWrite: false,
+  user: null,
+  email: '',
+};
+
+function updateCachedAuthState(next) {
+  cachedAuthState = {
+    hydrated: true,
+    configured: Boolean(next?.configured),
+    canWrite: Boolean(next?.canWrite),
+    user: next?.user || null,
+    email: next?.email || '',
+  };
+  return cachedAuthState;
+}
+
+export function getCachedCloudAuthState() {
+  return cachedAuthState;
+}
 
 function safeGetStorage(key) {
   try {
@@ -115,19 +137,19 @@ export function getSupabaseClient() {
     },
     realtime: {
       params: {
-        eventsPerSecond: 4,
+        eventsPerSecond: 10,
       },
     },
   });
   cachedConfigSig = sig;
 
   const { data } = cachedClient.auth.onAuthStateChange((_event, session) => {
-    const nextState = {
+    const nextState = updateCachedAuthState({
       configured: true,
       canWrite: Boolean(session?.user),
       user: session?.user || null,
       email: session?.user?.email || cfg.ownerEmail || '',
-    };
+    });
     authListeners.forEach((cb) => {
       try { cb(nextState); } catch {}
     });
@@ -140,28 +162,28 @@ export function getSupabaseClient() {
 export async function getCloudAuthState() {
   const cfg = getResolvedCloudConfig();
   if (!cfg.configured) {
-    return {
+    return updateCachedAuthState({
       configured: false,
       canWrite: false,
       user: null,
       email: cfg.ownerEmail || '',
-    };
+    });
   }
   const client = getSupabaseClient();
   if (!client) {
-    return { configured: false, canWrite: false, user: null, email: cfg.ownerEmail || '' };
+    return updateCachedAuthState({ configured: false, canWrite: false, user: null, email: cfg.ownerEmail || '' });
   }
   try {
     const { data } = await client.auth.getSession();
     const session = data?.session || null;
-    return {
+    return updateCachedAuthState({
       configured: true,
       canWrite: Boolean(session?.user),
       user: session?.user || null,
       email: session?.user?.email || cfg.ownerEmail || '',
-    };
+    });
   } catch {
-    return { configured: true, canWrite: false, user: null, email: cfg.ownerEmail || '' };
+    return updateCachedAuthState({ configured: true, canWrite: false, user: null, email: cfg.ownerEmail || '' });
   }
 }
 

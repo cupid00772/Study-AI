@@ -52,6 +52,7 @@ let isSyncRunning = false;
 let isCloudAssetSyncing = false;
 let cloudSyncQueuePromise = Promise.resolve();
 const pendingModifiedAssetPaths = new Set();
+const selfWrittenAssetPaths = new Map();
 let lastSelfTrackerWriteAt = 0;
 let latestAlertPayload = null;
 let lastStudyState = {
@@ -1476,6 +1477,9 @@ function setupDeliverablesWatcher() {
         if (segments.some((seg) => !seg || seg.startsWith('.') || seg.startsWith('~$'))) return;
 
         const relPath = `${dirName}/${normalizedSub}`;
+        const selfWriteAt = selfWrittenAssetPaths.get(relPath);
+        if (selfWriteAt && Date.now() - selfWriteAt < 2500) return;
+        if (selfWriteAt) selfWrittenAssetPaths.delete(relPath);
         pendingModifiedAssetPaths.add(relPath);
 
         if (relPath.toLowerCase().endsWith('.exam.json') && mainWindow && !mainWindow.isDestroyed()) {
@@ -2025,7 +2029,7 @@ ipcMain.handle('read-file', async (_event, relativePath) => {
   }
 });
 
-ipcMain.handle('write-file-content', async (_event, { relativePath, content }) => {
+ipcMain.handle('write-file-content', async (_event, { relativePath, content, skipWatcher = false }) => {
   try {
     const resolved = resolveSafeWorkspacePath(relativePath);
     if (!resolved) {
@@ -2037,6 +2041,9 @@ ipcMain.handle('write-file-content', async (_event, { relativePath, content }) =
       fs.mkdirSync(dir, { recursive: true });
     }
     const text = typeof content === 'string' ? content : String(content ?? '');
+    if (skipWatcher) {
+      selfWrittenAssetPaths.set(norm, Date.now());
+    }
     fs.writeFileSync(fullPath, text, 'utf-8');
     return { success: true, relativePath: norm, fullPath, bytes: Buffer.byteLength(text, 'utf-8') };
   } catch (err) {

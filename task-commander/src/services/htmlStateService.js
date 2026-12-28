@@ -173,7 +173,7 @@ export function saveHtmlState(filePath, rawEntries, { immediateCloud = false } =
 
   const promise = pushCloudDoc(SYNC_KEYS.HTML_STATES, nextPayload, {
     immediate: immediateCloud,
-    delayMs: 600,
+    delayMs: 250,
   }).then((res) => {
     if ((res?.success || res?.authRequired || res?.offline || res?.unconfigured) && pendingCloudSeq <= seq) {
       pendingCloudSeq = 0;

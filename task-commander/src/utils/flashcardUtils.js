@@ -103,6 +103,24 @@ export function normalizeFlashcard(raw = {}, todayISO = getTodayISO()) {
   const fingerprint = raw.fingerprint || computeCardFingerprint(subject, front);
   const id = String(raw.id || `fc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`).trim();
 
+  const rawQuiz = raw.quiz && typeof raw.quiz === 'object' ? raw.quiz : null;
+  const quizOptions = Array.isArray(rawQuiz?.options)
+    ? rawQuiz.options
+        .filter((o) => o && (o.key || o.text))
+        .map((o) => ({
+          key: String(o.key || '').trim().toUpperCase(),
+          text: String(o.text || '').trim(),
+        }))
+        .filter((o) => o.key && o.text)
+    : [];
+  const quiz = quizOptions.length >= 2
+    ? {
+        type: rawQuiz.type || 'mcq',
+        options: quizOptions,
+        answerKey: String(rawQuiz.answerKey || '').trim().toUpperCase(),
+      }
+    : null;
+
   return {
     id,
     code: String(raw.code || '').trim(),
@@ -116,6 +134,7 @@ export function normalizeFlashcard(raw = {}, todayISO = getTodayISO()) {
     tags,
     source: raw.source || 'manual',
     sourceRef: String(raw.sourceRef || '').trim(),
+    quiz,
     fingerprint,
     suspended: Boolean(raw.suspended),
     srs: {
@@ -360,11 +379,21 @@ function shuffleCopy(list) {
   return arr;
 }
 
+export function isMistakeCard(card) {
+  if (!card) return false;
+  return (
+    card.source === 'exam_blindspot'
+    || card.source === 'mistake_bank'
+    || Boolean(card.sourceRef)
+    || (Array.isArray(card.tags) && card.tags.includes('刷題盲區'))
+  );
+}
+
 export function buildStudyQueue(
   cards = [],
   {
     subject = 'ALL',
-    mode = 'due', // 'due' | 'cram' | 'leech' | 'new'
+    mode = 'due', // 'due' | 'cram' | 'leech' | 'new' | 'mistakes' | 'quiz'
     tag = 'ALL',
     search = '',
     shuffle = false,
@@ -384,6 +413,8 @@ export function buildStudyQueue(
     if (mode === 'due') return isCardDue(c, todayISO);
     if (mode === 'leech') return isCardLeech(c) || (c.srs?.lapses || 0) > 0;
     if (mode === 'new') return c.srs?.status === 'new';
+    if (mode === 'mistakes') return isMistakeCard(c);
+    if (mode === 'quiz') return Boolean(c.quiz?.options?.length >= 2 && c.quiz?.answerKey);
     return true; // 'cram'
   });
 
@@ -878,21 +909,30 @@ export function createCardFromExamQuestion({ exam, question, reasons = [], sourc
   const chapter = String(question.chapter || '').trim();
   const subtopic = String(question.subtopic || '').trim();
 
-  // Build crisp front prompt (use real question stem; if very long, combine subtopic + concise stem)
+  // Keep full readable stem (tables/math intact) instead of chopping mid-sentence
   let rawPrompt = String(question.prompt || '').trim();
-  if (rawPrompt.length > 360) {
-    rawPrompt = `${rawPrompt.slice(0, 340).trim()}...`;
+  if (rawPrompt.length > 1400) {
+    rawPrompt = `${rawPrompt.slice(0, 1380).trim()}...`;
   }
   const front = subtopic && !rawPrompt.includes(subtopic)
     ? `【${subtopic}】${rawPrompt}`
     : (rawPrompt || subtopic || `Q${question.number || ''}`);
 
-  // Build comprehensive back answer (resolve MCQ option text if applicable)
+  // Build structured MCQ quiz payload when options exist so study mode renders real clickable choices
+  let quiz = null;
   const answerParts = [];
-  if (question.type === 'mcq' && Array.isArray(question.options)) {
-    const hit = question.options.find(
-      (o) => String(o.key || '').trim().toUpperCase() === String(question.answer || '').trim().toUpperCase()
-    );
+  if (question.type === 'mcq' && Array.isArray(question.options) && question.options.length >= 2) {
+    const answerKey = String(question.answer || '').trim().toUpperCase();
+    const cleanedOptions = question.options
+      .map((o) => ({
+        key: String(o.key || '').trim().toUpperCase(),
+        text: String(o.text || '').trim(),
+      }))
+      .filter((o) => o.key && o.text);
+    if (cleanedOptions.length >= 2 && answerKey) {
+      quiz = { type: 'mcq', options: cleanedOptions, answerKey };
+    }
+    const hit = cleanedOptions.find((o) => o.key === answerKey);
     if (hit) {
       answerParts.push(`**答案 (${hit.key})**：${hit.text}`);
     } else if (question.answer) {
@@ -906,7 +946,7 @@ export function createCardFromExamQuestion({ exam, question, reasons = [], sourc
     answerParts.push(`**核心觀念／公式**：${question.coreFormula}`);
   } else if (question.solution) {
     const shortSol = String(question.solution).trim();
-    answerParts.push(shortSol.length > 260 ? `${shortSol.slice(0, 250).trim()}...` : shortSol);
+    answerParts.push(shortSol.length > 360 ? `${shortSol.slice(0, 350).trim()}...` : shortSol);
   }
 
   const back = answerParts.join('\n\n') || String(question.mnemonic || '請對照原題詳解');
@@ -925,9 +965,57 @@ export function createCardFromExamQuestion({ exam, question, reasons = [], sourc
       tags: [...new Set(['刷題盲區', ...(Array.isArray(reasons) ? reasons : [])])],
       source,
       sourceRef,
+      quiz,
     },
     todayISO
   );
+}
+
+function normalizeMatchText(s) {
+  return String(s || '')
+    .replace(/【[^】]*】/g, '')
+    .replace(/[`*_~$\\]/g, '')
+    .replace(/\s+/g, '')
+    .toLowerCase();
+}
+
+export function hydrateCardQuizFromMistakes(card, mistakeBank = []) {
+  if (!card) return card;
+  if (card.quiz?.options?.length >= 2 && card.quiz?.answerKey) return card;
+  if (!Array.isArray(mistakeBank) || mistakeBank.length === 0) return card;
+
+  let matched = null;
+  if (card.sourceRef) {
+    matched = mistakeBank.find((m) => m?.key === card.sourceRef && m?.question?.options?.length >= 2);
+  }
+  if (!matched) {
+    const cardNorm = normalizeMatchText(card.front).slice(0, 48);
+    if (cardNorm.length >= 16) {
+      matched = mistakeBank.find((m) => {
+        if (!m?.question?.options || m.question.options.length < 2) return false;
+        if (m.subject && card.subject && m.subject !== card.subject) return false;
+        const mNorm = normalizeMatchText(m.question.prompt).slice(0, 48);
+        return mNorm.length >= 16 && (mNorm.includes(cardNorm.slice(0, 28)) || cardNorm.includes(mNorm.slice(0, 28)));
+      });
+    }
+  }
+
+  if (!matched?.question) return card;
+  const q = matched.question;
+  const answerKey = String(q.answer || '').trim().toUpperCase();
+  const options = (q.options || [])
+    .map((o) => ({ key: String(o.key || '').trim().toUpperCase(), text: String(o.text || '').trim() }))
+    .filter((o) => o.key && o.text);
+  if (options.length < 2 || !answerKey) return card;
+
+  return {
+    ...card,
+    sourceRef: card.sourceRef || matched.key || '',
+    source: card.source === 'markdown' ? 'mistake_bank' : card.source,
+    mnemonic: card.mnemonic || String(q.mnemonic || '').trim(),
+    pitfall: card.pitfall || String(q.pitfall || '').trim(),
+    quiz: { type: 'mcq', options, answerKey },
+  };
 }
 
 export function createCardFromMistake(mistake, todayISO = getTodayISO()) {
@@ -1024,6 +1112,7 @@ function mergeSingleCard(localCard, remoteCard) {
 
   return normalizeFlashcard({
     ...contentWinner,
+    quiz: contentWinner.quiz || localCard.quiz || remoteCard.quiz || null,
     srs: srsWinner,
     updatedAt: new Date(Math.max(tLocal, tRemote, Date.now())).toISOString(),
   });

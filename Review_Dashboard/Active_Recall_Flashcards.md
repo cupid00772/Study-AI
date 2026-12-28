@@ -1,7 +1,7 @@
 # ⚡ 116 台聯大 A4 主動回憶閃卡庫 (Active Recall Flashcards)
 
 > **使用方式**：可在 Task Commander「刷題戰情室 → 主動回憶閃卡」進行 SM-2 智慧翻卡、3 秒猶豫檢核與清單遮罩速掃。
-> **同步狀態**：共收錄 **59** 張主動回憶閃卡（最後同步：2026-12-20），與本機 `flashcards_store.json` 及 Supabase 雲端雙向互通。
+> **同步狀態**：共收錄 **63** 張主動回憶閃卡（最後同步：2026-12-27），與本機 `flashcards_store.json` 及 Supabase 雲端雙向互通。
 
 ---
 
@@ -26,6 +26,10 @@
 
 | # | 主動回憶提問 (Prompt) | 精準答案與一句話口訣 (Answer & Mnemonic) |
 | :-: | :--- | :--- |
+| CA-01 | **【純量線積分與曲面面積分（NB-CALC-484）】$\text{[例 21] 求半球 } z = \sqrt{1 - x^2 - y^2} \text{ 被圓錐 } z = \sqrt{x^2 + y^2} \text{ 切開的上半部曲面面積。}$** | **答案**：$\pi(2 - \sqrt{2})$<br><br>**核心觀念／公式**：題源：`題型一 純量線積分 & 面積分.pdf`（p.15）。⚠️ 陷阱：$球座標中 \phi 是與正 z 軸的夾角，圓錐內側為 \phi\in[0,\frac{\pi}{4}]，勿誤寫為 [\frac{\pi}{4},\frac{\pi}{2}]。$ |
+| CA-02 | **【純量線積分與曲面面積分（NB-CALC-481）】$\text{[例 18] Find the area of the surface } z = x^2 + y^2 \text{ below the plane } z = 9 \text{ is } \underline{\hspace{2cm}}.$** | **答案**：$\frac{\pi}{6}(37\sqrt{37} - 1)$<br><br>**核心觀念／公式**：題源：`題型一 純量線積分 & 面積分.pdf`（p.12）。⚠️ 陷阱：$r=3 時 1+4r^2 = 37，勿誤算為 1+4\cdot 3 = 13。$ |
+| CA-03 | **【純量線積分與曲面面積分（NB-CALC-479）】$\text{[例 16] Find the area of the surface of the portions of } x^2 + y^2 + z^2 = 4 \text{ within the cylinder } (x-1)^2 + y^2 = 1.$** | **答案**：8\pi - 16<br><br>**核心觀念／公式**：題源：`題型一 純量線積分 & 面積分.pdf`（p.11）。⚠️ 陷阱：$極座標角度區間應寫為 2\int_0^{\pi/2}\int_0^{2\cos\theta}（或 \int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta}），不可寫成 \int_0^\pi\int_0^{2\cos\theta}。$ |
+| CA-04 | **【純量線積分與曲面面積分（NB-CALC-469）】$\text{[例 6] Find the area of the cap cut from the sphere } x^2 + y^2 + z^2 = 2 \text{ by the cone } z = \sqrt{x^2 + y^2}.$** | **答案**：$4\pi - 2\sqrt{2}\pi$<br><br>**核心觀念／公式**：題源：`題型一 純量線積分 & 面積分.pdf`（p.6）。⚠️ 陷阱：$球半徑為 \sqrt{2}（非 2），面積微元分子為 \sqrt{2}；也可直接用球座標 dS=2\sin\phi\,d\phi\,d\theta 對 \phi\in[0,\frac{\pi}{4}] 積分驗算。$ |
 | CA-01 | **旋轉曲面面積（繞 $x$ 軸）與弧長元素 $ds$ 公式？** | $S = \int 2\pi y \, ds$，其中 $ds = \sqrt{1 + (y')^2}\,dx = \sqrt{(x')^2 + (y')^2}\,dt$。 |
 | CA-02 | **球座標體積元素 $dV$ 與柱座標體積元素 $dV$？** | 球座標：$\rho^2 \sin\phi \, d\rho \, d\phi \, d\theta$；柱座標：$r \, dz \, dr \, d\theta$。口訣：**球要平方再乘 $\sin\phi$**」。 |
 | CA-03 | **方向導數公式 $D_{\mathbf{v}} f(P)$ 最致命的遺漏陷阱？** | $D_{\mathbf{u}} f = \nabla f \cdot \hat{\mathbf{u}}$，**務必先把 $\mathbf{v}$ 除以 $\|\mathbf{v}\|$ 化為單位向量**！ |

@@ -276,7 +276,8 @@ async function main() {
   let skippedCount = 0;
   let failedCount = 0;
 
-  // 2. 逐檔比對 SHA-256 並增量上傳
+  // 2. 逐檔比對 SHA-256，並以併發池 (concurrency=4) 增量上傳
+  const toUpload = [];
   for (const f of files) {
     const buf = fs.readFileSync(f.fullPath);
     const sha256 = sha256Buffer(buf);
@@ -287,31 +288,44 @@ async function main() {
       skippedCount += 1;
       continue;
     }
-
-    const { error: upErr } = await supabase.storage
-      .from(ASSET_BUCKET)
-      .upload(storageKey, buf, {
-        contentType: f.contentType,
-        upsert: true,
-        cacheControl: '3600',
-      });
-
-    if (upErr) {
-      failedCount += 1;
-      console.error(`  ❌ 上傳失敗：${f.relativePath} -> ${upErr.message}`);
-      continue;
-    }
-
-    nextFilesMap[f.relativePath] = {
-      storageKey,
-      contentType: f.contentType,
-      size: f.size,
-      sha256,
-      updatedAt: new Date().toISOString(),
-    };
-    uploadedCount += 1;
-    console.log(`  ✅ 已上傳：${f.relativePath} (${(f.size / 1024).toFixed(1)} KB)`);
+    toUpload.push({ f, buf, sha256, storageKey });
   }
+
+  const UPLOAD_CONCURRENCY = 4;
+  let nextIdx = 0;
+  const uploadWorker = async () => {
+    while (nextIdx < toUpload.length) {
+      const current = toUpload[nextIdx];
+      nextIdx += 1;
+      const { f, buf, sha256, storageKey } = current;
+      const { error: upErr } = await supabase.storage
+        .from(ASSET_BUCKET)
+        .upload(storageKey, buf, {
+          contentType: f.contentType,
+          upsert: true,
+          cacheControl: '3600',
+        });
+
+      if (upErr) {
+        failedCount += 1;
+        console.error(`  ❌ 上傳失敗：${f.relativePath} -> ${upErr.message}`);
+        continue;
+      }
+
+      nextFilesMap[f.relativePath] = {
+        storageKey,
+        contentType: f.contentType,
+        size: f.size,
+        sha256,
+        updatedAt: new Date().toISOString(),
+      };
+      uploadedCount += 1;
+      console.log(`  ✅ 已上傳：${f.relativePath} (${(f.size / 1024).toFixed(1)} KB)`);
+    }
+  };
+  await Promise.all(
+    Array.from({ length: Math.min(UPLOAD_CONCURRENCY, toUpload.length) }, () => uploadWorker())
+  );
 
   // 3. 寫回更新後的 asset_manifest
   if (uploadedCount > 0 || !row) {

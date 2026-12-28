@@ -8146,6 +8146,293 @@ html.is-web .sidebar-brand {
   color: var(--text-dim);
 }
 
+/* ============================================================================
+   Inline Mistake Quick-Drill Stage (replaces 3D flip card)
+   ============================================================================ */
+
+.fc-drill-shell {
+  max-width: 900px;
+}
+
+.fc-drill-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fc-calm-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-quiz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(79, 70, 229, 0.14);
+  color: var(--accent-primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.fc-mistake-origin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(225, 29, 72, 0.12);
+  color: var(--accent-danger);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.fc-drill-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fc-drill-prompt-md {
+  font-size: 1.06rem !important;
+  line-height: 1.72;
+  font-weight: 550;
+}
+
+.fc-drill-prompt-md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+.fc-quiz-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.fc-quiz-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-panel-hover);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+}
+
+.fc-quiz-opt:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: rgba(79, 70, 229, 0.06);
+  transform: translateX(2px);
+}
+
+.fc-quiz-opt:disabled {
+  cursor: default;
+}
+
+.fc-quiz-opt.is-correct {
+  border-color: var(--accent-emerald);
+  background: rgba(5, 150, 105, 0.12);
+}
+
+.fc-quiz-opt.is-wrong {
+  border-color: var(--accent-danger);
+  background: rgba(225, 29, 72, 0.1);
+}
+
+.fc-quiz-opt.is-muted {
+  opacity: 0.62;
+}
+
+.fc-quiz-opt-key {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.fc-quiz-opt.is-correct .fc-quiz-opt-key {
+  background: var(--accent-emerald-solid);
+  border-color: var(--accent-emerald-solid);
+  color: #ffffff;
+}
+
+.fc-quiz-opt.is-wrong .fc-quiz-opt-key {
+  background: var(--accent-danger-solid);
+  border-color: var(--accent-danger-solid);
+  color: #ffffff;
+}
+
+.fc-quiz-opt-body {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  padding-top: 2px;
+}
+
+.fc-quiz-opt-icon {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.fc-quiz-opt-icon.is-ok { color: var(--accent-emerald); }
+.fc-quiz-opt-icon.is-bad { color: var(--accent-danger); }
+
+.fc-drill-reveal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  animation: fcRevealSlide 0.18s ease-out;
+}
+
+@keyframes fcRevealSlide {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fc-quiz-result-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.fc-quiz-result-banner.is-ok {
+  background: rgba(5, 150, 105, 0.12);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  color: var(--accent-emerald);
+}
+
+.fc-quiz-result-banner.is-bad {
+  background: rgba(225, 29, 72, 0.1);
+  border: 1px solid rgba(225, 29, 72, 0.28);
+  color: var(--accent-danger);
+}
+
+.fc-binary-controls-wrap,
+.fc-quiz-next-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fc-binary-rating-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fc-binary-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.fc-binary-btn:hover {
+  transform: translateY(-1px);
+}
+
+.fc-binary-btn.is-again {
+  border-color: rgba(225, 29, 72, 0.35);
+}
+.fc-binary-btn.is-again:hover {
+  background: rgba(225, 29, 72, 0.1);
+  border-color: var(--accent-danger);
+}
+.fc-binary-btn.is-again .fc-rate-interval { color: var(--accent-danger); }
+
+.fc-binary-btn.is-good {
+  border-color: rgba(5, 150, 105, 0.35);
+}
+.fc-binary-btn.is-good:hover {
+  background: rgba(5, 150, 105, 0.1);
+  border-color: var(--accent-emerald);
+}
+.fc-binary-btn.is-good .fc-rate-interval { color: var(--accent-emerald); }
+
+.fc-fine-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.fc-fine-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fc-fine-chip:hover {
+  border-color: var(--accent-primary);
+  color: var(--text-main);
+}
+.fc-fine-chip.tone-danger:hover { border-color: var(--accent-danger); color: var(--accent-danger); }
+.fc-fine-chip.tone-amber:hover { border-color: var(--accent-amber); color: var(--accent-amber); }
+.fc-fine-chip.tone-emerald:hover { border-color: var(--accent-emerald); color: var(--accent-emerald); }
+
+@media (max-width: 640px) {
+  .fc-drill-card {
+    padding: 18px 16px;
+  }
+  .fc-binary-rating-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Session Complete Card */
 .fc-complete-card {
   background: var(--bg-panel);

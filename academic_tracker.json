@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-27T08:30:28.396695+08:00",
+  "last_updated": "2026-12-28T03:43:23.696969+08:00",
   "academic_year": "115",
   "courses": [
     {
@@ -5380,18 +5380,9 @@
     "recent_events": [
       {
         "id": "evt-1",
-        "date": "01-17",
-        "icon": "Briefcase",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3531/?courseId=41265&_lock=courseId&ajaxAuth=d5156a5820bf22f563d8441c731b6389",
-        "type": "homework",
-        "title": "115學年度第一學期AI融入課程學習成效問卷 (作業系統 Operating systems)",
-        "course": "中央修習科目"
-      },
-      {
-        "id": "evt-2",
         "date": "01-30",
         "icon": "Briefcase",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=5e739005089ef48d5b05985c71b49b97",
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=4e60e76000c98628ff43dfa4e41ff7dc",
         "type": "homework",
         "title": "1151 英語授課課程 自我學習評估調查表National Central University Self-assessment (統計學 Statistics)",
         "course": "中央修習科目"

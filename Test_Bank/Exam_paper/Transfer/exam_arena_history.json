@@ -1,7 +1,32 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-20T14:44:07.596Z",
+  "updatedAt": "2026-12-27T07:44:14.979Z",
   "history": [
+    {
+      "id": "att-1798345493815",
+      "examId": "bank-drill-微積分-1798345493802",
+      "examTitle": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (5 題)",
+      "subject": "微積分",
+      "mode": "bank_drill",
+      "relativePath": "",
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27T07:43:33.022Z",
+      "updatedAt": "2026-12-27T07:44:14.979Z",
+      "earnedPoints": 40,
+      "maxPoints": 100,
+      "percentage": 40,
+      "elapsedSeconds": 11917,
+      "correctCount": 2,
+      "partialCount": 0,
+      "wrongCount": 3,
+      "pendingCount": 0,
+      "blindSpotCount": 4,
+      "confidentCorrect": 0,
+      "guessedCorrect": 0,
+      "forgotCount": 3,
+      "status": "graded",
+      "learningStatusSynced": true
+    },
     {
       "id": "att-1797777847595",
       "examId": "ncu-econ-115-1-final-mock-01",
@@ -42,6 +67,175 @@
     }
   ],
   "mistakes": [
+    {
+      "key": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-2-NB-CALC-481",
+      "subject": "微積分",
+      "examTitle": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (5 題)",
+      "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+      "subtopic": "純量線積分與曲面面積分（NB-CALC-481）",
+      "question": {
+        "id": "drill-q-2-NB-CALC-481",
+        "type": "fill",
+        "answer": "$\\frac{\\pi}{6}(37\\sqrt{37} - 1)$",
+        "number": 2,
+        "points": 20,
+        "prompt": "$\\text{[例 18] Find the area of the surface } z = x^2 + y^2 \\text{ below the plane } z = 9 \\text{ is } \\underline{\\hspace{2cm}}.$",
+        "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+        "options": [],
+        "pitfall": "$r=3 時 1+4r^2 = 37，勿誤算為 1+4\\cdot 3 = 13。$",
+        "mnemonic": "",
+        "solution": "$交線為 x^2+y^2=9\\,(r\\le 3)，對 dS=\\sqrt{1+4r^2}\\,r\\,dr\\,d\\theta 在 0\\le r\\le 3,\\,0\\le\\theta\\le 2\\pi 積分。$",
+        "subtopic": "純量線積分與曲面面積分（NB-CALC-481）",
+        "passageId": null,
+        "sectionId": "drill-sec-1",
+        "difficulty": "Medium",
+        "coreFormula": "題源：`題型一 純量線積分 & 面積分.pdf`（p.12）",
+        "isSpacedRecall": true,
+        "acceptableAnswers": [
+          "$\\frac{\\pi}{6}(37\\sqrt{37} - 1)$",
+          "\\frac{\\pi}{6}(37\\sqrt{37} - 1)"
+        ]
+      },
+      "passage": null,
+      "lastUserAnswer": "\\frac{\\pi}{6}(37\\sqrt{37}-1)",
+      "reasons": [
+        "忘記公式/定義"
+      ],
+      "missCount": 1,
+      "recordedAttemptIds": [
+        "att-1798345493815"
+      ],
+      "lastMissedAt": "2026-12-27",
+      "updatedAt": "2026-12-27T07:44:14.979Z",
+      "resolved": false
+    },
+    {
+      "key": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-1-NB-CALC-484",
+      "subject": "微積分",
+      "examTitle": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (5 題)",
+      "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+      "subtopic": "純量線積分與曲面面積分（NB-CALC-484）",
+      "question": {
+        "id": "drill-q-1-NB-CALC-484",
+        "type": "fill",
+        "answer": "$\\pi(2 - \\sqrt{2})$",
+        "number": 1,
+        "points": 20,
+        "prompt": "$\\text{[例 21] 求半球 } z = \\sqrt{1 - x^2 - y^2} \\text{ 被圓錐 } z = \\sqrt{x^2 + y^2} \\text{ 切開的上半部曲面面積。}$",
+        "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+        "options": [],
+        "pitfall": "$球座標中 \\phi 是與正 z 軸的夾角，圓錐內側為 \\phi\\in[0,\\frac{\\pi}{4}]，勿誤寫為 [\\frac{\\pi}{4},\\frac{\\pi}{2}]。$",
+        "mnemonic": "",
+        "solution": "$球座標面積微元 dA = R^2\\sin\\phi\\,d\\phi\\,d\\theta（此處 R=1），圓錐 z=\\sqrt{x^2+y^2} 對應 \\phi=\\frac{\\pi}{4}，故積分範圍為 0\\le\\phi\\le\\frac{\\pi}{4},\\,0\\le\\theta\\le 2\\pi。$",
+        "subtopic": "純量線積分與曲面面積分（NB-CALC-484）",
+        "passageId": null,
+        "sectionId": "drill-sec-1",
+        "difficulty": "Medium",
+        "coreFormula": "題源：`題型一 純量線積分 & 面積分.pdf`（p.15）",
+        "isSpacedRecall": true,
+        "acceptableAnswers": [
+          "$\\pi(2 - \\sqrt{2})$",
+          "\\pi(2 - \\sqrt{2})"
+        ]
+      },
+      "passage": null,
+      "lastUserAnswer": "\\frac{4}{3}\\pi",
+      "reasons": [
+        "答錯"
+      ],
+      "missCount": 1,
+      "recordedAttemptIds": [
+        "att-1798345493815"
+      ],
+      "lastMissedAt": "2026-12-27",
+      "updatedAt": "2026-12-27T07:44:14.979Z",
+      "resolved": false
+    },
+    {
+      "key": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-3-NB-CALC-479",
+      "subject": "微積分",
+      "examTitle": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (5 題)",
+      "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+      "subtopic": "純量線積分與曲面面積分（NB-CALC-479）",
+      "question": {
+        "id": "drill-q-3-NB-CALC-479",
+        "type": "fill",
+        "answer": "8\\pi - 16",
+        "number": 3,
+        "points": 20,
+        "prompt": "$\\text{[例 16] Find the area of the surface of the portions of } x^2 + y^2 + z^2 = 4 \\text{ within the cylinder } (x-1)^2 + y^2 = 1.$",
+        "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+        "options": [],
+        "pitfall": "$極座標角度區間應寫為 2\\int_0^{\\pi/2}\\int_0^{2\\cos\\theta}（或 \\int_{-\\pi/2}^{\\pi/2}\\int_0^{2\\cos\\theta}），不可寫成 \\int_0^\\pi\\int_0^{2\\cos\\theta}。$",
+        "mnemonic": "",
+        "solution": "$對上下兩半球取 2\\iint_D \\frac{2}{\\sqrt{4-r^2}}r\\,dr\\,d\\theta，於極座標區域 -\\frac{\\pi}{2}\\le\\theta\\le\\frac{\\pi}{2},\\,0\\le r\\le 2\\cos\\theta 積分。$",
+        "subtopic": "純量線積分與曲面面積分（NB-CALC-479）",
+        "passageId": null,
+        "sectionId": "drill-sec-1",
+        "difficulty": "Hard",
+        "coreFormula": "題源：`題型一 純量線積分 & 面積分.pdf`（p.11）",
+        "isSpacedRecall": true,
+        "acceptableAnswers": [
+          "8\\pi - 16"
+        ]
+      },
+      "passage": null,
+      "lastUserAnswer": "",
+      "reasons": [
+        "答錯",
+        "忘記公式/定義"
+      ],
+      "missCount": 1,
+      "recordedAttemptIds": [
+        "att-1798345493815"
+      ],
+      "lastMissedAt": "2026-12-27",
+      "updatedAt": "2026-12-27T07:44:14.979Z",
+      "resolved": false
+    },
+    {
+      "key": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-4-NB-CALC-469",
+      "subject": "微積分",
+      "examTitle": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (5 題)",
+      "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+      "subtopic": "純量線積分與曲面面積分（NB-CALC-469）",
+      "question": {
+        "id": "drill-q-4-NB-CALC-469",
+        "type": "fill",
+        "answer": "$4\\pi - 2\\sqrt{2}\\pi$",
+        "number": 4,
+        "points": 20,
+        "prompt": "$\\text{[例 6] Find the area of the cap cut from the sphere } x^2 + y^2 + z^2 = 2 \\text{ by the cone } z = \\sqrt{x^2 + y^2}.$",
+        "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+        "options": [],
+        "pitfall": "$球半徑為 \\sqrt{2}（非 2），面積微元分子為 \\sqrt{2}；也可直接用球座標 dS=2\\sin\\phi\\,d\\phi\\,d\\theta 對 \\phi\\in[0,\\frac{\\pi}{4}] 積分驗算。$",
+        "mnemonic": "",
+        "solution": "$球面與圓錐交於 x^2+y^2=1，對上半球 z=\\sqrt{2-x^2-y^2} 取 dS=\\frac{\\sqrt{2}}{\\sqrt{2-r^2}}r\\,dr\\,d\\theta 在 r\\in[0,1] 積分。$",
+        "subtopic": "純量線積分與曲面面積分（NB-CALC-469）",
+        "passageId": null,
+        "sectionId": "drill-sec-1",
+        "difficulty": "Medium",
+        "coreFormula": "題源：`題型一 純量線積分 & 面積分.pdf`（p.6）",
+        "isSpacedRecall": true,
+        "acceptableAnswers": [
+          "$4\\pi - 2\\sqrt{2}\\pi$",
+          "4\\pi - 2\\sqrt{2}\\pi"
+        ]
+      },
+      "passage": null,
+      "lastUserAnswer": "",
+      "reasons": [
+        "答錯",
+        "忘記公式/定義"
+      ],
+      "missCount": 1,
+      "recordedAttemptIds": [
+        "att-1798345493815"
+      ],
+      "lastMissedAt": "2026-12-27",
+      "updatedAt": "2026-12-27T07:44:14.979Z",
+      "resolved": false
+    },
     {
       "key": "經濟學::Ch10 外部性 (Externalities)::econ-f01-q1",
       "subject": "經濟學",
@@ -2564,6 +2758,10 @@
       "savedAt": "2026-12-24T08:46:05.341Z"
     }
   },
-  "deletedDrafts": {},
-  "deletedReviewDrafts": {}
+  "deletedDrafts": {
+    "bank-drill-微積分-1798345493802": "2026-12-27T07:43:33.022Z"
+  },
+  "deletedReviewDrafts": {
+    "att-1798345493815": "2026-12-27T07:44:14.979Z"
+  }
 }

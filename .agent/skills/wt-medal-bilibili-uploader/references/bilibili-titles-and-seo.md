@@ -143,6 +143,7 @@ YouTube 原标题示例：
 | `Second Battle of El Alamein` | `阿拉曼` | — |
 | `Seversk-13` | `谢维尔斯克-13` | — |
 | `Sinai` | `西奈` | 区分大图 `Sands of Sinai`（`大西奈`） |
+| `Spaceport` | `太空港` | 对应 IFN1 `Launch Facility, Mexico` |
 | `Surroundings of Volokolamsk` | `沃洛科拉姆斯克郊外` | 标题嫌长时可简称 `沃洛科拉姆斯克` |
 | `Sweden` | `瑞典` | — |
 | `Test Site-2271` | `2271号测试基地` | — |

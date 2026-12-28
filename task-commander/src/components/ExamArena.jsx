@@ -2654,7 +2654,7 @@ const ExamArena = memo(function ExamArena({
             className={`arena-subtab ${subTab === 'flashcards' ? 'active' : ''}`}
             onClick={() => setSubTab('flashcards')}
           >
-            <Zap size={15} /> 主動回憶閃卡 ({flashcardStats.dueCount > 0 ? `${flashcardStats.dueCount} 到期` : flashcardStats.totalActive})
+            <Zap size={15} /> 錯題快答 ({flashcardStats.dueCount > 0 ? `${flashcardStats.dueCount} 到期` : flashcardStats.totalActive})
           </button>
           <button
             type="button"

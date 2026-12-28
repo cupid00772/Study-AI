@@ -44,9 +44,12 @@ import {
 } from './services/supabaseClient';
 import {
   SYNC_KEYS,
-  pullAllCloudDocs,
+  pullChangedCloudDocs,
   pushCloudDoc,
+  pushCloudDocsBatch,
   pushTrackerBuckets,
+  splitTrackerToBuckets,
+  hasLocalChangeSinceSync,
   subscribeCloudRealtime,
   subscribeSyncStatus,
   getSyncStatus,
@@ -528,7 +531,7 @@ function App() {
     try { localStorage.setItem('wt_nuke_stats', JSON.stringify(nukeStats)); } catch {}
   }, [nukeStats]);
 
-  // Helper: apply one remote cloud doc (used by Realtime subscription & startup pull)
+  // Helper: apply one remote cloud doc (used by Realtime Broadcast, postgres_changes & startup/focus diff pull)
   const applyRemoteDoc = useCallback((key, payload) => {
     if (!payload) return;
 
@@ -540,6 +543,7 @@ function App() {
       || key === SYNC_KEYS.EECLASS
     ) {
       const merged = assembleTrackerFromBuckets(trackerRef.current, { [key]: payload }, isElectron);
+      trackerRef.current = merged;
       setTrackerData(merged);
       if (isElectron && window.electronAPI?.saveTrackerData) {
         window.electronAPI.saveTrackerData(merged);
@@ -554,7 +558,10 @@ function App() {
         payload.items || [],
         payload.deletedIds || []
       );
-      setTasks(resetStaleDailyTasks(merged.items));
+      const nextTasks = resetStaleDailyTasks(merged.items);
+      tasksRef.current = nextTasks;
+      deletedTaskIdsRef.current = merged.deletedIds;
+      setTasks(nextTasks);
       setDeletedTaskIds(merged.deletedIds);
       return;
     }
@@ -564,6 +571,8 @@ function App() {
         { reminders: remindersRef.current, completions: reminderCompletionsRef.current },
         payload
       );
+      remindersRef.current = merged.reminders;
+      reminderCompletionsRef.current = merged.completions;
       setReminders(merged.reminders);
       setReminderCompletions(merged.completions);
       return;
@@ -571,6 +580,7 @@ function App() {
 
     if (key === SYNC_KEYS.STUDY_LOG) {
       const merged = mergeStudyLogs(studyLogRef.current, payload.log || payload);
+      studyLogRef.current = merged;
       setStudyLog(merged);
       return;
     }
@@ -613,6 +623,7 @@ function App() {
 
     if (key === SYNC_KEYS.FLASHCARDS) {
       const merged = mergeFlashcardsPayload(flashcardsStoreRef.current, payload);
+      flashcardsStoreRef.current = merged;
       setFlashcardsStore(merged);
       try {
         localStorage.setItem('tc_flashcards_store_v1', JSON.stringify(merged));
@@ -621,6 +632,7 @@ function App() {
         window.electronAPI.writeFileContent({
           relativePath: 'Review_Dashboard/flashcards_store.json',
           content: JSON.stringify(merged, null, 2),
+          skipWatcher: true,
         }).catch(() => {});
       }
       return;
@@ -635,6 +647,7 @@ function App() {
         window.electronAPI.writeFileContent({
           relativePath: 'Test_Bank/Exam_paper/Transfer/exam_arena_history.json',
           content: serializeArenaStateForDisk(merged),
+          skipWatcher: true,
         }).catch(() => {});
       }
       return;
@@ -655,9 +668,19 @@ function App() {
     }
   }, [isElectron]);
 
-  // Full bidirectional cloud sync (startup + manual refresh)
-  const syncFromCloud = useCallback(async ({ manual = false, localTrackerOverride = null } = {}) => {
-    await loadRuntimeCloudConfig();
+  const lastAutoSyncCheckRef = useRef(0);
+
+  // Full or lightweight version-diff bidirectional cloud sync (startup / focus / reconnect / manual)
+  const syncFromCloud = useCallback(async ({
+    manual = false,
+    lightweight = false,
+    localTrackerOverride = null,
+    forcePushTracker = false,
+  } = {}) => {
+    lastAutoSyncCheckRef.current = Date.now();
+    if (!lightweight) {
+      await loadRuntimeCloudConfig();
+    }
     const auth = await getCloudAuthState();
     setCloudAuth(auth);
 
@@ -666,89 +689,111 @@ function App() {
       return { success: false, unconfigured: true };
     }
 
-    const res = await pullAllCloudDocs();
+    // Flush any pending/debounced writes first so local edits are never overwritten by pull
+    if (auth.canWrite && !forcePushTracker) {
+      await flushPendingWrites();
+    }
+
+    const res = await pullChangedCloudDocs({ force: manual, silent: lightweight });
     if (!res.success) {
       if (manual) showToast(`雲端同步失敗：${res.error || '請檢查網路連線'}`);
       return res;
     }
 
-    const docs = res.docs || {};
+    const changedDocs = res.docs || {};
+    const remoteKeysSet = new Set(res.remoteKeys || Object.keys(res.allDocs || {}));
     const baseTracker = localTrackerOverride || trackerRef.current;
 
-    // 1. Merge Tracker
-    const hasRemoteTracker = Boolean(
-      docs[SYNC_KEYS.COURSES] || docs[SYNC_KEYS.ASSIGNMENTS] || docs[SYNC_KEYS.EXAMS]
-      || docs[SYNC_KEYS.DELIVERABLES] || docs[SYNC_KEYS.EECLASS]
+    // 1. Merge Tracker only if any tracker bucket changed remotely (or we have an override)
+    const hasChangedTracker = Boolean(
+      changedDocs[SYNC_KEYS.COURSES] || changedDocs[SYNC_KEYS.ASSIGNMENTS] || changedDocs[SYNC_KEYS.EXAMS]
+      || changedDocs[SYNC_KEYS.DELIVERABLES] || changedDocs[SYNC_KEYS.EECLASS]
     );
     let mergedTracker = baseTracker;
-    if (hasRemoteTracker) {
-      mergedTracker = assembleTrackerFromBuckets(baseTracker, docs, isElectron);
+    if (hasChangedTracker) {
+      mergedTracker = assembleTrackerFromBuckets(baseTracker, changedDocs, isElectron);
+      trackerRef.current = mergedTracker;
       setTrackerData(mergedTracker);
       if (isElectron && window.electronAPI?.saveTrackerData) {
         await window.electronAPI.saveTrackerData(mergedTracker);
       }
     }
 
-    // 2. Merge User Buckets
-    if (docs[SYNC_KEYS.TASKS]) applyRemoteDoc(SYNC_KEYS.TASKS, docs[SYNC_KEYS.TASKS]);
-    if (docs[SYNC_KEYS.REMINDERS]) applyRemoteDoc(SYNC_KEYS.REMINDERS, docs[SYNC_KEYS.REMINDERS]);
-    if (docs[SYNC_KEYS.STUDY_LOG]) applyRemoteDoc(SYNC_KEYS.STUDY_LOG, docs[SYNC_KEYS.STUDY_LOG]);
-    if (docs[SYNC_KEYS.NUKE_LOG]) applyRemoteDoc(SYNC_KEYS.NUKE_LOG, docs[SYNC_KEYS.NUKE_LOG]);
-    if (docs[SYNC_KEYS.STICKY_NOTES]) applyRemoteDoc(SYNC_KEYS.STICKY_NOTES, docs[SYNC_KEYS.STICKY_NOTES]);
-    if (docs[SYNC_KEYS.GRADUATION_CREDITS]) applyRemoteDoc(SYNC_KEYS.GRADUATION_CREDITS, docs[SYNC_KEYS.GRADUATION_CREDITS]);
-    if (docs[SYNC_KEYS.FLASHCARDS]) applyRemoteDoc(SYNC_KEYS.FLASHCARDS, docs[SYNC_KEYS.FLASHCARDS]);
-    if (docs[SYNC_KEYS.ARENA_STATE]) applyRemoteDoc(SYNC_KEYS.ARENA_STATE, docs[SYNC_KEYS.ARENA_STATE]);
+    // 2. Merge ONLY changed user buckets
+    if (changedDocs[SYNC_KEYS.TASKS]) applyRemoteDoc(SYNC_KEYS.TASKS, changedDocs[SYNC_KEYS.TASKS]);
+    if (changedDocs[SYNC_KEYS.REMINDERS]) applyRemoteDoc(SYNC_KEYS.REMINDERS, changedDocs[SYNC_KEYS.REMINDERS]);
+    if (changedDocs[SYNC_KEYS.STUDY_LOG]) applyRemoteDoc(SYNC_KEYS.STUDY_LOG, changedDocs[SYNC_KEYS.STUDY_LOG]);
+    if (changedDocs[SYNC_KEYS.NUKE_LOG]) applyRemoteDoc(SYNC_KEYS.NUKE_LOG, changedDocs[SYNC_KEYS.NUKE_LOG]);
+    if (changedDocs[SYNC_KEYS.STICKY_NOTES]) applyRemoteDoc(SYNC_KEYS.STICKY_NOTES, changedDocs[SYNC_KEYS.STICKY_NOTES]);
+    if (changedDocs[SYNC_KEYS.GRADUATION_CREDITS]) applyRemoteDoc(SYNC_KEYS.GRADUATION_CREDITS, changedDocs[SYNC_KEYS.GRADUATION_CREDITS]);
+    if (changedDocs[SYNC_KEYS.FLASHCARDS]) applyRemoteDoc(SYNC_KEYS.FLASHCARDS, changedDocs[SYNC_KEYS.FLASHCARDS]);
+    if (changedDocs[SYNC_KEYS.ARENA_STATE]) applyRemoteDoc(SYNC_KEYS.ARENA_STATE, changedDocs[SYNC_KEYS.ARENA_STATE]);
+
     let readingLocalHasNewer = false;
-    if (docs[SYNC_KEYS.READING_POSITIONS]) {
-      const mergedReading = applyRemoteReadingPositions(docs[SYNC_KEYS.READING_POSITIONS]);
+    if (changedDocs[SYNC_KEYS.READING_POSITIONS]) {
+      const mergedReading = applyRemoteReadingPositions(changedDocs[SYNC_KEYS.READING_POSITIONS]);
       readingLocalHasNewer = Boolean(mergedReading?.localHasNewer);
     }
     let htmlLocalHasNewer = false;
-    if (docs[SYNC_KEYS.HTML_STATES]) {
-      const mergedHtml = applyRemoteHtmlStates(docs[SYNC_KEYS.HTML_STATES]);
+    if (changedDocs[SYNC_KEYS.HTML_STATES]) {
+      const mergedHtml = applyRemoteHtmlStates(changedDocs[SYNC_KEYS.HTML_STATES]);
       htmlLocalHasNewer = Boolean(mergedHtml?.localHasNewer);
     }
-    if (docs[SYNC_KEYS.ASSET_MANIFEST]) setAssetManifestVersion((v) => v + 1);
+    if (changedDocs[SYNC_KEYS.ASSET_MANIFEST]) setAssetManifestVersion((v) => v + 1);
 
-    // 3. On Electron with write permission: push back merged local data (initial seed or newer AI/crawler updates)
-    if (isElectron && auth.canWrite) {
-      await pushTrackerBuckets(mergedTracker, { immediate: true });
-      if (!docs[SYNC_KEYS.TASKS]) {
-        await pushCloudDoc(SYNC_KEYS.TASKS, { items: tasksRef.current, deletedIds: deletedTaskIdsRef.current, updatedAt: new Date().toISOString() }, { immediate: true });
+    // 3. Collect ONLY missing or locally-newer docs into ONE single batched upsert (1 HTTP RTT)
+    if (auth.canWrite && (!lightweight || forcePushTracker)) {
+      const allKnownDocs = res.allDocs || changedDocs;
+      const batchToPush = {};
+
+      if (isElectron) {
+        const buckets = splitTrackerToBuckets(mergedTracker);
+        for (const [bKey, bPayload] of Object.entries(buckets)) {
+          if (forcePushTracker || !remoteKeysSet.has(bKey) || hasLocalChangeSinceSync(bKey, bPayload)) {
+            batchToPush[bKey] = bPayload;
+          }
+        }
+        if (!remoteKeysSet.has(SYNC_KEYS.TASKS)) {
+          batchToPush[SYNC_KEYS.TASKS] = { items: tasksRef.current, deletedIds: deletedTaskIdsRef.current, updatedAt: new Date().toISOString() };
+        }
+        if (!remoteKeysSet.has(SYNC_KEYS.REMINDERS)) {
+          batchToPush[SYNC_KEYS.REMINDERS] = { reminders: remindersRef.current, completions: reminderCompletionsRef.current, updatedAt: new Date().toISOString() };
+        }
+        if (!remoteKeysSet.has(SYNC_KEYS.STUDY_LOG) && Object.keys(studyLogRef.current || {}).length > 0) {
+          batchToPush[SYNC_KEYS.STUDY_LOG] = { log: studyLogRef.current, updatedAt: new Date().toISOString() };
+        }
+        if (nukeStatsRef.current?.available) {
+          const { dir: _ignoredLocalDir, ...cloudNukePayload } = nukeStatsRef.current;
+          if (!remoteKeysSet.has(SYNC_KEYS.NUKE_LOG) || hasLocalChangeSinceSync(SYNC_KEYS.NUKE_LOG, cloudNukePayload)) {
+            batchToPush[SYNC_KEYS.NUKE_LOG] = {
+              ...cloudNukePayload,
+              updatedAt: new Date().toISOString(),
+            };
+          }
+        }
+        const localStickies = readStorage('wt_sticky_notes', null);
+        if (!remoteKeysSet.has(SYNC_KEYS.STICKY_NOTES) && Array.isArray(localStickies)) {
+          batchToPush[SYNC_KEYS.STICKY_NOTES] = { notes: localStickies, deletedIds: readStorage('wt_sticky_notes_deleted', []), updatedAt: new Date().toISOString() };
+        }
+        const localCredits = readStorage('wt_courses_v2', null);
+        if (!remoteKeysSet.has(SYNC_KEYS.GRADUATION_CREDITS) && Array.isArray(localCredits)) {
+          batchToPush[SYNC_KEYS.GRADUATION_CREDITS] = { items: localCredits, updatedAt: new Date().toISOString() };
+        }
+        if (!remoteKeysSet.has(SYNC_KEYS.FLASHCARDS) && (flashcardsStoreRef.current?.cards?.length || 0) > 0) {
+          batchToPush[SYNC_KEYS.FLASHCARDS] = flashcardsStoreRef.current;
+        }
       }
-      if (!docs[SYNC_KEYS.REMINDERS]) {
-        await pushCloudDoc(SYNC_KEYS.REMINDERS, { reminders: remindersRef.current, completions: reminderCompletionsRef.current, updatedAt: new Date().toISOString() }, { immediate: true });
-      }
-      if (!docs[SYNC_KEYS.STUDY_LOG] && Object.keys(studyLogRef.current || {}).length > 0) {
-        await pushCloudDoc(SYNC_KEYS.STUDY_LOG, { log: studyLogRef.current, updatedAt: new Date().toISOString() }, { immediate: true });
-      }
-      if (nukeStatsRef.current?.available) {
-        const { dir: _ignoredLocalDir, ...cloudNukePayload } = nukeStatsRef.current;
-        await pushCloudDoc(SYNC_KEYS.NUKE_LOG, {
-          ...cloudNukePayload,
-          updatedAt: new Date().toISOString(),
-        }, { immediate: true });
-      }
-      const localStickies = readStorage('wt_sticky_notes', null);
-      if (!docs[SYNC_KEYS.STICKY_NOTES] && Array.isArray(localStickies)) {
-        await pushCloudDoc(SYNC_KEYS.STICKY_NOTES, { notes: localStickies, deletedIds: readStorage('wt_sticky_notes_deleted', []), updatedAt: new Date().toISOString() }, { immediate: true });
-      }
-      const localCredits = readStorage('wt_courses_v2', null);
-      if (!docs[SYNC_KEYS.GRADUATION_CREDITS] && Array.isArray(localCredits)) {
-        await pushCloudDoc(SYNC_KEYS.GRADUATION_CREDITS, { items: localCredits, updatedAt: new Date().toISOString() }, { immediate: true });
-      }
-      if (!docs[SYNC_KEYS.FLASHCARDS] && (flashcardsStoreRef.current?.cards?.length || 0) > 0) {
-        await pushCloudDoc(SYNC_KEYS.FLASHCARDS, flashcardsStoreRef.current, { immediate: true });
-      }
+
       const localArena = arenaStateRef.current;
-      const remoteArena = docs[SYNC_KEYS.ARENA_STATE];
+      const remoteArena = allKnownDocs[SYNC_KEYS.ARENA_STATE];
       const hasLocalArena = (localArena?.history?.length || 0) > 0
         || (localArena?.mistakes?.length || 0) > 0
         || Object.keys(localArena?.drafts || {}).length > 0
         || Object.keys(localArena?.reviewDrafts || {}).length > 0;
       const localArenaNewer = Boolean(
         hasLocalArena && (
-          !remoteArena
+          !remoteKeysSet.has(SYNC_KEYS.ARENA_STATE)
+          || !remoteArena
           || (localArena.history?.length || 0) > (remoteArena.history?.length || 0)
           || Object.keys(localArena.drafts || {}).length > Object.keys(remoteArena.drafts || {}).length
           || Object.keys(localArena.reviewDrafts || {}).length > Object.keys(remoteArena.reviewDrafts || {}).length
@@ -756,37 +801,30 @@ function App() {
         )
       );
       if (localArenaNewer) {
-        await pushCloudDoc(SYNC_KEYS.ARENA_STATE, localArena, { immediate: true });
+        batchToPush[SYNC_KEYS.ARENA_STATE] = localArena;
       }
-    }
 
-    if (!isElectron && auth.canWrite) {
-      const localArena = arenaStateRef.current;
-      const remoteArena = docs[SYNC_KEYS.ARENA_STATE];
-      const hasLocalArena = (localArena?.history?.length || 0) > 0
-        || (localArena?.mistakes?.length || 0) > 0
-        || Object.keys(localArena?.drafts || {}).length > 0
-        || Object.keys(localArena?.reviewDrafts || {}).length > 0;
-      if (hasLocalArena && (!remoteArena || Date.parse(localArena.updatedAt || '') > Date.parse(remoteArena.updatedAt || ''))) {
-        await pushCloudDoc(SYNC_KEYS.ARENA_STATE, localArena, { immediate: true });
-      }
-    }
-
-    if (auth.canWrite) {
       const localReadingPayload = getReadingPositionsPayload();
-      const hasLocalReading = Object.keys(localReadingPayload.positions || {}).length > 0;
-      if (hasLocalReading && (!docs[SYNC_KEYS.READING_POSITIONS] || readingLocalHasNewer)) {
-        await pushCloudDoc(SYNC_KEYS.READING_POSITIONS, localReadingPayload, { immediate: true });
+      if (Object.keys(localReadingPayload.positions || {}).length > 0 && (!remoteKeysSet.has(SYNC_KEYS.READING_POSITIONS) || readingLocalHasNewer)) {
+        batchToPush[SYNC_KEYS.READING_POSITIONS] = localReadingPayload;
       }
       const localHtmlPayload = getHtmlStatesPayload();
-      const hasLocalHtml = Object.keys(localHtmlPayload.states || {}).length > 0;
-      if (hasLocalHtml && (!docs[SYNC_KEYS.HTML_STATES] || htmlLocalHasNewer)) {
-        await pushCloudDoc(SYNC_KEYS.HTML_STATES, localHtmlPayload, { immediate: true });
+      if (Object.keys(localHtmlPayload.states || {}).length > 0 && (!remoteKeysSet.has(SYNC_KEYS.HTML_STATES) || htmlLocalHasNewer)) {
+        batchToPush[SYNC_KEYS.HTML_STATES] = localHtmlPayload;
       }
-      await flushPendingWrites();
+
+      if (Object.keys(batchToPush).length > 0) {
+        await pushCloudDocsBatch(batchToPush, { immediate: true, onlyChanged: false });
+      }
     }
 
-    if (manual) showToast('雲端資料已同步至最新狀態');
+    if (manual) {
+      showToast(
+        (res.changedKeys?.length || 0) > 0
+          ? `雲端同步完成（更新 ${res.changedKeys.length} 個資料域）`
+          : '雲端資料已是最新狀態'
+      );
+    }
     return { success: true };
   }, [isElectron, applyRemoteDoc, showToast]);
 
@@ -1182,13 +1220,29 @@ function App() {
         setArenaState(arenaHydrated.state);
       }
 
-      // 啟動雲端雙向同步與 Realtime 訂閱
+      // 預載 Electron 雲端設定後，立即並行掛載雙向 Realtime (Broadcast 快車道 + postgres_changes 備援) 與增量 diff 拉取
+      await loadRuntimeCloudConfig();
+      unsubRealtime = subscribeCloudRealtime(
+        (key, payload) => {
+          applyRemoteDoc(key, payload);
+        },
+        {
+          onReconnect: () => {
+            syncFromCloud({ manual: false, lightweight: true });
+          },
+        }
+      );
       await syncFromCloud({ manual: false, localTrackerOverride: loadedLocalTracker });
-      unsubRealtime = subscribeCloudRealtime((key, payload) => {
-        applyRemoteDoc(key, payload);
-      });
     }
     init();
+
+    const triggerFocusDiffSync = () => {
+      if (document.visibilityState === 'hidden') return;
+      if (Date.now() - lastAutoSyncCheckRef.current < 4000) return;
+      syncFromCloud({ manual: false, lightweight: true });
+    };
+    window.addEventListener('focus', triggerFocusDiffSync);
+    document.addEventListener('visibilitychange', triggerFocusDiffSync);
 
     const unsubs = [];
     if (window.electronAPI?.onTrackerUpdated) {
@@ -1258,6 +1312,8 @@ function App() {
     }
     return () => {
       unsubRealtime();
+      window.removeEventListener('focus', triggerFocusDiffSync);
+      document.removeEventListener('visibilitychange', triggerFocusDiffSync);
       unsubs.forEach((fn) => typeof fn === 'function' && fn());
     };
   }, [isElectron, handleStartFocus, handleStartBreak, showToast, syncFromCloud, applyRemoteDoc, setActiveTab]);
@@ -1980,10 +2036,14 @@ function App() {
       if (window.electronAPI?.syncEEClass) {
         const res = await window.electronAPI.syncEEClass();
         if (res?.data) {
+          trackerRef.current = res.data;
           setTrackerData(res.data);
-          await pushTrackerBuckets(res.data, { immediate: true });
         }
-        await syncFromCloud({ manual: false, localTrackerOverride: res?.data || trackerRef.current });
+        await syncFromCloud({
+          manual: false,
+          localTrackerOverride: res?.data || trackerRef.current,
+          forcePushTracker: Boolean(res?.data),
+        });
         showToast(res?.success ? 'eeclass 與雲端資料同步完成' : `同步提示：${res?.error || '請檢查網路或登入狀態'}`);
       } else {
         await syncFromCloud({ manual: true });

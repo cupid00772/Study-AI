@@ -191,7 +191,7 @@ export async function persistArenaState(
   {
     isElectron = false,
     immediateCloud = false,
-    cloudDelayMs = 1200,
+    cloudDelayMs = 250,
     writeDisk = true,
   } = {}
 ) {

@@ -72,6 +72,7 @@ MAP_ZH = {
     "Second Battle of El Alamein": "阿拉曼",
     "Seversk-13": "谢维尔斯克-13",
     "Sinai": "西奈",
+    "Spaceport": "太空港",
     "Surroundings of Volokolamsk": "沃洛科拉姆斯克郊外",
     "Sweden": "瑞典",
     "Test Site-2271": "2271号测试基地",

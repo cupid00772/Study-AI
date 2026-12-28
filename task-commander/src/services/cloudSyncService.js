@@ -2,6 +2,7 @@ import {
   getSupabaseClient,
   getResolvedCloudConfig,
   getCloudAuthState,
+  getCachedCloudAuthState,
   getDeviceId,
 } from './supabaseClient';
 import { normalizeAssetPath, setAssetManifest } from './cloudAssetService';
@@ -26,11 +27,21 @@ export const SYNC_KEYS = {
 };
 
 const DOCS_CACHE_KEY = 'tc_cloud_docs_cache_v1';
+const DOCS_VERSIONS_KEY = 'tc_cloud_versions_v1';
 const PENDING_WRITES_KEY = 'tc_cloud_pending_writes_v1';
+const BROADCAST_EVENT = 'doc_sync';
+const BROADCAST_INLINE_MAX_BYTES = 56 * 1024;
 
 const debounceTimers = new Map();
+const pendingDebouncedPayloads = new Map();
 const statusListeners = new Set();
+const lastSyncedDigests = new Map();
+let memoryCache = null;
+let memoryVersions = null;
+let cacheFlushTimer = null;
 let realtimeChannel = null;
+let realtimeSubscribedOnce = false;
+let hasRealtimeSubscribed = false;
 
 let syncStatus = {
   status: 'idle', // 'unconfigured' | 'idle' | 'syncing' | 'synced' | 'readonly' | 'offline' | 'error'
@@ -58,21 +69,84 @@ export function subscribeSyncStatus(cb) {
   return () => statusListeners.delete(cb);
 }
 
-function readLocalCache() {
+function computeFastDigest(payload) {
+  let str = '';
   try {
-    const raw = localStorage.getItem(DOCS_CACHE_KEY);
-    return raw ? JSON.parse(raw) : {};
+    if (payload && typeof payload === 'object' && !Array.isArray(payload) && 'updatedAt' in payload) {
+      const { updatedAt: _ignoredUpdatedAt, ...contentOnly } = payload;
+      str = JSON.stringify(contentOnly);
+    } else {
+      str = JSON.stringify(payload);
+    }
   } catch {
-    return {};
+    return '';
   }
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < str.length; i += 1) {
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ c, 0x85ebca6b) >>> 0;
+  }
+  return `${str.length}:${h1.toString(16)}:${h2.toString(16)}`;
 }
 
-function writeLocalCache(key, payload) {
+function readLocalCache() {
+  if (memoryCache) return memoryCache;
   try {
-    const all = readLocalCache();
-    all[key] = { payload, cachedAt: new Date().toISOString() };
-    localStorage.setItem(DOCS_CACHE_KEY, JSON.stringify(all));
+    const raw = localStorage.getItem(DOCS_CACHE_KEY);
+    memoryCache = raw ? JSON.parse(raw) : {};
+  } catch {
+    memoryCache = {};
+  }
+  return memoryCache;
+}
+
+function readLocalVersions() {
+  if (memoryVersions) return memoryVersions;
+  try {
+    const raw = localStorage.getItem(DOCS_VERSIONS_KEY);
+    memoryVersions = raw ? JSON.parse(raw) : {};
+  } catch {
+    memoryVersions = {};
+  }
+  return memoryVersions;
+}
+
+function flushLocalCacheToStorage() {
+  if (cacheFlushTimer) {
+    clearTimeout(cacheFlushTimer);
+    cacheFlushTimer = null;
+  }
+  try {
+    if (memoryCache) {
+      localStorage.setItem(DOCS_CACHE_KEY, JSON.stringify(memoryCache));
+    }
+    if (memoryVersions) {
+      localStorage.setItem(DOCS_VERSIONS_KEY, JSON.stringify(memoryVersions));
+    }
   } catch {}
+}
+
+function scheduleCacheFlush() {
+  if (cacheFlushTimer) return;
+  cacheFlushTimer = setTimeout(() => {
+    flushLocalCacheToStorage();
+  }, 450);
+}
+
+function writeLocalCache(key, payload, versionMeta = null) {
+  const all = readLocalCache();
+  all[key] = { payload, cachedAt: new Date().toISOString() };
+  if (versionMeta && (versionMeta.version !== undefined || versionMeta.updated_at)) {
+    const versions = readLocalVersions();
+    const prev = versions[key] || {};
+    versions[key] = {
+      version: versionMeta.version !== undefined ? Number(versionMeta.version) : prev.version,
+      updated_at: versionMeta.updated_at || prev.updated_at || null,
+    };
+  }
+  scheduleCacheFlush();
 }
 
 export function getCachedCloudDocs() {
@@ -82,6 +156,22 @@ export function getCachedCloudDocs() {
     if (v && v.payload !== undefined) out[k] = v.payload;
   }
   return out;
+}
+
+export function getCachedCloudVersions() {
+  return { ...readLocalVersions() };
+}
+
+export function hasLocalChangeSinceSync(key, payload) {
+  const prev = lastSyncedDigests.get(key);
+  if (!prev) return true;
+  return computeFastDigest(payload) !== prev;
+}
+
+export function markDocSynced(key, payload, versionMeta = null) {
+  const digest = computeFastDigest(payload);
+  if (digest) lastSyncedDigests.set(key, digest);
+  writeLocalCache(key, payload, versionMeta);
 }
 
 function readPendingWrites() {
@@ -98,20 +188,6 @@ function savePendingWrites(map) {
     localStorage.setItem(PENDING_WRITES_KEY, JSON.stringify(map));
   } catch {}
   emitStatus({ pendingCount: Object.keys(map).length });
-}
-
-function queuePendingWrite(key, payload) {
-  const pending = readPendingWrites();
-  pending[key] = { payload, queuedAt: new Date().toISOString() };
-  savePendingWrites(pending);
-}
-
-function clearPendingWrite(key) {
-  const pending = readPendingWrites();
-  if (pending[key]) {
-    delete pending[key];
-    savePendingWrites(pending);
-  }
 }
 
 // ============================================================================
@@ -597,41 +673,175 @@ export function assembleTrackerFromBuckets(baseTracker = {}, remoteDocs = {}, is
 }
 
 // ============================================================================
-// Remote Pull / Push / Realtime
+// Remote Pull / Push / Broadcast Fast-Lane / Realtime
 // ============================================================================
 
-export async function pullAllCloudDocs() {
-  const cfg = getResolvedCloudConfig();
-  if (!cfg.configured) {
-    emitStatus({ status: 'unconfigured', configured: false, canWrite: false, error: null });
-    return { success: false, unconfigured: true, docs: getCachedCloudDocs() };
+function getUtf8ByteLength(str) {
+  if (typeof TextEncoder !== 'undefined') {
+    return new TextEncoder().encode(str).length;
+  }
+  return str.length * 2;
+}
+
+function emitBroadcastUpdate(key, payload, rowMeta = null) {
+  if (!realtimeChannel || !realtimeSubscribedOnce) return;
+  const updatedBy = getDeviceId();
+  const version = rowMeta?.version !== undefined ? Number(rowMeta.version) : undefined;
+  const updated_at = rowMeta?.updated_at || new Date().toISOString();
+
+  let messagePayload = {
+    key,
+    version,
+    updated_at,
+    updated_by: updatedBy,
+  };
+
+  try {
+    const serialized = JSON.stringify(payload);
+    if (getUtf8ByteLength(serialized) <= BROADCAST_INLINE_MAX_BYTES) {
+      messagePayload.payload = payload;
+    } else {
+      messagePayload.signalOnly = true;
+    }
+  } catch {
+    messagePayload.signalOnly = true;
   }
 
+  realtimeChannel.send({
+    type: 'broadcast',
+    event: BROADCAST_EVENT,
+    payload: messagePayload,
+  }).catch(() => {});
+}
+
+async function resolveAuthFast() {
+  const cached = getCachedCloudAuthState();
+  if (cached?.hydrated) return cached;
+  return getCloudAuthState();
+}
+
+export async function pullSingleCloudDoc(key) {
+  const cfg = getResolvedCloudConfig();
+  if (!cfg.configured || !key) return { success: false, doc: null };
   const client = getSupabaseClient();
-  const auth = await getCloudAuthState();
-  emitStatus({ status: 'syncing', configured: true, canWrite: auth.canWrite, error: null });
+  if (!client) return { success: false, doc: null };
 
   try {
     const { data, error } = await client
       .from('tc_sync_docs')
-      .select('key, payload, version, updated_at, updated_by');
+      .select('key, payload, version, updated_at, updated_by')
+      .eq('key', key)
+      .maybeSingle();
+    if (error || !data) return { success: false, error: error?.message, doc: null };
 
-    if (error) {
-      emitStatus({
-        status: navigator.onLine ? 'error' : 'offline',
-        error: error.message,
-      });
-      return { success: false, error: error.message, docs: getCachedCloudDocs() };
+    markDocSynced(data.key, data.payload, {
+      version: data.version,
+      updated_at: data.updated_at,
+    });
+    if (data.key === SYNC_KEYS.ASSET_MANIFEST) {
+      setAssetManifest(data.payload);
+    }
+    emitStatus({ lastSyncedAt: new Date().toISOString() });
+    return { success: true, doc: data.payload, row: data };
+  } catch (err) {
+    return { success: false, error: err?.message, doc: null };
+  }
+}
+
+export async function pullChangedCloudDocs({ force = false, silent = false } = {}) {
+  const cfg = getResolvedCloudConfig();
+  if (!cfg.configured) {
+    emitStatus({ status: 'unconfigured', configured: false, canWrite: false, error: null });
+    return { success: false, unconfigured: true, docs: getCachedCloudDocs(), changedKeys: [], remoteKeys: [] };
+  }
+
+  const client = getSupabaseClient();
+  const auth = await resolveAuthFast();
+  if (!silent) {
+    emitStatus({ status: 'syncing', configured: true, canWrite: auth.canWrite, error: null });
+  }
+
+  try {
+    const cachedDocs = getCachedCloudDocs();
+    const cachedVersions = readLocalVersions();
+    const hasLocalCache = Object.keys(cachedDocs).length > 0 && Object.keys(cachedVersions).length > 0;
+
+    let fetchedRows = [];
+    let remoteKeys = [];
+
+    if (!force && hasLocalCache) {
+      // Phase 1: ultra-lightweight version index fetch (~1 KB)
+      const { data: metaRows, error: metaErr } = await client
+        .from('tc_sync_docs')
+        .select('key, version, updated_at, updated_by');
+
+      if (metaErr) {
+        emitStatus({
+          status: typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error',
+          error: metaErr.message,
+        });
+        return { success: false, error: metaErr.message, docs: cachedDocs, changedKeys: [], remoteKeys: [] };
+      }
+
+      const staleKeys = [];
+      for (const meta of metaRows || []) {
+        remoteKeys.push(meta.key);
+        const localVer = cachedVersions[meta.key];
+        const versionChanged = !localVer
+          || Number(meta.version) !== Number(localVer.version)
+          || (meta.updated_at && meta.updated_at !== localVer.updated_at)
+          || !(meta.key in cachedDocs);
+        if (versionChanged) {
+          staleKeys.push(meta.key);
+        }
+      }
+
+      if (staleKeys.length > 0) {
+        // Phase 2: fetch ONLY changed payloads
+        const { data: diffRows, error: diffErr } = await client
+          .from('tc_sync_docs')
+          .select('key, payload, version, updated_at, updated_by')
+          .in('key', staleKeys);
+
+        if (diffErr) {
+          emitStatus({
+            status: typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error',
+            error: diffErr.message,
+          });
+          return { success: false, error: diffErr.message, docs: cachedDocs, changedKeys: [], remoteKeys };
+        }
+        fetchedRows = diffRows || [];
+      }
+    } else {
+      const { data, error } = await client
+        .from('tc_sync_docs')
+        .select('key, payload, version, updated_at, updated_by');
+
+      if (error) {
+        emitStatus({
+          status: typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error',
+          error: error.message,
+        });
+        return { success: false, error: error.message, docs: cachedDocs, changedKeys: [], remoteKeys: [] };
+      }
+      fetchedRows = data || [];
+      remoteKeys = fetchedRows.map((r) => r.key);
     }
 
-    const docs = {};
-    for (const row of data || []) {
-      docs[row.key] = row.payload;
-      writeLocalCache(row.key, row.payload);
+    const changedDocs = {};
+    const changedKeys = [];
+    for (const row of fetchedRows) {
+      changedDocs[row.key] = row.payload;
+      changedKeys.push(row.key);
+      markDocSynced(row.key, row.payload, {
+        version: row.version,
+        updated_at: row.updated_at,
+      });
       if (row.key === SYNC_KEYS.ASSET_MANIFEST) {
         setAssetManifest(row.payload);
       }
     }
+    flushLocalCacheToStorage();
 
     emitStatus({
       status: auth.canWrite ? 'synced' : 'readonly',
@@ -641,79 +851,126 @@ export async function pullAllCloudDocs() {
       error: null,
     });
 
-    return { success: true, docs, canWrite: auth.canWrite };
+    return {
+      success: true,
+      docs: changedDocs,
+      allDocs: getCachedCloudDocs(),
+      changedKeys,
+      remoteKeys,
+      canWrite: auth.canWrite,
+    };
   } catch (err) {
     emitStatus({
       status: typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error',
       error: err?.message || '雲端拉取失敗',
     });
-    return { success: false, error: err?.message, docs: getCachedCloudDocs() };
+    return { success: false, error: err?.message, docs: getCachedCloudDocs(), changedKeys: [], remoteKeys: [] };
   }
+}
+
+export async function pullAllCloudDocs() {
+  const res = await pullChangedCloudDocs({ force: true });
+  return { ...res, docs: res.allDocs || res.docs };
+}
+
+async function performBatchUpsert(entries) {
+  const validEntries = (entries || []).filter(([key, payload]) => Boolean(key) && payload !== undefined);
+  if (validEntries.length === 0) return { success: true, results: [] };
+
+  const client = getSupabaseClient();
+  if (!client) return { success: false, unconfigured: true, results: [] };
+
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    const pending = readPendingWrites();
+    const nowIso = new Date().toISOString();
+    for (const [key, payload] of validEntries) {
+      pending[key] = { payload, queuedAt: nowIso };
+    }
+    savePendingWrites(pending);
+    emitStatus({ status: 'offline' });
+    return { success: false, offline: true, results: [] };
+  }
+
+  const auth = await resolveAuthFast();
+  const deviceId = getDeviceId();
+  const rows = validEntries.map(([key, payload]) => ({
+    key,
+    payload,
+    updated_by: deviceId,
+  }));
+
+  if (auth.canWrite) {
+    emitStatus({ status: 'syncing', canWrite: true });
+  }
+
+  const { data: savedMeta, error } = await client
+    .from('tc_sync_docs')
+    .upsert(rows, { onConflict: 'key' })
+    .select('key, version, updated_at');
+
+  if (error) {
+    const isRls = /row-level security|permission|42501|unauthorized/i.test(error.message || '');
+    const pending = readPendingWrites();
+    const nowIso = new Date().toISOString();
+    for (const [key, payload] of validEntries) {
+      pending[key] = { payload, queuedAt: nowIso };
+    }
+    savePendingWrites(pending);
+    if (isRls) {
+      emitStatus({ status: 'readonly', canWrite: false, error: null });
+      return { success: false, authRequired: true, results: validEntries.map(([key]) => ({ key, authRequired: true })) };
+    }
+    emitStatus({ status: 'error', error: error.message });
+    return { success: false, error: error.message, results: validEntries.map(([key]) => ({ key, error: error.message })) };
+  }
+
+  const metaByKey = new Map((savedMeta || []).map((r) => [r.key, r]));
+  const pending = readPendingWrites();
+  let pendingDirty = false;
+
+  for (const [key, payload] of validEntries) {
+    const meta = metaByKey.get(key) || null;
+    markDocSynced(key, payload, meta);
+    if (pending[key]) {
+      delete pending[key];
+      pendingDirty = true;
+    }
+    emitBroadcastUpdate(key, payload, meta);
+  }
+  if (pendingDirty) {
+    savePendingWrites(pending);
+  }
+  flushLocalCacheToStorage();
+
+  emitStatus({
+    status: 'synced',
+    lastSyncedAt: new Date().toISOString(),
+    error: null,
+    canWrite: auth.canWrite,
+  });
+
+  return {
+    success: true,
+    results: validEntries.map(([key]) => ({ key, success: true })),
+  };
 }
 
 async function performUpsert(key, payload) {
-  const client = getSupabaseClient();
-  if (!client) return { success: false, unconfigured: true };
-
-  if (typeof navigator !== 'undefined' && !navigator.onLine) {
-    queuePendingWrite(key, payload);
-    emitStatus({ status: 'offline' });
-    return { success: false, offline: true };
-  }
-
-  const auth = await getCloudAuthState();
-  if (!auth.canWrite) {
-    // Attempt write anyway only if user explicitly disabled RLS (Option 2); otherwise mark readonly cleanly
-    const { error } = await client
-      .from('tc_sync_docs')
-      .upsert(
-        {
-          key,
-          payload,
-          updated_by: getDeviceId(),
-        },
-        { onConflict: 'key' }
-      );
-    if (error) {
-      const isRls = /row-level security|permission|42501|unauthorized/i.test(error.message || '');
-      if (isRls) {
-        queuePendingWrite(key, payload);
-        emitStatus({ status: 'readonly', canWrite: false, error: null });
-        return { success: false, authRequired: true };
-      }
-      queuePendingWrite(key, payload);
-      emitStatus({ status: 'error', error: error.message });
-      return { success: false, error: error.message };
-    }
-    clearPendingWrite(key);
-    emitStatus({ status: 'synced', lastSyncedAt: new Date().toISOString(), error: null });
-    return { success: true };
-  }
-
-  emitStatus({ status: 'syncing', canWrite: true });
-  const { error } = await client
-    .from('tc_sync_docs')
-    .upsert(
-      {
-        key,
-        payload,
-        updated_by: getDeviceId(),
-      },
-      { onConflict: 'key' }
-    );
-
-  if (error) {
-    queuePendingWrite(key, payload);
-    emitStatus({ status: 'error', error: error.message });
-    return { success: false, error: error.message };
-  }
-
-  clearPendingWrite(key);
-  emitStatus({ status: 'synced', lastSyncedAt: new Date().toISOString(), error: null, canWrite: true });
-  return { success: true };
+  const res = await performBatchUpsert([[key, payload]]);
+  if (res.success) return { success: true };
+  return {
+    success: false,
+    unconfigured: res.unconfigured,
+    offline: res.offline,
+    authRequired: res.authRequired,
+    error: res.error,
+  };
 }
 
-export function pushCloudDoc(key, payload, { immediate = false, delayMs = 550 } = {}) {
+export function pushCloudDoc(key, payload, { immediate = false, delayMs = 150, skipIfUnchanged = false } = {}) {
+  if (skipIfUnchanged && !hasLocalChangeSinceSync(key, payload)) {
+    return Promise.resolve({ success: true, skipped: true });
+  }
   writeLocalCache(key, payload);
   const cfg = getResolvedCloudConfig();
   if (!cfg.configured) return Promise.resolve({ success: false, unconfigured: true });
@@ -724,42 +981,98 @@ export function pushCloudDoc(key, payload, { immediate = false, delayMs = 550 } 
   }
 
   if (immediate) {
+    pendingDebouncedPayloads.delete(key);
     return performUpsert(key, payload);
   }
 
+  pendingDebouncedPayloads.set(key, payload);
   return new Promise((resolve) => {
     const timer = setTimeout(async () => {
       debounceTimers.delete(key);
-      const res = await performUpsert(key, payload);
+      const latestPayload = pendingDebouncedPayloads.get(key);
+      pendingDebouncedPayloads.delete(key);
+      const res = await performUpsert(key, latestPayload !== undefined ? latestPayload : payload);
       resolve(res);
     }, delayMs);
     debounceTimers.set(key, timer);
   });
 }
 
-export async function pushTrackerBuckets(tracker, { immediate = false } = {}) {
+export async function pushCloudDocsBatch(docMap = {}, { immediate = true, onlyChanged = true } = {}) {
+  const entries = Object.entries(docMap || {}).filter(([k, v]) => {
+    if (!k || v === undefined) return false;
+    if (onlyChanged && !hasLocalChangeSinceSync(k, v)) return false;
+    return true;
+  });
+  if (entries.length === 0) return { success: true, skipped: true, results: [] };
+
+  for (const [k, v] of entries) {
+    writeLocalCache(k, v);
+    if (debounceTimers.has(k)) {
+      clearTimeout(debounceTimers.get(k));
+      debounceTimers.delete(k);
+    }
+    pendingDebouncedPayloads.delete(k);
+  }
+
+  const cfg = getResolvedCloudConfig();
+  if (!cfg.configured) return { success: false, unconfigured: true, results: [] };
+
+  if (!immediate) {
+    const results = await Promise.all(entries.map(([k, v]) => pushCloudDoc(k, v, { immediate: false })));
+    return {
+      success: results.every((r) => r?.success),
+      authRequired: results.some((r) => r?.authRequired),
+      results,
+    };
+  }
+
+  return performBatchUpsert(entries);
+}
+
+export async function pushTrackerBuckets(tracker, { immediate = false, onlyChanged = true } = {}) {
   const buckets = splitTrackerToBuckets(tracker);
-  const results = await Promise.all(
-    Object.entries(buckets).map(([k, v]) => pushCloudDoc(k, v, { immediate }))
-  );
-  const authRequired = results.some((r) => r?.authRequired);
-  return { success: results.every((r) => r?.success), authRequired, results };
+  return pushCloudDocsBatch(buckets, { immediate, onlyChanged });
 }
 
 export async function flushPendingWrites() {
-  const pending = readPendingWrites();
-  const entries = Object.entries(pending);
-  if (entries.length === 0) return { flushed: 0 };
+  const combined = new Map();
 
-  let flushed = 0;
-  for (const [key, item] of entries) {
-    const res = await performUpsert(key, item.payload);
-    if (res.success) flushed++;
+  // First harvest any active debounced writes (critical on mobile backgrounding / app close!)
+  if (pendingDebouncedPayloads.size > 0) {
+    for (const timer of debounceTimers.values()) {
+      clearTimeout(timer);
+    }
+    debounceTimers.clear();
+    for (const [key, payload] of pendingDebouncedPayloads.entries()) {
+      combined.set(key, payload);
+    }
+    pendingDebouncedPayloads.clear();
   }
-  return { flushed, remaining: Object.keys(readPendingWrites()).length };
+
+  const pending = readPendingWrites();
+  for (const [key, item] of Object.entries(pending)) {
+    if (!combined.has(key) && item?.payload !== undefined) {
+      combined.set(key, item.payload);
+    }
+  }
+
+  if (combined.size === 0) {
+    flushLocalCacheToStorage();
+    return { flushed: 0, remaining: 0 };
+  }
+
+  const entries = Array.from(combined.entries());
+  const res = await performBatchUpsert(entries);
+  const remaining = Object.keys(readPendingWrites()).length;
+  return {
+    flushed: res.success ? entries.length : 0,
+    remaining,
+    authRequired: res.authRequired,
+  };
 }
 
-export function subscribeCloudRealtime(onDocChanged) {
+export function subscribeCloudRealtime(onDocChanged, { onReconnect } = {}) {
   const client = getSupabaseClient();
   if (!client) return () => {};
 
@@ -767,47 +1080,129 @@ export function subscribeCloudRealtime(onDocChanged) {
     try { client.removeChannel(realtimeChannel); } catch {}
     realtimeChannel = null;
   }
+  realtimeSubscribedOnce = false;
+  hasRealtimeSubscribed = false;
 
   const myDeviceId = getDeviceId();
 
+  const applyIncoming = (key, payload, rowMeta = null) => {
+    if (!key || !payload) return;
+    const versions = readLocalVersions();
+    const localVer = versions[key];
+    if (
+      rowMeta?.version !== undefined
+      && localVer?.version !== undefined
+      && Number(rowMeta.version) <= Number(localVer.version)
+    ) {
+      return; // Already applied this exact or newer version (dedup Broadcast vs postgres_changes)
+    }
+
+    markDocSynced(key, payload, {
+      version: rowMeta?.version,
+      updated_at: rowMeta?.updated_at,
+    });
+    if (key === SYNC_KEYS.ASSET_MANIFEST) {
+      setAssetManifest(payload);
+    }
+    emitStatus({ lastSyncedAt: new Date().toISOString() });
+    try {
+      onDocChanged?.(key, payload, rowMeta);
+    } catch (err) {
+      console.error('Realtime handler error:', err);
+    }
+  };
+
   realtimeChannel = client
-    .channel('tc-sync-docs-live')
+    .channel('tc-sync-docs-live', {
+      config: {
+        broadcast: { self: false, ack: false },
+      },
+    })
+    .on(
+      'broadcast',
+      { event: BROADCAST_EVENT },
+      async (msg) => {
+        const data = msg?.payload;
+        if (!data?.key || data.updated_by === myDeviceId) return;
+        if (data.payload && !data.signalOnly) {
+          applyIncoming(data.key, data.payload, {
+            version: data.version,
+            updated_at: data.updated_at,
+            updated_by: data.updated_by,
+          });
+          return;
+        }
+        // Oversized doc signal -> immediately fetch only that doc
+        const pulled = await pullSingleCloudDoc(data.key);
+        if (pulled.success && pulled.doc) {
+          emitStatus({ lastSyncedAt: new Date().toISOString() });
+          try {
+            onDocChanged?.(data.key, pulled.doc, pulled.row);
+          } catch (err) {
+            console.error('Broadcast pull handler error:', err);
+          }
+        }
+      }
+    )
     .on(
       'postgres_changes',
       { event: '*', schema: 'public', table: 'tc_sync_docs' },
       (change) => {
         const row = change.new;
         if (!row?.key || !row?.payload) return;
-        if (row.updated_by === myDeviceId) return; // Ignore echo from this device
-
-        writeLocalCache(row.key, row.payload);
-        if (row.key === SYNC_KEYS.ASSET_MANIFEST) {
-          setAssetManifest(row.payload);
-        }
-        emitStatus({ lastSyncedAt: new Date().toISOString() });
-        try {
-          onDocChanged?.(row.key, row.payload, row);
-        } catch (err) {
-          console.error('Realtime handler error:', err);
-        }
+        if (row.updated_by === myDeviceId) return;
+        applyIncoming(row.key, row.payload, row);
       }
     )
-    .subscribe();
+    .subscribe((status) => {
+      if (status === 'SUBSCRIBED') {
+        realtimeSubscribedOnce = true;
+        if (hasRealtimeSubscribed) {
+          // Reconnected after sleep/network drop -> immediately catch up missed changes
+          try { onReconnect?.(); } catch {}
+        } else {
+          hasRealtimeSubscribed = true;
+        }
+      }
+    });
 
   const onOnline = () => {
     flushPendingWrites();
+    try { onReconnect?.(); } catch {}
   };
+  const onFlushBeforeHide = () => {
+    flushPendingWrites();
+  };
+  const onVisibilityChange = () => {
+    if (document.visibilityState === 'hidden') {
+      flushPendingWrites();
+    }
+  };
+
   if (typeof window !== 'undefined') {
     window.addEventListener('online', onOnline);
+    window.addEventListener('pagehide', onFlushBeforeHide);
+    window.addEventListener('beforeunload', onFlushBeforeHide);
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisibilityChange);
   }
 
   return () => {
     if (typeof window !== 'undefined') {
       window.removeEventListener('online', onOnline);
+      window.removeEventListener('pagehide', onFlushBeforeHide);
+      window.removeEventListener('beforeunload', onFlushBeforeHide);
     }
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    }
+    flushLocalCacheToStorage();
     if (realtimeChannel) {
       try { client.removeChannel(realtimeChannel); } catch {}
       realtimeChannel = null;
+      realtimeSubscribedOnce = false;
+      hasRealtimeSubscribed = false;
     }
   };
 }

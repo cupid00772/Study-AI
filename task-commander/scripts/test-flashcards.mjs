@@ -19,6 +19,8 @@ import {
   createCardFromExamQuestion,
   addCardsWithDedup,
   mergeFlashcardsPayload,
+  hydrateCardQuizFromMistakes,
+  isMistakeCard,
   exportFlashcardsToAnkiTsv,
   parseAndRepairFlashcardsJson,
 } from '../src/utils/flashcardUtils.js';
@@ -194,4 +196,54 @@ test('parseAndRepairFlashcardsJson repairs single-escaped LaTeX and exports Anki
   const tsv = exportFlashcardsToAnkiTsv(cards);
   assert.ok(tsv.startsWith('#separator:tab'));
   assert.ok(tsv.includes('看到 1+x^2 就想 arctan'));
+});
+
+test('mistake card preserves full stem and MCQ quiz options, and hydrates legacy cards', () => {
+  const longStem = 'In a competitive market, inverse demand is P = 30 - Q and supply is P = 6 + Q. Each unit produces a negative externality of $6. '.repeat(4);
+  const card = createCardFromExamQuestion({
+    exam: { subject: '經濟學', title: 'Mock 01' },
+    question: {
+      id: 'q-ext-1',
+      type: 'mcq',
+      chapter: 'Ch10 外部性',
+      subtopic: '負外部性均衡',
+      prompt: longStem,
+      options: [
+        { key: 'A', text: 'Q = 12' },
+        { key: 'B', text: 'Q = 9' },
+        { key: 'C', text: 'Q = 6' },
+      ],
+      answer: 'B',
+      coreFormula: 'MSC = MPC + MEC',
+      mnemonic: '稅剛好等於 MEC',
+      pitfall: '課太重會過度減產',
+    },
+    reasons: ['答錯'],
+    todayISO: '2026-12-27',
+  });
+
+  assert.equal(isMistakeCard(card), true);
+  assert.ok(card.front.length > 360, 'long stem should not be chopped awkwardly at 340 chars');
+  assert.equal(card.quiz?.answerKey, 'B');
+  assert.equal(card.quiz?.options.length, 3);
+  assert.equal(buildStudyQueue([card], { mode: 'mistakes', todayISO: '2026-12-27' }).length, 1);
+
+  // Legacy card without quiz field hydrates options automatically from mistakeBank
+  const legacyCard = { ...card, quiz: null, source: 'markdown' };
+  const hydrated = hydrateCardQuizFromMistakes(legacyCard, [
+    {
+      key: card.sourceRef,
+      subject: '經濟學',
+      question: {
+        prompt: longStem,
+        options: [
+          { key: 'A', text: 'Q = 12' },
+          { key: 'B', text: 'Q = 9' },
+        ],
+        answer: 'B',
+      },
+    },
+  ]);
+  assert.equal(hydrated.quiz?.answerKey, 'B');
+  assert.equal(hydrated.quiz?.options.length, 2);
 });

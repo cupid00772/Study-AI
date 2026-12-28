@@ -39,6 +39,9 @@ import {
   applySm2Review,
   isCardDue,
   isCardLeech,
+  isMistakeCard,
+  hydrateCardQuizFromMistakes,
+  createCardFromMistake,
   exportFlashcardsToAnkiTsv,
   addCardsWithDedup,
   normalizeFlashcard,
@@ -61,6 +64,8 @@ function MiniMarkdown({ content, className = '' }) {
 const STATUS_FILTERS = [
   { id: 'all', label: '全部卡片' },
   { id: 'due', label: '今日到期' },
+  { id: 'mistakes', label: '🎯 錯題來源' },
+  { id: 'quiz', label: '☑️ 可選題直測' },
   { id: 'leech', label: '🔥 頑固卡' },
   { id: 'new', label: '新卡' },
   { id: 'learning', label: '學習中' },
@@ -85,8 +90,20 @@ export default function FlashcardHub({
   onStudyActiveChange,
 }) {
   const todayISO = getTodayISO();
-  const cards = useMemo(() => (Array.isArray(store?.cards) ? store.cards : []), [store]);
+  const rawCards = useMemo(() => (Array.isArray(store?.cards) ? store.cards : []), [store]);
+  // Hydrate MCQ options from mistakeBank so existing long MCQ cards run as direct clickable quizzes
+  const cards = useMemo(
+    () => rawCards.map((c) => hydrateCardQuizFromMistakes(c, mistakeBank)),
+    [rawCards, mistakeBank]
+  );
   const stats = useMemo(() => computeFlashcardStats(store, todayISO), [store, todayISO]);
+
+  const unpromotedMistakes = useMemo(() => {
+    const existingRefs = new Set(rawCards.map((c) => c.sourceRef).filter(Boolean));
+    return (mistakeBank || []).filter(
+      (m) => m && !m.resolved && (subjectFilter === 'ALL' || m.subject === subjectFilter) && !existingRefs.has(m.key)
+    );
+  }, [mistakeBank, rawCards, subjectFilter]);
 
   // Active Focus Study session
   const [studySession, setStudySession] = useState(null); // { initialCards, mode, subjectLabel, isCramMode }
@@ -156,6 +173,10 @@ export default function FlashcardHub({
         if (!c.suspended) return false;
       } else if (statusFilter === 'due') {
         if (!isCardDue(c, todayISO)) return false;
+      } else if (statusFilter === 'mistakes') {
+        if (c.suspended || !isMistakeCard(c)) return false;
+      } else if (statusFilter === 'quiz') {
+        if (c.suspended || !(c.quiz?.options?.length >= 2 && c.quiz?.answerKey)) return false;
       } else if (statusFilter === 'leech') {
         if (!isCardLeech(c)) return false;
       } else if (['new', 'learning', 'review', 'mastered'].includes(statusFilter)) {
@@ -402,6 +423,29 @@ export default function FlashcardHub({
     [handleRateCard, showToast]
   );
 
+  const handleSyncUnpromotedMistakes = useCallback(async () => {
+    if (unpromotedMistakes.length === 0) {
+      showToast?.('目前所有未攻克錯題皆已收入快答卡');
+      return;
+    }
+    const today = getTodayISO();
+    const newCards = unpromotedMistakes.map((m) => createCardFromMistake(m, today)).filter(Boolean);
+    let summary = { addedCount: 0, skippedCount: 0 };
+    await onUpdateStore?.(
+      (prev) => {
+        const res = addCardsWithDedup(prev, newCards, today);
+        summary = { addedCount: res.addedCount, skippedCount: res.skippedCount };
+        return res.nextStore;
+      },
+      { syncMarkdown: true, immediateCloud: true }
+    );
+    showToast?.(
+      summary.addedCount > 0
+        ? `已從錯題本匯入 ${summary.addedCount} 張快答卡並同步 MD`
+        : '無新增不重複的錯題卡'
+    );
+  }, [unpromotedMistakes, onUpdateStore, showToast]);
+
   const handleImportAiCards = useCallback(
     async (selectedCards) => {
       if (!selectedCards || selectedCards.length === 0) return;
@@ -545,23 +589,23 @@ export default function FlashcardHub({
       <section className="fc-hub-hero">
         <div className="fc-hub-hero-main">
           <div className="fc-hub-eyebrow">
-            <Zap size={14} /> SM-2 智慧主動回憶引擎 · 3 秒猶豫檢核 · 雙向同步 Markdown
+            <Zap size={14} /> 無翻面錯題快答 · 選擇題直測＋SM-2 間隔排程 · 雙向同步 Markdown
           </div>
           <h3 className="fc-hub-title">
             {scopedDueQueue.length > 0 ? (
               <>
                 {subjectFilter === 'ALL' ? '今日共有' : `「${subjectFilter}」今日共有`}{' '}
-                <strong className="fc-highlight-num">{scopedDueQueue.length}</strong> 張閃卡到期
+                <strong className="fc-highlight-num">{scopedDueQueue.length}</strong> 題到期快答
               </>
             ) : (
               <>
                 <CheckCircle2 size={20} style={{ color: 'var(--accent-emerald)', verticalAlign: '-4px' }} />{' '}
-                {subjectFilter === 'ALL' ? '今日到期閃卡已全部清空！' : `「${subjectFilter}」今日到期已全數複習！`}
+                {subjectFilter === 'ALL' ? '今日到期錯題快答已清空！' : `「${subjectFilter}」今日到期已全數完成！`}
               </>
             )}
           </h3>
           <p className="fc-hub-desc">
-            每天 5–10 分鐘口頭快答；思考逾 3 秒自動提醒記憶衰減，頑固忘記卡將自動回饋給 AI 試卷生成器加強回馬槍抽考。
+            取消 3D 翻面：長題與選擇題直接點選 A/B/C/D 判對錯，短公式與定義在原位下方展開解析，二元按鈕快速決定「再練 / 記住了」。
           </p>
 
           <div className="fc-hub-cta-row">
@@ -576,17 +620,37 @@ export default function FlashcardHub({
             >
               <Play size={16} />
               {scopedDueQueue.length > 0
-                ? `開始專注翻卡 (${scopedDueQueue.length} 張到期)`
-                : `啟動考前自由洗牌 (${filteredCards.length || stats.totalActive} 張)`}
+                ? `開始錯題快答 (${scopedDueQueue.length} 題到期)`
+                : `自由洗牌快答 (${filteredCards.length || stats.totalActive} 題)`}
             </button>
 
             <button
               type="button"
               className="arena-btn-secondary"
-              onClick={() => launchStudy('cram', { shuffle: true })}
-              title="無視到期日，將目前篩選卡片洗牌進行考前衝刺"
+              onClick={() => launchStudy('mistakes', { shuffle: true })}
+              title="只刷從刷題戰情室錯題本轉來的題目"
             >
-              <Shuffle size={14} /> 考前自由刷 (Cram)
+              <Target size={14} /> 只刷錯題卡
+            </button>
+
+            {unpromotedMistakes.length > 0 && (
+              <button
+                type="button"
+                className="arena-btn-secondary fc-btn-ai"
+                onClick={handleSyncUnpromotedMistakes}
+                title="一鍵將錯題本中尚未轉卡的題目收錄為可直測快答卡"
+              >
+                <Plus size={14} /> 匯入新錯題 ({unpromotedMistakes.length})
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="arena-btn-secondary"
+              onClick={() => launchStudy('cram', { shuffle: true })}
+              title="無視到期日，將目前篩選題目洗牌衝刺"
+            >
+              <Shuffle size={14} /> 考前洗牌
             </button>
 
             {scopedLeechQueue.length > 0 && (
@@ -594,9 +658,9 @@ export default function FlashcardHub({
                 type="button"
                 className="arena-btn-secondary fc-btn-leech"
                 onClick={() => launchStudy('leech')}
-                title="集中攻克反覆忘記的頑固卡"
+                title="集中攻克反覆失誤的頑固題"
               >
-                <Flame size={14} /> 頑固卡特訓 ({scopedLeechQueue.length})
+                <Flame size={14} /> 頑固特訓 ({scopedLeechQueue.length})
               </button>
             )}
           </div>
@@ -929,7 +993,7 @@ export default function FlashcardHub({
             className="link-btn"
             onClick={() => launchStudy('cram', { customCards: filteredCards })}
           >
-            以此清單啟動翻卡 ({filteredCards.length} 張) →
+            以此清單啟動快答 ({filteredCards.length} 題) →
           </button>
         )}
       </div>
@@ -984,6 +1048,8 @@ export default function FlashcardHub({
                     {card.code && <span className="fc-code-chip">{card.code}</span>}
                     {card.chapter && <span className="fc-chapter-chip">{card.chapter}</span>}
                     <span className={`fc-status-pill tone-${stMeta.tone}`}>{stMeta.label}</span>
+                    {card.quiz?.options?.length >= 2 && <span className="fc-quiz-badge">選擇直測</span>}
+                    {isMistakeCard(card) && !(card.quiz?.options?.length >= 2) && <span className="fc-mistake-origin-badge">錯題</span>}
                     {due && !card.suspended && <span className="fc-due-pill">今日到期</span>}
                     {!due && !card.suspended && card.srs?.dueDate && (
                       <span className="fc-next-due-chip">下次 {card.srs.dueDate.slice(5)}</span>

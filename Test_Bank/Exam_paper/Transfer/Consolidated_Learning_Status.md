@@ -25,7 +25,7 @@
 | 8. 偏導數與方向導數 (Partial & Directional Derivatives) | 🟡 | 2026-06-15 | 10 | 2026-11-27 | 待喚醒 | 方向導數易忘單位化；Clairaut 連續性前提 |
 | 9. 多變數極值與 Lagrange (Multivariable Extrema) | 🟡 | 2026-06-27 | 10 | 2026-11-28 | 待喚醒 | 115 三題全對，需維持有界閉區間與內部臨界點手感 |
 | 10. 多重積分與變數代換 (Multiple Integrals & Jacobian) | 🔴 | 2026-06-27 | 5 | 2026-11-25 | 波動 | **115 乙I 失分**：邊界 $v \in [0,1]$ 抄成 $[-1,0]$；球座標 $\rho^2\sin\phi$ 易忘 |
-| 11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div) | 🔴 | 2026-06-15 | 7 | 2026-11-25 | 脆化 | 115 未考（116 反彈高危）；Stokes vs Divergence 邊界與法向量易混 |
+| 11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div) | 🔴 | 2026-12-27 | 5 | 2027-01-01 | 脆化 | 115 未考（116 反彈高危）；Stokes vs Divergence 邊界與法向量易混；[2026-12-27 刷題待補] 純量線積分與曲面面積分（NB-CALC-484）、純量線積分與曲面面積分（NB-CALC-481）、純量線積分與曲面面積分（NB-CALC-479） |
 
 ---
 
