@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-29T08:30:27.138577+08:00",
+  "last_updated": "2026-12-30T07:42:13.865815+08:00",
   "academic_year": "115",
   "courses": [
     {
@@ -4688,21 +4688,6 @@
   "announcements": [
     {
       "id": "ann-dash-1",
-      "bulletinId": "178954",
-      "date": "12-25",
-      "fullDate": "2026-12-25",
-      "course": "經濟學",
-      "title": "學期總成績更新版",
-      "isHot": true,
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178954",
-      "author": "張李治華",
-      "content": "各位同學大家好\n學期成績已異動完畢\n最低及格分為57分\n請各位同學仔細確認成績是否有誤\n若沒有疑問 代表你同意該成績登錄正確\n若有疑問 最遲請下周二前回信給助教\nRegards,\nJH",
-      "attachments": [
-        "Final.pdf"
-      ]
-    },
-    {
-      "id": "ann-dash-2",
       "bulletinId": "178745",
       "date": "12-23",
       "fullDate": "2026-12-23",
@@ -4715,7 +4700,7 @@
       "attachments": []
     },
     {
-      "id": "ann-dash-3",
+      "id": "ann-dash-2",
       "bulletinId": "178727",
       "date": "12-23",
       "fullDate": "2026-12-23",
@@ -4728,7 +4713,7 @@
       "attachments": []
     },
     {
-      "id": "ann-dash-4",
+      "id": "ann-dash-3",
       "bulletinId": "178560",
       "date": "12-22",
       "fullDate": "2026-12-22",
@@ -4741,7 +4726,7 @@
       "attachments": []
     },
     {
-      "id": "ann-dash-5",
+      "id": "ann-dash-4",
       "bulletinId": "178496",
       "date": "12-22",
       "fullDate": "2026-12-22",
@@ -4754,7 +4739,7 @@
       "attachments": []
     },
     {
-      "id": "ann-41261-178150",
+      "id": "ann-dash-5",
       "bulletinId": "178150",
       "date": "12-18",
       "fullDate": "2026-12-18",
@@ -4893,6 +4878,19 @@
       "attachments": []
     },
     {
+      "id": "ann-41261-175997",
+      "bulletinId": "175997",
+      "date": "12-02",
+      "fullDate": "2026-12-02",
+      "course": "資料與檔案結構",
+      "title": "第七章講義已上線",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175997",
+      "author": "蘇坤良",
+      "content": "第七章講義已上線，預習複習兩相宜，請多加利用。 下載\nPS. 因應課程進度調整，6,7兩章順序對調。",
+      "attachments": []
+    },
+    {
       "id": "ann-41079-175951",
       "bulletinId": "175951",
       "date": "12-02",
@@ -4982,6 +4980,21 @@
       "attachments": []
     },
     {
+      "id": "ann-dash-1",
+      "bulletinId": "178954",
+      "date": "12-25",
+      "fullDate": "2026-12-25",
+      "course": "經濟學",
+      "title": "學期總成績更新版",
+      "isHot": true,
+      "link": "https://ncueeclass.ncu.edu.tw/bulletin/178954",
+      "author": "張李治華",
+      "content": "各位同學大家好\n學期成績已異動完畢\n最低及格分為57分\n請各位同學仔細確認成績是否有誤\n若沒有疑問 代表你同意該成績登錄正確\n若有疑問 最遲請下周二前回信給助教\nRegards,\nJH",
+      "attachments": [
+        "Final.pdf"
+      ]
+    },
+    {
       "id": "ann-41079-173899",
       "date": "11-12",
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/173899",
@@ -5020,19 +5033,6 @@
       "content": "Ch10~13 , Ch19~22, Ch28\n惟通用全書的概念會重複出現, 並不在此限",
       "fullDate": "2026-12-13",
       "bulletinId": "177211",
-      "attachments": []
-    },
-    {
-      "id": "ann-41261-175997",
-      "date": "12-02",
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/175997",
-      "isHot": true,
-      "title": "第七章講義已上線",
-      "author": "蘇坤良",
-      "course": "資料與檔案結構",
-      "content": "第七章講義已上線，預習複習兩相宜，請多加利用。 下載\nPS. 因應課程進度調整，6,7兩章順序對調。",
-      "fullDate": "2026-12-02",
-      "bulletinId": "175997",
       "attachments": []
     },
     {
@@ -5672,24 +5672,12 @@
         "type": "homework",
         "icon": "Briefcase",
         "title": "1151 英語授課課程 自我學習評估調查表National Central University Self-assessment (統計學 Statistics)",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=e7b5de4baa0ea6289ac762a59a2051db"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=d5fdb7ea018fc499f533a9e79a96e205"
       }
     ],
     "latest_announcements": [
       {
         "id": "ann-dash-1",
-        "date": "12-25",
-        "course": "經濟學",
-        "title": "學期總成績更新版",
-        "isHot": true,
-        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178954",
-        "content": "各位同學大家好\n學期成績已異動完畢\n最低及格分為57分\n請各位同學仔細確認成績是否有誤\n若沒有疑問 代表你同意該成績登錄正確\n若有疑問 最遲請下周二前回信給助教\nRegards,\nJH",
-        "attachments": [
-          "Final.pdf"
-        ]
-      },
-      {
-        "id": "ann-dash-2",
         "date": "12-23",
         "course": "統計學",
         "title": "Important Notice：Statistics Final Grades Now Available",
@@ -5699,7 +5687,7 @@
         "attachments": []
       },
       {
-        "id": "ann-dash-3",
+        "id": "ann-dash-2",
         "date": "12-23",
         "course": "通識地球物理",
         "title": "補充說明:公布於eeclass之總成績即為通識地球物理最終學期成績，請同學查閱。",
@@ -5709,7 +5697,7 @@
         "attachments": []
       },
       {
-        "id": "ann-dash-4",
+        "id": "ann-dash-3",
         "date": "12-22",
         "course": "通識地球物理",
         "title": "通識地球物理學期成績公布於eeclass之總成績，請同學查閱。",
@@ -5719,13 +5707,23 @@
         "attachments": []
       },
       {
-        "id": "ann-dash-5",
+        "id": "ann-dash-4",
         "date": "12-22",
         "course": "統計學",
         "title": "Important Notice: Final Assignment and Final Exam Grades",
         "isHot": true,
         "link": "https://ncueeclass.ncu.edu.tw/bulletin/178496",
         "content": "各位同學好：\n期末作業與期末考的成績已經公布，請儘速查看。\n若對成績有疑問，請於 12/23（三）下午 1:30–5:00 至 志希館 314 查閱試卷。\n期末作業若是寫在自己的筆記本上，想領回的同學也請於同一時段前來領取。\n祝大家期末順利，謝謝！\nDear students,\nGrades for the final assignment and the final exam have been released. Please check them as soon as possible.\nIf you have any questions about your grades, pleas",
+        "attachments": []
+      },
+      {
+        "id": "ann-dash-5",
+        "date": "12-18",
+        "course": "資料與檔案結構",
+        "title": "期末考成績與閱卷公告",
+        "isHot": true,
+        "link": "https://ncueeclass.ncu.edu.tw/bulletin/178150",
+        "content": "同學們好：\n助教已在作業區公告了大家的期末考成績，現開放兩個時段給同學查看考卷，分別是：\n12/28(一) 14:00-16:00\n12/30(三) 14:00-16:00\n請同學在以下的Excel表單中進行登記，需要注意的是：\n1.有登記閱卷的同學務必準時前來。\n2.若登記後臨時有困難或有其他問題的同學請即時寄信給兩位助教。\n3.若有未登記閱卷或未改約時間者，將視為放棄本次閱卷權益，期末考成績即以公告分數定案並計算學期成績上傳學校，此後將無法接受再次閱卷，請同學們自行斟酌掌握。\n閱卷登記連結\n祝 寒假快樂\n助教",
         "attachments": []
       }
     ]
