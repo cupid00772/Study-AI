@@ -569,6 +569,111 @@ export function normalizeArenaStatePayload(raw = {}) {
   };
 }
 
+export function isSyntheticExam(exam, relativePath = '') {
+  const rel = String(relativePath || '').trim();
+  const examId = String(exam?.id || '').trim();
+  return (
+    !rel ||
+    rel.startsWith('imported/') ||
+    examId.startsWith('mistake-retry-') ||
+    examId.startsWith('bank-drill-')
+  );
+}
+
+function sanitizeAttemptResponses(responses) {
+  if (!responses || typeof responses !== 'object') return {};
+  const clean = {};
+  for (const [qId, raw] of Object.entries(responses)) {
+    if (!raw || typeof raw !== 'object') continue;
+    const entry = {};
+    if (raw.answer !== undefined && raw.answer !== null && String(raw.answer) !== '') {
+      entry.answer = String(raw.answer);
+    }
+    if (raw.confidence) entry.confidence = raw.confidence;
+    if (raw.selfGrade) entry.selfGrade = raw.selfGrade;
+    if (raw.scratchpad && String(raw.scratchpad).trim() !== '') {
+      entry.scratchpad = String(raw.scratchpad);
+    }
+    if (Object.keys(entry).length > 0) {
+      clean[qId] = entry;
+    }
+  }
+  return clean;
+}
+
+function sanitizeEliminatedMap(eliminated) {
+  if (!eliminated || typeof eliminated !== 'object') return {};
+  const clean = {};
+  for (const [qId, list] of Object.entries(eliminated)) {
+    if (Array.isArray(list) && list.length > 0) {
+      clean[qId] = [...new Set(list.map(String))];
+    }
+  }
+  return clean;
+}
+
+export function buildQuestionSummaries(exam, responses = {}, grade = null, flaggedIds = []) {
+  const questions = Array.isArray(exam?.questions) ? exam.questions : [];
+  if (questions.length === 0) return [];
+  const resolvedGrade = grade || gradeExamSession(exam, responses);
+  const flaggedSet = new Set(Array.isArray(flaggedIds) ? flaggedIds : []);
+
+  return questions.map((q) => {
+    const resp = responses?.[q.id] || {};
+    const g = resolvedGrade?.perQuestion?.[q.id] || gradeQuestionItem(q, resp);
+    return {
+      id: q.id,
+      number: q.number,
+      type: q.type || 'mcq',
+      points: Number(q.points || 0),
+      chapter: q.chapter || '',
+      subtopic: q.subtopic || '',
+      answer: q.answer ?? '',
+      userAnswer: String(resp.answer || ''),
+      confidence: resp.confidence || null,
+      selfGrade: resp.selfGrade || null,
+      scratchpad: resp.scratchpad || '',
+      status: g.status,
+      earnedPoints: g.earnedPoints,
+      maxPoints: g.maxPoints,
+      isBlindSpot: Boolean(g.isBlindSpot),
+      flagged: flaggedSet.has(q.id),
+    };
+  });
+}
+
+function mergeHistoryEntry(older, newer) {
+  const merged = { ...older, ...newer };
+  const olderRespKeys = older?.responses && typeof older.responses === 'object' ? Object.keys(older.responses) : [];
+  const newerRespKeys = newer?.responses && typeof newer.responses === 'object' ? Object.keys(newer.responses) : [];
+  if (newer?.responses === undefined || (newerRespKeys.length === 0 && olderRespKeys.length > 0)) {
+    if (older?.responses !== undefined) merged.responses = older.responses;
+  }
+  if (!merged.examSnapshot && older?.examSnapshot) {
+    merged.examSnapshot = older.examSnapshot;
+  }
+  if (
+    (!Array.isArray(merged.questionSummaries) || merged.questionSummaries.length === 0) &&
+    Array.isArray(older?.questionSummaries) &&
+    older.questionSummaries.length > 0
+  ) {
+    merged.questionSummaries = older.questionSummaries;
+  }
+  if (
+    (!Array.isArray(merged.flaggedIds) || merged.flaggedIds.length === 0) &&
+    Array.isArray(older?.flaggedIds) &&
+    older.flaggedIds.length > 0
+  ) {
+    merged.flaggedIds = older.flaggedIds;
+  }
+  const olderElimKeys = older?.eliminated && typeof older.eliminated === 'object' ? Object.keys(older.eliminated) : [];
+  const newerElimKeys = newer?.eliminated && typeof newer.eliminated === 'object' ? Object.keys(newer.eliminated) : [];
+  if (newerElimKeys.length === 0 && olderElimKeys.length > 0) {
+    merged.eliminated = older.eliminated;
+  }
+  return merged;
+}
+
 export function mergeArenaHistory(localList = [], remoteList = [], maxItems = 200) {
   const byId = new Map();
   const getTime = (item) => parseIsoMs(item?.updatedAt || item?.timestamp || item?.date);
@@ -583,15 +688,21 @@ export function mergeArenaHistory(localList = [], remoteList = [], maxItems = 20
         const tNew = getTime(item);
         const tOld = getTime(existing);
         if (tNew > tOld) {
-          byId.set(item.id, { ...existing, ...item });
+          byId.set(item.id, mergeHistoryEntry(existing, item));
         } else if (tNew === tOld) {
           const newGraded = item.status === 'graded' || (Number(item.pendingCount ?? 0) === 0 && Number(existing.pendingCount ?? 0) > 0);
           const oldGraded = existing.status === 'graded' || (Number(existing.pendingCount ?? 0) === 0 && Number(item.pendingCount ?? 0) > 0);
           if (newGraded && !oldGraded) {
-            byId.set(item.id, { ...existing, ...item });
+            byId.set(item.id, mergeHistoryEntry(existing, item));
           } else if (isRemote && !oldGraded && item.learningStatusSynced && !existing.learningStatusSynced) {
-            byId.set(item.id, { ...existing, ...item });
+            byId.set(item.id, mergeHistoryEntry(existing, item));
+          } else {
+            // Still backfill missing detailed snapshots/responses from sibling record at same timestamp
+            byId.set(item.id, mergeHistoryEntry(item, existing));
           }
+        } else {
+          // Existing is newer, but preserve detailed fields if only the older copy carries them
+          byId.set(item.id, mergeHistoryEntry(item, existing));
         }
       }
     }
@@ -720,6 +831,9 @@ export function buildAttemptRecord({
   exam,
   relativePath = '',
   grade,
+  responses = undefined,
+  flaggedIds = undefined,
+  eliminated = undefined,
   elapsedSeconds = 0,
   status = null,
   learningStatusSynced = false,
@@ -730,7 +844,7 @@ export function buildAttemptRecord({
   const nowIso = updatedAt || new Date().toISOString();
   const pendingCount = Number(grade?.pendingCount || 0);
   const resolvedStatus = status || (pendingCount > 0 ? 'partial_review' : 'graded');
-  return {
+  const record = {
     id: id || `att-${Date.now()}`,
     examId: exam?.id || '',
     examTitle: exam?.title || '未命名試卷',
@@ -754,6 +868,357 @@ export function buildAttemptRecord({
     forgotCount: grade?.confidenceStats?.forgotCount ?? 0,
     status: resolvedStatus, // 'partial_review' | 'graded'
     learningStatusSynced: Boolean(learningStatusSynced),
+  };
+
+  if (responses !== undefined && responses !== null) {
+    const cleanResp = sanitizeAttemptResponses(responses);
+    const cleanFlagged = Array.isArray(flaggedIds) ? [...new Set(flaggedIds)] : [];
+    const cleanElim = sanitizeEliminatedMap(eliminated);
+    record.responses = cleanResp;
+    if (cleanFlagged.length > 0) record.flaggedIds = cleanFlagged;
+    if (Object.keys(cleanElim).length > 0) record.eliminated = cleanElim;
+    const summaries = buildQuestionSummaries(exam, cleanResp, grade, cleanFlagged);
+    if (summaries.length > 0) record.questionSummaries = summaries;
+  }
+
+  if (exam && Array.isArray(exam.questions) && exam.questions.length > 0 && isSyntheticExam(exam, relativePath)) {
+    record.examSnapshot = exam;
+  }
+
+  return record;
+}
+
+function mistakeToReconstructedResponse(m) {
+  const q = m?.question || {};
+  const reasons = Array.isArray(m?.reasons) ? m.reasons : [];
+  let confidence = null;
+  if (reasons.includes('忘記公式/定義')) confidence = 'forgot';
+  else if (reasons.includes('靠猜')) confidence = 'guessed';
+
+  let selfGrade = null;
+  if (q.type !== 'mcq') {
+    if (reasons.includes('答錯')) selfGrade = 'wrong';
+    else if (reasons.includes('部分對')) selfGrade = 'partial';
+    else selfGrade = 'correct';
+  }
+
+  return {
+    answer: m?.lastUserAnswer ?? '',
+    confidence,
+    selfGrade,
+    _reconstructedFromMistake: true,
+    _mistakeReasons: reasons,
+  };
+}
+
+export function computeChapterBreakdown(exam, responses = {}, unrecordedQuestionIds = []) {
+  const questions = Array.isArray(exam?.questions) ? exam.questions : [];
+  if (questions.length === 0) return [];
+  const unrecordedSet = new Set(unrecordedQuestionIds || []);
+  const byChapter = new Map();
+
+  for (const q of questions) {
+    const chapter = String(q.chapter || '未分類').trim() || '未分類';
+    if (!byChapter.has(chapter)) {
+      byChapter.set(chapter, {
+        chapter,
+        total: 0,
+        correct: 0,
+        partial: 0,
+        wrong: 0,
+        pending: 0,
+        unrecorded: 0,
+        blindSpots: 0,
+        earnedPoints: 0,
+        maxPoints: 0,
+      });
+    }
+    const bucket = byChapter.get(chapter);
+    const pts = Number(q.points || 0);
+    bucket.total += 1;
+    bucket.maxPoints += pts;
+
+    if (unrecordedSet.has(q.id)) {
+      bucket.unrecorded += 1;
+      continue;
+    }
+
+    const resp = responses?.[q.id] || {};
+    const g = gradeQuestionItem(q, resp);
+    bucket.earnedPoints += g.earnedPoints;
+    if (g.status === 'correct') bucket.correct += 1;
+    else if (g.status === 'partial') bucket.partial += 1;
+    else if (g.status === 'wrong') bucket.wrong += 1;
+    else bucket.pending += 1;
+    if (g.isBlindSpot) bucket.blindSpots += 1;
+  }
+
+  return Array.from(byChapter.values()).map((b) => {
+    const gradedTotal = b.total - b.pending - b.unrecorded;
+    const accuracyPct = gradedTotal > 0 ? Math.round((b.correct / gradedTotal) * 100) : null;
+    return {
+      ...b,
+      earnedPoints: Math.round(b.earnedPoints * 10) / 10,
+      accuracyPct,
+    };
+  });
+}
+
+function findMatchingMistakesForAttempt(attempt, mistakeBank = []) {
+  if (!attempt || !Array.isArray(mistakeBank) || mistakeBank.length === 0) return [];
+  const byAttemptId = mistakeBank.filter(
+    (m) => Array.isArray(m?.recordedAttemptIds) && m.recordedAttemptIds.includes(attempt.id)
+  );
+  if (byAttemptId.length > 0) return byAttemptId;
+
+  const sameTitleAndDate = mistakeBank.filter(
+    (m) =>
+      m?.examTitle &&
+      attempt.examTitle &&
+      m.examTitle === attempt.examTitle &&
+      (!attempt.subject || m.subject === attempt.subject) &&
+      attempt.date &&
+      m.lastMissedAt === attempt.date
+  );
+  if (sameTitleAndDate.length > 0) return sameTitleAndDate;
+
+  return mistakeBank.filter(
+    (m) =>
+      m?.examTitle &&
+      attempt.examTitle &&
+      m.examTitle === attempt.examTitle &&
+      (!attempt.subject || m.subject === attempt.subject)
+  );
+}
+
+/**
+ * Resolves the richest available per-question detail payload for any history attempt:
+ * - New attempts: full exam (from snapshot or workspace .exam.json) + exact saved responses
+ * - Active partial_review attempts: merges latest reviewDrafts[attempt.id]
+ * - Legacy attempts (before responses persistence): reconstructs from workspace .exam.json + mistakeBank
+ */
+export function resolveAttemptDetail({
+  attempt,
+  exams = [],
+  reviewDraftsMap = {},
+  mistakeBank = [],
+} = {}) {
+  if (!attempt) return null;
+
+  const reviewDraft = reviewDraftsMap?.[attempt.id] || null;
+  const matchedExamEntry =
+    (attempt.relativePath && exams.find((e) => e.relativePath === attempt.relativePath)) ||
+    (attempt.examId && exams.find((e) => e.data?.id === attempt.examId)) ||
+    (attempt.examTitle &&
+      exams.find(
+        (e) =>
+          e.data?.title === attempt.examTitle &&
+          (!attempt.subject || e.data?.subject === attempt.subject)
+      )) ||
+    null;
+
+  const matchedMistakes = findMatchingMistakesForAttempt(attempt, mistakeBank);
+  const fullExam =
+    (reviewDraft?.examSnapshot?.questions?.length ? reviewDraft.examSnapshot : null) ||
+    (attempt.examSnapshot?.questions?.length ? attempt.examSnapshot : null) ||
+    (matchedExamEntry?.data?.questions?.length ? matchedExamEntry.data : null) ||
+    null;
+
+  const resolvedRelativePath =
+    attempt.relativePath || reviewDraft?.relativePath || matchedExamEntry?.relativePath || '';
+
+  const totalFromAttemptCounts =
+    Number(attempt.correctCount || 0) +
+    Number(attempt.partialCount || 0) +
+    Number(attempt.wrongCount || 0) +
+    Number(attempt.pendingCount || 0);
+
+  const hasSavedResponses =
+    (attempt.responses !== undefined && attempt.responses !== null) ||
+    (reviewDraft?.responses !== undefined && reviewDraft?.responses !== null) ||
+    (Array.isArray(attempt.questionSummaries) && attempt.questionSummaries.length > 0);
+
+  if (hasSavedResponses) {
+    let responses = {};
+    const preferReviewDraft =
+      Boolean(reviewDraft?.responses) &&
+      (attempt.responses === undefined ||
+        parseIsoMs(reviewDraft.savedAt) >= parseIsoMs(attempt.updatedAt));
+
+    if (preferReviewDraft) {
+      responses = reviewDraft.responses || {};
+    } else if (attempt.responses !== undefined && attempt.responses !== null) {
+      responses = attempt.responses;
+    } else if (Array.isArray(attempt.questionSummaries)) {
+      for (const s of attempt.questionSummaries) {
+        responses[s.id] = {
+          answer: s.userAnswer || '',
+          confidence: s.confidence || null,
+          selfGrade: s.selfGrade || null,
+          scratchpad: s.scratchpad || '',
+        };
+      }
+    }
+
+    const flaggedIds = Array.isArray(reviewDraft?.flaggedIds) && preferReviewDraft
+      ? reviewDraft.flaggedIds
+      : Array.isArray(attempt.flaggedIds)
+        ? attempt.flaggedIds
+        : Array.isArray(attempt.questionSummaries)
+          ? attempt.questionSummaries.filter((s) => s.flagged).map((s) => s.id)
+          : [];
+
+    const eliminated =
+      (preferReviewDraft && reviewDraft?.eliminated) || attempt.eliminated || {};
+
+    if (fullExam) {
+      return {
+        exam: fullExam,
+        relativePath: resolvedRelativePath,
+        responses,
+        flaggedIds,
+        eliminated,
+        detailLevel: 'full',
+        hasFullExam: true,
+        unrecordedQuestionIds: [],
+        recoveredMistakeCount: 0,
+        totalExpectedQuestions: fullExam.questions?.length || totalFromAttemptCounts,
+        chapterBreakdown: computeChapterBreakdown(fullExam, responses, []),
+      };
+    }
+
+    // Fallback: exam file missing, rebuild from saved questionSummaries + mistakeBank enrichment
+    if (Array.isArray(attempt.questionSummaries) && attempt.questionSummaries.length > 0) {
+      const mistakeByQId = new Map(
+        matchedMistakes.filter((m) => m?.question?.id).map((m) => [m.question.id, m])
+      );
+      const passagesMap = new Map();
+      const questions = attempt.questionSummaries.map((s, idx) => {
+        const m = mistakeByQId.get(s.id);
+        if (m?.passage?.id) passagesMap.set(m.passage.id, m.passage);
+        if (m?.question) return { ...m.question, number: s.number ?? m.question.number ?? idx + 1 };
+        return {
+          id: s.id,
+          number: s.number ?? idx + 1,
+          type: s.type || 'fill',
+          points: Number(s.points || 0),
+          chapter: s.chapter || '',
+          subtopic: s.subtopic || '',
+          prompt: s.subtopic ? `（原試卷檔未載入）${s.subtopic}` : `（原試卷檔未載入）第 ${s.number ?? idx + 1} 題`,
+          options: [],
+          answer: s.answer ?? '',
+          solution: '原試卷檔案未在目前裝置載入，僅顯示已保存之作答與批改摘要。',
+        };
+      });
+      const fallbackExam = {
+        id: attempt.examId || attempt.id,
+        title: attempt.examTitle || '未命名試卷',
+        subject: attempt.subject || '其他',
+        mode: attempt.mode || 'mock',
+        totalPoints: attempt.maxPoints || 100,
+        passages: Array.from(passagesMap.values()),
+        questions,
+      };
+      return {
+        exam: fallbackExam,
+        relativePath: resolvedRelativePath,
+        responses,
+        flaggedIds,
+        eliminated,
+        detailLevel: 'question_summaries',
+        hasFullExam: false,
+        unrecordedQuestionIds: [],
+        recoveredMistakeCount: matchedMistakes.length,
+        totalExpectedQuestions: questions.length,
+        chapterBreakdown: computeChapterBreakdown(fallbackExam, responses, []),
+      };
+    }
+  }
+
+  // Legacy attempt (pre-v2.1): reconstruct what we can honestly from fullExam + mistakeBank
+  const mistakeByQId = new Map(
+    matchedMistakes.filter((m) => m?.question?.id).map((m) => [m.question.id, m])
+  );
+
+  if (fullExam) {
+    const responses = {};
+    const unrecordedQuestionIds = [];
+    for (const q of fullExam.questions || []) {
+      const m = mistakeByQId.get(q.id);
+      if (m) {
+        responses[q.id] = mistakeToReconstructedResponse(m);
+      } else {
+        unrecordedQuestionIds.push(q.id);
+      }
+    }
+    return {
+      exam: fullExam,
+      relativePath: resolvedRelativePath,
+      responses,
+      flaggedIds: [],
+      eliminated: {},
+      detailLevel: 'legacy_reconstructed_full',
+      hasFullExam: true,
+      unrecordedQuestionIds,
+      recoveredMistakeCount: matchedMistakes.length,
+      totalExpectedQuestions: fullExam.questions?.length || totalFromAttemptCounts,
+      chapterBreakdown: computeChapterBreakdown(fullExam, responses, unrecordedQuestionIds),
+    };
+  }
+
+  if (matchedMistakes.length > 0) {
+    const passagesMap = new Map();
+    const responses = {};
+    const sortedMistakes = [...matchedMistakes].sort(
+      (a, b) => Number(a?.question?.number || 0) - Number(b?.question?.number || 0)
+    );
+    const questions = sortedMistakes
+      .map((m, idx) => {
+        if (!m?.question) return null;
+        if (m.passage?.id) passagesMap.set(m.passage.id, m.passage);
+        const q = { ...m.question, number: m.question.number ?? idx + 1 };
+        responses[q.id] = mistakeToReconstructedResponse(m);
+        return q;
+      })
+      .filter(Boolean);
+
+    const reconstructedExam = {
+      id: attempt.examId || attempt.id,
+      title: attempt.examTitle || '未命名試卷',
+      subject: attempt.subject || '其他',
+      mode: attempt.mode || 'mock',
+      totalPoints: attempt.maxPoints || 100,
+      passages: Array.from(passagesMap.values()),
+      questions,
+    };
+
+    return {
+      exam: reconstructedExam,
+      relativePath: resolvedRelativePath,
+      responses,
+      flaggedIds: [],
+      eliminated: {},
+      detailLevel: 'legacy_reconstructed_mistakes',
+      hasFullExam: false,
+      unrecordedQuestionIds: [],
+      recoveredMistakeCount: questions.length,
+      totalExpectedQuestions: Math.max(totalFromAttemptCounts, questions.length),
+      chapterBreakdown: computeChapterBreakdown(reconstructedExam, responses, []),
+    };
+  }
+
+  return {
+    exam: null,
+    relativePath: resolvedRelativePath,
+    responses: {},
+    flaggedIds: [],
+    eliminated: {},
+    detailLevel: 'summary_only',
+    hasFullExam: false,
+    unrecordedQuestionIds: [],
+    recoveredMistakeCount: 0,
+    totalExpectedQuestions: totalFromAttemptCounts,
+    chapterBreakdown: [],
   };
 }
 

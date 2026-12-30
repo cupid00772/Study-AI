@@ -30,6 +30,7 @@ import {
   Minimize2,
   Keyboard,
   PenTool,
+  Eye,
   EyeOff,
   ChevronDown,
   ChevronUp,
@@ -40,6 +41,7 @@ import {
   ArrowRight,
   Wand2,
   GitBranch,
+  BarChart3,
 } from 'lucide-react';
 import { useModalA11y } from '../hooks/useModalA11y';
 import ViewSkeleton from './ViewSkeleton';
@@ -72,6 +74,8 @@ import {
   mergeArenaHistory,
   buildAttemptRecord,
   computeMistakesFromGrade,
+  resolveAttemptDetail,
+  computeChapterBreakdown,
 } from '../utils/examArenaUtils';
 import {
   computeFlashcardStats,
@@ -102,6 +106,13 @@ function formatAnswerForMathPreview(raw) {
   if (s.includes('$')) return s;
   if (/[\\^_]/.test(s)) return `$${s}$`;
   return s;
+}
+
+function formatAttemptTime(timestamp) {
+  if (!timestamp) return '';
+  const d = new Date(timestamp);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
 const MarkdownBlock = memo(function MarkdownBlock({ content, className = '' }) {
@@ -229,6 +240,9 @@ const ExamArena = memo(function ExamArena({
             exam,
             relativePath: session.relativePath || '',
             grade,
+            responses,
+            flaggedIds: session.flaggedIds || [],
+            eliminated: session.eliminated || {},
             elapsedSeconds,
             learningStatusSynced: Boolean(existingAttempt?.learningStatusSynced || session.synced),
             date: existingAttempt?.date || today,
@@ -684,7 +698,7 @@ const ExamArena = memo(function ExamArena({
   );
 
   const resumeReviewDraft = useCallback(
-    (draft) => {
+    (draft, { returnTab = null } = {}) => {
       if (!draft) return;
       const matchedEntry = exams.find(
         (e) =>
@@ -710,10 +724,92 @@ const ExamArena = memo(function ExamArena({
         elapsedSeconds: draft.elapsedSeconds || 0,
         timerPaused: true,
         reviewFilter: draft.reviewFilter || (draft.pendingCount > 0 ? 'pending' : 'all'),
+        chapterFilter: 'ALL',
         synced: false,
+        returnTab,
       });
     },
     [exams, notify]
+  );
+
+  const openHistoryAttemptDetail = useCallback(
+    async (attempt, { returnTab = 'history' } = {}) => {
+      if (!attempt) return;
+      const pendingCnt = Number(attempt.pendingCount || 0);
+      const rd = reviewDraftsMap[attempt.id] || null;
+      if (rd && (attempt.status === 'partial_review' || pendingCnt > 0)) {
+        resumeReviewDraft(rd, { returnTab });
+        return;
+      }
+
+      let resolved = resolveAttemptDetail({
+        attempt,
+        exams,
+        reviewDraftsMap,
+        mistakeBank,
+      });
+
+      // On-demand load .exam.json if not currently in exams list (e.g. Web cold load or archived path)
+      if (resolved && !resolved.hasFullExam && attempt.relativePath) {
+        try {
+          let rawText = '';
+          if (isElectron && window.electronAPI?.readFileContent) {
+            const res = await window.electronAPI.readFileContent(attempt.relativePath);
+            if (res?.success && res.content) rawText = res.content;
+          } else {
+            const res = await fetchCloudAssetText(attempt.relativePath);
+            if (res?.success && res.content) rawText = res.content;
+          }
+          if (rawText) {
+            const parsed = JSON.parse(rawText);
+            if (Array.isArray(parsed?.questions) && parsed.questions.length > 0) {
+              resolved = resolveAttemptDetail({
+                attempt,
+                exams: [{ relativePath: attempt.relativePath, data: parsed }, ...exams],
+                reviewDraftsMap,
+                mistakeBank,
+              });
+            }
+          }
+        } catch {
+          // fall back to best resolved detail
+        }
+      }
+
+      if (!resolved) {
+        notify('無法載入此筆作答紀錄');
+        return;
+      }
+
+      setConfirmModal(null);
+      setActiveSession({
+        attemptId: attempt.id,
+        attemptMeta: attempt,
+        exam: resolved.exam,
+        relativePath: resolved.relativePath || attempt.relativePath || '',
+        phase: 'history_detail',
+        currentIndex: 0,
+        responses: resolved.responses || {},
+        originalResponses: resolved.responses || {},
+        flaggedIds: resolved.flaggedIds || [],
+        eliminated: resolved.eliminated || {},
+        secondsLeft: 0,
+        elapsedSeconds: attempt.elapsedSeconds || 0,
+        timerPaused: true,
+        reviewFilter: 'all',
+        chapterFilter: 'ALL',
+        synced: Boolean(attempt.learningStatusSynced),
+        detailLevel: resolved.detailLevel,
+        hasFullExam: resolved.hasFullExam,
+        unrecordedQuestionIds: resolved.unrecordedQuestionIds || [],
+        recoveredMistakeCount: resolved.recoveredMistakeCount || 0,
+        totalExpectedQuestions: resolved.totalExpectedQuestions || 0,
+        isEditingGrades: pendingCnt > 0 && resolved.detailLevel === 'full',
+        hasUnsavedEdits: false,
+        returnTab,
+      });
+    },
+    [exams, reviewDraftsMap, mistakeBank, isElectron, resumeReviewDraft, notify]
   );
 
   const resumeTakingDraftEntry = useCallback(
@@ -771,6 +867,7 @@ const ExamArena = memo(function ExamArena({
       const existing = prev.responses[questionId] || {};
       return {
         ...prev,
+        hasUnsavedEdits: prev.phase === 'history_detail' ? true : prev.hasUnsavedEdits,
         responses: {
           ...prev.responses,
           [questionId]: { ...existing, ...patch },
@@ -952,13 +1049,14 @@ const ExamArena = memo(function ExamArena({
   }, [activeSession, confirmModal, updateQuestionResponse, toggleFlagQuestion, handleSelectMcqOption]);
 
   const currentGrade = useMemo(() => {
-    if (!activeSession || activeSession.phase !== 'reviewing') return null;
+    if (!activeSession || (activeSession.phase !== 'reviewing' && activeSession.phase !== 'history_detail')) return null;
+    if (!activeSession.exam) return null;
     return gradeExamSession(activeSession.exam, activeSession.responses);
   }, [activeSession]);
 
   // Save attempt (even when partial / ungraded!), update mistake bank, and when fully graded sync Learning_Status.md + Flashcards
   const handleSyncReviewToWorkspace = useCallback(async () => {
-    if (!activeSession || !currentGrade) return;
+    if (!activeSession || !currentGrade || !activeSession.exam) return;
     setIsSyncingResults(true);
     try {
       const { exam, responses, elapsedSeconds } = activeSession;
@@ -966,6 +1064,7 @@ const ExamArena = memo(function ExamArena({
       const today = getTodayISO();
       const nowIso = new Date().toISOString();
       const hasPending = currentGrade.pendingCount > 0;
+      let savedAttemptRecord = null;
 
       // Always save attempt record + already-graded mistakes + review draft (if pending) across platforms!
       const saveRes = await onUpdateArenaState?.((prev) => {
@@ -976,6 +1075,9 @@ const ExamArena = memo(function ExamArena({
           exam,
           relativePath: activeSession.relativePath || '',
           grade: currentGrade,
+          responses,
+          flaggedIds: activeSession.flaggedIds || [],
+          eliminated: activeSession.eliminated || {},
           elapsedSeconds: elapsedSeconds || 0,
           status: hasPending ? 'partial_review' : 'graded',
           learningStatusSynced: !hasPending,
@@ -983,6 +1085,7 @@ const ExamArena = memo(function ExamArena({
           timestamp: existingAttempt?.timestamp || nowIso,
           updatedAt: nowIso,
         });
+        savedAttemptRecord = attemptRecord;
         const nextHistory = mergeArenaHistory([attemptRecord], base.history || []);
         const nextMistakes = computeMistakesFromGrade({
           exam,
@@ -1027,6 +1130,18 @@ const ExamArena = memo(function ExamArena({
       }, { immediateCloud: true, promptUnlock: true });
 
       if (hasPending) {
+        setActiveSession((prev) =>
+          prev
+            ? {
+                ...prev,
+                attemptId,
+                attemptMeta: savedAttemptRecord || prev.attemptMeta,
+                originalResponses: responses,
+                isEditingGrades: false,
+                hasUnsavedEdits: false,
+              }
+            : prev
+        );
         const cloudNote = !isElectron && saveRes?.cloudRes?.authRequired
           ? '（唯讀模式僅暫存本機，解鎖後自動同步）'
           : '（已跨平台保存）';
@@ -1150,7 +1265,19 @@ const ExamArena = memo(function ExamArena({
         }
       }
 
-      setActiveSession((prev) => (prev ? { ...prev, attemptId, synced: true } : prev));
+      setActiveSession((prev) =>
+        prev
+          ? {
+              ...prev,
+              attemptId,
+              attemptMeta: savedAttemptRecord || prev.attemptMeta,
+              originalResponses: responses,
+              isEditingGrades: false,
+              hasUnsavedEdits: false,
+              synced: true,
+            }
+          : prev
+      );
       notify(
         syncedFilesCount > 0
           ? `已儲存成績並同步更新 ${syncedFilesCount} 份狀態表／閃卡庫`
@@ -1162,6 +1289,78 @@ const ExamArena = memo(function ExamArena({
       setIsSyncingResults(false);
     }
   }, [activeSession, currentGrade, onUpdateArenaState, isElectron, notify, onUpdateFlashcards]);
+
+  // Launch a targeted retry session for the blind-spot / wrong questions of a specific attempt
+  const startAttemptBlindspotRetry = useCallback(
+    (exam, blindSpotList = []) => {
+      if (!exam || !Array.isArray(blindSpotList) || blindSpotList.length === 0) {
+        notify('本次紀錄沒有待重練的盲區題目');
+        return;
+      }
+      const passagesMap = new Map();
+      const examPassages = Array.isArray(exam.passages) ? exam.passages : [];
+      const questions = blindSpotList.map((q, idx) => {
+        if (q.passageId) {
+          const p = examPassages.find((item) => item.id === q.passageId);
+          if (p) passagesMap.set(p.id, p);
+        }
+        return {
+          ...q,
+          number: idx + 1,
+          isSpacedRecall: true,
+        };
+      });
+      const totalPoints = questions.reduce((sum, q) => sum + Number(q.points || 5), 0);
+      const syntheticExam = {
+        schemaVersion: '1.0',
+        id: `mistake-retry-${Date.now()}`,
+        title: `單卷盲區重練：${exam.title}（${questions.length} 題）`,
+        subject: exam.subject || '綜合',
+        track: exam.track || 'UST_A4_NTHU_CS',
+        mode: 'mistake_retry',
+        createdAt: getTodayISO(),
+        timeLimitMinutes: Math.max(10, questions.length * 4),
+        totalPoints,
+        targetScore: 100,
+        instructions: '針對本次作答紀錄中的答錯、部分對、靠猜或忘記公式題目進行定向重測！',
+        passages: Array.from(passagesMap.values()),
+        sections: [{ id: 'attempt-retry-sec', title: '本次盲區定向重測', description: '無提示作答並重新標註信心狀態' }],
+        questions,
+      };
+      startExamSession(syntheticExam, '');
+    },
+    [startExamSession, notify]
+  );
+
+  const handlePromoteReviewQuestionToFlashcard = useCallback(
+    async (exam, question, graded, response) => {
+      if (!onUpdateFlashcards || !exam || !question) return;
+      const reasons = [];
+      if (graded?.status === 'wrong') reasons.push('答錯');
+      if (graded?.status === 'partial') reasons.push('部分對');
+      if (response?.confidence === 'guessed') reasons.push('靠猜');
+      if (response?.confidence === 'forgot') reasons.push('忘記公式/定義');
+      const card = createCardFromExamQuestion({
+        exam,
+        question,
+        reasons,
+        source: 'exam_blindspot',
+        todayISO: getTodayISO(),
+      });
+      if (!card) return;
+      let added = 0;
+      await onUpdateFlashcards(
+        (prev) => {
+          const res = addCardsWithDedup(prev, [card], getTodayISO());
+          added = res.addedCount;
+          return res.nextStore;
+        },
+        { syncMarkdown: true, immediateCloud: true }
+      );
+      notify(added > 0 ? `已將 Q${question.number} 加入主動回憶閃卡庫` : '此題已收錄於閃卡庫中');
+    },
+    [onUpdateFlashcards, notify]
+  );
 
   // Launch Mistake Retry Session
   const startMistakeRetrySession = useCallback(
@@ -1356,11 +1555,11 @@ const ExamArena = memo(function ExamArena({
       reviewFilter,
       synced,
     } = activeSession;
-    const questions = exam.questions || [];
+    const questions = exam?.questions || [];
     const currentQ = questions[currentIndex] || questions[0];
     const currentResp = currentQ ? responses[currentQ.id] || {} : {};
     const currentPassage = currentQ?.passageId
-      ? (exam.passages || []).find((p) => p.id === currentQ.passageId) || null
+      ? (exam?.passages || []).find((p) => p.id === currentQ.passageId) || null
       : null;
 
     const answeredQuestions = questions.filter((q) => String(responses[q.id]?.answer || '').trim() !== '');
@@ -2052,31 +2251,135 @@ const ExamArena = memo(function ExamArena({
     }
 
     // =========================================================================
-    // REVIEWING PHASE
+    // REVIEWING & HISTORY DETAIL PHASE
     // =========================================================================
+    const isHistoryDetail = phase === 'history_detail';
+    const detailLevel = activeSession.detailLevel || 'full';
+    const attemptMeta = activeSession.attemptMeta || null;
+    const chapterFilter = activeSession.chapterFilter || 'ALL';
+    const unrecordedSet = new Set(activeSession.unrecordedQuestionIds || []);
+    const canShowSelfGradeControls = !isHistoryDetail || Boolean(activeSession.isEditingGrades);
+    const hasManualQuestions = questions.some((q) => q.type !== 'mcq' && !unrecordedSet.has(q.id));
+    const useRecordedSummaryMetrics =
+      isHistoryDetail &&
+      Boolean(attemptMeta) &&
+      !activeSession.isEditingGrades &&
+      detailLevel !== 'full';
+
+    const displayTitle = exam?.title || attemptMeta?.examTitle || '未命名試卷';
+    const displaySubject = exam?.subject || attemptMeta?.subject || '其他';
+    const displayMode = exam?.mode || attemptMeta?.mode || 'mock';
+    const displayEarned = useRecordedSummaryMetrics
+      ? Number(attemptMeta.earnedPoints ?? 0)
+      : Number(currentGrade?.earnedPoints ?? 0);
+    const displayMax = useRecordedSummaryMetrics
+      ? Number(attemptMeta.maxPoints ?? 0)
+      : Number(currentGrade?.maxPoints ?? 0);
+    const displayPercentage = useRecordedSummaryMetrics
+      ? Number(attemptMeta.percentage ?? 0)
+      : Number(currentGrade?.percentage ?? 0);
+    const displayConfidentCorrect = useRecordedSummaryMetrics
+      ? Number(attemptMeta.confidentCorrect ?? 0)
+      : Number(currentGrade?.confidenceStats?.confidentCorrect ?? 0);
+    const displayGuessedCorrect = useRecordedSummaryMetrics
+      ? Number(attemptMeta.guessedCorrect ?? 0)
+      : Number(currentGrade?.confidenceStats?.guessedCorrect ?? 0);
+    const displayWrongCount = useRecordedSummaryMetrics
+      ? Number(attemptMeta.wrongCount ?? 0)
+      : Number(currentGrade?.wrongCount ?? 0);
+    const displayForgotCount = useRecordedSummaryMetrics
+      ? Number(attemptMeta.forgotCount ?? 0)
+      : Number(currentGrade?.confidenceStats?.forgotCount ?? 0);
+    const displayBlindSpotCount = useRecordedSummaryMetrics
+      ? Number(attemptMeta.blindSpotCount ?? 0)
+      : Number(currentGrade?.blindSpotQuestions?.length ?? 0);
+    const displayPendingCount = useRecordedSummaryMetrics
+      ? Number(attemptMeta.pendingCount ?? 0)
+      : Number(currentGrade?.pendingCount ?? 0);
+
+    const getEffectiveQuestionGrade = (q) => {
+      if (unrecordedSet.has(q.id)) {
+        return {
+          status: 'unrecorded',
+          earnedPoints: Number(q.points || 0),
+          maxPoints: Number(q.points || 0),
+          needsManualGrade: false,
+          isBlindSpot: false,
+          confidence: null,
+        };
+      }
+      return (
+        currentGrade?.perQuestion?.[q.id] || {
+          status: 'pending',
+          earnedPoints: 0,
+          maxPoints: Number(q.points || 0),
+          needsManualGrade: q.type !== 'mcq',
+          isBlindSpot: false,
+          confidence: null,
+        }
+      );
+    };
+
+    const blindSpotQuestionObjs = questions.filter((q) => getEffectiveQuestionGrade(q).isBlindSpot);
+    const wrongOrPartialCount = questions.filter((q) => {
+      const st = getEffectiveQuestionGrade(q).status;
+      return st === 'wrong' || st === 'partial';
+    }).length;
+    const correctQuestionCount = questions.filter(
+      (q) => getEffectiveQuestionGrade(q).status === 'correct'
+    ).length;
+
+    const chapterBreakdown = exam
+      ? computeChapterBreakdown(exam, responses, activeSession.unrecordedQuestionIds || [])
+      : [];
+
     const visibleReviewQuestions = questions.filter((q) => {
-      const g = currentGrade?.perQuestion[q.id];
-      if (reviewFilter === 'blindspots') return Boolean(g?.isBlindSpot);
-      if (reviewFilter === 'pending') return Boolean(g?.needsManualGrade);
+      if (chapterFilter !== 'ALL' && (String(q.chapter || '未分類').trim() || '未分類') !== chapterFilter) {
+        return false;
+      }
+      const g = getEffectiveQuestionGrade(q);
+      if (reviewFilter === 'blindspots') return Boolean(g.isBlindSpot);
+      if (reviewFilter === 'wrong') return g.status === 'wrong' || g.status === 'partial';
+      if (reviewFilter === 'correct') return g.status === 'correct';
+      if (reviewFilter === 'flagged') return flaggedSet.has(q.id);
+      if (reviewFilter === 'pending') return Boolean(g.needsManualGrade);
+      if (reviewFilter === 'unrecorded') return g.status === 'unrecorded';
       return true;
     });
 
-    const subjectMeta = SUBJECT_CONFIG[exam.subject];
+    const subjectMeta = SUBJECT_CONFIG[displaySubject];
     const weightedContrib = subjectMeta
-      ? Math.round(currentGrade.percentage * subjectMeta.weight * 10) / 10
+      ? Math.round(displayPercentage * subjectMeta.weight * 10) / 10
       : null;
-    const targetScore = Number(exam.targetScore || 90);
-    const hitTarget = currentGrade.percentage >= targetScore;
+    const targetScore = Number(exam?.targetScore || 90);
+    const hitTarget = displayPercentage >= targetScore;
 
     const scrollToReviewQuestion = (qId) => {
-      if (reviewFilter !== 'all') {
-        setActiveSession((p) => (p ? { ...p, reviewFilter: 'all' } : p));
+      if (reviewFilter !== 'all' || chapterFilter !== 'ALL') {
+        setActiveSession((p) => (p ? { ...p, reviewFilter: 'all', chapterFilter: 'ALL' } : p));
       }
       window.requestAnimationFrame(() => {
         const el = document.getElementById(`arena-review-q-${qId}`);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     };
+
+    const handleExitReviewOrDetail = () => {
+      if (!isHistoryDetail && !synced && currentGrade) {
+        saveReviewSnapshot(activeSession, { immediateCloud: true });
+        notify(
+          currentGrade.pendingCount > 0
+            ? `已保留作答紀錄與待自評進度（尚有 ${currentGrade.pendingCount} 題），可隨時繼續自評`
+            : '已保留作答紀錄與復盤進度'
+        );
+      }
+      if (activeSession.returnTab) {
+        setSubTab(activeSession.returnTab);
+      }
+      setActiveSession(null);
+    };
+
+    const attemptTimeStr = formatAttemptTime(attemptMeta?.timestamp);
 
     return (
       <div className="arena-review-shell">
@@ -2086,94 +2389,195 @@ const ExamArena = memo(function ExamArena({
               <button
                 type="button"
                 className="arena-btn-ghost"
-                onClick={() => {
-                  if (!synced) {
-                    saveReviewSnapshot(activeSession, { immediateCloud: true });
-                    notify(
-                      currentGrade.pendingCount > 0
-                        ? `已保留作答紀錄與待自評進度（尚有 ${currentGrade.pendingCount} 題），可隨時繼續自評`
-                        : '已保留作答紀錄與復盤進度'
-                    );
-                  }
-                  setActiveSession(null);
-                }}
+                onClick={handleExitReviewOrDetail}
               >
                 <ChevronLeft size={16} />
-                返回戰情室
+                {activeSession.returnTab === 'history' ? '返回作答紀錄' : '返回戰情室'}
               </button>
-              <div>
-                <div className="arena-session-title">批改與復盤：{exam.title}</div>
+              <div style={{ minWidth: 0 }}>
+                <div className="arena-session-title">
+                  {isHistoryDetail ? `作答詳情：${displayTitle}` : `批改與復盤：${displayTitle}`}
+                </div>
                 <div className="arena-session-meta">
+                  {attemptMeta?.date && (
+                    <>
+                      <span>{attemptMeta.date}{attemptTimeStr ? ` ${attemptTimeStr}` : ''}</span>
+                      <span>·</span>
+                    </>
+                  )}
+                  <span>{displaySubject}</span>
+                  <span>·</span>
+                  <span>{MODE_LABELS[displayMode] || displayMode}</span>
+                  <span>·</span>
                   <span>耗時 {formatSeconds(activeSession.elapsedSeconds)}</span>
                   <span>·</span>
                   <span>目標 {targetScore} 分</span>
                   <span>·</span>
                   <span style={{ color: hitTarget ? 'var(--accent-emerald)' : 'var(--accent-amber)', fontWeight: 700 }}>
-                    {hitTarget ? '達標' : `距目標差 ${Math.round((targetScore - currentGrade.percentage) * 10) / 10}%`}
+                    {hitTarget ? '達標' : `距目標差 ${Math.round((targetScore - displayPercentage) * 10) / 10}%`}
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="arena-session-actions">
-              <button
-                type="button"
-                className="arena-btn-secondary"
-                onClick={() => setConfirmModal('retake')}
-              >
-                <RotateCcw size={14} /> 重寫本卷
-              </button>
-              <button
-                type="button"
-                className={`arena-btn-primary ${synced ? 'is-synced' : ''}`}
-                disabled={isSyncingResults}
-                title={
-                  currentGrade.pendingCount > 0
-                    ? `立即保存目前得分與已評題目（尚有 ${currentGrade.pendingCount} 題可日後跨裝置續評）`
-                    : '儲存成績、更新錯題本並回寫 Learning_Status.md 與閃卡庫'
-                }
-                onClick={handleSyncReviewToWorkspace}
-              >
-                <Save size={15} />
-                {isSyncingResults
-                  ? '同步寫回中...'
-                  : synced
-                    ? '已同步至狀態表與閃卡庫'
-                    : currentGrade.pendingCount > 0
-                      ? `儲存紀錄（待自評 ${currentGrade.pendingCount} 題，可續評）`
-                      : '儲存並同步寫回狀態表＋閃卡'}
-              </button>
+              {isHistoryDetail ? (
+                <>
+                  {detailLevel === 'full' && hasManualQuestions && (
+                    <button
+                      type="button"
+                      className={`arena-btn-secondary ${activeSession.isEditingGrades ? 'is-active' : ''}`}
+                      onClick={() =>
+                        setActiveSession((prev) => {
+                          if (!prev) return prev;
+                          if (prev.isEditingGrades) {
+                            return {
+                              ...prev,
+                              isEditingGrades: false,
+                              hasUnsavedEdits: false,
+                              responses: prev.originalResponses || prev.responses,
+                            };
+                          }
+                          return { ...prev, isEditingGrades: true };
+                        })
+                      }
+                    >
+                      <PenTool size={14} /> {activeSession.isEditingGrades ? '取消調整' : '調整自評'}
+                    </button>
+                  )}
+
+                  {activeSession.isEditingGrades && activeSession.hasUnsavedEdits && (
+                    <button
+                      type="button"
+                      className="arena-btn-primary"
+                      disabled={isSyncingResults}
+                      onClick={handleSyncReviewToWorkspace}
+                    >
+                      <Save size={14} /> {isSyncingResults ? '儲存中...' : '儲存修正評分'}
+                    </button>
+                  )}
+
+                  {blindSpotQuestionObjs.length > 0 && exam && (
+                    <button
+                      type="button"
+                      className="arena-btn-secondary"
+                      onClick={() => startAttemptBlindspotRetry(exam, blindSpotQuestionObjs)}
+                      title="僅針對本次作答紀錄中的錯題、部分對、靠猜或忘記公式題目開一輪定向重測"
+                    >
+                      <Flame size={14} /> 重練本次盲區 ({blindSpotQuestionObjs.length})
+                    </button>
+                  )}
+
+                  {activeSession.hasFullExam && exam && (
+                    <button
+                      type="button"
+                      className="arena-btn-primary"
+                      onClick={() => setConfirmModal('retake')}
+                    >
+                      <RotateCcw size={14} /> 重寫本卷
+                    </button>
+                  )}
+
+                  {exam?.sourceMarkdown && (
+                    <button
+                      type="button"
+                      className="arena-btn-ghost"
+                      onClick={() =>
+                        onPreviewFile?.({
+                          title: `${exam.title}（原卷 Markdown）`,
+                          path: exam.sourceMarkdown,
+                          format: 'md',
+                        })
+                      }
+                    >
+                      <FileText size={14} /> 原卷 MD
+                    </button>
+                  )}
+                </>
+              ) : (
+                <>
+                  {blindSpotQuestionObjs.length > 0 && exam && (
+                    <button
+                      type="button"
+                      className="arena-btn-secondary"
+                      onClick={() => startAttemptBlindspotRetry(exam, blindSpotQuestionObjs)}
+                    >
+                      <Flame size={14} /> 重練盲區 ({blindSpotQuestionObjs.length})
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="arena-btn-secondary"
+                    onClick={() => setConfirmModal('retake')}
+                  >
+                    <RotateCcw size={14} /> 重寫本卷
+                  </button>
+                  <button
+                    type="button"
+                    className={`arena-btn-primary ${synced ? 'is-synced' : ''}`}
+                    disabled={isSyncingResults}
+                    title={
+                      displayPendingCount > 0
+                        ? `立即保存目前得分與已評題目（尚有 ${displayPendingCount} 題可日後跨裝置續評）`
+                        : '儲存成績、更新錯題本並回寫 Learning_Status.md 與閃卡庫'
+                    }
+                    onClick={handleSyncReviewToWorkspace}
+                  >
+                    <Save size={15} />
+                    {isSyncingResults
+                      ? '同步寫回中...'
+                      : synced
+                        ? '已同步至狀態表與閃卡庫'
+                        : displayPendingCount > 0
+                          ? `儲存紀錄（待自評 ${displayPendingCount} 題，可續評）`
+                          : '儲存並同步寫回狀態表＋閃卡'}
+                  </button>
+                </>
+              )}
             </div>
           </div>
 
           {/* Review Quick Jump Strip */}
-          <div className="arena-review-jump-strip">
-            {questions.map((q) => {
-              const g = currentGrade.perQuestion[q.id];
-              return (
-                <button
-                  key={q.id}
-                  type="button"
-                  className={`arena-review-dot status-${g.status} ${g.isBlindSpot ? 'is-blind' : ''}`}
-                  onClick={() => scrollToReviewQuestion(q.id)}
-                  title={`跳至 Q${q.number}（${g.status === 'correct' ? '正確' : g.status === 'partial' ? '部分對' : g.status === 'wrong' ? '錯誤' : '待自評'}）`}
-                >
-                  {q.number}
-                </button>
-              );
-            })}
-          </div>
+          {questions.length > 0 && (
+            <div className="arena-review-jump-strip">
+              {questions.map((q) => {
+                const g = getEffectiveQuestionGrade(q);
+                const isFlagged = flaggedSet.has(q.id);
+                const statusLabel =
+                  g.status === 'correct'
+                    ? '正確'
+                    : g.status === 'partial'
+                      ? '部分對'
+                      : g.status === 'wrong'
+                        ? '錯誤'
+                        : g.status === 'unrecorded'
+                          ? '未列入盲區（舊版未詳記）'
+                          : '待自評';
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    className={`arena-review-dot status-${g.status} ${g.isBlindSpot ? 'is-blind' : ''} ${isFlagged ? 'is-flagged' : ''}`}
+                    onClick={() => scrollToReviewQuestion(q.id)}
+                    title={`跳至 Q${q.number}（${statusLabel}${isFlagged ? ' · 已插旗' : ''}）`}
+                  >
+                    {q.number}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Score Summary Strip */}
         <div className="arena-review-summary">
           <div className="arena-score-hero">
             <div className="arena-score-big">
-              {currentGrade.earnedPoints}
-              <span className="arena-score-max"> / {currentGrade.maxPoints}</span>
+              {displayEarned}
+              <span className="arena-score-max"> / {displayMax}</span>
             </div>
             <div className="arena-score-sub">
-              得分率 <strong>{currentGrade.percentage}%</strong>
+              得分率 <strong>{displayPercentage}%</strong>
               {weightedContrib !== null && (
                 <span>（清大資工加權貢獻 {weightedContrib} / {subjectMeta.weight * 100}）</span>
               )}
@@ -2183,221 +2587,431 @@ const ExamArena = memo(function ExamArena({
           <div className="arena-stat-pills">
             <div className="arena-stat-pill tone-emerald">
               <span>會寫且對</span>
-              <strong>{currentGrade.confidenceStats.confidentCorrect}</strong>
+              <strong>{displayConfidentCorrect}</strong>
             </div>
             <div className="arena-stat-pill tone-amber">
               <span>靠猜答對（列入盲區）</span>
-              <strong>{currentGrade.confidenceStats.guessedCorrect}</strong>
+              <strong>{displayGuessedCorrect}</strong>
             </div>
             <div className="arena-stat-pill tone-danger">
               <span>錯誤 / 忘記公式</span>
-              <strong>{currentGrade.wrongCount} / {currentGrade.confidenceStats.forgotCount}</strong>
+              <strong>{displayWrongCount} / {displayForgotCount}</strong>
             </div>
             <div className="arena-stat-pill tone-primary">
               <span>本回盲區總數</span>
-              <strong>{currentGrade.blindSpotQuestions.length}</strong>
+              <strong>{displayBlindSpotCount}</strong>
             </div>
           </div>
         </div>
 
-        {currentGrade.pendingCount > 0 && (
-          <div className="arena-pending-banner">
-            <AlertTriangle size={16} style={{ flexShrink: 0 }} />
+        {/* Honest banners for legacy / reconstructed records */}
+        {isHistoryDetail && detailLevel === 'legacy_reconstructed_full' && (
+          <div className="arena-detail-info-banner">
+            <History size={16} style={{ flexShrink: 0 }} />
             <span>
-              本卷尚有 <strong>{currentGrade.pendingCount} 題</strong> 填充／計算題尚未自評。作答紀錄<strong>已自動保留並跨平台同步</strong>，你可先點右上角「儲存紀錄」或直接返回，日後隨時從「作答紀錄」繼續自評。
+              此筆為舊版格式紀錄：已從試卷原檔載入全部 <strong>{questions.length} 題</strong>，並從錯題本還原當時列入盲區的 <strong>{activeSession.recoveredMistakeCount} 題</strong> 逐題作答；其餘 <strong>{unrecordedSet.size} 題</strong> 當時未列入盲區，舊版未保存逐題選項。新版交卷後將自動保存所有題目的完整作答、信心標記與草稿。
             </span>
           </div>
         )}
 
-        {/* Filter Bar */}
-        <div className="arena-filter-row">
-          <button
-            type="button"
-            className={`arena-filter-pill ${reviewFilter === 'all' ? 'active' : ''}`}
-            onClick={() => setActiveSession((p) => (p ? { ...p, reviewFilter: 'all' } : p))}
-          >
-            全部題目 ({questions.length})
-          </button>
-          <button
-            type="button"
-            className={`arena-filter-pill ${reviewFilter === 'blindspots' ? 'active' : ''}`}
-            onClick={() => setActiveSession((p) => (p ? { ...p, reviewFilter: 'blindspots' } : p))}
-          >
-            只看盲區：錯題＋靠猜＋遺忘 ({currentGrade.blindSpotQuestions.length})
-          </button>
-          {currentGrade.pendingCount > 0 && (
-            <button
-              type="button"
-              className={`arena-filter-pill urgent ${reviewFilter === 'pending' ? 'active' : ''}`}
-              onClick={() => setActiveSession((p) => (p ? { ...p, reviewFilter: 'pending' } : p))}
-            >
-              待自評題目 ({currentGrade.pendingCount})
-            </button>
-          )}
-        </div>
+        {isHistoryDetail && detailLevel === 'legacy_reconstructed_mistakes' && (
+          <div className="arena-detail-info-banner">
+            <History size={16} style={{ flexShrink: 0 }} />
+            <span>
+              此筆為舊版題庫抽題紀錄（當時共 <strong>{activeSession.totalExpectedQuestions} 題</strong>）：舊版尚未保存完整抽題快照，已從錯題本為你還原當時列入盲區的 <strong>{activeSession.recoveredMistakeCount} 題</strong> 詳細作答、標準答案與詳解。新版交卷後將完整保存全部抽題與作答紀錄。
+            </span>
+          </div>
+        )}
 
-        {/* Review Question Cards */}
-        <div className="arena-review-list">
-          {visibleReviewQuestions.map((q) => {
-            const resp = responses[q.id] || {};
-            const g = currentGrade.perQuestion[q.id];
-            const confLabel =
-              CONFIDENCE_OPTIONS.find((c) => c.id === resp.confidence)?.label || '未標記信心';
+        {isHistoryDetail && detailLevel === 'question_summaries' && (
+          <div className="arena-detail-info-banner">
+            <AlertTriangle size={16} style={{ flexShrink: 0 }} />
+            <span>
+              此卷原始 `.exam.json` 目前未在本裝置載入，以下顯示已完整保存的逐題作答、標準答案與得分摘要；若要看完整題幹與詳解，可回戰情室點擊「重新掃描」。
+            </span>
+          </div>
+        )}
 
-            return (
-              <div
-                key={q.id}
-                id={`arena-review-q-${q.id}`}
-                className={`arena-review-card status-${g.status} ${g.isBlindSpot ? 'is-blindspot' : ''}`}
+        {!isHistoryDetail && displayPendingCount > 0 && (
+          <div className="arena-pending-banner">
+            <AlertTriangle size={16} style={{ flexShrink: 0 }} />
+            <span>
+              本卷尚有 <strong>{displayPendingCount} 題</strong> 填充／計算題尚未自評。作答紀錄<strong>已自動保留並跨平台同步</strong>，你可先點右上角「儲存紀錄」或直接返回，日後隨時從「作答紀錄」繼續自評。
+            </span>
+          </div>
+        )}
+
+        {/* Chapter Mastery Breakdown */}
+        {chapterBreakdown.length > 1 && (
+          <div className="arena-chapter-breakdown">
+            <div className="arena-chapter-breakdown-head">
+              <span><BarChart3 size={14} /> 各章節表現分佈（點擊章節可快速篩選題目）</span>
+              {chapterFilter !== 'ALL' && (
+                <button
+                  type="button"
+                  className="arena-btn-ghost"
+                  style={{ padding: '2px 8px', fontSize: '0.75rem' }}
+                  onClick={() => setActiveSession((p) => (p ? { ...p, chapterFilter: 'ALL' } : p))}
+                >
+                  顯示全部章節 <X size={12} />
+                </button>
+              )}
+            </div>
+            <div className="arena-chapter-grid">
+              {chapterBreakdown.map((cb) => {
+                const isActive = chapterFilter === cb.chapter;
+                const tone =
+                  cb.blindSpots === 0 && cb.wrong === 0 && cb.partial === 0
+                    ? 'emerald'
+                    : cb.accuracyPct !== null && cb.accuracyPct >= 70
+                      ? 'amber'
+                      : 'danger';
+                return (
+                  <button
+                    key={cb.chapter}
+                    type="button"
+                    className={`arena-chapter-chip tone-${tone} ${isActive ? 'is-active' : ''}`}
+                    onClick={() =>
+                      setActiveSession((p) =>
+                        p
+                          ? { ...p, chapterFilter: p.chapterFilter === cb.chapter ? 'ALL' : cb.chapter }
+                          : p
+                      )
+                    }
+                  >
+                    <div className="arena-chapter-chip-top">
+                      <span className="arena-chapter-name">{cb.chapter}</span>
+                      <span className="arena-chapter-score">
+                        {cb.accuracyPct !== null ? `${cb.accuracyPct}%` : `${cb.total} 題`}
+                      </span>
+                    </div>
+                    <div className="arena-chapter-chip-meta">
+                      <span>對 {cb.correct} · 錯 {cb.wrong + cb.partial}</span>
+                      {cb.blindSpots > 0 && <span className="is-blind">盲區 {cb.blindSpots}</span>}
+                      {cb.unrecorded > 0 && <span>未詳記 {cb.unrecorded}</span>}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Summary-only fallback when an ultra-legacy record has no exam and no mistakes */}
+        {questions.length === 0 ? (
+          <div className="arena-empty-card">
+            <History size={28} />
+            <h3>此筆為舊版摘要紀錄，無保存逐題作答資料</h3>
+            <p>
+              舊版系統在同步完成後僅保留總分與統計摘要，且此卷原檔或對應錯題已不存在。之後每次交卷皆會完整保存你的逐題作答、信心標記、草稿與題目快照。
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Filter Bar */}
+            <div className="arena-filter-row">
+              <button
+                type="button"
+                className={`arena-filter-pill ${reviewFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setActiveSession((p) => (p ? { ...p, reviewFilter: 'all' } : p))}
               >
-                <div className="arena-review-card-head">
-                  <div className="arena-q-badges">
-                    <span className="arena-q-num">Q{q.number}</span>
-                    <span className={`arena-status-badge status-${g.status}`}>
-                      {g.status === 'correct' && <><CheckCircle2 size={13} /> 正確 ({g.earnedPoints}/{g.maxPoints})</>}
-                      {g.status === 'partial' && <><AlertTriangle size={13} /> 部分對 ({g.earnedPoints}/{g.maxPoints})</>}
-                      {g.status === 'wrong' && <><XCircle size={13} /> 錯誤 (0/{g.maxPoints})</>}
-                      {g.status === 'pending' && <><Clock size={13} /> 待自評 ({g.maxPoints} 分)</>}
-                    </span>
-                    <span className={`arena-chip conf-tag-${resp.confidence || 'none'}`}>
-                      信心：{confLabel}
-                    </span>
-                    {q.chapter && <span className="arena-chip muted">{q.chapter}</span>}
-                    {q.isSpacedRecall && (
-                      <span className="arena-chip recall"><RotateCcw size={11} /> 回馬槍</span>
-                    )}
-                  </div>
-                </div>
+                全部題目 ({questions.length})
+              </button>
+              <button
+                type="button"
+                className={`arena-filter-pill ${reviewFilter === 'blindspots' ? 'active' : ''}`}
+                onClick={() => setActiveSession((p) => (p ? { ...p, reviewFilter: 'blindspots' } : p))}
+              >
+                盲區：錯題＋靠猜＋遺忘 ({blindSpotQuestionObjs.length})
+              </button>
+              <button
+                type="button"
+                className={`arena-filter-pill ${reviewFilter === 'wrong' ? 'active' : ''}`}
+                onClick={() => setActiveSession((p) => (p ? { ...p, reviewFilter: 'wrong' } : p))}
+              >
+                答錯／部分對 ({wrongOrPartialCount})
+              </button>
+              <button
+                type="button"
+                className={`arena-filter-pill ${reviewFilter === 'correct' ? 'active' : ''}`}
+                onClick={() => setActiveSession((p) => (p ? { ...p, reviewFilter: 'correct' } : p))}
+              >
+                答對 ({correctQuestionCount})
+              </button>
+              {flaggedIds.length > 0 && (
+                <button
+                  type="button"
+                  className={`arena-filter-pill ${reviewFilter === 'flagged' ? 'active' : ''}`}
+                  onClick={() => setActiveSession((p) => (p ? { ...p, reviewFilter: 'flagged' } : p))}
+                >
+                  已插旗 ({flaggedIds.length})
+                </button>
+              )}
+              {displayPendingCount > 0 && (
+                <button
+                  type="button"
+                  className={`arena-filter-pill urgent ${reviewFilter === 'pending' ? 'active' : ''}`}
+                  onClick={() => setActiveSession((p) => (p ? { ...p, reviewFilter: 'pending' } : p))}
+                >
+                  待自評題目 ({displayPendingCount})
+                </button>
+              )}
+              {unrecordedSet.size > 0 && (
+                <button
+                  type="button"
+                  className={`arena-filter-pill ${reviewFilter === 'unrecorded' ? 'active' : ''}`}
+                  onClick={() => setActiveSession((p) => (p ? { ...p, reviewFilter: 'unrecorded' } : p))}
+                >
+                  舊版未詳記 ({unrecordedSet.size})
+                </button>
+              )}
+            </div>
 
-                <div className="arena-review-prompt">
-                  <MarkdownBlock content={q.prompt} />
-                </div>
+            {/* Review Question Cards */}
+            {visibleReviewQuestions.length === 0 ? (
+              <div className="arena-empty-card">
+                <Filter size={24} />
+                <h3>目前篩選條件下無符合題目</h3>
+                <p>可以切換上方狀態或章節篩選條件檢視其他題目。</p>
+                <button
+                  type="button"
+                  className="arena-btn-secondary"
+                  onClick={() =>
+                    setActiveSession((p) => (p ? { ...p, reviewFilter: 'all', chapterFilter: 'ALL' } : p))
+                  }
+                >
+                  重設篩選顯示全部
+                </button>
+              </div>
+            ) : (
+              <div className="arena-review-list">
+                {visibleReviewQuestions.map((q) => {
+                  const resp = responses[q.id] || {};
+                  const g = getEffectiveQuestionGrade(q);
+                  const isUnrecorded = g.status === 'unrecorded';
+                  const isFlagged = flaggedSet.has(q.id);
+                  const elimList = Array.isArray(eliminated?.[q.id]) ? eliminated[q.id] : [];
+                  const qPassage = q.passageId
+                    ? (exam?.passages || []).find((p) => p.id === q.passageId) || null
+                    : null;
+                  const confLabel =
+                    CONFIDENCE_OPTIONS.find((c) => c.id === resp.confidence)?.label || '未標記信心';
+                  const cardSourceRef = `${displaySubject}::${String(q.chapter || '').trim()}::${q.id || q.number || ''}`;
+                  const alreadyInFlashcards = flashcardSourceRefSet.has(cardSourceRef);
 
-                {/* MCQ Full Option Breakdown vs Text Answer Comparison */}
-                {q.type === 'mcq' && Array.isArray(q.options) && q.options.length > 0 ? (
-                  <div className="arena-review-mcq-list">
-                    {q.options.map((opt) => {
-                      const isCorrectOpt = String(q.answer || '').trim().toUpperCase() === opt.key;
-                      const isUserPick = String(resp.answer || '').trim().toUpperCase() === opt.key;
-                      const stateClass = isCorrectOpt
-                        ? 'is-correct'
-                        : isUserPick
-                          ? 'is-wrong-pick'
-                          : '';
-                      return (
-                        <div key={opt.key} className={`arena-review-mcq-opt ${stateClass}`}>
-                          <span className="arena-mcq-key">{opt.key}</span>
-                          <div className="arena-mcq-text">
-                            <MarkdownBlock content={opt.text} />
+                  return (
+                    <div
+                      key={q.id}
+                      id={`arena-review-q-${q.id}`}
+                      className={`arena-review-card status-${g.status} ${g.isBlindSpot ? 'is-blindspot' : ''}`}
+                    >
+                      <div className="arena-review-card-head">
+                        <div className="arena-q-badges">
+                          <span className="arena-q-num">Q{q.number}</span>
+                          <span className={`arena-status-badge status-${g.status}`}>
+                            {g.status === 'correct' && <><CheckCircle2 size={13} /> 正確 ({g.earnedPoints}/{g.maxPoints})</>}
+                            {g.status === 'partial' && <><AlertTriangle size={13} /> 部分對 ({g.earnedPoints}/{g.maxPoints})</>}
+                            {g.status === 'wrong' && <><XCircle size={13} /> 錯誤 (0/{g.maxPoints})</>}
+                            {g.status === 'pending' && <><Clock size={13} /> 待自評 ({g.maxPoints} 分)</>}
+                            {g.status === 'unrecorded' && <><CheckCircle2 size={13} /> 未列入盲區（舊版未詳記）</>}
+                          </span>
+                          {!isUnrecorded && (
+                            <span className={`arena-chip conf-tag-${resp.confidence || 'none'}`}>
+                              信心：{confLabel}
+                            </span>
+                          )}
+                          {isFlagged && (
+                            <span className="arena-chip warning"><Flag size={11} /> 已插旗</span>
+                          )}
+                          {q.chapter && <span className="arena-chip muted">{q.chapter}</span>}
+                          {q.subtopic && <span className="arena-chip muted">{q.subtopic}</span>}
+                          {q.isSpacedRecall && (
+                            <span className="arena-chip recall"><RotateCcw size={11} /> 回馬槍</span>
+                          )}
+                        </div>
+
+                        {onUpdateFlashcards && exam && (
+                          <div style={{ flexShrink: 0 }}>
+                            {alreadyInFlashcards ? (
+                              <span className="arena-chip" style={{ color: 'var(--accent-purple)' }}>
+                                <Zap size={12} /> 已收錄閃卡
+                              </span>
+                            ) : (
+                              <button
+                                type="button"
+                                className="arena-btn-ghost"
+                                style={{ padding: '4px 9px', fontSize: '0.75rem' }}
+                                onClick={() => handlePromoteReviewQuestionToFlashcard(exam, q, g, resp)}
+                                title="將此題加入主動回憶閃卡庫"
+                              >
+                                <Zap size={12} /> 加入閃卡
+                              </button>
+                            )}
                           </div>
-                          <div className="arena-review-opt-tags">
-                            {isCorrectOpt && (
-                              <span className="arena-opt-tag is-correct"><Check size={12} /> 正確答案</span>
+                        )}
+                      </div>
+
+                      {qPassage && (
+                        <details className="arena-review-passage">
+                          <summary>
+                            <BookOpen size={13} /> 展開閱讀文章：{qPassage.title}
+                          </summary>
+                          <div className="arena-review-passage-body">
+                            <MarkdownBlock content={qPassage.content} />
+                          </div>
+                        </details>
+                      )}
+
+                      <div className="arena-review-prompt">
+                        <MarkdownBlock content={q.prompt} />
+                      </div>
+
+                      {/* MCQ Full Option Breakdown vs Text Answer Comparison */}
+                      {q.type === 'mcq' && Array.isArray(q.options) && q.options.length > 0 ? (
+                        <div className="arena-review-mcq-list">
+                          {q.options.map((opt) => {
+                            const isCorrectOpt = String(q.answer || '').trim().toUpperCase() === opt.key;
+                            const isUserPick = !isUnrecorded && String(resp.answer || '').trim().toUpperCase() === opt.key;
+                            const wasEliminated = !isUnrecorded && elimList.includes(opt.key);
+                            const stateClass = isCorrectOpt
+                              ? 'is-correct'
+                              : isUserPick
+                                ? 'is-wrong-pick'
+                                : '';
+                            return (
+                              <div key={opt.key} className={`arena-review-mcq-opt ${stateClass}`}>
+                                <span className="arena-mcq-key">{opt.key}</span>
+                                <div className="arena-mcq-text">
+                                  <MarkdownBlock content={opt.text} />
+                                </div>
+                                <div className="arena-review-opt-tags">
+                                  {wasEliminated && (
+                                    <span className="arena-opt-tag is-elim"><EyeOff size={11} /> 曾排除</span>
+                                  )}
+                                  {isCorrectOpt && (
+                                    <span className="arena-opt-tag is-correct"><Check size={12} /> 正確答案</span>
+                                  )}
+                                  {isUserPick && !isCorrectOpt && (
+                                    <span className="arena-opt-tag is-wrong"><X size={12} /> 你的選擇</span>
+                                  )}
+                                  {isUserPick && isCorrectOpt && (
+                                    <span className="arena-opt-tag is-picked">你的選擇</span>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                          {isUnrecorded ? (
+                            <div className="arena-review-unrecorded-note">
+                              舊版紀錄未保存此題當時所選選項（本題未列入錯題或盲區）
+                            </div>
+                          ) : (
+                            !resp.answer && (
+                              <div className="arena-review-unanswered-note">本題未作答</div>
+                            )
+                          )}
+                        </div>
+                      ) : (
+                        <div className="arena-answer-compare">
+                          <div className="arena-compare-box">
+                            <div className="arena-compare-label">你的作答</div>
+                            <div className="arena-compare-value">
+                              {isUnrecorded ? (
+                                <span className="arena-dim">（舊版未保存此題作答內容，本題未列入盲區）</span>
+                              ) : resp.answer ? (
+                                <MarkdownBlock content={formatAnswerForMathPreview(resp.answer)} />
+                              ) : (
+                                <span className="arena-dim">（未作答）</span>
+                              )}
+                            </div>
+                          </div>
+                          <div className="arena-compare-box is-truth">
+                            <div className="arena-compare-label">標準答案</div>
+                            <div className="arena-compare-value">
+                              <MarkdownBlock content={q.answer} />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {resp.scratchpad && (
+                        <div className="arena-review-scratchpad">
+                          <div className="arena-compare-label">你的考場草稿筆記</div>
+                          <pre>{resp.scratchpad}</pre>
+                        </div>
+                      )}
+
+                      {/* Manual Self-Grading for Fill / Calculation */}
+                      {q.type !== 'mcq' && !isUnrecorded && canShowSelfGradeControls && (
+                        <div className="arena-self-grade-bar">
+                          <span>對照下方標準步驟自評給分：</span>
+                          <div className="arena-self-grade-btns">
+                            <button
+                              type="button"
+                              className={`arena-sg-btn tone-emerald ${resp.selfGrade === 'correct' ? 'active' : ''}`}
+                              onClick={() => updateQuestionResponse(q.id, { selfGrade: 'correct' })}
+                            >
+                              <CheckCircle2 size={14} /> 全對 ({q.points} 分)
+                            </button>
+                            <button
+                              type="button"
+                              className={`arena-sg-btn tone-amber ${resp.selfGrade === 'partial' ? 'active' : ''}`}
+                              onClick={() => updateQuestionResponse(q.id, { selfGrade: 'partial' })}
+                            >
+                              <AlertTriangle size={14} /> 部分對 ({Math.round(q.points * 0.5 * 10) / 10} 分)
+                            </button>
+                            <button
+                              type="button"
+                              className={`arena-sg-btn tone-danger ${resp.selfGrade === 'wrong' ? 'active' : ''}`}
+                              onClick={() => updateQuestionResponse(q.id, { selfGrade: 'wrong' })}
+                            >
+                              <XCircle size={14} /> 錯誤 (0 分)
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Solution & Pitfalls */}
+                      {(q.solution || q.coreFormula || q.pitfall || q.mnemonic) && (
+                        <div className="arena-solution-panel">
+                          {q.solution && (
+                            <>
+                              <div className="arena-solution-title">完整詳解</div>
+                              <MarkdownBlock content={q.solution} />
+                            </>
+                          )}
+
+                          <div className="arena-insight-grid">
+                            {q.coreFormula && (
+                              <div className="arena-insight-box tone-blue">
+                                <div className="arena-insight-label"><Pin size={13} /> 核心公式 / 定義</div>
+                                <MarkdownBlock content={q.coreFormula} />
+                              </div>
                             )}
-                            {isUserPick && !isCorrectOpt && (
-                              <span className="arena-opt-tag is-wrong"><X size={12} /> 你的選擇</span>
+                            {q.pitfall && (
+                              <div className="arena-insight-box tone-amber">
+                                <div className="arena-insight-label"><AlertTriangle size={13} /> 易錯陷阱</div>
+                                <MarkdownBlock content={q.pitfall} />
+                              </div>
                             )}
-                            {isUserPick && isCorrectOpt && (
-                              <span className="arena-opt-tag is-picked">你的選擇</span>
+                            {q.mnemonic && (
+                              <div className="arena-insight-box tone-purple">
+                                <div className="arena-insight-label"><Lightbulb size={13} /> 一句話考前口訣</div>
+                                <MarkdownBlock content={q.mnemonic} />
+                              </div>
                             )}
                           </div>
                         </div>
-                      );
-                    })}
-                    {!resp.answer && (
-                      <div className="arena-review-unanswered-note">本題未作答</div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="arena-answer-compare">
-                    <div className="arena-compare-box">
-                      <div className="arena-compare-label">你的作答</div>
-                      <div className="arena-compare-value">
-                        {resp.answer ? (
-                          <MarkdownBlock content={formatAnswerForMathPreview(resp.answer)} />
-                        ) : (
-                          <span className="arena-dim">（未作答）</span>
-                        )}
-                      </div>
+                      )}
                     </div>
-                    <div className="arena-compare-box is-truth">
-                      <div className="arena-compare-label">標準答案</div>
-                      <div className="arena-compare-value">
-                        <MarkdownBlock content={q.answer} />
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {resp.scratchpad && (
-                  <div className="arena-review-scratchpad">
-                    <div className="arena-compare-label">你的考場草稿筆記</div>
-                    <pre>{resp.scratchpad}</pre>
-                  </div>
-                )}
-
-                {/* Manual Self-Grading for Fill / Calculation */}
-                {q.type !== 'mcq' && (
-                  <div className="arena-self-grade-bar">
-                    <span>對照下方標準步驟自評給分：</span>
-                    <div className="arena-self-grade-btns">
-                      <button
-                        type="button"
-                        className={`arena-sg-btn tone-emerald ${resp.selfGrade === 'correct' ? 'active' : ''}`}
-                        onClick={() => updateQuestionResponse(q.id, { selfGrade: 'correct' })}
-                      >
-                        <CheckCircle2 size={14} /> 全對 ({q.points} 分)
-                      </button>
-                      <button
-                        type="button"
-                        className={`arena-sg-btn tone-amber ${resp.selfGrade === 'partial' ? 'active' : ''}`}
-                        onClick={() => updateQuestionResponse(q.id, { selfGrade: 'partial' })}
-                      >
-                        <AlertTriangle size={14} /> 部分對 ({Math.round(q.points * 0.5 * 10) / 10} 分)
-                      </button>
-                      <button
-                        type="button"
-                        className={`arena-sg-btn tone-danger ${resp.selfGrade === 'wrong' ? 'active' : ''}`}
-                        onClick={() => updateQuestionResponse(q.id, { selfGrade: 'wrong' })}
-                      >
-                        <XCircle size={14} /> 錯誤 (0 分)
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {/* Solution & Pitfalls */}
-                <div className="arena-solution-panel">
-                  <div className="arena-solution-title">完整詳解</div>
-                  <MarkdownBlock content={q.solution} />
-
-                  <div className="arena-insight-grid">
-                    {q.coreFormula && (
-                      <div className="arena-insight-box tone-blue">
-                        <div className="arena-insight-label"><Pin size={13} /> 核心公式 / 定義</div>
-                        <MarkdownBlock content={q.coreFormula} />
-                      </div>
-                    )}
-                    {q.pitfall && (
-                      <div className="arena-insight-box tone-amber">
-                        <div className="arena-insight-label"><AlertTriangle size={13} /> 易錯陷阱</div>
-                        <MarkdownBlock content={q.pitfall} />
-                      </div>
-                    )}
-                    {q.mnemonic && (
-                      <div className="arena-insight-box tone-purple">
-                        <div className="arena-insight-label"><Lightbulb size={13} /> 一句話考前口訣</div>
-                        <MarkdownBlock content={q.mnemonic} />
-                      </div>
-                    )}
-                  </div>
-                </div>
+                  );
+                })}
               </div>
-            );
-          })}
-        </div>
+            )}
+          </>
+        )}
 
-        {confirmModal === 'retake' && (
+        {confirmModal === 'retake' && exam && (
           <div className="arena-modal-backdrop" onClick={() => setConfirmModal(null)}>
             <div
               ref={confirmModalRef}
@@ -2837,13 +3451,21 @@ const ExamArena = memo(function ExamArena({
                   </div>
 
                   {lastAttempt && (
-                    <div className="arena-last-attempt">
+                    <button
+                      type="button"
+                      className="arena-last-attempt is-clickable"
+                      onClick={() => openHistoryAttemptDetail(lastAttempt, { returnTab: 'library' })}
+                      title="點擊檢視上次作答的逐題詳情與錯題詳解"
+                    >
                       <Target size={13} />
                       <span>
                         上次實測 ({lastAttempt.date})：<strong>{lastAttempt.percentage}%</strong>
                         （盲區 {lastAttempt.blindSpotCount} 題）
                       </span>
-                    </div>
+                      <span className="arena-last-attempt-cta">
+                        查看詳情 <ArrowRight size={12} />
+                      </span>
+                    </button>
                   )}
 
                   <div className="arena-exam-card-actions">
@@ -3119,11 +3741,30 @@ const ExamArena = memo(function ExamArena({
                     const pendingCnt = Number(h.pendingCount || 0);
                     const rd = reviewDraftsMap[h.id] || null;
                     const isPartial = h.status === 'partial_review' || pendingCnt > 0;
+                    const timeStr = formatAttemptTime(h.timestamp);
+                    const hasFullResponses =
+                      (h.responses && Object.keys(h.responses).length > 0) ||
+                      (Array.isArray(h.questionSummaries) && h.questionSummaries.length > 0) ||
+                      Boolean(rd);
                     return (
-                      <tr key={h.id}>
-                        <td>{h.date}</td>
+                      <tr
+                        key={h.id}
+                        className="arena-history-row"
+                        onClick={() => openHistoryAttemptDetail(h, { returnTab: 'history' })}
+                        title="點擊檢視本次作答的逐題詳情與詳解"
+                      >
+                        <td>
+                          <div className="arena-history-date">{h.date}</div>
+                          {timeStr && <div className="arena-history-sub">{timeStr}</div>}
+                        </td>
                         <td><span className="arena-chip">{h.subject}</span></td>
-                        <td>{h.examTitle}</td>
+                        <td>
+                          <div className="arena-history-title">{h.examTitle}</div>
+                          <div className="arena-history-sub">
+                            {MODE_LABELS[h.mode] || h.mode || '模擬卷'}
+                            {!hasFullResponses && ' · 舊版紀錄（可從錯題還原）'}
+                          </div>
+                        </td>
                         <td>
                           {isPartial ? (
                             <span className="arena-chip warning">待自評 {pendingCnt} 題</span>
@@ -3144,17 +3785,30 @@ const ExamArena = memo(function ExamArena({
                           </span>
                         </td>
                         <td>
-                          {rd ? (
+                          {rd && isPartial ? (
                             <button
                               type="button"
-                              className="arena-btn-secondary"
-                              style={{ padding: '4px 10px', fontSize: '0.75rem' }}
-                              onClick={() => resumeReviewDraft(rd)}
+                              className="arena-btn-primary"
+                              style={{ padding: '5px 10px', fontSize: '0.75rem' }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                resumeReviewDraft(rd, { returnTab: 'history' });
+                              }}
                             >
                               繼續自評
                             </button>
                           ) : (
-                            <span style={{ color: 'var(--text-dim)', fontSize: '0.75rem' }}>—</span>
+                            <button
+                              type="button"
+                              className="arena-btn-secondary"
+                              style={{ padding: '5px 10px', fontSize: '0.75rem' }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openHistoryAttemptDetail(h, { returnTab: 'history' });
+                              }}
+                            >
+                              <Eye size={13} /> 查看詳情
+                            </button>
                           )}
                         </td>
                       </tr>

@@ -70,7 +70,21 @@ export function readLocalArenaState() {
 
 export function writeLocalArenaState(state) {
   const normalized = normalizeArenaStatePayload(state);
-  const okH = writeJson(LOCAL_HISTORY_KEY, normalized.history);
+  let okH = writeJson(LOCAL_HISTORY_KEY, normalized.history);
+  if (!okH) {
+    // Quota fallback: keep full examSnapshot on the newest 15 attempts, slim older ones
+    // (responses + questionSummaries are still preserved for every entry, and disk/cloud keep full snapshots)
+    const slimmedHistory = (normalized.history || []).map((h, idx) =>
+      idx >= 15 && h?.examSnapshot ? { ...h, examSnapshot: null } : h
+    );
+    okH = writeJson(LOCAL_HISTORY_KEY, slimmedHistory);
+    if (!okH) {
+      const bareHistory = (normalized.history || []).map((h) =>
+        h?.examSnapshot ? { ...h, examSnapshot: null } : h
+      );
+      okH = writeJson(LOCAL_HISTORY_KEY, bareHistory);
+    }
+  }
   const okM = writeJson(LOCAL_MISTAKES_KEY, normalized.mistakes);
   const okD = writeJson(LOCAL_DRAFTS_KEY, normalized.drafts);
   let okR = writeJson(LOCAL_REVIEW_DRAFTS_KEY, normalized.reviewDrafts);
