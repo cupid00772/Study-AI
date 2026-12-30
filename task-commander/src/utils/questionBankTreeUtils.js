@@ -17,14 +17,20 @@ const CHAPTER_BRANCH_PALETTE = [
 const LATEX_SIGNAL_RE =
   /\\(?:frac|dfrac|tfrac|int|iint|iiint|oint|lim|sum|prod|sqrt|vec|hat|overline|underline|tan|sin|cos|sec|csc|cot|arcsin|arctan|ln|log|exp|infty|cdot|times|le|ge|ne|approx|equiv|partial|nabla|mathbb|mathcal|text|left|right|begin\{)/;
 
+const CJK_RE = /[\u4e00-\u9fff]/;
+
 /**
  * Ensures LaTeX strings from Question Bank JSONs render properly under KaTeX
  * even when raw entries omit outer $...$ delimiters.
+ * Avoids wrapping mixed CJK prose wholesale inside $...$ (which breaks line wrapping and Markdown).
  */
-export function ensureMathFormatting(raw, { displayBlock = false } = {}) {
+export function ensureMathFormatting(raw, { displayBlock = false, allowMixedProse = false } = {}) {
   const s = String(raw || '').trim();
   if (!s) return '';
   if (s.includes('$')) return s;
+  if (allowMixedProse && CJK_RE.test(s) && !s.includes('\\text{')) {
+    return s;
+  }
   if (LATEX_SIGNAL_RE.test(s)) {
     const clean = s.replace(/\r?\n/g, ' ');
     return displayBlock ? `$$\n${clean}\n$$` : `$${clean}$`;
@@ -38,7 +44,9 @@ export function ensureMathFormatting(raw, { displayBlock = false } = {}) {
 export function normalizeBankProblem(raw, subject) {
   const promptRaw = raw.prompt || raw.prompt_latex || '';
   const answerRaw = raw.answer || raw.answer_latex || '';
-  const explanationRaw = raw.explanation || raw.core_method || '';
+  const hasFullExplanation = Boolean(raw.explanation && String(raw.explanation).trim());
+  const explanationRaw = hasFullExplanation ? raw.explanation : (raw.core_method || '');
+  const coreMethodRaw = hasFullExplanation && raw.core_method ? String(raw.core_method) : '';
   const chapter = String(raw.chapter || '綜合錯題與考前筆記 (跨章節)').trim();
   const questionType = String(raw.question_type || '綜合題型').trim();
   return {
@@ -57,9 +65,11 @@ export function normalizeBankProblem(raw, subject) {
     answerRaw: String(answerRaw),
     answerFormatted: ensureMathFormatting(answerRaw, { displayBlock: false }),
     explanationRaw: String(explanationRaw),
-    explanationFormatted: ensureMathFormatting(explanationRaw, { displayBlock: false }),
+    explanationFormatted: ensureMathFormatting(explanationRaw, { displayBlock: false, allowMixedProse: true }),
+    coreMethodRaw,
+    coreMethodFormatted: ensureMathFormatting(coreMethodRaw, { displayBlock: false, allowMixedProse: true }),
     pitfallRaw: String(raw.pitfall || ''),
-    pitfallFormatted: ensureMathFormatting(raw.pitfall || '', { displayBlock: false }),
+    pitfallFormatted: ensureMathFormatting(raw.pitfall || '', { displayBlock: false, allowMixedProse: true }),
     verified: Boolean(raw.sympy_verified ?? raw.python_verified ?? raw.verified ?? true),
   };
 }
@@ -521,9 +531,14 @@ export function buildCustomDrillExam({
       solution:
         prob.explanationFormatted ||
         `來源：\`${prob.sourcePdf}\`${prob.page ? ` p.${prob.page}` : ''}。`,
-      coreFormula: prob.sourcePdf
-        ? `題源：\`${prob.sourcePdf}\`${prob.page ? `（p.${prob.page}）` : ''}`
-        : '',
+      coreFormula: [
+        prob.coreMethodFormatted || '',
+        prob.sourcePdf
+          ? `題源：\`${prob.sourcePdf}\`${prob.page ? `（p.${prob.page}）` : ''}`
+          : '',
+      ]
+        .filter(Boolean)
+        .join('\n\n'),
       pitfall: prob.pitfallFormatted || '',
       mnemonic: '',
     };

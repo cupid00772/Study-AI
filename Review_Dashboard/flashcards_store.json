@@ -7,10 +7,10 @@
       "subject": "微積分",
       "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
       "front": "【純量線積分與曲面面積分（NB-CALC-484）】$\\text{[例 21] 求半球 } z = \\sqrt{1 - x^2 - y^2} \\text{ 被圓錐 } z = \\sqrt{x^2 + y^2} \\text{ 切開的上半部曲面面積。}$",
-      "back": "**答案**：$\\pi(2 - \\sqrt{2})$\n\n**核心觀念／公式**：題源：`題型一 純量線積分 & 面積分.pdf`（p.15）",
+      "back": "**答案**：$\\pi(2 - \\sqrt{2})$\n\n**核心觀念／公式**：以單位球面參數化 $\\vec{r}(\\phi,\\theta) = (\\sin\\phi\\cos\\theta, \\sin\\phi\\sin\\theta, \\cos\\phi)$ 推出球面面積微元 $dA = \\sin\\phi\\,d\\phi\\,d\\theta$，由圓錐 $z = \\sqrt{x^2 + y^2}$ 得極角上限 $\\phi = \\frac{\\pi}{4}$，對 $0 \\le \\phi \\le \\frac{\\pi}{4}$、$0 \\le \\theta \\le 2\\pi$ 積分求解。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.15）",
       "hint": "考點提示：純量線積分與曲面面積分（NB-CALC-484）",
       "mnemonic": "",
-      "pitfall": "$球座標中 \\phi 是與正 z 軸的夾角，圓錐內側為 \\phi\\in[0,\\frac{\\pi}{4}]，勿誤寫為 [\\frac{\\pi}{4},\\frac{\\pi}{2}]。$",
+      "pitfall": "球座標中 $\\phi$ 是與正 $z$ 軸的夾角，圓錐內側（上半部球冠）對應 $\\phi \\in \\left[0, \\frac{\\pi}{4}\\right]$，切勿誤寫為 $\\left[\\frac{\\pi}{4}, \\frac{\\pi}{2}\\right]$。",
       "tags": [
         "刷題盲區",
         "答錯"
@@ -33,7 +33,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-27T07:44:15.409Z",
-      "updatedAt": "2026-12-28T23:19:54.176Z"
+      "updatedAt": "2026-12-30T06:24:51.469Z"
     },
     {
       "id": "fc-7a132e86ee61",
@@ -41,10 +41,10 @@
       "subject": "微積分",
       "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
       "front": "【純量線積分與曲面面積分（NB-CALC-481）】$\\text{[例 18] Find the area of the surface } z = x^2 + y^2 \\text{ below the plane } z = 9 \\text{ is } \\underline{\\hspace{2cm}}.$",
-      "back": "**答案**：$\\frac{\\pi}{6}(37\\sqrt{37} - 1)$\n\n**核心觀念／公式**：題源：`題型一 純量線積分 & 面積分.pdf`（p.12）",
+      "back": "**答案**：$\\frac{\\pi}{6}(37\\sqrt{37} - 1)$\n\n**核心觀念／公式**：聯立曲面與平面求得 $xy$ 平面投影圓盤 $x^2 + y^2 \\le 9$（$0 \\le r \\le 3$），將曲面面積微元 $dS = \\sqrt{1 + f_x^2 + f_y^2}\\,dx\\,dy$ 轉為極座標 $\\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$，再以代換 $u = 1 + 4r^2$ 完成重積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.12）",
       "hint": "考點提示：純量線積分與曲面面積分（NB-CALC-481）",
       "mnemonic": "",
-      "pitfall": "$r=3 時 1+4r^2 = 37，勿誤算為 1+4\\cdot 3 = 13。$",
+      "pitfall": "代入上限 $r = 3$ 計算代換變數時，應為 $1 + 4r^2 = 1 + 4(9) = 37$，切勿誤算為 $1 + 4\\cdot 3 = 13$，亦勿漏乘極座標 Jacobian 因子 $r$。",
       "tags": [
         "刷題盲區",
         "忘記公式/定義"
@@ -67,7 +67,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-27T07:44:15.409Z",
-      "updatedAt": "2026-12-28T23:19:54.176Z"
+      "updatedAt": "2026-12-30T06:24:51.469Z"
     },
     {
       "id": "fc-e38b2073cf72",
@@ -75,10 +75,10 @@
       "subject": "微積分",
       "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
       "front": "【純量線積分與曲面面積分（NB-CALC-479）】$\\text{[例 16] Find the area of the surface of the portions of } x^2 + y^2 + z^2 = 4 \\text{ within the cylinder } (x-1)^2 + y^2 = 1.$",
-      "back": "**答案**：8\\pi - 16\n\n**核心觀念／公式**：題源：`題型一 純量線積分 & 面積分.pdf`（p.11）",
+      "back": "**答案**：$8\\pi - 16$\n\n**核心觀念／公式**：利用上下半球與左右對稱性，將總面積寫為 $4\\int_0^{\\pi/2}\\int_0^{2\\cos\\theta} \\frac{2r}{\\sqrt{4 - r^2}}\\,dr\\,d\\theta$，再以 $u = 4 - r^2$ 代換並利用第一象限 $\\sin\\theta \\ge 0$ 化簡積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.11）",
       "hint": "考點提示：純量線積分與曲面面積分（NB-CALC-479）",
       "mnemonic": "",
-      "pitfall": "$極座標角度區間應寫為 2\\int_0^{\\pi/2}\\int_0^{2\\cos\\theta}（或 \\int_{-\\pi/2}^{\\pi/2}\\int_0^{2\\cos\\theta}），不可寫成 \\int_0^\\pi\\int_0^{2\\cos\\theta}。$",
+      "pitfall": "極座標角度應採對稱形式 $2\\int_0^{\\pi/2}\\int_0^{2\\cos\\theta}$（切勿誤寫為 $\\int_0^\\pi$，且若寫成 $\\int_{-\\pi/2}^{\\pi/2}$ 則 $\\sqrt{4\\sin^2\\theta} = 2|\\sin\\theta|$ 不可省略絕對值，否則會少掉 $-16$ 項），同時別漏乘上下兩半球的 $2$ 倍。",
       "tags": [
         "刷題盲區",
         "答錯",
@@ -102,7 +102,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-27T07:44:15.409Z",
-      "updatedAt": "2026-12-28T23:19:54.176Z"
+      "updatedAt": "2026-12-30T06:24:51.469Z"
     },
     {
       "id": "fc-54bb90c0a2f5",
@@ -110,10 +110,10 @@
       "subject": "微積分",
       "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
       "front": "【純量線積分與曲面面積分（NB-CALC-469）】$\\text{[例 6] Find the area of the cap cut from the sphere } x^2 + y^2 + z^2 = 2 \\text{ by the cone } z = \\sqrt{x^2 + y^2}.$",
-      "back": "**答案**：$4\\pi - 2\\sqrt{2}\\pi$\n\n**核心觀念／公式**：題源：`題型一 純量線積分 & 面積分.pdf`（p.6）",
+      "back": "**答案**：$4\\pi - 2\\sqrt{2}\\pi$\n\n**核心觀念／公式**：聯立球面與圓錐得投影圓盤 $x^2 + y^2 \\le 1$，對上半球面 $z = \\sqrt{2 - x^2 - y^2}$ 求 $dS = \\frac{\\sqrt{2}}{\\sqrt{2 - r^2}}\\,r\\,dr\\,d\\theta$，再於 $r \\in [0, 1]$ 上積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.6）",
       "hint": "考點提示：純量線積分與曲面面積分（NB-CALC-469）",
       "mnemonic": "",
-      "pitfall": "$球半徑為 \\sqrt{2}（非 2），面積微元分子為 \\sqrt{2}；也可直接用球座標 dS=2\\sin\\phi\\,d\\phi\\,d\\theta 對 \\phi\\in[0,\\frac{\\pi}{4}] 積分驗算。$",
+      "pitfall": "球面 $x^2 + y^2 + z^2 = 2$ 的半徑為 $\\sqrt{2}$（而非 $2$），故 $dS$ 分子為 $\\sqrt{2}$；亦可用球座標 $dS = 2\\sin\\phi\\,d\\phi\\,d\\theta$ 在 $\\phi \\in \\left[0, \\frac{\\pi}{4}\\right]$ 上快速驗算。",
       "tags": [
         "刷題盲區",
         "答錯",
@@ -137,7 +137,7 @@
         "lastResponseMs": 0
       },
       "createdAt": "2026-12-27T07:44:15.409Z",
-      "updatedAt": "2026-12-28T23:19:54.176Z"
+      "updatedAt": "2026-12-30T06:24:51.469Z"
     },
     {
       "id": "fc-6898e2edc882",
@@ -2163,5 +2163,5 @@
     }
   },
   "dailyGoal": 20,
-  "updatedAt": "2026-12-28T23:19:54.176Z"
+  "updatedAt": "2026-12-30T06:24:51.469Z"
 }

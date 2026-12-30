@@ -1019,9 +1019,15 @@ export default function QuestionBankMindmap({
                                 <strong>標準答案：</strong>
                                 <KatexText content={prob.answerFormatted} />
                               </div>
+                              {prob.coreMethodFormatted && (
+                                <div className="qb-reveal-row">
+                                  <strong>核心思路：</strong>
+                                  <KatexText content={prob.coreMethodFormatted} />
+                                </div>
+                              )}
                               {prob.explanationFormatted && (
                                 <div className="qb-reveal-row">
-                                  <strong>核心解法：</strong>
+                                  <strong>完整詳解：</strong>
                                   <KatexText content={prob.explanationFormatted} />
                                 </div>
                               )}
