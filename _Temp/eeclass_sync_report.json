@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-31T18:22:07.991408+08:00",
+  "syncedAt": "2027-01-01T07:14:11.749139+08:00",
   "academicYear": "115",
   "coursesCount": 10,
   "newAnnouncementsCount": 0,
@@ -8,7 +8,7 @@
     {
       "id": "ann-dash-1",
       "bulletinId": "178745",
-      "date": "12-23",
+      "date": "26-12",
       "fullDate": "2026-12-23",
       "course": "統計學",
       "title": "Important Notice：Statistics Final Grades Now Available",
@@ -21,7 +21,7 @@
     {
       "id": "ann-dash-2",
       "bulletinId": "178727",
-      "date": "12-23",
+      "date": "26-12",
       "fullDate": "2026-12-23",
       "course": "通識地球物理",
       "title": "補充說明:公布於eeclass之總成績即為通識地球物理最終學期成績，請同學查閱。",
@@ -34,7 +34,7 @@
     {
       "id": "ann-dash-3",
       "bulletinId": "178560",
-      "date": "12-22",
+      "date": "26-12",
       "fullDate": "2026-12-22",
       "course": "通識地球物理",
       "title": "通識地球物理學期成績公布於eeclass之總成績，請同學查閱。",
@@ -47,7 +47,7 @@
     {
       "id": "ann-dash-4",
       "bulletinId": "178496",
-      "date": "12-22",
+      "date": "26-12",
       "fullDate": "2026-12-22",
       "course": "統計學",
       "title": "Important Notice: Final Assignment and Final Exam Grades",
@@ -60,7 +60,7 @@
     {
       "id": "ann-dash-5",
       "bulletinId": "178150",
-      "date": "12-18",
+      "date": "26-12",
       "fullDate": "2026-12-18",
       "course": "資料與檔案結構",
       "title": "期末考成績與閱卷公告",
@@ -82,22 +82,6 @@
       "author": "陳品瑞",
       "content": "各位同學，您好:\n2026/12/21 13:00-14:00(UTC+8)\n將進行通識地球物理學 期末考\n使用ee-class線上測驗\n考試題目 每題5分 ， 全對才給分\n助教 強烈建議 各位同學\n一定要試做 模擬考題 ， 熟悉如何操作\n模擬考題是讓各位熟悉如何操作，裡面答案不一定正確\n考試當天操作系統 不能接受任何切換視窗 (包含 LINE訊息彈出也會直接中斷考試 )\n強烈不建議使用單機雙螢幕考試 ，按到螢幕外會被記切換視窗 直接中斷考試\n當天 13:50會發email 提醒尚未繳交同學交卷\n當天助教會在上課教室，如果考試當天有任何問題\n可以到上課教室 綜教館122\n聯絡信箱: perry720851@gmail.com",
       "attachments": []
-    },
-    {
-      "id": "ann-41725-177941",
-      "bulletinId": "177941",
-      "date": "12-17",
-      "fullDate": "2026-12-17",
-      "course": "經濟學",
-      "title": "經濟學期末考注意事項",
-      "isHot": false,
-      "link": "https://ncueeclass.ncu.edu.tw/bulletin/177941",
-      "author": "何明哲",
-      "content": "本次期末考之教室分配名單已附於附件，請務必先行確認\n考試當天將於各教室公告座位表，請依規定入座\n考試時間：\n12/21(一) 9:00～11:50\n考試注意事項如下：\n請攜帶 學生證 及 書寫工具\n除上述物品外，其餘物品請於考試前放置於講台\n手機請調整為 靜音模式 ，並不得使用\n本次考試 教室 為：\n- 志希館 I_204\n- 管理二館 I1_105\n請同學遵守考場規定，預祝考試順利\n若有疑問歡迎隨時詢問\n1.\n2.",
-      "attachments": [
-        "I1-105學生名單.pdf",
-        "I-204學生名單.pdf"
-      ]
     },
     {
       "id": "ann-dash-1",
@@ -138,7 +122,7 @@
       "title": "統計學期末考試",
       "date": "2026-12-16",
       "time": "09:00 - 12:00",
-      "daysLeft": -15,
+      "daysLeft": -16,
       "scope": "Ch5 ~ Ch7；需攜帶工程用計算機；附 I204 座位表（I204_統計學期末考座位表.pdf）"
     },
     {
@@ -147,7 +131,7 @@
       "title": "資料結構期末考試",
       "date": "2026-12-18",
       "time": "9:00",
-      "daysLeft": -13,
+      "daysLeft": -14,
       "scope": "Ch3 (3-4~3-6, Slide 68~115 / PDF P.34~58)、Ch4 (4-1~4-5, Slide 1~84 / PDF P.1~42)、Ch5 (5-1~5-4, Slide 1~80 / PDF P.1~40)、Ch7 (7-1~7-6, Slide 1~76 / PDF P.1~38)；不含 Ch6；不可攜帶計算機／字典，不可使用鉛筆作答"
     },
     {
@@ -156,7 +140,7 @@
       "title": "經濟學期末考",
       "date": "2026-12-21",
       "time": "9:00～11:50",
-      "daysLeft": -10,
+      "daysLeft": -11,
       "scope": "Ch10~13 , Ch19~22, Ch28  惟通用全書的概念會重複出現, 並不在此限"
     },
     {
@@ -165,7 +149,7 @@
       "title": "通識地球物理期末考試",
       "date": "2026-12-21",
       "time": "13:00 - 14:00",
-      "daysLeft": -10,
+      "daysLeft": -11,
       "scope": "eeclass 公告：12/21 (一) 13:00 - 14:00 舉行期末考"
     },
     {
@@ -174,7 +158,7 @@
       "title": "作業系統期末考",
       "date": "2026-12-24",
       "time": "9:10~?",
-      "daysLeft": -7,
+      "daysLeft": -8,
       "scope": "Ch6~Ch8"
     }
   ],

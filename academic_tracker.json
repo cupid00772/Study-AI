@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-31T18:22:07.975903+08:00",
+  "last_updated": "2027-01-01T07:14:11.734990+08:00",
   "academic_year": "115",
   "courses": [
     {
@@ -4689,7 +4689,7 @@
     {
       "id": "ann-dash-1",
       "bulletinId": "178745",
-      "date": "12-23",
+      "date": "26-12",
       "fullDate": "2026-12-23",
       "course": "統計學",
       "title": "Important Notice：Statistics Final Grades Now Available",
@@ -4702,7 +4702,7 @@
     {
       "id": "ann-dash-2",
       "bulletinId": "178727",
-      "date": "12-23",
+      "date": "26-12",
       "fullDate": "2026-12-23",
       "course": "通識地球物理",
       "title": "補充說明:公布於eeclass之總成績即為通識地球物理最終學期成績，請同學查閱。",
@@ -4715,7 +4715,7 @@
     {
       "id": "ann-dash-3",
       "bulletinId": "178560",
-      "date": "12-22",
+      "date": "26-12",
       "fullDate": "2026-12-22",
       "course": "通識地球物理",
       "title": "通識地球物理學期成績公布於eeclass之總成績，請同學查閱。",
@@ -4728,7 +4728,7 @@
     {
       "id": "ann-dash-4",
       "bulletinId": "178496",
-      "date": "12-22",
+      "date": "26-12",
       "fullDate": "2026-12-22",
       "course": "統計學",
       "title": "Important Notice: Final Assignment and Final Exam Grades",
@@ -4741,7 +4741,7 @@
     {
       "id": "ann-dash-5",
       "bulletinId": "178150",
-      "date": "12-18",
+      "date": "26-12",
       "fullDate": "2026-12-18",
       "course": "資料與檔案結構",
       "title": "期末考成績與閱卷公告",
@@ -5672,13 +5672,13 @@
         "type": "homework",
         "icon": "Briefcase",
         "title": "1151 英語授課課程 自我學習評估調查表National Central University Self-assessment (統計學 Statistics)",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=b1d38e9beff1864463728981016c845e"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=1b420fb662a0cef0f55fabfe155678d6"
       }
     ],
     "latest_announcements": [
       {
         "id": "ann-dash-1",
-        "date": "12-23",
+        "date": "26-12",
         "course": "統計學",
         "title": "Important Notice：Statistics Final Grades Now Available",
         "isHot": true,
@@ -5688,7 +5688,7 @@
       },
       {
         "id": "ann-dash-2",
-        "date": "12-23",
+        "date": "26-12",
         "course": "通識地球物理",
         "title": "補充說明:公布於eeclass之總成績即為通識地球物理最終學期成績，請同學查閱。",
         "isHot": true,
@@ -5698,7 +5698,7 @@
       },
       {
         "id": "ann-dash-3",
-        "date": "12-22",
+        "date": "26-12",
         "course": "通識地球物理",
         "title": "通識地球物理學期成績公布於eeclass之總成績，請同學查閱。",
         "isHot": true,
@@ -5708,7 +5708,7 @@
       },
       {
         "id": "ann-dash-4",
-        "date": "12-22",
+        "date": "26-12",
         "course": "統計學",
         "title": "Important Notice: Final Assignment and Final Exam Grades",
         "isHot": true,
@@ -5718,7 +5718,7 @@
       },
       {
         "id": "ann-dash-5",
-        "date": "12-18",
+        "date": "26-12",
         "course": "資料與檔案結構",
         "title": "期末考成績與閱卷公告",
         "isHot": true,
