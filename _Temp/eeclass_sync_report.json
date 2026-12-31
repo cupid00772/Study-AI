@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-30T07:42:13.880481+08:00",
+  "syncedAt": "2026-12-31T18:22:07.991408+08:00",
   "academicYear": "115",
   "coursesCount": 10,
   "newAnnouncementsCount": 0,
@@ -101,15 +101,15 @@
     },
     {
       "id": "ann-dash-1",
-      "bulletinId": "178954",
       "date": "12-25",
-      "fullDate": "2026-12-25",
-      "course": "經濟學",
-      "title": "學期總成績更新版",
-      "isHot": true,
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/178954",
+      "isHot": true,
+      "title": "學期總成績更新版",
       "author": "張李治華",
+      "course": "經濟學",
       "content": "各位同學大家好\n學期成績已異動完畢\n最低及格分為57分\n請各位同學仔細確認成績是否有誤\n若沒有疑問 代表你同意該成績登錄正確\n若有疑問 最遲請下周二前回信給助教\nRegards,\nJH",
+      "fullDate": "2026-12-25",
+      "bulletinId": "178954",
       "attachments": [
         "Final.pdf"
       ]
@@ -138,7 +138,7 @@
       "title": "統計學期末考試",
       "date": "2026-12-16",
       "time": "09:00 - 12:00",
-      "daysLeft": -14,
+      "daysLeft": -15,
       "scope": "Ch5 ~ Ch7；需攜帶工程用計算機；附 I204 座位表（I204_統計學期末考座位表.pdf）"
     },
     {
@@ -147,7 +147,7 @@
       "title": "資料結構期末考試",
       "date": "2026-12-18",
       "time": "9:00",
-      "daysLeft": -12,
+      "daysLeft": -13,
       "scope": "Ch3 (3-4~3-6, Slide 68~115 / PDF P.34~58)、Ch4 (4-1~4-5, Slide 1~84 / PDF P.1~42)、Ch5 (5-1~5-4, Slide 1~80 / PDF P.1~40)、Ch7 (7-1~7-6, Slide 1~76 / PDF P.1~38)；不含 Ch6；不可攜帶計算機／字典，不可使用鉛筆作答"
     },
     {
@@ -156,7 +156,7 @@
       "title": "經濟學期末考",
       "date": "2026-12-21",
       "time": "9:00～11:50",
-      "daysLeft": -9,
+      "daysLeft": -10,
       "scope": "Ch10~13 , Ch19~22, Ch28  惟通用全書的概念會重複出現, 並不在此限"
     },
     {
@@ -165,7 +165,7 @@
       "title": "通識地球物理期末考試",
       "date": "2026-12-21",
       "time": "13:00 - 14:00",
-      "daysLeft": -9,
+      "daysLeft": -10,
       "scope": "eeclass 公告：12/21 (一) 13:00 - 14:00 舉行期末考"
     },
     {
@@ -174,7 +174,7 @@
       "title": "作業系統期末考",
       "date": "2026-12-24",
       "time": "9:10~?",
-      "daysLeft": -6,
+      "daysLeft": -7,
       "scope": "Ch6~Ch8"
     }
   ],

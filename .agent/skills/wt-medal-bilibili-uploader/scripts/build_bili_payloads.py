@@ -118,13 +118,24 @@ def is_aircraft_name(veh: str) -> bool:
 
 
 def pad_ts(ts: str) -> str:
-    """Convert M:SS -> MM:SS so Bilibili auto-renders clickable jump links."""
+    """Convert M:SS -> MM:SS for Bilibili chapter text editor."""
     parts = ts.strip().split(":")
     if len(parts) == 2:
         return f"{int(parts[0]):02d}:{int(parts[1]):02d}"
     if len(parts) == 3:
         return f"{int(parts[0]):02d}:{int(parts[1]):02d}:{int(parts[2]):02d}"
     raise ValueError(f"Bad timestamp: {ts!r}")
+
+
+def bili_chapter_weighted_len(text: str) -> int:
+    """Match Bilibili chapter editor sg(str) length: CJK/non-ASCII=2 units, ASCII=1, ceil(units/2)."""
+    units = sum(2 if ord(ch) > 255 else 1 for ch in text)
+    return (units + 1) // 2
+
+
+def has_surrogate_emoji(text: str) -> bool:
+    """Match Bilibili chapter editor emoji check (code points >= U+10000 become UTF-16 surrogate pairs)."""
+    return any(ord(ch) > 0xFFFF for ch in text)
 
 
 def ts_to_sec(ts: str) -> int:
@@ -317,9 +328,9 @@ def build_bili_description(
     clip: dict[str, Any],
     total_kills: int,
     map_zh: str,
-    ts_block: str,
     include_specs: bool = False,
 ) -> str:
+    """Build clean Bilibili description WITHOUT timestamp blocks (chapters are added separately in 章节管理)."""
     _, nation_full, _ = NATION_ZH.get(clip["nation"], (clip["nation"], clip["nation"], clip["nation"]))
     br = str(clip["br"])
     nuke_num = clip.get("nuke_num")
@@ -337,9 +348,6 @@ def build_bili_description(
     lines = [
         f"{nation_full}{br} 陆战历史完整局（地图：{map_zh}）",
         f"本局战绩：{outcome}",
-        "",
-        "空降坐标：",
-        ts_block,
         "",
         "觉得打得还行求个三连～你们觉得这套权重现版本强度怎么样？",
     ]
@@ -369,7 +377,7 @@ def suggest_collection(clip: dict[str, Any]) -> str:
 
 
 def build_bili_chapters(spawns: list[list[Any]]) -> list[dict[str, Any]]:
-    """Build structured chapter items for Bilibili's post-review '分段章节' (progress-bar chapters)."""
+    """Build structured chapter items for Bilibili's native '章节管理' (progress-bar chapters)."""
     counts: dict[str, int] = {}
     chapters: list[dict[str, Any]] = []
     for item in spawns:
@@ -389,6 +397,11 @@ def build_bili_chapters(spawns: list[list[Any]]) -> list[dict[str, Any]]:
             label = f"{prefix}{veh}（{int(kills)}杀）"
         chapters.append({"start_sec": sec, "time": ts, "title": label})
     return chapters
+
+
+def format_chapters_text(chapters: list[dict[str, Any]]) -> str:
+    """Format chapters as newline-delimited 'MM:SS Title' lines for Bilibili's 章节文本编辑器."""
+    return "\n".join(f"{c['time']} {c['title']}" for c in chapters)
 
 
 def allocate_bili_slots(
@@ -566,10 +579,11 @@ def main() -> int:
 
         map_zh, map_mapped = zh_map_name(str(clip["map"]))
         title, style_used = build_bili_title(clip, total_kills, map_zh, style=args.title_style)
-        ts_block = format_bili_timestamps(spawns)
         chapters = build_bili_chapters(spawns)
+        chapters_eligible = 2 <= len(chapters) <= 10
+        chapters_text = format_chapters_text(chapters) if chapters_eligible else ""
         description = build_bili_description(
-            clip, total_kills, map_zh, ts_block, include_specs=include_specs
+            clip, total_kills, map_zh, include_specs=include_specs
         )
         tags = build_bili_tags(clip, total_kills, map_zh)
         dynamic = to_simplified(str(clip.get("bili_dynamic") or build_dynamic_copy(clip, total_kills, map_zh)))
@@ -623,11 +637,28 @@ def main() -> int:
             clip_warns.append(
                 f"Description length {len(description)} > 250 chars (OK on web UI, may exceed OpenAPI limit)"
             )
-        if not ts_block.startswith("00:00 "):
-            clip_errs.append("First timestamp must start with '00:00 '")
+        if not chapters or chapters[0]["time"] != "00:00":
+            clip_errs.append("First spawn timestamp must start with '00:00'")
         ts_secs = [ts_to_sec(str(s[0])) for s in spawns]
         if ts_secs != sorted(ts_secs) or len(set(ts_secs)) != len(ts_secs):
             clip_errs.append(f"Non-monotonic or duplicate timestamps: {spawns}")
+        if len(chapters) > 10:
+            clip_errs.append(f"Chapter count {len(chapters)} exceeds Bilibili 章节管理 limit (max 10)")
+        elif len(chapters) < 2:
+            clip_warns.append("Only 1 spawn (single-vehicle non-nuke); Bilibili 章节管理 requires 2-10 chapters (will skip)")
+        else:
+            for ci, ch in enumerate(chapters):
+                wlen = bili_chapter_weighted_len(ch["title"])
+                if wlen > 16:
+                    clip_errs.append(
+                        f"Chapter #{ci+1} title exceeds Bilibili 16-char weighted limit ({wlen}): {ch['title']!r}"
+                    )
+                if has_surrogate_emoji(ch["title"]):
+                    clip_errs.append(f"Chapter #{ci+1} contains disallowed emoji/special char: {ch['title']!r}")
+                if ci + 1 < len(chapters) and (chapters[ci + 1]["start_sec"] - ch["start_sec"]) < 5:
+                    clip_errs.append(
+                        f"Chapter #{ci+1}->{ci+2} interval < 5s ({ch['time']} -> {chapters[ci+1]['time']})"
+                    )
         if expected_kills is not None and total_kills != int(expected_kills) and not clip.get("kill_override_reason"):
             clip_errs.append(f"Kill mismatch: verified={total_kills} != expected={expected_kills}")
 
@@ -656,7 +687,12 @@ def main() -> int:
                 "description": description,
                 "description_len": len(description),
                 "chapters": chapters,
-                "chapters_note": "Add native progress-bar chapters after review passes (创作中心->稿件管理->更多->个性化配置->分段章节)",
+                "chapters_eligible": chapters_eligible,
+                "chapters_text": chapters_text,
+                "chapters_note": (
+                    "Sync via bili_uploader_bot.py chapters (创作中心->视频管理->更多->章节管理->章节文本编辑器; "
+                    "works for both 已发布 and 定时发布; requires 2-10 chapters, <=16 weighted chars, >=5s gap)"
+                ),
                 "tags": tags,
                 "dynamic": dynamic,
                 "collection": collection,

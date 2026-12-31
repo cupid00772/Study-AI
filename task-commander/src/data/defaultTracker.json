@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-30T11:42:03.622012+08:00",
+  "last_updated": "2026-12-31T18:22:07.975903+08:00",
   "academic_year": "115",
   "courses": [
     {
@@ -4981,15 +4981,15 @@
     },
     {
       "id": "ann-dash-1",
-      "bulletinId": "178954",
       "date": "12-25",
-      "fullDate": "2026-12-25",
-      "course": "經濟學",
-      "title": "學期總成績更新版",
-      "isHot": true,
       "link": "https://ncueeclass.ncu.edu.tw/bulletin/178954",
+      "isHot": true,
+      "title": "學期總成績更新版",
       "author": "張李治華",
+      "course": "經濟學",
       "content": "各位同學大家好\n學期成績已異動完畢\n最低及格分為57分\n請各位同學仔細確認成績是否有誤\n若沒有疑問 代表你同意該成績登錄正確\n若有疑問 最遲請下周二前回信給助教\nRegards,\nJH",
+      "fullDate": "2026-12-25",
+      "bulletinId": "178954",
       "attachments": [
         "Final.pdf"
       ]
@@ -5672,7 +5672,7 @@
         "type": "homework",
         "icon": "Briefcase",
         "title": "1151 英語授課課程 自我學習評估調查表National Central University Self-assessment (統計學 Statistics)",
-        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=d5fdb7ea018fc499f533a9e79a96e205"
+        "link": "https://ncueeclass.ncu.edu.tw/assessment/3515/?courseId=41741&_lock=courseId&ajaxAuth=b1d38e9beff1864463728981016c845e"
       }
     ],
     "latest_announcements": [

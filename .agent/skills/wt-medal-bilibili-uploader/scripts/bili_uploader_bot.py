@@ -38,7 +38,9 @@ from bili_config import (
 )
 
 UPLOAD_URL = "https://member.bilibili.com/platform/upload/video/frame"
+EDIT_URL = "https://member.bilibili.com/platform/upload/video/frame?type=edit&bvid={bvid}"
 MANAGE_URL = "https://member.bilibili.com/platform/upload-manager/article"
+CHAPTER_URL = "https://member.bilibili.com/platform/upload-manager/article/chapterSetting?bvid={bvid}"
 
 
 def get_cdp_url(port: int) -> str:
@@ -595,6 +597,633 @@ def cmd_upload(args: argparse.Namespace) -> int:
     return 0
 
 
+def bili_chapter_weighted_len(text: str) -> int:
+    """Match Bilibili chapter editor sg(str) length: CJK/non-ASCII=2 units, ASCII=1, ceil(units/2)."""
+    units = sum(2 if ord(ch) > 255 else 1 for ch in text)
+    return (units + 1) // 2
+
+
+def format_sec_ts(sec: int) -> str:
+    sec = max(0, int(sec))
+    h, rem = divmod(sec, 3600)
+    m, s = divmod(rem, 60)
+    if h > 0:
+        return f"{h:02d}:{m:02d}:{s:02d}"
+    return f"{m:02d}:{s:02d}"
+
+
+def fetch_bili_archives(page: Page, max_pages: int = 15) -> list[dict[str, Any]]:
+    """Fetch published + scheduled (进行中) archives from authenticated Creator Center."""
+    if "member.bilibili.com" not in (page.url or ""):
+        try:
+            page.goto(MANAGE_URL, wait_until="domcontentloaded", timeout=60000)
+        except Exception:
+            page.goto(MANAGE_URL, wait_until="commit", timeout=30000)
+        time.sleep(2.5)
+    return page.evaluate(
+        """async (maxPages) => {
+            const out = [];
+            for (let pn = 1; pn <= maxPages; pn++) {
+                const r = await fetch(
+                    `https://member.bilibili.com/x/web/archives?status=is_pubing,pubed,not_pubed&pn=${pn}&ps=20&coop=1&interactive=1&client_type=1`,
+                    { credentials: 'include' }
+                ).then(x => x.json());
+                const items = (r.data && r.data.arc_audits) || [];
+                for (const it of items) {
+                    const a = it.Archive || {};
+                    out.push({
+                        aid: a.aid,
+                        bvid: a.bvid,
+                        title: a.title || '',
+                        state: a.state,
+                        state_desc: a.state_desc || '',
+                        dtime: a.dtime || 0,
+                        duration: a.duration || 0,
+                        desc: a.desc || '',
+                    });
+                }
+                if (items.length < 20) break;
+            }
+            return out;
+        }""",
+        max_pages,
+    )
+
+
+def fetch_video_chapter_state(page: Page, bvid: str) -> dict[str, Any]:
+    """Query Bilibili view + allcards APIs for a video's cid, duration, and existing chapter cards."""
+    return page.evaluate(
+        """async (bvid) => {
+            const v = await fetch(
+                `https://api.bilibili.com/x/web-interface/view?bvid=${encodeURIComponent(bvid)}&source=creative_center_player`,
+                { credentials: 'include' }
+            ).then(r => r.json());
+            const d = v.data || {};
+            const aid = d.aid || 0;
+            const cid = d.cid || ((d.pages && d.pages[0] && d.pages[0].cid) || 0);
+            const duration = d.duration || 0;
+            if (!aid || !cid) {
+                return { ok: false, error: v.message || 'missing aid/cid', aid, cid, duration, existing_count: 0, existing_chapters: [] };
+            }
+            const ac = await fetch(
+                `https://member.bilibili.com/x/web/allcards?aid=${aid}&cid=${cid}`,
+                { credentials: 'include' }
+            ).then(r => r.json());
+            const catalog = (ac.data && ac.data.catalog) || [];
+            const chEntry = catalog.find(c => c.type === 2) || null;
+            const cards = (chEntry && chEntry.cards) || [];
+            return {
+                ok: true,
+                aid,
+                cid,
+                duration,
+                title: d.title || '',
+                existing_count: cards.length,
+                existing_chapters: cards,
+                permanent: chEntry ? chEntry.permanent : null,
+            };
+        }""",
+        bvid,
+    )
+
+
+def prepare_chapters_for_bili(
+    chapters: list[dict[str, Any]], video_duration: int
+) -> tuple[list[dict[str, Any]], list[str], str | None]:
+    """Validate & adjust chapter list against live Bilibili 章节管理 rules (2-10 chapters, <=16w, >=5s)."""
+    notes: list[str] = []
+    if len(chapters) < 2:
+        return [], notes, "SKIP_SINGLE_CHAPTER"
+    if len(chapters) > 10:
+        return [], notes, f"ERROR_CHAPTER_COUNT:{len(chapters)}>10"
+    if video_duration and video_duration <= 60:
+        return [], notes, f"SKIP_TOO_SHORT:{video_duration}s"
+
+    adjusted = [dict(c) for c in chapters]
+    if video_duration and video_duration > 60:
+        last = adjusted[-1]
+        if int(last["start_sec"]) > video_duration - 5:
+            new_sec = video_duration - 5
+            if new_sec - int(adjusted[-2]["start_sec"]) < 5:
+                return [], notes, f"ERROR_FINAL_GAP_UNFIXABLE:dur={video_duration}s"
+            old_ts = last["time"]
+            last["start_sec"] = new_sec
+            last["time"] = format_sec_ts(new_sec)
+            notes.append(f"Adjusted last chapter {old_ts} -> {last['time']} (dur={video_duration}s, >=5s rule)")
+
+    for i, ch in enumerate(adjusted):
+        title = str(ch["title"]).strip()
+        wlen = bili_chapter_weighted_len(title)
+        if not title:
+            return [], notes, f"ERROR_EMPTY_TITLE:{i}"
+        if wlen > 16:
+            return [], notes, f"ERROR_TITLE_TOO_LONG:{wlen}>16:{title}"
+        if any(ord(c) > 0xFFFF for c in title):
+            return [], notes, f"ERROR_EMOJI_IN_TITLE:{title}"
+        s = int(ch["start_sec"])
+        nxt = int(adjusted[i + 1]["start_sec"]) if i + 1 < len(adjusted) else (video_duration or s + 10)
+        if nxt - s < 5:
+            return [], notes, f"ERROR_SHORT_GAP:{ch['time']}({nxt - s}s<5s)"
+
+    return adjusted, notes, None
+
+
+def sync_chapters_for_video(
+    page: Page,
+    bvid: str,
+    idx: int,
+    chapters: list[dict[str, Any]],
+    shots_dir: pathlib.Path,
+    confirm_submit: bool,
+    default_show_app: bool | None = None,
+) -> dict[str, Any]:
+    """Open Bilibili 章节管理 for bvid, populate via 章节文本编辑器, and optionally click 保存."""
+    url = CHAPTER_URL.format(bvid=bvid)
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    except Exception:
+        page.goto(url, wait_until="commit", timeout=30000)
+    time.sleep(2.5)
+    gate = check_login_or_captcha(page)
+    if gate:
+        return {"status": gate}
+
+    page.set_viewport_size({"width": 1280, "height": 900})
+    fl = page.frame_locator('iframe[src*="scene=chapter"]')
+    ed_btn = fl.locator("text=章节文本编辑器").first
+    ed_btn.wait_for(state="visible", timeout=25000)
+    time.sleep(1.0)
+
+    ed_btn.click()
+    ta = fl.locator("textarea.text-area").first
+    ta.wait_for(state="visible", timeout=10000)
+    chapters_text = "\n".join(f"{c['time']} {c['title']}" for c in chapters)
+    ta.click()
+    ta.fill(chapters_text)
+    time.sleep(0.4)
+
+    convert_btn = fl.locator('button.save-button:has-text("转换成章节列表")').first
+    convert_btn.click()
+    time.sleep(1.5)
+
+    # Ensure modal closed cleanly (if still open, validation failed)
+    if ta.is_visible():
+        err_txt = fl.locator("body").inner_text()[:800]
+        raise RuntimeError(f"Chapter text editor validation failed for {bvid}: {err_txt!r}")
+
+    # Verify converted card count
+    card_count = fl.locator(".chapter-box-card").count()
+    if card_count != len(chapters):
+        raise RuntimeError(
+            f"Converted chapter card count mismatch for {bvid}: got {card_count}, expected {len(chapters)}"
+        )
+
+    # Optional: toggle 播放器默认展示章节 (App default display) if explicitly requested
+    if default_show_app is not None:
+        chk = fl.locator(".chapter-manager-checkbox").first
+        if chk.count() > 0:
+            is_on = chk.locator(".chapter-manager-checkbox-selected").count() > 0
+            if is_on != default_show_app:
+                chk.click()
+                time.sleep(0.4)
+
+    shots_dir.mkdir(parents=True, exist_ok=True)
+    if not confirm_submit:
+        shot = shots_dir / f"bili_chapter_dryrun_{idx:02d}_{bvid}.png"
+        try:
+            page.screenshot(path=str(shot), timeout=15000)
+        except Exception as exc:
+            print(f"  [WARN] dryrun screenshot skipped for {bvid}: {exc}", flush=True)
+        return {
+            "status": "DRY_RUN_READY",
+            "bvid": bvid,
+            "chapters_count": card_count,
+            "chapters_text": chapters_text,
+            "screenshot": str(shot),
+        }
+
+    save_btn = fl.locator(".chapter-manager-save-btn").first
+    save_btn.wait_for(state="visible", timeout=10000)
+    save_btn.click()
+    time.sleep(2.5)
+
+    # Verify persistence via /x/web/allcards
+    verified_count = 0
+    for _ in range(5):
+        st = fetch_video_chapter_state(page, bvid)
+        verified_count = int(st.get("existing_count") or 0)
+        if verified_count == len(chapters):
+            break
+        time.sleep(1.5)
+
+    shot = shots_dir / f"bili_chapter_saved_{idx:02d}_{bvid}.png"
+    try:
+        page.screenshot(path=str(shot), timeout=15000)
+    except Exception:
+        pass
+
+    if verified_count != len(chapters):
+        raise RuntimeError(
+            f"Chapter save verification failed for {bvid}: allcards returned {verified_count}, expected {len(chapters)}"
+        )
+
+    return {
+        "status": "CHAPTERS_SAVED",
+        "bvid": bvid,
+        "chapters_count": verified_count,
+        "chapters_text": chapters_text,
+        "screenshot": str(shot),
+        "chapters_synced_at": datetime.datetime.now().astimezone().isoformat(),
+    }
+
+
+def cmd_chapters(args: argparse.Namespace) -> int:
+    cfg = get_bili_config()
+    work_dir = pathlib.Path(cfg["work_dir"])
+    shots_dir = work_dir / "bili_shots"
+
+    # Load one or more payload files (later files win on duplicate filename)
+    items_by_title: dict[str, dict[str, Any]] = {}
+    for pf in args.payloads:
+        p = pathlib.Path(pf)
+        if not p.exists():
+            raise FileNotFoundError(f"Payload file not found: {p}")
+        for it in json.loads(p.read_text(encoding="utf-8")):
+            items_by_title[it["title"]] = it
+
+    bvid_filter = set(args.bvid or [])
+    history = load_bili_history(work_dir)
+    cdp_url = ensure_bili_chrome_cdp()
+
+    counts = {
+        "saved": 0,
+        "dry_run": 0,
+        "skipped_existing": 0,
+        "skipped_single": 0,
+        "errors": 0,
+    }
+
+    with sync_playwright() as p:
+        browser = p.chromium.connect_over_cdp(cdp_url)
+        context = browser.contexts[0]
+        page = get_bili_page(context, MANAGE_URL)
+        try:
+            page.goto(MANAGE_URL, wait_until="domcontentloaded", timeout=60000)
+        except Exception:
+            page.goto(MANAGE_URL, wait_until="commit", timeout=30000)
+        time.sleep(3.0)
+
+        gate = check_login_or_captcha(page)
+        if gate == "LOGIN_REQUIRED":
+            print("STATUS: LOGIN_REQUIRED")
+            return 2
+        if gate == "CAPTCHA_REQUIRED":
+            print("STATUS: CAPTCHA_REQUIRED")
+            return 4
+
+        archives = fetch_bili_archives(page)
+        matched_pairs: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        for arc in archives:
+            if bvid_filter and arc["bvid"] not in bvid_filter:
+                continue
+            item = items_by_title.get(arc["title"])
+            if item:
+                matched_pairs.append((arc, item))
+        matched_pairs.sort(key=lambda pair: int(pair[1].get("index", 9999)))
+
+        print(
+            f"Found {len(archives)} Bilibili archive(s), matched {len(matched_pairs)} payload(s) "
+            f"(confirm_submit={args.confirm_submit}, overwrite={args.overwrite}).",
+            flush=True,
+        )
+
+        processed = 0
+        for arc, item in matched_pairs:
+            if args.limit and processed >= args.limit:
+                print(f"[LIMIT] Reached --limit={args.limit}, stopping cleanly.")
+                break
+
+            idx = int(item.get("index", 0))
+            bvid = arc["bvid"]
+            title = arc["title"]
+            state_desc = arc.get("state_desc", "")
+            raw_chapters = item.get("chapters") or []
+
+            st_info = fetch_video_chapter_state(page, bvid)
+            dur = int(st_info.get("duration") or arc.get("duration") or 0)
+            existing_cnt = int(st_info.get("existing_count") or 0)
+
+            if existing_cnt > 0 and not args.overwrite:
+                print(f"  [SKIP_EXISTING] #{idx:02d} {bvid} ({state_desc}) already has {existing_cnt} chapters | {title}")
+                counts["skipped_existing"] += 1
+                continue
+
+            adj_chapters, notes, reason = prepare_chapters_for_bili(raw_chapters, dur)
+            if reason == "SKIP_SINGLE_CHAPTER":
+                print(f"  [SKIP_SINGLE]   #{idx:02d} {bvid} ({state_desc}) only 1 spawn (Bilibili requires 2-10) | {title}")
+                counts["skipped_single"] += 1
+                continue
+            if reason:
+                print(f"  [ERROR]         #{idx:02d} {bvid} ({state_desc}) {reason} | {title}")
+                counts["errors"] += 1
+                continue
+
+            print(
+                f"\n=== Chapter Sync #{idx:02d} {bvid} [{state_desc}] ({len(adj_chapters)} ch, {dur}s): {title} ===",
+                flush=True,
+            )
+            for n in notes:
+                print(f"  [NOTE] {n}", flush=True)
+            for c in adj_chapters:
+                print(f"    {c['time']} {c['title']}", flush=True)
+
+            try:
+                res = sync_chapters_for_video(
+                    page,
+                    bvid=bvid,
+                    idx=idx,
+                    chapters=adj_chapters,
+                    shots_dir=shots_dir,
+                    confirm_submit=args.confirm_submit,
+                    default_show_app=args.default_show_app,
+                )
+            except Exception as exc:
+                print(f"  [ERROR] #{idx:02d} {bvid}: {exc}", flush=True)
+                counts["errors"] += 1
+                continue
+
+            st = res.get("status")
+            if st in ("LOGIN_REQUIRED", "CAPTCHA_REQUIRED"):
+                print(f"STATUS: {st}", flush=True)
+                return 2 if st == "LOGIN_REQUIRED" else 4
+
+            if st == "CHAPTERS_SAVED":
+                counts["saved"] += 1
+                processed += 1
+                fn = item["filename"]
+                if fn in history:
+                    rec = dict(history[fn])
+                    rec.update(
+                        {
+                            "bvid": bvid,
+                            "chapters_synced": True,
+                            "chapters_count": res["chapters_count"],
+                            "chapters_synced_at": res["chapters_synced_at"],
+                        }
+                    )
+                    save_bili_history_entry(work_dir, fn, rec)
+                    history[fn] = rec
+                print(f"  [SAVED] #{idx:02d} {bvid} -> {res['chapters_count']} chapters verified via allcards", flush=True)
+            elif st == "DRY_RUN_READY":
+                counts["dry_run"] += 1
+                processed += 1
+                print(f"  [DRY-RUN] #{idx:02d} {bvid} converted {res['chapters_count']} chapters -> {res['screenshot']}", flush=True)
+            time.sleep(1.5)
+
+    print(f"\nChapter Sync Summary: {json.dumps(counts, ensure_ascii=False)}")
+    return 1 if counts["errors"] > 0 else 0
+
+
+def edit_description_for_video(
+    page: Page,
+    arc: dict[str, Any],
+    idx: int,
+    new_desc: str,
+    shots_dir: pathlib.Path,
+    confirm_submit: bool,
+) -> dict[str, Any]:
+    """Open Bilibili edit page for bvid, replace ONLY description, preserve title/decl/schedule, and submit."""
+    bvid = arc["bvid"]
+    expected_title = arc["title"]
+    orig_dtime = int(arc.get("dtime") or 0)
+    url = EDIT_URL.format(bvid=bvid)
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    except Exception:
+        page.goto(url, wait_until="commit", timeout=30000)
+    time.sleep(2.5)
+    gate = check_login_or_captcha(page)
+    if gate:
+        return {"status": gate}
+
+    page.set_viewport_size({"width": 1280, "height": 900})
+    title_in = page.locator('input.input-val[placeholder="请输入稿件标题"]').first
+    title_in.wait_for(state="visible", timeout=25000)
+    time.sleep(1.5)
+    dismiss_tips(page)
+
+    actual_title = title_in.input_value().strip()
+    if actual_title != expected_title:
+        raise RuntimeError(f"Edit title mismatch on {bvid}: {actual_title!r} != {expected_title!r}")
+
+    decl_in = page.locator('input[placeholder*="创作声明"]').first
+    actual_decl = decl_in.input_value().strip() if decl_in.count() > 0 else ""
+    if actual_decl != "内容无需标注":
+        raise RuntimeError(f"Declaration mismatch on {bvid}: {actual_decl!r}")
+
+    # Capture original schedule UI state if scheduled (dtime > 0)
+    orig_sched_str = None
+    if orig_dtime > 0:
+        sw = page.locator(".time-container .switch-container").first
+        if "switch-container-active" not in (sw.get_attribute("class") or ""):
+            raise RuntimeError(f"Scheduled video {bvid} lost active schedule switch on edit page!")
+        sd = page.locator(".date-picker-date .date-show").first.inner_text().strip()
+        st = page.locator(".date-picker-timer .date-show").first.inner_text().strip()
+        orig_sched_str = f"{sd} {st}"
+
+    # Replace description cleanly in Quill editor
+    desc_el = page.locator('div.ql-editor[data-placeholder*="填写更全面的相关信息"]').first
+    desc_el.scroll_into_view_if_needed()
+    desc_el.click()
+    page.keyboard.press("Control+a")
+    page.keyboard.press("Backspace")
+    page.keyboard.insert_text(new_desc)
+    time.sleep(0.4)
+
+    live_desc = desc_el.inner_text().strip()
+    if "空降坐标" in live_desc or "00:00" in live_desc:
+        raise RuntimeError(f"Description still contains timestamps on {bvid}: {live_desc!r}")
+    if "本局战绩" not in live_desc:
+        raise RuntimeError(f"Description missing expected body on {bvid}: {live_desc!r}")
+
+    # Re-verify schedule untouched before submit
+    if orig_dtime > 0:
+        sw = page.locator(".time-container .switch-container").first
+        if "switch-container-active" not in (sw.get_attribute("class") or ""):
+            raise RuntimeError(f"Scheduled switch deactivated after edit on {bvid}!")
+        sd = page.locator(".date-picker-date .date-show").first.inner_text().strip()
+        st = page.locator(".date-picker-timer .date-show").first.inner_text().strip()
+        if f"{sd} {st}" != orig_sched_str:
+            raise RuntimeError(f"Schedule drifted on {bvid}: {sd} {st} != {orig_sched_str}")
+
+    shots_dir.mkdir(parents=True, exist_ok=True)
+    if not confirm_submit:
+        shot = shots_dir / f"bili_desc_dryrun_{idx:02d}_{bvid}.png"
+        try:
+            page.screenshot(path=str(shot), timeout=15000)
+        except Exception:
+            pass
+        return {
+            "status": "DRY_RUN_READY",
+            "bvid": bvid,
+            "schedule": orig_sched_str,
+            "screenshot": str(shot),
+        }
+
+    gate = check_login_or_captcha(page)
+    if gate:
+        return {"status": gate}
+
+    submit_btn = page.locator("span.submit-add").first
+    submit_btn.scroll_into_view_if_needed()
+    submit_btn.click()
+    time.sleep(3.5)
+
+    gate = check_login_or_captcha(page)
+    if gate:
+        return {"status": gate}
+
+    txt_after = page.evaluate("() => (document.body.innerText || '').slice(0, 3000)")
+    if not any(k in txt_after for k in ("稿件投递成功", "修改成功", "提交成功", "投稿成功", "发布成功")):
+        shot = shots_dir / f"bili_desc_err_{idx:02d}_{bvid}.png"
+        try:
+            page.screenshot(path=str(shot), timeout=15000)
+        except Exception:
+            pass
+        raise RuntimeError(f"Edit submit confirmation missing on {bvid} (inspect {shot}): {txt_after[:240]!r}")
+
+    return {
+        "status": "DESC_UPDATED",
+        "bvid": bvid,
+        "schedule": orig_sched_str,
+        "desc_cleaned_at": datetime.datetime.now().astimezone().isoformat(),
+    }
+
+
+def cmd_clean_desc(args: argparse.Namespace) -> int:
+    cfg = get_bili_config()
+    work_dir = pathlib.Path(cfg["work_dir"])
+    shots_dir = work_dir / "bili_shots"
+
+    items_by_title: dict[str, dict[str, Any]] = {}
+    for pf in args.payloads:
+        p = pathlib.Path(pf)
+        if not p.exists():
+            raise FileNotFoundError(f"Payload file not found: {p}")
+        for it in json.loads(p.read_text(encoding="utf-8")):
+            items_by_title[it["title"]] = it
+
+    bvid_filter = set(args.bvid or [])
+    history = load_bili_history(work_dir)
+    cdp_url = ensure_bili_chrome_cdp()
+
+    counts = {"updated": 0, "dry_run": 0, "skipped_clean": 0, "errors": 0}
+
+    with sync_playwright() as p:
+        browser = p.chromium.connect_over_cdp(cdp_url)
+        context = browser.contexts[0]
+        page = get_bili_page(context, MANAGE_URL)
+        try:
+            page.goto(MANAGE_URL, wait_until="domcontentloaded", timeout=60000)
+        except Exception:
+            page.goto(MANAGE_URL, wait_until="commit", timeout=30000)
+        time.sleep(3.0)
+
+        gate = check_login_or_captcha(page)
+        if gate == "LOGIN_REQUIRED":
+            print("STATUS: LOGIN_REQUIRED")
+            return 2
+        if gate == "CAPTCHA_REQUIRED":
+            print("STATUS: CAPTCHA_REQUIRED")
+            return 4
+
+        archives = fetch_bili_archives(page)
+        matched: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        for arc in archives:
+            if bvid_filter and arc["bvid"] not in bvid_filter:
+                continue
+            item = items_by_title.get(arc["title"])
+            if item:
+                matched.append((arc, item))
+        matched.sort(key=lambda pair: int(pair[1].get("index", 9999)))
+
+        print(
+            f"Found {len(archives)} archive(s), matched {len(matched)} payload(s) "
+            f"(confirm_submit={args.confirm_submit}).",
+            flush=True,
+        )
+
+        processed = 0
+        for arc, item in matched:
+            if args.limit and processed >= args.limit:
+                print(f"[LIMIT] Reached --limit={args.limit}, stopping cleanly.")
+                break
+
+            idx = int(item.get("index", 0))
+            bvid = arc["bvid"]
+            title = arc["title"]
+            live_desc = arc.get("desc") or ""
+            new_desc = item.get("description") or ""
+
+            if "空降坐标" in new_desc:
+                print(f"  [ERROR] #{idx:02d} {bvid} payload description still contains 空降坐标!", flush=True)
+                counts["errors"] += 1
+                continue
+
+            if "空降坐标" not in live_desc and not args.force:
+                print(f"  [SKIP_CLEAN] #{idx:02d} {bvid} ({arc.get('state_desc')}) already clean | {title}")
+                counts["skipped_clean"] += 1
+                continue
+
+            print(
+                f"\n=== Clean Desc #{idx:02d} {bvid} [{arc.get('state_desc')}] (dtime={arc.get('dtime')}): {title} ===",
+                flush=True,
+            )
+            try:
+                res = edit_description_for_video(
+                    page,
+                    arc=arc,
+                    idx=idx,
+                    new_desc=new_desc,
+                    shots_dir=shots_dir,
+                    confirm_submit=args.confirm_submit,
+                )
+            except Exception as exc:
+                print(f"  [ERROR] #{idx:02d} {bvid}: {exc}", flush=True)
+                counts["errors"] += 1
+                continue
+
+            st = res.get("status")
+            if st in ("LOGIN_REQUIRED", "CAPTCHA_REQUIRED"):
+                print(f"STATUS: {st}", flush=True)
+                return 2 if st == "LOGIN_REQUIRED" else 4
+
+            if st == "DESC_UPDATED":
+                counts["updated"] += 1
+                processed += 1
+                fn = item["filename"]
+                if fn in history:
+                    rec = dict(history[fn])
+                    rec.update(
+                        {
+                            "bvid": bvid,
+                            "desc_cleaned": True,
+                            "desc_cleaned_at": res["desc_cleaned_at"],
+                        }
+                    )
+                    save_bili_history_entry(work_dir, fn, rec)
+                    history[fn] = rec
+                print(f"  [UPDATED] #{idx:02d} {bvid} (sched={res.get('schedule')})", flush=True)
+            elif st == "DRY_RUN_READY":
+                counts["dry_run"] += 1
+                processed += 1
+                print(f"  [DRY-RUN] #{idx:02d} {bvid} (sched={res.get('schedule')}) -> {res['screenshot']}", flush=True)
+            time.sleep(2.0)
+
+    print(f"\nClean Desc Summary: {json.dumps(counts, ensure_ascii=False)}")
+    return 1 if counts["errors"] > 0 else 0
+
+
 def main() -> int:
     cfg = get_bili_config()
     work_dir = pathlib.Path(cfg["work_dir"])
@@ -611,9 +1240,44 @@ def main() -> int:
     p_up.add_argument("--confirm-submit", action="store_true", help="Actually click submit")
     p_up.add_argument("--no-wait-upload", action="store_true", help="Submit without waiting for 100%% upload")
 
+    p_ch = sub.add_parser("chapters", help="Sync native Bilibili 章节管理 progress-bar chapters")
+    p_ch.add_argument(
+        "--payloads",
+        nargs="+",
+        default=[str(work_dir / "bili_payloads_new.json")],
+        help="One or more bili_payloads*.json files",
+    )
+    p_ch.add_argument("--bvid", nargs="*", default=None, help="Optional filter for specific BV IDs")
+    p_ch.add_argument("--limit", type=int, default=0, help="Max videos to process per run (0 = all)")
+    p_ch.add_argument("--overwrite", action="store_true", help="Overwrite videos that already have chapters")
+    p_ch.add_argument("--confirm-submit", action="store_true", help="Actually click 保存 and verify")
+    p_ch.add_argument(
+        "--default-show-app",
+        dest="default_show_app",
+        action="store_true",
+        default=None,
+        help="Enable 播放器默认展示章节 (App default progress bar)",
+    )
+
+    p_cd = sub.add_parser("clean-desc", help="Remove 空降坐标 from existing Bilibili video descriptions")
+    p_cd.add_argument(
+        "--payloads",
+        nargs="+",
+        default=[str(work_dir / "bili_payloads_new.json")],
+        help="One or more bili_payloads*.json files",
+    )
+    p_cd.add_argument("--bvid", nargs="*", default=None, help="Optional filter for specific BV IDs")
+    p_cd.add_argument("--limit", type=int, default=0, help="Max videos to edit per run (0 = all)")
+    p_cd.add_argument("--force", action="store_true", help="Edit even if live desc has no 空降坐标")
+    p_cd.add_argument("--confirm-submit", action="store_true", help="Actually submit edits (triggers re-review)")
+
     args = parser.parse_args()
     if args.cmd == "inspect":
         return cmd_inspect(args)
+    if args.cmd == "chapters":
+        return cmd_chapters(args)
+    if args.cmd == "clean-desc":
+        return cmd_clean_desc(args)
     return cmd_upload(args)
 
 
