@@ -1,7 +1,518 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T06:24:51.469Z",
+  "updatedAt": "2027-01-01T08:56:52.958Z",
   "history": [
+    {
+      "id": "att-1798790025478",
+      "examId": "bank-drill-微積分-1798790025474",
+      "examTitle": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (10 題)",
+      "subject": "微積分",
+      "mode": "bank_drill",
+      "relativePath": "",
+      "date": "2027-01-01",
+      "timestamp": "2027-01-01T08:56:24.753Z",
+      "updatedAt": "2027-01-01T08:56:52.958Z",
+      "earnedPoints": 70,
+      "maxPoints": 100,
+      "percentage": 70,
+      "elapsedSeconds": 3758,
+      "correctCount": 7,
+      "partialCount": 0,
+      "wrongCount": 2,
+      "pendingCount": 1,
+      "blindSpotCount": 4,
+      "confidentCorrect": 6,
+      "guessedCorrect": 0,
+      "forgotCount": 1,
+      "status": "partial_review",
+      "learningStatusSynced": false,
+      "responses": {
+        "drill-q-1-NB-CALC-473": {
+          "answer": "\\frac{13}{3} \\pi",
+          "confidence": "confident",
+          "selfGrade": "correct"
+        },
+        "drill-q-2-NB-CALC-492": {
+          "answer": "\\frac{49}{3}\\pi",
+          "confidence": "confident",
+          "selfGrade": "correct"
+        },
+        "drill-q-3-NB-CALC-483": {
+          "answer": "2\\pi t^2",
+          "confidence": "confident",
+          "selfGrade": "correct"
+        },
+        "drill-q-4-NB-CALC-489": {
+          "answer": "2^{15}\\pi",
+          "confidence": "confident",
+          "selfGrade": "wrong"
+        },
+        "drill-q-5-NB-CALC-468": {
+          "answer": "\\frac{13}{3} \\pi",
+          "confidence": "confident",
+          "selfGrade": "correct"
+        },
+        "drill-q-6-NB-CALC-469": {
+          "answer": "8\\pi-4\\sqrt{2\\pi}",
+          "confidence": "confident",
+          "selfGrade": "wrong"
+        },
+        "drill-q-7-NB-CALC-484": {
+          "answer": "\\pi(2-\\sqrt{2})",
+          "confidence": "confident",
+          "selfGrade": "correct"
+        },
+        "drill-q-8-NB-CALC-475": {
+          "answer": "\\frac{2}{3}\\pi",
+          "confidence": "confident",
+          "selfGrade": "correct"
+        },
+        "drill-q-9-NB-CALC-486": {
+          "answer": "(a)2\\sqrt{2}\\pi(b)2\\sqrt{2}\\pi^2",
+          "confidence": "forgot",
+          "selfGrade": "correct"
+        },
+        "drill-q-10-NB-CALC-480": {
+          "answer": "2\\int_{0}^{\\pi/2}\\frac{1}{(sinx+cosx)^4}dx",
+          "confidence": "guessed"
+        }
+      },
+      "questionSummaries": [
+        {
+          "id": "drill-q-1-NB-CALC-473",
+          "number": 1,
+          "type": "fill",
+          "points": 10,
+          "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+          "subtopic": "純量線積分與曲面面積分（NB-CALC-473）",
+          "answer": "$\\frac{13}{3}\\pi$",
+          "userAnswer": "\\frac{13}{3} \\pi",
+          "confidence": "confident",
+          "selfGrade": "correct",
+          "scratchpad": "",
+          "status": "correct",
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "isBlindSpot": false,
+          "flagged": false
+        },
+        {
+          "id": "drill-q-2-NB-CALC-492",
+          "number": 2,
+          "type": "fill",
+          "points": 10,
+          "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+          "subtopic": "純量線積分與曲面面積分（NB-CALC-492）",
+          "answer": "$\\frac{49}{3}\\pi$",
+          "userAnswer": "\\frac{49}{3}\\pi",
+          "confidence": "confident",
+          "selfGrade": "correct",
+          "scratchpad": "",
+          "status": "correct",
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "isBlindSpot": false,
+          "flagged": false
+        },
+        {
+          "id": "drill-q-3-NB-CALC-483",
+          "number": 3,
+          "type": "fill",
+          "points": 10,
+          "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+          "subtopic": "純量線積分與曲面面積分（NB-CALC-483）",
+          "answer": "2\\pi t^2",
+          "userAnswer": "2\\pi t^2",
+          "confidence": "confident",
+          "selfGrade": "correct",
+          "scratchpad": "",
+          "status": "correct",
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "isBlindSpot": false,
+          "flagged": false
+        },
+        {
+          "id": "drill-q-4-NB-CALC-489",
+          "number": 4,
+          "type": "fill",
+          "points": 10,
+          "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+          "subtopic": "純量線積分與曲面面積分（NB-CALC-489）",
+          "answer": "$\\frac{128}{3}\\pi(2\\sqrt{2}-1)$",
+          "userAnswer": "2^{15}\\pi",
+          "confidence": "confident",
+          "selfGrade": "wrong",
+          "scratchpad": "",
+          "status": "wrong",
+          "earnedPoints": 0,
+          "maxPoints": 10,
+          "isBlindSpot": true,
+          "flagged": false
+        },
+        {
+          "id": "drill-q-5-NB-CALC-468",
+          "number": 5,
+          "type": "fill",
+          "points": 10,
+          "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+          "subtopic": "純量線積分與曲面面積分（NB-CALC-468）",
+          "answer": "$\\frac{13}{3}\\pi$",
+          "userAnswer": "\\frac{13}{3} \\pi",
+          "confidence": "confident",
+          "selfGrade": "correct",
+          "scratchpad": "",
+          "status": "correct",
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "isBlindSpot": false,
+          "flagged": false
+        },
+        {
+          "id": "drill-q-6-NB-CALC-469",
+          "number": 6,
+          "type": "fill",
+          "points": 10,
+          "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+          "subtopic": "純量線積分與曲面面積分（NB-CALC-469）",
+          "answer": "$4\\pi - 2\\sqrt{2}\\pi$",
+          "userAnswer": "8\\pi-4\\sqrt{2\\pi}",
+          "confidence": "confident",
+          "selfGrade": "wrong",
+          "scratchpad": "",
+          "status": "wrong",
+          "earnedPoints": 0,
+          "maxPoints": 10,
+          "isBlindSpot": true,
+          "flagged": false
+        },
+        {
+          "id": "drill-q-7-NB-CALC-484",
+          "number": 7,
+          "type": "fill",
+          "points": 10,
+          "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+          "subtopic": "純量線積分與曲面面積分（NB-CALC-484）",
+          "answer": "$\\pi(2 - \\sqrt{2})$",
+          "userAnswer": "\\pi(2-\\sqrt{2})",
+          "confidence": "confident",
+          "selfGrade": "correct",
+          "scratchpad": "",
+          "status": "correct",
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "isBlindSpot": false,
+          "flagged": false
+        },
+        {
+          "id": "drill-q-8-NB-CALC-475",
+          "number": 8,
+          "type": "fill",
+          "points": 10,
+          "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+          "subtopic": "純量線積分與曲面面積分（NB-CALC-475）",
+          "answer": "$\\frac{2}{3}\\pi$",
+          "userAnswer": "\\frac{2}{3}\\pi",
+          "confidence": "confident",
+          "selfGrade": "correct",
+          "scratchpad": "",
+          "status": "correct",
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "isBlindSpot": false,
+          "flagged": false
+        },
+        {
+          "id": "drill-q-9-NB-CALC-486",
+          "number": 9,
+          "type": "fill",
+          "points": 10,
+          "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+          "subtopic": "純量線積分與曲面面積分（NB-CALC-486）",
+          "answer": "$\\text{(a) } 2\\sqrt{2}\\pi, \\quad \\text{(b) } 2\\sqrt{2}\\pi^2$",
+          "userAnswer": "(a)2\\sqrt{2}\\pi(b)2\\sqrt{2}\\pi^2",
+          "confidence": "forgot",
+          "selfGrade": "correct",
+          "scratchpad": "",
+          "status": "correct",
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "isBlindSpot": true,
+          "flagged": false
+        },
+        {
+          "id": "drill-q-10-NB-CALC-480",
+          "number": 10,
+          "type": "fill",
+          "points": 10,
+          "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+          "subtopic": "純量線積分與曲面面積分（NB-CALC-480）",
+          "answer": "$\\frac{\\sqrt{2}}{3} + \\ln(\\sqrt{3}+\\sqrt{2})$",
+          "userAnswer": "2\\int_{0}^{\\pi/2}\\frac{1}{(sinx+cosx)^4}dx",
+          "confidence": "guessed",
+          "selfGrade": null,
+          "scratchpad": "",
+          "status": "pending",
+          "earnedPoints": 0,
+          "maxPoints": 10,
+          "isBlindSpot": true,
+          "flagged": false
+        }
+      ],
+      "examSnapshot": {
+        "schemaVersion": "1.0",
+        "id": "bank-drill-微積分-1798790025474",
+        "title": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (10 題)",
+        "subject": "微積分",
+        "track": "UST_A4_NTHU_CS",
+        "mode": "bank_drill",
+        "createdAt": "2027-01-01",
+        "timeLimitMinutes": 60,
+        "totalPoints": 100,
+        "targetScore": 90,
+        "examWeight": 2,
+        "instructions": "本次隨機自「微積分 / 純量線積分與曲面面積分」抽出 10 題（限時 60 分鐘）。作答完畢後可對照詳解、進行填空自評並一鍵同步至錯題本與記憶衰減追蹤。",
+        "passages": [],
+        "sections": [
+          {
+            "id": "drill-sec-1",
+            "title": "精選隨機抽題區（共 10 題，滿分 100 分）",
+            "description": "篩選範圍：純量線積分與曲面面積分"
+          }
+        ],
+        "questions": [
+          {
+            "id": "drill-q-1-NB-CALC-473",
+            "number": 1,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-473）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 10] Find the area of the surface cut from the paraboloid } x^2 + y + z^2 = 2 \\text{ by the plane } y = 0.$",
+            "options": [],
+            "answer": "$\\frac{13}{3}\\pi$",
+            "acceptableAnswers": [
+              "$\\frac{13}{3}\\pi$",
+              "\\frac{13}{3}\\pi"
+            ],
+            "solution": "1. 改寫曲面方程式並決定 $xz$ 平面投影區域 $D$：由 $x^2 + y + z^2 = 2$ 解出 $y = f(x, z) = 2 - x^2 - z^2$。平面 $y = 0$ 截出的拋物面部分滿足 $y \\ge 0$，即 $2 - x^2 - z^2 \\ge 0 \\iff x^2 + z^2 \\le 2$，因此投影至 $xz$ 平面為圓盤 $D : x^2 + z^2 \\le 2$。\n2. 計算偏導數與面積微元 $dS$：求得 $f_x = -2x$、$f_z = -2z$，故\n$$dS = \\sqrt{1 + f_x^2 + f_z^2}\\,dx\\,dz = \\sqrt{1 + (-2x)^2 + (-2z)^2}\\,dx\\,dz = \\sqrt{1 + 4(x^2 + z^2)}\\,dx\\,dz$$\n3. 在 $xz$ 平面轉極座標並計算內層積分：令 $x = r\\cos\\theta$、$z = r\\sin\\theta$，其中 $0 \\le r \\le \\sqrt{2}$、$0 \\le \\theta \\le 2\\pi$，且 $dx\\,dz = r\\,dr\\,d\\theta$，得\n$$A = \\iint_D \\sqrt{1 + 4(x^2 + z^2)}\\,dx\\,dz = \\int_0^{2\\pi}\\int_0^{\\sqrt{2}} \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$$\n對內層積分令 $u = 1 + 4r^2$，則 $du = 8r\\,dr$，即 $r\\,dr = \\frac{1}{8}\\,du$。上下限變換：當 $r = 0$ 時，$u = 1$；當 $r = \\sqrt{2}$ 時，$u = 1 + 4(\\sqrt{2})^2 = 9$。因此\n$$\\int_0^{\\sqrt{2}} \\sqrt{1 + 4r^2}\\,r\\,dr = \\int_1^9 u^{1/2}\\cdot \\frac{1}{8}\\,du = \\frac{1}{8}\\left[\\frac{2}{3}u^{3/2}\\right]_1^9 = \\frac{1}{12}\\left(9^{3/2} - 1^{3/2}\\right) = \\frac{1}{12}(27 - 1) = \\frac{13}{6}$$\n4. 對外層 $\\theta$ 積分求得最終答案：\n$$A = \\int_0^{2\\pi} \\frac{13}{6}\\,d\\theta = \\left[\\frac{13}{6}\\theta\\right]_0^{2\\pi} = 2\\pi \\cdot \\frac{13}{6} = \\frac{13}{3}\\pi$$",
+            "coreFormula": "將拋物面改寫為 $y = f(x, z) = 2 - x^2 - z^2$ 並投影至 $xz$ 平面圓盤 $x^2 + z^2 \\le 2$，再對 $dS = \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$ 做 $u = 1 + 4r^2$ 變數代換積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.8）",
+            "pitfall": "本題拋物面的對稱軸沿 $-y$ 軸，應改寫為顯函數 $y = f(x, z)$ 並投影到 $xz$ 平面，切勿硬解成雙值的 $z = \\pm\\sqrt{2 - x^2 - y}$。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-2-NB-CALC-492",
+            "number": 2,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-492）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 29] Find the area of the surface from } x - y^2 - z^2 = 0 \\text{ between } x = 2 \\text{ and } x = 6.$",
+            "options": [],
+            "answer": "$\\frac{49}{3}\\pi$",
+            "acceptableAnswers": [
+              "$\\frac{49}{3}\\pi$",
+              "\\frac{49}{3}\\pi"
+            ],
+            "solution": "1. 將曲面方程式 $x - y^2 - z^2 = 0$ 寫為 $x = f(y,z) = y^2 + z^2$，計算一階偏導數 $f_y = 2y$ 與 $f_z = 2z$，代入曲面面積微元公式：\n$$dS = \\sqrt{1 + f_y^2 + f_z^2}\\,dy\\,dz = \\sqrt{1 + (2y)^2 + (2z)^2}\\,dy\\,dz = \\sqrt{1 + 4(y^2 + z^2)}\\,dy\\,dz$$\n2. 由範圍 $2 \\le x \\le 6$ 得 $2 \\le y^2 + z^2 \\le 6$，因此曲面在 $yz$ 平面上的投影區域為圓環 $D = \\{(y,z) \\mid 2 \\le y^2 + z^2 \\le 6\\}$。\n3. 在 $yz$ 平面改用極座標 $y = r\\cos\\theta$、$z = r\\sin\\theta$，範圍為 $\\sqrt{2} \\le r \\le \\sqrt{6}$、$0 \\le \\theta \\le 2\\pi$，Jacobian 為 $r$（$dy\\,dz = r\\,dr\\,d\\theta$），列出重積分：\n$$A = \\int_0^{2\\pi} \\int_{\\sqrt{2}}^{\\sqrt{6}} \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$$\n4. 對 $r$ 積分作變數代換：令 $u = 1 + 4r^2$，則 $du = 8r\\,dr$，即 $r\\,dr = \\frac{1}{8}\\,du$。變換上下限：當 $r = \\sqrt{2}$ 時，$u = 1 + 4(2) = 9$；當 $r = \\sqrt{6}$ 時，$u = 1 + 4(6) = 25$。\n5. 計算定積分並化簡至最終答案：\n$$A = \\left(\\int_0^{2\\pi} d\\theta\\right)\\left(\\int_9^{25} u^{1/2}\\cdot\\frac{1}{8}\\,du\\right) = 2\\pi \\cdot \\frac{1}{8}\\left[\\frac{2}{3}u^{3/2}\\right]_9^{25} = \\frac{\\pi}{6}\\left(25^{3/2} - 9^{3/2}\\right) = \\frac{\\pi}{6}(125 - 27) = \\frac{98}{6}\\pi = \\frac{49}{3}\\pi$$\n故所求曲面面積為 $\\frac{49}{3}\\pi$。",
+            "coreFormula": "將曲面改寫為顯函數 $x = f(y,z) = y^2 + z^2$ 並投影至 $yz$ 平面圓環 $2 \\le y^2 + z^2 \\le 6$（$\\sqrt{2} \\le r \\le \\sqrt{6}$），在極座標下對 $\\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$ 以 $u = 1 + 4r^2$ 代換積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.19）",
+            "pitfall": "拋物面介於 $x = 2$ 與 $x = 6$ 之間代表 $2 \\le r^2 \\le 6$，投影半徑範圍為 $\\sqrt{2} \\le r \\le \\sqrt{6}$，切勿誤寫為 $2 \\le r \\le 6$。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-3-NB-CALC-483",
+            "number": 3,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-483）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 20] Compute the area of hemisphere of radius } t > 0 \\text{ and centered at } (0,0,0): \\; S = \\{(x,y,z)\\in\\mathbb{R}^3 \\mid x^2 + y^2 + z^2 = t^2,\\; z \\ge 0\\}.$",
+            "options": [],
+            "answer": "2\\pi t^2",
+            "acceptableAnswers": [
+              "2\\pi t^2"
+            ],
+            "solution": "1. 由 $x^2 + y^2 + z^2 = t^2$（$t > 0$）且 $z \\ge 0$，將上半球寫為函數 $z = f(x,y) = \\sqrt{t^2 - x^2 - y^2}$，其在 $xy$ 平面上的投影為閉圓盤 $D = \\{(x,y) \\mid x^2 + y^2 \\le t^2\\}$。\n2. 在內部開圓盤 $x^2 + y^2 < t^2$ 上求一階偏導數：\n$$f_x = \\frac{-2x}{2\\sqrt{t^2 - x^2 - y^2}} = \\frac{-x}{\\sqrt{t^2 - x^2 - y^2}}, \\quad f_y = \\frac{-2y}{2\\sqrt{t^2 - x^2 - y^2}} = \\frac{-y}{\\sqrt{t^2 - x^2 - y^2}}$$\n3. 化簡曲面面積微元因子（因 $t > 0$）：\n$$\\sqrt{1 + f_x^2 + f_y^2} = \\sqrt{1 + \\frac{x^2}{t^2 - x^2 - y^2} + \\frac{y^2}{t^2 - x^2 - y^2}} = \\sqrt{\\frac{t^2 - x^2 - y^2 + x^2 + y^2}{t^2 - x^2 - y^2}} = \\frac{t}{\\sqrt{t^2 - x^2 - y^2}}$$\n4. 因邊界 $x^2 + y^2 = t^2$ 處分母為 $0$，先在半徑 $R \\in (0, t)$ 的圓盤 $D_R$ 上改用極座標 $x = r\\cos\\theta$、$y = r\\sin\\theta$（$0 \\le r \\le R$、$0 \\le \\theta \\le 2\\pi$、$dx\\,dy = r\\,dr\\,d\\theta$），再取 $R \\to t^-$ 之廣義積分：\n$$A = \\lim_{R\\to t^-} \\int_0^{2\\pi} \\int_0^R \\frac{t}{\\sqrt{t^2 - r^2}}\\,r\\,dr\\,d\\theta$$\n5. 對 $r$ 積分作變數代換：令 $u = t^2 - r^2$，則 $du = -2r\\,dr$，即 $r\\,dr = -\\frac{1}{2}\\,du$。上下限變換：當 $r = 0$ 時，$u = t^2$；當 $r = R$ 時，$u = t^2 - R^2$。計算定積分並取極限：\n$$A = \\lim_{R\\to t^-} 2\\pi t \\int_{t^2}^{t^2 - R^2} u^{-1/2}\\left(-\\frac{1}{2}\\,du\\right) = \\lim_{R\\to t^-} \\pi t \\int_{t^2 - R^2}^{t^2} u^{-1/2}\\,du = \\lim_{R\\to t^-} \\pi t\\left[2u^{1/2}\\right]_{t^2 - R^2}^{t^2}$$\n$$= \\lim_{R\\to t^-} 2\\pi t\\left(t - \\sqrt{t^2 - R^2}\\right) = 2\\pi t(t - 0) = 2\\pi t^2$$\n故半徑為 $t$ 的半球表面積為 $2\\pi t^2$。",
+            "coreFormula": "將上半球面寫為 $z = \\sqrt{t^2 - x^2 - y^2}$，化簡面積微元為 $dA = \\frac{t}{\\sqrt{t^2 - r^2}}\\,r\\,dr\\,d\\theta$，並在極座標 $r \\in [0, R]$、$\\theta \\in [0, 2\\pi]$ 上以代換 $u = t^2 - r^2$ 積分後令 $R \\to t^-$ 取廣義積分極限。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.14）",
+            "pitfall": "半球條件應為 $z \\ge 0$（若誤寫成 $z = 0$ 僅代表赤道圓周），且 $r = t$ 為被積函數的奇異點，須以 $R \\to t^-$ 的廣義積分嚴謹求值。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-4-NB-CALC-489",
+            "number": 4,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-489）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 26] } \\vec{r}(u,v) = \\langle 4u\\cos v,\\; 4u\\sin v,\\; u^2 \\rangle,\\; 0 \\le u \\le 2,\\; 0 \\le v \\le 2\\pi. \\text{ Find the area of the surface of the paraboloid.}$",
+            "options": [],
+            "answer": "$\\frac{128}{3}\\pi(2\\sqrt{2}-1)$",
+            "acceptableAnswers": [
+              "$\\frac{128}{3}\\pi(2\\sqrt{2}-1)$",
+              "\\frac{128}{3}\\pi(2\\sqrt{2}-1)"
+            ],
+            "solution": "1. 已知拋物面參數式 $\\vec{r}(u,v) = \\langle 4u\\cos v,\\; 4u\\sin v,\\; u^2 \\rangle$，$0 \\le u \\le 2$、$0 \\le v \\le 2\\pi$。先求兩組偏導切向量：\n$$\\vec{r}_u = \\langle 4\\cos v,\\; 4\\sin v,\\; 2u \\rangle, \\quad \\vec{r}_v = \\langle -4u\\sin v,\\; 4u\\cos v,\\; 0 \\rangle$$\n2. 展開外積 $\\vec{r}_u \\times \\vec{r}_v$ 求法向量：\n$$\\vec{r}_u \\times \\vec{r}_v = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 4\\cos v & 4\\sin v & 2u \\\\ -4u\\sin v & 4u\\cos v & 0 \\end{vmatrix}$$\n各分量分別為：\n   - $\\hat{i}$ 分量：$(4\\sin v)(0) - (2u)(4u\\cos v) = -8u^2\\cos v$\n   - $\\hat{j}$ 分量：$-\\big[(4\\cos v)(0) - (2u)(-4u\\sin v)\\big] = -8u^2\\sin v$\n   - $\\hat{k}$ 分量：$(4\\cos v)(4u\\cos v) - (4\\sin v)(-4u\\sin v) = 16u(\\cos^2 v + \\sin^2 v) = 16u$\n故 $\\vec{r}_u \\times \\vec{r}_v = \\langle -8u^2\\cos v,\\; -8u^2\\sin v,\\; 16u \\rangle$。\n3. 計算外積範數（因 $u \\ge 0$）：\n$$\\|\\vec{r}_u \\times \\vec{r}_v\\| = \\sqrt{(-8u^2\\cos v)^2 + (-8u^2\\sin v)^2 + (16u)^2} = \\sqrt{64u^4(\\cos^2 v + \\sin^2 v) + 256u^2} = \\sqrt{64u^2(u^2 + 4)} = 8u\\sqrt{u^2 + 4}$$\n4. 代入曲面面積積分並對 $u$ 積分作變數代換：令 $w = u^2 + 4$，則 $dw = 2u\\,du$，即 $8u\\,du = 4\\,dw$。變換上下限：當 $u = 0$ 時，$w = 0^2 + 4 = 4$；當 $u = 2$ 時，$w = 2^2 + 4 = 8$。\n$$A = \\int_0^{2\\pi} \\int_0^2 8u\\sqrt{u^2 + 4}\\,du\\,dv = \\left(\\int_0^{2\\pi} dv\\right)\\left(\\int_4^8 4w^{1/2}\\,dw\\right)$$\n5. 計算定積分並化簡根式：\n$$A = 2\\pi \\cdot 4\\left[\\frac{2}{3}w^{3/2}\\right]_4^8 = \\frac{16\\pi}{3}\\left(8^{3/2} - 4^{3/2}\\right) = \\frac{16\\pi}{3}\\left(16\\sqrt{2} - 8\\right) = \\frac{16\\pi}{3}\\cdot 8(2\\sqrt{2} - 1) = \\frac{128}{3}\\pi(2\\sqrt{2} - 1)$$\n故此拋物面之曲面面積為 $\\frac{128}{3}\\pi(2\\sqrt{2} - 1)$。",
+            "coreFormula": "套用參數曲面面積公式 $A = \\iint \\|\\vec{r}_u \\times \\vec{r}_v\\|\\,du\\,dv$，求得 $\\vec{r}_u \\times \\vec{r}_v = \\langle -8u^2\\cos v, -8u^2\\sin v, 16u \\rangle$ 及其範數 $8u\\sqrt{u^2 + 4}$，再以代換 $w = u^2 + 4$ 在 $u \\in [0,2]$、$v \\in [0, 2\\pi]$ 上積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.17）",
+            "pitfall": "代入上下限時 $8^{3/2} = 8\\sqrt{8} = 16\\sqrt{2}$、$4^{3/2} = 8$，提出公因數 $8$ 後係數為 $\\frac{16\\pi}{3}\\cdot 8 = \\frac{128}{3}\\pi$，切勿在次方根化簡或係數相乘時算錯。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-5-NB-CALC-468",
+            "number": 5,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-468）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 5] Find the area of the surface cut from the paraboloid } x^2 + y^2 - z = 0 \\text{ by the plane } z = 2.$",
+            "options": [],
+            "answer": "$\\frac{13}{3}\\pi$",
+            "acceptableAnswers": [
+              "$\\frac{13}{3}\\pi$",
+              "\\frac{13}{3}\\pi"
+            ],
+            "solution": "1. 求投影區域 $D$ 與曲面積微元 $dS$：將拋物面改寫為 $z = f(x, y) = x^2 + y^2$，其與平面 $z = 2$ 的交線為 $x^2 + y^2 = 2$，故在 $xy$ 平面上的投影區域為圓盤 $D : x^2 + y^2 \\le 2$。計算偏導數 $f_x = 2x$、$f_y = 2y$，得\n$$dS = \\sqrt{1 + f_x^2 + f_y^2}\\,dx\\,dy = \\sqrt{1 + (2x)^2 + (2y)^2}\\,dx\\,dy = \\sqrt{1 + 4(x^2 + y^2)}\\,dx\\,dy$$\n2. 轉極座標建立面積分：令 $x = r\\cos\\theta$、$y = r\\sin\\theta$，其中 $0 \\le r \\le \\sqrt{2}$、$0 \\le \\theta \\le 2\\pi$，且 $dx\\,dy = r\\,dr\\,d\\theta$，則曲面面積為\n$$A = \\iint_D \\sqrt{1 + 4(x^2 + y^2)}\\,dx\\,dy = \\int_0^{2\\pi}\\int_0^{\\sqrt{2}} \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$$\n3. 以變數代換計算內層 $r$ 積分：令 $u = 1 + 4r^2$，則 $du = 8r\\,dr$，即 $r\\,dr = \\frac{1}{8}\\,du$。上下限變換如下：當 $r = 0$ 時，$u = 1 + 4(0)^2 = 1$；當 $r = \\sqrt{2}$ 時，$u = 1 + 4(\\sqrt{2})^2 = 9$。因此\n$$\\int_0^{\\sqrt{2}} \\sqrt{1 + 4r^2}\\,r\\,dr = \\int_1^9 u^{1/2}\\cdot \\frac{1}{8}\\,du = \\frac{1}{8}\\left[\\frac{2}{3}u^{3/2}\\right]_1^9 = \\frac{1}{12}\\left(9^{3/2} - 1^{3/2}\\right) = \\frac{1}{12}(27 - 1) = \\frac{26}{12} = \\frac{13}{6}$$\n4. 對外層 $\\theta$ 積分得出最終答案：\n$$A = \\int_0^{2\\pi} \\frac{13}{6}\\,d\\theta = \\left[\\frac{13}{6}\\theta\\right]_0^{2\\pi} = 2\\pi \\cdot \\frac{13}{6} = \\frac{13}{3}\\pi$$",
+            "coreFormula": "由拋物面 $z = x^2 + y^2$ 與平面 $z = 2$ 求得投影圓盤 $x^2 + y^2 \\le 2$（$0 \\le r \\le \\sqrt{2}$），利用 $dS = \\sqrt{1 + 4x^2 + 4y^2}\\,dx\\,dy = \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$ 並以 $u = 1 + 4r^2$ 積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.5）",
+            "pitfall": "變數代換 $u = 1 + 4r^2$ 時 $du = 8r\\,dr$，係數 $\\frac{1}{8}$ 容易算錯，且上限 $r = \\sqrt{2}$ 對應 $u = 9$、$9^{3/2} = 27$，勿將圓盤半徑誤寫成 $2$。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-6-NB-CALC-469",
+            "number": 6,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-469）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 6] Find the area of the cap cut from the sphere } x^2 + y^2 + z^2 = 2 \\text{ by the cone } z = \\sqrt{x^2 + y^2}.$",
+            "options": [],
+            "answer": "$4\\pi - 2\\sqrt{2}\\pi$",
+            "acceptableAnswers": [
+              "$4\\pi - 2\\sqrt{2}\\pi$",
+              "4\\pi - 2\\sqrt{2}\\pi"
+            ],
+            "solution": "1. 聯立球面與圓錐求投影區域 $D$：將圓錐 $z = \\sqrt{x^2 + y^2}$（$z \\ge 0$）代入球面 $x^2 + y^2 + z^2 = 2$，得 $x^2 + y^2 + (x^2 + y^2) = 2$，即 $x^2 + y^2 = 1$（對應 $z = 1$）。故圓錐所截球帽在 $xy$ 平面上的投影區域為單位圓盤 $D : x^2 + y^2 \\le 1$。\n2. 計算上半球面的偏導數與面積微元 $dS$：球帽位於上半球 $z = f(x, y) = \\sqrt{2 - x^2 - y^2}$，其偏導數為\n$$f_x = \\frac{-x}{\\sqrt{2 - x^2 - y^2}}, \\qquad f_y = \\frac{-y}{\\sqrt{2 - x^2 - y^2}}$$\n代入面積微元公式化簡：\n$$dS = \\sqrt{1 + f_x^2 + f_y^2}\\,dx\\,dy = \\sqrt{1 + \\frac{x^2 + y^2}{2 - x^2 - y^2}}\\,dx\\,dy = \\sqrt{\\frac{2}{2 - x^2 - y^2}}\\,dx\\,dy = \\frac{\\sqrt{2}}{\\sqrt{2 - x^2 - y^2}}\\,dx\\,dy$$\n3. 轉為極座標並對內層做變數代換：在 $D$ 上取 $0 \\le r \\le 1$、$0 \\le \\theta \\le 2\\pi$，代入 $dx\\,dy = r\\,dr\\,d\\theta$ 得\n$$A = \\iint_D \\frac{\\sqrt{2}}{\\sqrt{2 - x^2 - y^2}}\\,dx\\,dy = \\int_0^{2\\pi}\\int_0^1 \\frac{\\sqrt{2}\\,r}{\\sqrt{2 - r^2}}\\,dr\\,d\\theta$$\n對內層積分令 $u = 2 - r^2$，則 $du = -2r\\,dr$，即 $r\\,dr = -\\frac{1}{2}\\,du$。上下限變換：當 $r = 0$ 時，$u = 2$；當 $r = 1$ 時，$u = 2 - 1 = 1$。計算內層積分：\n$$\\int_0^1 \\frac{\\sqrt{2}\\,r}{\\sqrt{2 - r^2}}\\,dr = \\sqrt{2}\\int_2^1 u^{-1/2}\\left(-\\frac{1}{2}\\right)du = \\frac{\\sqrt{2}}{2}\\int_1^2 u^{-1/2}\\,du = \\frac{\\sqrt{2}}{2}\\left[2u^{1/2}\\right]_1^2 = \\sqrt{2}\\left(\\sqrt{2} - 1\\right) = 2 - \\sqrt{2}$$\n4. 對外層 $\\theta$ 積分求得最終答案：\n$$A = \\int_0^{2\\pi}\\left(2 - \\sqrt{2}\\right)d\\theta = \\left[\\left(2 - \\sqrt{2}\\right)\\theta\\right]_0^{2\\pi} = 2\\pi\\left(2 - \\sqrt{2}\\right) = 4\\pi - 2\\sqrt{2}\\pi$$\n（驗算：改用球座標 $\\rho = \\sqrt{2}$、$\\phi \\in \\left[0, \\frac{\\pi}{4}\\right]$，得 $A = \\int_0^{2\\pi}\\int_0^{\\pi/4} 2\\sin\\phi\\,d\\phi\\,d\\theta = 4\\pi\\left[-\\cos\\phi\\right]_0^{\\pi/4} = 4\\pi\\left(1 - \\frac{\\sqrt{2}}{2}\\right) = 4\\pi - 2\\sqrt{2}\\pi$，答案一致。）",
+            "coreFormula": "聯立球面與圓錐得投影圓盤 $x^2 + y^2 \\le 1$，對上半球面 $z = \\sqrt{2 - x^2 - y^2}$ 求 $dS = \\frac{\\sqrt{2}}{\\sqrt{2 - r^2}}\\,r\\,dr\\,d\\theta$，再於 $r \\in [0, 1]$ 上積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.6）",
+            "pitfall": "球面 $x^2 + y^2 + z^2 = 2$ 的半徑為 $\\sqrt{2}$（而非 $2$），故 $dS$ 分子為 $\\sqrt{2}$；亦可用球座標 $dS = 2\\sin\\phi\\,d\\phi\\,d\\theta$ 在 $\\phi \\in \\left[0, \\frac{\\pi}{4}\\right]$ 上快速驗算。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-7-NB-CALC-484",
+            "number": 7,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-484）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 21] 求半球 } z = \\sqrt{1 - x^2 - y^2} \\text{ 被圓錐 } z = \\sqrt{x^2 + y^2} \\text{ 切開的上半部曲面面積。}$",
+            "options": [],
+            "answer": "$\\pi(2 - \\sqrt{2})$",
+            "acceptableAnswers": [
+              "$\\pi(2 - \\sqrt{2})$",
+              "\\pi(2 - \\sqrt{2})"
+            ],
+            "solution": "1. 聯立半球 $z = \\sqrt{1 - x^2 - y^2}$（即 $x^2 + y^2 + z^2 = 1$、$z \\ge 0$）與圓錐 $z = \\sqrt{x^2 + y^2}$ 求交線：\n$$\\sqrt{1 - x^2 - y^2} = \\sqrt{x^2 + y^2} \\implies 1 - (x^2 + y^2) = x^2 + y^2 \\implies x^2 + y^2 = \\frac{1}{2}$$\n交線位於高度 $z = \\frac{\\sqrt{2}}{2}$。\n2. 對單位球面（半徑 $R = 1$）採用球座標參數化：\n$$\\vec{r}(\\phi,\\theta) = (\\sin\\phi\\cos\\theta,\\; \\sin\\phi\\sin\\theta,\\; \\cos\\phi)$$\n將其代入圓錐方程式 $z = \\sqrt{x^2 + y^2}$ 得 $\\cos\\phi = \\sin\\phi$（$\\phi \\in \\left[0, \\frac{\\pi}{2}\\right]$），即 $\\tan\\phi = 1 \\implies \\phi = \\frac{\\pi}{4}$。故被圓錐切開的上半部曲面對應 $0 \\le \\phi \\le \\frac{\\pi}{4}$、$0 \\le \\theta \\le 2\\pi$。\n3. 計算切向量 $\\vec{r}_\\phi$、$\\vec{r}_\\theta$ 並展開外積：\n$$\\vec{r}_\\phi = (\\cos\\phi\\cos\\theta,\\; \\cos\\phi\\sin\\theta,\\; -\\sin\\phi), \\quad \\vec{r}_\\theta = (-\\sin\\phi\\sin\\theta,\\; \\sin\\phi\\cos\\theta,\\; 0)$$\n$$\\vec{r}_\\phi \\times \\vec{r}_\\theta = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ \\cos\\phi\\cos\\theta & \\cos\\phi\\sin\\theta & -\\sin\\phi \\\\ -\\sin\\phi\\sin\\theta & \\sin\\phi\\cos\\theta & 0 \\end{vmatrix} = \\left(\\sin^2\\phi\\cos\\theta,\\; \\sin^2\\phi\\sin\\theta,\\; \\sin\\phi\\cos\\phi(\\cos^2\\theta + \\sin^2\\theta)\\right)$$\n$$= (\\sin^2\\phi\\cos\\theta,\\; \\sin^2\\phi\\sin\\theta,\\; \\sin\\phi\\cos\\phi)$$\n4. 計算外積範數得球面面積微元（因 $0 \\le \\phi \\le \\frac{\\pi}{4}$，故 $\\sin\\phi \\ge 0$）：\n$$\\|\\vec{r}_\\phi \\times \\vec{r}_\\theta\\| = \\sqrt{\\sin^4\\phi(\\cos^2\\theta + \\sin^2\\theta) + \\sin^2\\phi\\cos^2\\phi} = \\sqrt{\\sin^2\\phi(\\sin^2\\phi + \\cos^2\\phi)} = \\sin\\phi$$\n即 $dA = \\sin\\phi\\,d\\phi\\,d\\theta$。\n5. 計算重積分並化簡至最終答案：\n$$A = \\int_0^{2\\pi} \\int_0^{\\pi/4} \\sin\\phi\\,d\\phi\\,d\\theta = \\left(\\int_0^{2\\pi} d\\theta\\right)\\left[-\\cos\\phi\\right]_0^{\\pi/4} = 2\\pi\\left(-\\cos\\frac{\\pi}{4} - (-\\cos 0)\\right) = 2\\pi\\left(1 - \\frac{\\sqrt{2}}{2}\\right) = \\pi(2 - \\sqrt{2})$$\n故上半部曲面面積為 $\\pi(2 - \\sqrt{2})$。",
+            "coreFormula": "以單位球面參數化 $\\vec{r}(\\phi,\\theta) = (\\sin\\phi\\cos\\theta, \\sin\\phi\\sin\\theta, \\cos\\phi)$ 推出球面面積微元 $dA = \\sin\\phi\\,d\\phi\\,d\\theta$，由圓錐 $z = \\sqrt{x^2 + y^2}$ 得極角上限 $\\phi = \\frac{\\pi}{4}$，對 $0 \\le \\phi \\le \\frac{\\pi}{4}$、$0 \\le \\theta \\le 2\\pi$ 積分求解。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.15）",
+            "pitfall": "球座標中 $\\phi$ 是與正 $z$ 軸的夾角，圓錐內側（上半部球冠）對應 $\\phi \\in \\left[0, \\frac{\\pi}{4}\\right]$，切勿誤寫為 $\\left[\\frac{\\pi}{4}, \\frac{\\pi}{2}\\right]$。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-8-NB-CALC-475",
+            "number": 8,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-475）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 12] Evaluate } \\iint_S z^2 \\, dS \\text{ over the hemisphere } z = \\sqrt{1 - x^2 - y^2}.$",
+            "options": [],
+            "answer": "$\\frac{2}{3}\\pi$",
+            "acceptableAnswers": [
+              "$\\frac{2}{3}\\pi$",
+              "\\frac{2}{3}\\pi"
+            ],
+            "solution": "1. 求上半球面的偏導數與面積微元 $dS$：已知曲面為 $z = f(x, y) = \\sqrt{1 - x^2 - y^2}$，在 $xy$ 平面上的投影為單位圓盤 $D : x^2 + y^2 \\le 1$。偏導數為\n$$f_x = \\frac{-x}{\\sqrt{1 - x^2 - y^2}}, \\qquad f_y = \\frac{-y}{\\sqrt{1 - x^2 - y^2}}$$\n代入面積微元公式：\n$$dS = \\sqrt{1 + f_x^2 + f_y^2}\\,dx\\,dy = \\sqrt{1 + \\frac{x^2 + y^2}{1 - x^2 - y^2}}\\,dx\\,dy = \\frac{1}{\\sqrt{1 - x^2 - y^2}}\\,dx\\,dy$$\n2. 代入被積函數 $z^2$ 並轉為極座標：在球面上 $z^2 = 1 - x^2 - y^2$，與 $dS$ 相乘化簡得\n$$\\iint_S z^2\\,dS = \\iint_D (1 - x^2 - y^2)\\cdot \\frac{1}{\\sqrt{1 - x^2 - y^2}}\\,dx\\,dy = \\iint_D \\sqrt{1 - x^2 - y^2}\\,dx\\,dy$$\n取極座標 $x = r\\cos\\theta$、$y = r\\sin\\theta$（$0 \\le r \\le 1$、$0 \\le \\theta \\le 2\\pi$，$dx\\,dy = r\\,dr\\,d\\theta$），得\n$$\\iint_S z^2\\,dS = \\int_0^{2\\pi}\\int_0^1 \\sqrt{1 - r^2}\\,r\\,dr\\,d\\theta$$\n3. 以變數代換計算內層 $r$ 積分：令 $u = 1 - r^2$，則 $du = -2r\\,dr$，即 $r\\,dr = -\\frac{1}{2}\\,du$。上下限變換：當 $r = 0$ 時，$u = 1$；當 $r = 1$ 時，$u = 0$。故\n$$\\int_0^1 \\sqrt{1 - r^2}\\,r\\,dr = \\int_1^0 u^{1/2}\\left(-\\frac{1}{2}\\right)du = \\frac{1}{2}\\int_0^1 u^{1/2}\\,du = \\frac{1}{2}\\left[\\frac{2}{3}u^{3/2}\\right]_0^1 = \\frac{1}{3}(1 - 0) = \\frac{1}{3}$$\n4. 對外層 $\\theta$ 積分得出最終答案：\n$$\\iint_S z^2\\,dS = \\int_0^{2\\pi} \\frac{1}{3}\\,d\\theta = \\left[\\frac{1}{3}\\theta\\right]_0^{2\\pi} = \\frac{2}{3}\\pi$$",
+            "coreFormula": "對上半球面求得 $dS = \\frac{1}{\\sqrt{1 - x^2 - y^2}}\\,dx\\,dy$，與被積函數 $z^2 = 1 - x^2 - y^2$ 相乘化簡為 $\\sqrt{1 - r^2}\\,r\\,dr\\,d\\theta$，再於單位圓盤上以 $u = 1 - r^2$ 代換積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.9）",
+            "pitfall": "本題所求為帶權重的純量面積分 $\\iint_S z^2\\,dS$ 而非單純求半球面積 $\\iint_S 1\\,dS$（部分教材題幹易誤植為求面積），且 $u = 1 - r^2$ 代換時須留意負號與上下限互換。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-9-NB-CALC-486",
+            "number": 9,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-486）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 23] } C \\text{ is the curve in } \\mathbb{R}^3 \\text{ parametrized by } \\gamma: [0,2\\pi] \\to \\mathbb{R}^3,\\; \\gamma(t) = (\\cos t, \\sin t, t),\\; t \\in [0,2\\pi]. \\text{ Find (a) Arc-length of } C; \\text{ (b) } \\int_C (x+y+z)\\,ds.$",
+            "options": [],
+            "answer": "$\\text{(a) } 2\\sqrt{2}\\pi, \\quad \\text{(b) } 2\\sqrt{2}\\pi^2$",
+            "acceptableAnswers": [
+              "$\\text{(a) } 2\\sqrt{2}\\pi, \\quad \\text{(b) } 2\\sqrt{2}\\pi^2$",
+              "\\text{(a) } 2\\sqrt{2}\\pi, \\quad \\text{(b) } 2\\sqrt{2}\\pi^2"
+            ],
+            "solution": "1. 曲線 $C$ 的參數化為 $\\gamma(t) = (x(t), y(t), z(t)) = (\\cos t, \\sin t, t)$，$t \\in [0, 2\\pi]$。求切向量（速度向量）$\\gamma'(t)$ 與速率 $\\|\\gamma'(t)\\|$：\n$$\\gamma'(t) = (-\\sin t,\\; \\cos t,\\; 1)$$\n$$\\|\\gamma'(t)\\| = \\sqrt{(-\\sin t)^2 + (\\cos t)^2 + 1^2} = \\sqrt{\\sin^2 t + \\cos^2 t + 1} = \\sqrt{1 + 1} = \\sqrt{2}$$\n故弧長微元為 $ds = \\|\\gamma'(t)\\|\\,dt = \\sqrt{2}\\,dt$。\n2. 計算 (a) 曲線 $C$ 的弧長 $L$：\n$$L = \\int_C ds = \\int_0^{2\\pi} \\sqrt{2}\\,dt = \\left[\\sqrt{2}\\,t\\right]_0^{2\\pi} = \\sqrt{2}(2\\pi - 0) = 2\\sqrt{2}\\pi$$\n3. 計算 (b) 純量線積分 $\\int_C (x + y + z)\\,ds$，代入 $x = \\cos t$、$y = \\sin t$、$z = t$ 與 $ds = \\sqrt{2}\\,dt$：\n$$\\int_C (x + y + z)\\,ds = \\int_0^{2\\pi} (\\cos t + \\sin t + t)\\sqrt{2}\\,dt = \\sqrt{2}\\left[\\sin t - \\cos t + \\frac{t^2}{2}\\right]_0^{2\\pi}$$\n4. 代入上下限展開並化簡：\n$$\\sqrt{2}\\left[\\left(\\sin 2\\pi - \\cos 2\\pi + \\frac{(2\\pi)^2}{2}\\right) - \\left(\\sin 0 - \\cos 0 + \\frac{0^2}{2}\\right)\\right] = \\sqrt{2}\\left[(0 - 1 + 2\\pi^2) - (0 - 1 + 0)\\right] = \\sqrt{2}(2\\pi^2) = 2\\sqrt{2}\\pi^2$$\n5. 綜上，最終答案為 (a) $2\\sqrt{2}\\pi$，(b) $2\\sqrt{2}\\pi^2$。",
+            "coreFormula": "先對螺旋線 $\\gamma(t) = (\\cos t, \\sin t, t)$ 求導得常數速率 $\\|\\gamma'(t)\\| = \\sqrt{2}$ 與弧長微元 $ds = \\sqrt{2}\\,dt$，再分別對 $1$ 與 $\\cos t + \\sin t + t$ 在 $t \\in [0, 2\\pi]$ 上定積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.15）",
+            "pitfall": "計算 (b) 時需注意三角函數在完整週期 $[0, 2\\pi]$ 上的積分皆為 $0$，特別是 $\\int_0^{2\\pi} \\sin t\\,dt = \\left[-\\cos t\\right]_0^{2\\pi} = (-1) - (-1) = 0$，僅剩 $t$ 項貢獻 $\\frac{(2\\pi)^2}{2} = 2\\pi^2$。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-10-NB-CALC-480",
+            "number": 10,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-480）",
+            "difficulty": "Hard",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 17] 求 } f(x,y) = 1 - x^2 + y \\text{ 在以 } (1,0,0),\\, (0,-1,0),\\, (0,1,0) \\text{ 為頂點的三角形區域內的曲面面積。}$",
+            "options": [],
+            "answer": "$\\frac{\\sqrt{2}}{3} + \\ln(\\sqrt{3}+\\sqrt{2})$",
+            "acceptableAnswers": [
+              "$\\frac{\\sqrt{2}}{3} + \\ln(\\sqrt{3}+\\sqrt{2})$",
+              "\\frac{\\sqrt{2}}{3} + \\ln(\\sqrt{3}+\\sqrt{2})"
+            ],
+            "solution": "1. 寫出三角形投影區域 $D$ 與曲面積微元 $dS$：在 $xy$ 平面上，以 $(1, 0)$、$(0, -1)$、$(0, 1)$ 為頂點的三角形上邊界為 $y = 1 - x$、下邊界為 $y = x - 1$，故\n$$D = \\{(x, y) \\mid 0 \\le x \\le 1,\\; x - 1 \\le y \\le 1 - x\\}$$\n對 $z = f(x, y) = 1 - x^2 + y$ 求偏導數得 $f_x = -2x$、$f_y = 1$，因此\n$$dS = \\sqrt{1 + f_x^2 + f_y^2}\\,dy\\,dx = \\sqrt{1 + (-2x)^2 + 1^2}\\,dy\\,dx = \\sqrt{2 + 4x^2}\\,dy\\,dx = \\sqrt{2}\\sqrt{1 + 2x^2}\\,dy\\,dx$$\n2. 先對 $y$ 積分並將單變數積分拆為兩項：\n$$A = \\int_0^1\\int_{x-1}^{1-x} \\sqrt{2}\\sqrt{1 + 2x^2}\\,dy\\,dx = \\int_0^1 \\sqrt{2}\\sqrt{1 + 2x^2}\\left[y\\right]_{x-1}^{1-x} dx$$\n代入上下限得 $(1 - x) - (x - 1) = 2(1 - x)$，展開拆分如下：\n$$A = \\int_0^1 2\\sqrt{2}(1 - x)\\sqrt{1 + 2x^2}\\,dx = \\underbrace{2\\sqrt{2}\\int_0^1 \\sqrt{1 + 2x^2}\\,dx}_{I_1} - \\underbrace{2\\sqrt{2}\\int_0^1 x\\sqrt{1 + 2x^2}\\,dx}_{I_2}$$\n3. 以三角代換計算 $I_1$：令 $x = \\frac{1}{\\sqrt{2}}\\tan\\theta$，則 $dx = \\frac{1}{\\sqrt{2}}\\sec^2\\theta\\,d\\theta$，且 $\\sqrt{1 + 2x^2} = \\sqrt{1 + \\tan^2\\theta} = \\sec\\theta$。上下限變換：當 $x = 0$ 時，$\\theta = 0$；當 $x = 1$ 時，$\\tan\\theta = \\sqrt{2}$，記此銳角為 $\\alpha$，則 $\\sec\\alpha = \\sqrt{1 + (\\sqrt{2})^2} = \\sqrt{3}$。代入得\n$$I_1 = 2\\sqrt{2}\\int_0^\\alpha \\sec\\theta \\cdot \\frac{1}{\\sqrt{2}}\\sec^2\\theta\\,d\\theta = 2\\int_0^\\alpha \\sec^3\\theta\\,d\\theta$$\n由分部積分 $\\int \\sec^3\\theta\\,d\\theta = \\sec\\theta\\tan\\theta - \\int \\sec\\theta\\tan^2\\theta\\,d\\theta = \\sec\\theta\\tan\\theta - \\int (\\sec^3\\theta - \\sec\\theta)\\,d\\theta$，移項整理得反導函數 $\\frac{1}{2}\\left(\\sec\\theta\\tan\\theta + \\ln\\left|\\sec\\theta + \\tan\\theta\\right|\\right)$，故\n$$I_1 = 2\\cdot\\frac{1}{2}\\left[\\sec\\theta\\tan\\theta + \\ln\\left|\\sec\\theta + \\tan\\theta\\right|\\right]_0^\\alpha = \\left(\\sec\\alpha\\tan\\alpha + \\ln(\\sec\\alpha + \\tan\\alpha)\\right) - \\left(1\\cdot 0 + \\ln(1 + 0)\\right)$$\n$$= \\sqrt{3}\\cdot\\sqrt{2} + \\ln\\left(\\sqrt{3} + \\sqrt{2}\\right) - 0 = \\sqrt{6} + \\ln\\left(\\sqrt{3} + \\sqrt{2}\\right)$$\n4. 以變數代換計算 $I_2$：令 $u = 1 + 2x^2$，則 $du = 4x\\,dx$，即 $x\\,dx = \\frac{1}{4}\\,du$。上下限變換：當 $x = 0$ 時，$u = 1$；當 $x = 1$ 時，$u = 1 + 2(1)^2 = 3$。因此\n$$I_2 = 2\\sqrt{2}\\int_1^3 u^{1/2}\\cdot \\frac{1}{4}\\,du = \\frac{\\sqrt{2}}{2}\\left[\\frac{2}{3}u^{3/2}\\right]_1^3 = \\frac{\\sqrt{2}}{3}\\left(3^{3/2} - 1^{3/2}\\right) = \\frac{\\sqrt{2}}{3}\\left(3\\sqrt{3} - 1\\right) = \\sqrt{6} - \\frac{\\sqrt{2}}{3}$$\n5. 合併兩項求得最終答案：\n$$A = I_1 - I_2 = \\left(\\sqrt{6} + \\ln\\left(\\sqrt{3} + \\sqrt{2}\\right)\\right) - \\left(\\sqrt{6} - \\frac{\\sqrt{2}}{3}\\right) = \\frac{\\sqrt{2}}{3} + \\ln\\left(\\sqrt{3} + \\sqrt{2}\\right)$$",
+            "coreFormula": "由三角形頂點寫出投影區域 $0 \\le x \\le 1$、$x - 1 \\le y \\le 1 - x$ 並求 $dS = \\sqrt{2(1 + 2x^2)}\\,dy\\,dx$，先對 $y$ 積分後拆分為三角代換 $x = \\frac{1}{\\sqrt{2}}\\tan\\theta$ 與 $u = 1 + 2x^2$ 代換兩項計算。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.11）",
+            "pitfall": "套用公式 $\\int \\sec^3\\theta\\,d\\theta = \\frac{1}{2}\\left(\\sec\\theta\\tan\\theta + \\ln\\left|\\sec\\theta + \\tan\\theta\\right|\\right) + C$ 時，係數 $\\frac{1}{2}$ 不可遺漏，否則最後的 $\\sqrt{6}$ 項將無法恰好相消。",
+            "mnemonic": ""
+          }
+        ]
+      }
+    },
     {
       "id": "rev-ncu-os-115-1-final-mock-01",
       "date": "2026-12-30",
@@ -92,6 +603,132 @@
     }
   ],
   "mistakes": [
+    {
+      "key": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-4-NB-CALC-489",
+      "subject": "微積分",
+      "examTitle": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (10 題)",
+      "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+      "subtopic": "純量線積分與曲面面積分（NB-CALC-489）",
+      "question": {
+        "id": "drill-q-4-NB-CALC-489",
+        "number": 4,
+        "sectionId": "drill-sec-1",
+        "passageId": null,
+        "type": "fill",
+        "points": 10,
+        "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+        "subtopic": "純量線積分與曲面面積分（NB-CALC-489）",
+        "difficulty": "Medium",
+        "isSpacedRecall": true,
+        "prompt": "$\\text{[例 26] } \\vec{r}(u,v) = \\langle 4u\\cos v,\\; 4u\\sin v,\\; u^2 \\rangle,\\; 0 \\le u \\le 2,\\; 0 \\le v \\le 2\\pi. \\text{ Find the area of the surface of the paraboloid.}$",
+        "options": [],
+        "answer": "$\\frac{128}{3}\\pi(2\\sqrt{2}-1)$",
+        "acceptableAnswers": [
+          "$\\frac{128}{3}\\pi(2\\sqrt{2}-1)$",
+          "\\frac{128}{3}\\pi(2\\sqrt{2}-1)"
+        ],
+        "solution": "1. 已知拋物面參數式 $\\vec{r}(u,v) = \\langle 4u\\cos v,\\; 4u\\sin v,\\; u^2 \\rangle$，$0 \\le u \\le 2$、$0 \\le v \\le 2\\pi$。先求兩組偏導切向量：\n$$\\vec{r}_u = \\langle 4\\cos v,\\; 4\\sin v,\\; 2u \\rangle, \\quad \\vec{r}_v = \\langle -4u\\sin v,\\; 4u\\cos v,\\; 0 \\rangle$$\n2. 展開外積 $\\vec{r}_u \\times \\vec{r}_v$ 求法向量：\n$$\\vec{r}_u \\times \\vec{r}_v = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 4\\cos v & 4\\sin v & 2u \\\\ -4u\\sin v & 4u\\cos v & 0 \\end{vmatrix}$$\n各分量分別為：\n   - $\\hat{i}$ 分量：$(4\\sin v)(0) - (2u)(4u\\cos v) = -8u^2\\cos v$\n   - $\\hat{j}$ 分量：$-\\big[(4\\cos v)(0) - (2u)(-4u\\sin v)\\big] = -8u^2\\sin v$\n   - $\\hat{k}$ 分量：$(4\\cos v)(4u\\cos v) - (4\\sin v)(-4u\\sin v) = 16u(\\cos^2 v + \\sin^2 v) = 16u$\n故 $\\vec{r}_u \\times \\vec{r}_v = \\langle -8u^2\\cos v,\\; -8u^2\\sin v,\\; 16u \\rangle$。\n3. 計算外積範數（因 $u \\ge 0$）：\n$$\\|\\vec{r}_u \\times \\vec{r}_v\\| = \\sqrt{(-8u^2\\cos v)^2 + (-8u^2\\sin v)^2 + (16u)^2} = \\sqrt{64u^4(\\cos^2 v + \\sin^2 v) + 256u^2} = \\sqrt{64u^2(u^2 + 4)} = 8u\\sqrt{u^2 + 4}$$\n4. 代入曲面面積積分並對 $u$ 積分作變數代換：令 $w = u^2 + 4$，則 $dw = 2u\\,du$，即 $8u\\,du = 4\\,dw$。變換上下限：當 $u = 0$ 時，$w = 0^2 + 4 = 4$；當 $u = 2$ 時，$w = 2^2 + 4 = 8$。\n$$A = \\int_0^{2\\pi} \\int_0^2 8u\\sqrt{u^2 + 4}\\,du\\,dv = \\left(\\int_0^{2\\pi} dv\\right)\\left(\\int_4^8 4w^{1/2}\\,dw\\right)$$\n5. 計算定積分並化簡根式：\n$$A = 2\\pi \\cdot 4\\left[\\frac{2}{3}w^{3/2}\\right]_4^8 = \\frac{16\\pi}{3}\\left(8^{3/2} - 4^{3/2}\\right) = \\frac{16\\pi}{3}\\left(16\\sqrt{2} - 8\\right) = \\frac{16\\pi}{3}\\cdot 8(2\\sqrt{2} - 1) = \\frac{128}{3}\\pi(2\\sqrt{2} - 1)$$\n故此拋物面之曲面面積為 $\\frac{128}{3}\\pi(2\\sqrt{2} - 1)$。",
+        "coreFormula": "套用參數曲面面積公式 $A = \\iint \\|\\vec{r}_u \\times \\vec{r}_v\\|\\,du\\,dv$，求得 $\\vec{r}_u \\times \\vec{r}_v = \\langle -8u^2\\cos v, -8u^2\\sin v, 16u \\rangle$ 及其範數 $8u\\sqrt{u^2 + 4}$，再以代換 $w = u^2 + 4$ 在 $u \\in [0,2]$、$v \\in [0, 2\\pi]$ 上積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.17）",
+        "pitfall": "代入上下限時 $8^{3/2} = 8\\sqrt{8} = 16\\sqrt{2}$、$4^{3/2} = 8$，提出公因數 $8$ 後係數為 $\\frac{16\\pi}{3}\\cdot 8 = \\frac{128}{3}\\pi$，切勿在次方根化簡或係數相乘時算錯。",
+        "mnemonic": ""
+      },
+      "passage": null,
+      "lastUserAnswer": "2^{15}\\pi",
+      "reasons": [
+        "答錯"
+      ],
+      "missCount": 1,
+      "recordedAttemptIds": [
+        "att-1798790025478"
+      ],
+      "lastMissedAt": "2027-01-01",
+      "updatedAt": "2027-01-01T08:56:52.958Z",
+      "resolved": false
+    },
+    {
+      "key": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-6-NB-CALC-469",
+      "subject": "微積分",
+      "examTitle": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (10 題)",
+      "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+      "subtopic": "純量線積分與曲面面積分（NB-CALC-469）",
+      "question": {
+        "id": "drill-q-6-NB-CALC-469",
+        "number": 6,
+        "sectionId": "drill-sec-1",
+        "passageId": null,
+        "type": "fill",
+        "points": 10,
+        "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+        "subtopic": "純量線積分與曲面面積分（NB-CALC-469）",
+        "difficulty": "Medium",
+        "isSpacedRecall": true,
+        "prompt": "$\\text{[例 6] Find the area of the cap cut from the sphere } x^2 + y^2 + z^2 = 2 \\text{ by the cone } z = \\sqrt{x^2 + y^2}.$",
+        "options": [],
+        "answer": "$4\\pi - 2\\sqrt{2}\\pi$",
+        "acceptableAnswers": [
+          "$4\\pi - 2\\sqrt{2}\\pi$",
+          "4\\pi - 2\\sqrt{2}\\pi"
+        ],
+        "solution": "1. 聯立球面與圓錐求投影區域 $D$：將圓錐 $z = \\sqrt{x^2 + y^2}$（$z \\ge 0$）代入球面 $x^2 + y^2 + z^2 = 2$，得 $x^2 + y^2 + (x^2 + y^2) = 2$，即 $x^2 + y^2 = 1$（對應 $z = 1$）。故圓錐所截球帽在 $xy$ 平面上的投影區域為單位圓盤 $D : x^2 + y^2 \\le 1$。\n2. 計算上半球面的偏導數與面積微元 $dS$：球帽位於上半球 $z = f(x, y) = \\sqrt{2 - x^2 - y^2}$，其偏導數為\n$$f_x = \\frac{-x}{\\sqrt{2 - x^2 - y^2}}, \\qquad f_y = \\frac{-y}{\\sqrt{2 - x^2 - y^2}}$$\n代入面積微元公式化簡：\n$$dS = \\sqrt{1 + f_x^2 + f_y^2}\\,dx\\,dy = \\sqrt{1 + \\frac{x^2 + y^2}{2 - x^2 - y^2}}\\,dx\\,dy = \\sqrt{\\frac{2}{2 - x^2 - y^2}}\\,dx\\,dy = \\frac{\\sqrt{2}}{\\sqrt{2 - x^2 - y^2}}\\,dx\\,dy$$\n3. 轉為極座標並對內層做變數代換：在 $D$ 上取 $0 \\le r \\le 1$、$0 \\le \\theta \\le 2\\pi$，代入 $dx\\,dy = r\\,dr\\,d\\theta$ 得\n$$A = \\iint_D \\frac{\\sqrt{2}}{\\sqrt{2 - x^2 - y^2}}\\,dx\\,dy = \\int_0^{2\\pi}\\int_0^1 \\frac{\\sqrt{2}\\,r}{\\sqrt{2 - r^2}}\\,dr\\,d\\theta$$\n對內層積分令 $u = 2 - r^2$，則 $du = -2r\\,dr$，即 $r\\,dr = -\\frac{1}{2}\\,du$。上下限變換：當 $r = 0$ 時，$u = 2$；當 $r = 1$ 時，$u = 2 - 1 = 1$。計算內層積分：\n$$\\int_0^1 \\frac{\\sqrt{2}\\,r}{\\sqrt{2 - r^2}}\\,dr = \\sqrt{2}\\int_2^1 u^{-1/2}\\left(-\\frac{1}{2}\\right)du = \\frac{\\sqrt{2}}{2}\\int_1^2 u^{-1/2}\\,du = \\frac{\\sqrt{2}}{2}\\left[2u^{1/2}\\right]_1^2 = \\sqrt{2}\\left(\\sqrt{2} - 1\\right) = 2 - \\sqrt{2}$$\n4. 對外層 $\\theta$ 積分求得最終答案：\n$$A = \\int_0^{2\\pi}\\left(2 - \\sqrt{2}\\right)d\\theta = \\left[\\left(2 - \\sqrt{2}\\right)\\theta\\right]_0^{2\\pi} = 2\\pi\\left(2 - \\sqrt{2}\\right) = 4\\pi - 2\\sqrt{2}\\pi$$\n（驗算：改用球座標 $\\rho = \\sqrt{2}$、$\\phi \\in \\left[0, \\frac{\\pi}{4}\\right]$，得 $A = \\int_0^{2\\pi}\\int_0^{\\pi/4} 2\\sin\\phi\\,d\\phi\\,d\\theta = 4\\pi\\left[-\\cos\\phi\\right]_0^{\\pi/4} = 4\\pi\\left(1 - \\frac{\\sqrt{2}}{2}\\right) = 4\\pi - 2\\sqrt{2}\\pi$，答案一致。）",
+        "coreFormula": "聯立球面與圓錐得投影圓盤 $x^2 + y^2 \\le 1$，對上半球面 $z = \\sqrt{2 - x^2 - y^2}$ 求 $dS = \\frac{\\sqrt{2}}{\\sqrt{2 - r^2}}\\,r\\,dr\\,d\\theta$，再於 $r \\in [0, 1]$ 上積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.6）",
+        "pitfall": "球面 $x^2 + y^2 + z^2 = 2$ 的半徑為 $\\sqrt{2}$（而非 $2$），故 $dS$ 分子為 $\\sqrt{2}$；亦可用球座標 $dS = 2\\sin\\phi\\,d\\phi\\,d\\theta$ 在 $\\phi \\in \\left[0, \\frac{\\pi}{4}\\right]$ 上快速驗算。",
+        "mnemonic": ""
+      },
+      "passage": null,
+      "lastUserAnswer": "8\\pi-4\\sqrt{2\\pi}",
+      "reasons": [
+        "答錯"
+      ],
+      "missCount": 1,
+      "recordedAttemptIds": [
+        "att-1798790025478"
+      ],
+      "lastMissedAt": "2027-01-01",
+      "updatedAt": "2027-01-01T08:56:52.958Z",
+      "resolved": false
+    },
+    {
+      "key": "微積分::11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)::drill-q-9-NB-CALC-486",
+      "subject": "微積分",
+      "examTitle": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (10 題)",
+      "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+      "subtopic": "純量線積分與曲面面積分（NB-CALC-486）",
+      "question": {
+        "id": "drill-q-9-NB-CALC-486",
+        "number": 9,
+        "sectionId": "drill-sec-1",
+        "passageId": null,
+        "type": "fill",
+        "points": 10,
+        "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+        "subtopic": "純量線積分與曲面面積分（NB-CALC-486）",
+        "difficulty": "Medium",
+        "isSpacedRecall": true,
+        "prompt": "$\\text{[例 23] } C \\text{ is the curve in } \\mathbb{R}^3 \\text{ parametrized by } \\gamma: [0,2\\pi] \\to \\mathbb{R}^3,\\; \\gamma(t) = (\\cos t, \\sin t, t),\\; t \\in [0,2\\pi]. \\text{ Find (a) Arc-length of } C; \\text{ (b) } \\int_C (x+y+z)\\,ds.$",
+        "options": [],
+        "answer": "$\\text{(a) } 2\\sqrt{2}\\pi, \\quad \\text{(b) } 2\\sqrt{2}\\pi^2$",
+        "acceptableAnswers": [
+          "$\\text{(a) } 2\\sqrt{2}\\pi, \\quad \\text{(b) } 2\\sqrt{2}\\pi^2$",
+          "\\text{(a) } 2\\sqrt{2}\\pi, \\quad \\text{(b) } 2\\sqrt{2}\\pi^2"
+        ],
+        "solution": "1. 曲線 $C$ 的參數化為 $\\gamma(t) = (x(t), y(t), z(t)) = (\\cos t, \\sin t, t)$，$t \\in [0, 2\\pi]$。求切向量（速度向量）$\\gamma'(t)$ 與速率 $\\|\\gamma'(t)\\|$：\n$$\\gamma'(t) = (-\\sin t,\\; \\cos t,\\; 1)$$\n$$\\|\\gamma'(t)\\| = \\sqrt{(-\\sin t)^2 + (\\cos t)^2 + 1^2} = \\sqrt{\\sin^2 t + \\cos^2 t + 1} = \\sqrt{1 + 1} = \\sqrt{2}$$\n故弧長微元為 $ds = \\|\\gamma'(t)\\|\\,dt = \\sqrt{2}\\,dt$。\n2. 計算 (a) 曲線 $C$ 的弧長 $L$：\n$$L = \\int_C ds = \\int_0^{2\\pi} \\sqrt{2}\\,dt = \\left[\\sqrt{2}\\,t\\right]_0^{2\\pi} = \\sqrt{2}(2\\pi - 0) = 2\\sqrt{2}\\pi$$\n3. 計算 (b) 純量線積分 $\\int_C (x + y + z)\\,ds$，代入 $x = \\cos t$、$y = \\sin t$、$z = t$ 與 $ds = \\sqrt{2}\\,dt$：\n$$\\int_C (x + y + z)\\,ds = \\int_0^{2\\pi} (\\cos t + \\sin t + t)\\sqrt{2}\\,dt = \\sqrt{2}\\left[\\sin t - \\cos t + \\frac{t^2}{2}\\right]_0^{2\\pi}$$\n4. 代入上下限展開並化簡：\n$$\\sqrt{2}\\left[\\left(\\sin 2\\pi - \\cos 2\\pi + \\frac{(2\\pi)^2}{2}\\right) - \\left(\\sin 0 - \\cos 0 + \\frac{0^2}{2}\\right)\\right] = \\sqrt{2}\\left[(0 - 1 + 2\\pi^2) - (0 - 1 + 0)\\right] = \\sqrt{2}(2\\pi^2) = 2\\sqrt{2}\\pi^2$$\n5. 綜上，最終答案為 (a) $2\\sqrt{2}\\pi$，(b) $2\\sqrt{2}\\pi^2$。",
+        "coreFormula": "先對螺旋線 $\\gamma(t) = (\\cos t, \\sin t, t)$ 求導得常數速率 $\\|\\gamma'(t)\\| = \\sqrt{2}$ 與弧長微元 $ds = \\sqrt{2}\\,dt$，再分別對 $1$ 與 $\\cos t + \\sin t + t$ 在 $t \\in [0, 2\\pi]$ 上定積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.15）",
+        "pitfall": "計算 (b) 時需注意三角函數在完整週期 $[0, 2\\pi]$ 上的積分皆為 $0$，特別是 $\\int_0^{2\\pi} \\sin t\\,dt = \\left[-\\cos t\\right]_0^{2\\pi} = (-1) - (-1) = 0$，僅剩 $t$ 項貢獻 $\\frac{(2\\pi)^2}{2} = 2\\pi^2$。",
+        "mnemonic": ""
+      },
+      "passage": null,
+      "lastUserAnswer": "(a)2\\sqrt{2}\\pi(b)2\\sqrt{2}\\pi^2",
+      "reasons": [
+        "忘記公式/定義"
+      ],
+      "missCount": 1,
+      "recordedAttemptIds": [
+        "att-1798790025478"
+      ],
+      "lastMissedAt": "2027-01-01",
+      "updatedAt": "2027-01-01T08:56:52.958Z",
+      "resolved": false
+    },
     {
       "key": "作業系統::Ch6 主記憶體管理策略 (Memory Management)::os-f01-q1",
       "subject": "作業系統",
@@ -2737,9 +3374,328 @@
     }
   ],
   "drafts": {},
-  "reviewDrafts": {},
+  "reviewDrafts": {
+    "att-1798790025478": {
+      "attemptId": "att-1798790025478",
+      "examId": "bank-drill-微積分-1798790025474",
+      "examTitle": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (10 題)",
+      "subject": "微積分",
+      "relativePath": "",
+      "examSnapshot": {
+        "schemaVersion": "1.0",
+        "id": "bank-drill-微積分-1798790025474",
+        "title": "微積分 題庫抽題實戰：純量線積分與曲面面積分 (10 題)",
+        "subject": "微積分",
+        "track": "UST_A4_NTHU_CS",
+        "mode": "bank_drill",
+        "createdAt": "2027-01-01",
+        "timeLimitMinutes": 60,
+        "totalPoints": 100,
+        "targetScore": 90,
+        "examWeight": 2,
+        "instructions": "本次隨機自「微積分 / 純量線積分與曲面面積分」抽出 10 題（限時 60 分鐘）。作答完畢後可對照詳解、進行填空自評並一鍵同步至錯題本與記憶衰減追蹤。",
+        "passages": [],
+        "sections": [
+          {
+            "id": "drill-sec-1",
+            "title": "精選隨機抽題區（共 10 題，滿分 100 分）",
+            "description": "篩選範圍：純量線積分與曲面面積分"
+          }
+        ],
+        "questions": [
+          {
+            "id": "drill-q-1-NB-CALC-473",
+            "number": 1,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-473）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 10] Find the area of the surface cut from the paraboloid } x^2 + y + z^2 = 2 \\text{ by the plane } y = 0.$",
+            "options": [],
+            "answer": "$\\frac{13}{3}\\pi$",
+            "acceptableAnswers": [
+              "$\\frac{13}{3}\\pi$",
+              "\\frac{13}{3}\\pi"
+            ],
+            "solution": "1. 改寫曲面方程式並決定 $xz$ 平面投影區域 $D$：由 $x^2 + y + z^2 = 2$ 解出 $y = f(x, z) = 2 - x^2 - z^2$。平面 $y = 0$ 截出的拋物面部分滿足 $y \\ge 0$，即 $2 - x^2 - z^2 \\ge 0 \\iff x^2 + z^2 \\le 2$，因此投影至 $xz$ 平面為圓盤 $D : x^2 + z^2 \\le 2$。\n2. 計算偏導數與面積微元 $dS$：求得 $f_x = -2x$、$f_z = -2z$，故\n$$dS = \\sqrt{1 + f_x^2 + f_z^2}\\,dx\\,dz = \\sqrt{1 + (-2x)^2 + (-2z)^2}\\,dx\\,dz = \\sqrt{1 + 4(x^2 + z^2)}\\,dx\\,dz$$\n3. 在 $xz$ 平面轉極座標並計算內層積分：令 $x = r\\cos\\theta$、$z = r\\sin\\theta$，其中 $0 \\le r \\le \\sqrt{2}$、$0 \\le \\theta \\le 2\\pi$，且 $dx\\,dz = r\\,dr\\,d\\theta$，得\n$$A = \\iint_D \\sqrt{1 + 4(x^2 + z^2)}\\,dx\\,dz = \\int_0^{2\\pi}\\int_0^{\\sqrt{2}} \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$$\n對內層積分令 $u = 1 + 4r^2$，則 $du = 8r\\,dr$，即 $r\\,dr = \\frac{1}{8}\\,du$。上下限變換：當 $r = 0$ 時，$u = 1$；當 $r = \\sqrt{2}$ 時，$u = 1 + 4(\\sqrt{2})^2 = 9$。因此\n$$\\int_0^{\\sqrt{2}} \\sqrt{1 + 4r^2}\\,r\\,dr = \\int_1^9 u^{1/2}\\cdot \\frac{1}{8}\\,du = \\frac{1}{8}\\left[\\frac{2}{3}u^{3/2}\\right]_1^9 = \\frac{1}{12}\\left(9^{3/2} - 1^{3/2}\\right) = \\frac{1}{12}(27 - 1) = \\frac{13}{6}$$\n4. 對外層 $\\theta$ 積分求得最終答案：\n$$A = \\int_0^{2\\pi} \\frac{13}{6}\\,d\\theta = \\left[\\frac{13}{6}\\theta\\right]_0^{2\\pi} = 2\\pi \\cdot \\frac{13}{6} = \\frac{13}{3}\\pi$$",
+            "coreFormula": "將拋物面改寫為 $y = f(x, z) = 2 - x^2 - z^2$ 並投影至 $xz$ 平面圓盤 $x^2 + z^2 \\le 2$，再對 $dS = \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$ 做 $u = 1 + 4r^2$ 變數代換積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.8）",
+            "pitfall": "本題拋物面的對稱軸沿 $-y$ 軸，應改寫為顯函數 $y = f(x, z)$ 並投影到 $xz$ 平面，切勿硬解成雙值的 $z = \\pm\\sqrt{2 - x^2 - y}$。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-2-NB-CALC-492",
+            "number": 2,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-492）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 29] Find the area of the surface from } x - y^2 - z^2 = 0 \\text{ between } x = 2 \\text{ and } x = 6.$",
+            "options": [],
+            "answer": "$\\frac{49}{3}\\pi$",
+            "acceptableAnswers": [
+              "$\\frac{49}{3}\\pi$",
+              "\\frac{49}{3}\\pi"
+            ],
+            "solution": "1. 將曲面方程式 $x - y^2 - z^2 = 0$ 寫為 $x = f(y,z) = y^2 + z^2$，計算一階偏導數 $f_y = 2y$ 與 $f_z = 2z$，代入曲面面積微元公式：\n$$dS = \\sqrt{1 + f_y^2 + f_z^2}\\,dy\\,dz = \\sqrt{1 + (2y)^2 + (2z)^2}\\,dy\\,dz = \\sqrt{1 + 4(y^2 + z^2)}\\,dy\\,dz$$\n2. 由範圍 $2 \\le x \\le 6$ 得 $2 \\le y^2 + z^2 \\le 6$，因此曲面在 $yz$ 平面上的投影區域為圓環 $D = \\{(y,z) \\mid 2 \\le y^2 + z^2 \\le 6\\}$。\n3. 在 $yz$ 平面改用極座標 $y = r\\cos\\theta$、$z = r\\sin\\theta$，範圍為 $\\sqrt{2} \\le r \\le \\sqrt{6}$、$0 \\le \\theta \\le 2\\pi$，Jacobian 為 $r$（$dy\\,dz = r\\,dr\\,d\\theta$），列出重積分：\n$$A = \\int_0^{2\\pi} \\int_{\\sqrt{2}}^{\\sqrt{6}} \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$$\n4. 對 $r$ 積分作變數代換：令 $u = 1 + 4r^2$，則 $du = 8r\\,dr$，即 $r\\,dr = \\frac{1}{8}\\,du$。變換上下限：當 $r = \\sqrt{2}$ 時，$u = 1 + 4(2) = 9$；當 $r = \\sqrt{6}$ 時，$u = 1 + 4(6) = 25$。\n5. 計算定積分並化簡至最終答案：\n$$A = \\left(\\int_0^{2\\pi} d\\theta\\right)\\left(\\int_9^{25} u^{1/2}\\cdot\\frac{1}{8}\\,du\\right) = 2\\pi \\cdot \\frac{1}{8}\\left[\\frac{2}{3}u^{3/2}\\right]_9^{25} = \\frac{\\pi}{6}\\left(25^{3/2} - 9^{3/2}\\right) = \\frac{\\pi}{6}(125 - 27) = \\frac{98}{6}\\pi = \\frac{49}{3}\\pi$$\n故所求曲面面積為 $\\frac{49}{3}\\pi$。",
+            "coreFormula": "將曲面改寫為顯函數 $x = f(y,z) = y^2 + z^2$ 並投影至 $yz$ 平面圓環 $2 \\le y^2 + z^2 \\le 6$（$\\sqrt{2} \\le r \\le \\sqrt{6}$），在極座標下對 $\\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$ 以 $u = 1 + 4r^2$ 代換積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.19）",
+            "pitfall": "拋物面介於 $x = 2$ 與 $x = 6$ 之間代表 $2 \\le r^2 \\le 6$，投影半徑範圍為 $\\sqrt{2} \\le r \\le \\sqrt{6}$，切勿誤寫為 $2 \\le r \\le 6$。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-3-NB-CALC-483",
+            "number": 3,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-483）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 20] Compute the area of hemisphere of radius } t > 0 \\text{ and centered at } (0,0,0): \\; S = \\{(x,y,z)\\in\\mathbb{R}^3 \\mid x^2 + y^2 + z^2 = t^2,\\; z \\ge 0\\}.$",
+            "options": [],
+            "answer": "2\\pi t^2",
+            "acceptableAnswers": [
+              "2\\pi t^2"
+            ],
+            "solution": "1. 由 $x^2 + y^2 + z^2 = t^2$（$t > 0$）且 $z \\ge 0$，將上半球寫為函數 $z = f(x,y) = \\sqrt{t^2 - x^2 - y^2}$，其在 $xy$ 平面上的投影為閉圓盤 $D = \\{(x,y) \\mid x^2 + y^2 \\le t^2\\}$。\n2. 在內部開圓盤 $x^2 + y^2 < t^2$ 上求一階偏導數：\n$$f_x = \\frac{-2x}{2\\sqrt{t^2 - x^2 - y^2}} = \\frac{-x}{\\sqrt{t^2 - x^2 - y^2}}, \\quad f_y = \\frac{-2y}{2\\sqrt{t^2 - x^2 - y^2}} = \\frac{-y}{\\sqrt{t^2 - x^2 - y^2}}$$\n3. 化簡曲面面積微元因子（因 $t > 0$）：\n$$\\sqrt{1 + f_x^2 + f_y^2} = \\sqrt{1 + \\frac{x^2}{t^2 - x^2 - y^2} + \\frac{y^2}{t^2 - x^2 - y^2}} = \\sqrt{\\frac{t^2 - x^2 - y^2 + x^2 + y^2}{t^2 - x^2 - y^2}} = \\frac{t}{\\sqrt{t^2 - x^2 - y^2}}$$\n4. 因邊界 $x^2 + y^2 = t^2$ 處分母為 $0$，先在半徑 $R \\in (0, t)$ 的圓盤 $D_R$ 上改用極座標 $x = r\\cos\\theta$、$y = r\\sin\\theta$（$0 \\le r \\le R$、$0 \\le \\theta \\le 2\\pi$、$dx\\,dy = r\\,dr\\,d\\theta$），再取 $R \\to t^-$ 之廣義積分：\n$$A = \\lim_{R\\to t^-} \\int_0^{2\\pi} \\int_0^R \\frac{t}{\\sqrt{t^2 - r^2}}\\,r\\,dr\\,d\\theta$$\n5. 對 $r$ 積分作變數代換：令 $u = t^2 - r^2$，則 $du = -2r\\,dr$，即 $r\\,dr = -\\frac{1}{2}\\,du$。上下限變換：當 $r = 0$ 時，$u = t^2$；當 $r = R$ 時，$u = t^2 - R^2$。計算定積分並取極限：\n$$A = \\lim_{R\\to t^-} 2\\pi t \\int_{t^2}^{t^2 - R^2} u^{-1/2}\\left(-\\frac{1}{2}\\,du\\right) = \\lim_{R\\to t^-} \\pi t \\int_{t^2 - R^2}^{t^2} u^{-1/2}\\,du = \\lim_{R\\to t^-} \\pi t\\left[2u^{1/2}\\right]_{t^2 - R^2}^{t^2}$$\n$$= \\lim_{R\\to t^-} 2\\pi t\\left(t - \\sqrt{t^2 - R^2}\\right) = 2\\pi t(t - 0) = 2\\pi t^2$$\n故半徑為 $t$ 的半球表面積為 $2\\pi t^2$。",
+            "coreFormula": "將上半球面寫為 $z = \\sqrt{t^2 - x^2 - y^2}$，化簡面積微元為 $dA = \\frac{t}{\\sqrt{t^2 - r^2}}\\,r\\,dr\\,d\\theta$，並在極座標 $r \\in [0, R]$、$\\theta \\in [0, 2\\pi]$ 上以代換 $u = t^2 - r^2$ 積分後令 $R \\to t^-$ 取廣義積分極限。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.14）",
+            "pitfall": "半球條件應為 $z \\ge 0$（若誤寫成 $z = 0$ 僅代表赤道圓周），且 $r = t$ 為被積函數的奇異點，須以 $R \\to t^-$ 的廣義積分嚴謹求值。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-4-NB-CALC-489",
+            "number": 4,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-489）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 26] } \\vec{r}(u,v) = \\langle 4u\\cos v,\\; 4u\\sin v,\\; u^2 \\rangle,\\; 0 \\le u \\le 2,\\; 0 \\le v \\le 2\\pi. \\text{ Find the area of the surface of the paraboloid.}$",
+            "options": [],
+            "answer": "$\\frac{128}{3}\\pi(2\\sqrt{2}-1)$",
+            "acceptableAnswers": [
+              "$\\frac{128}{3}\\pi(2\\sqrt{2}-1)$",
+              "\\frac{128}{3}\\pi(2\\sqrt{2}-1)"
+            ],
+            "solution": "1. 已知拋物面參數式 $\\vec{r}(u,v) = \\langle 4u\\cos v,\\; 4u\\sin v,\\; u^2 \\rangle$，$0 \\le u \\le 2$、$0 \\le v \\le 2\\pi$。先求兩組偏導切向量：\n$$\\vec{r}_u = \\langle 4\\cos v,\\; 4\\sin v,\\; 2u \\rangle, \\quad \\vec{r}_v = \\langle -4u\\sin v,\\; 4u\\cos v,\\; 0 \\rangle$$\n2. 展開外積 $\\vec{r}_u \\times \\vec{r}_v$ 求法向量：\n$$\\vec{r}_u \\times \\vec{r}_v = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 4\\cos v & 4\\sin v & 2u \\\\ -4u\\sin v & 4u\\cos v & 0 \\end{vmatrix}$$\n各分量分別為：\n   - $\\hat{i}$ 分量：$(4\\sin v)(0) - (2u)(4u\\cos v) = -8u^2\\cos v$\n   - $\\hat{j}$ 分量：$-\\big[(4\\cos v)(0) - (2u)(-4u\\sin v)\\big] = -8u^2\\sin v$\n   - $\\hat{k}$ 分量：$(4\\cos v)(4u\\cos v) - (4\\sin v)(-4u\\sin v) = 16u(\\cos^2 v + \\sin^2 v) = 16u$\n故 $\\vec{r}_u \\times \\vec{r}_v = \\langle -8u^2\\cos v,\\; -8u^2\\sin v,\\; 16u \\rangle$。\n3. 計算外積範數（因 $u \\ge 0$）：\n$$\\|\\vec{r}_u \\times \\vec{r}_v\\| = \\sqrt{(-8u^2\\cos v)^2 + (-8u^2\\sin v)^2 + (16u)^2} = \\sqrt{64u^4(\\cos^2 v + \\sin^2 v) + 256u^2} = \\sqrt{64u^2(u^2 + 4)} = 8u\\sqrt{u^2 + 4}$$\n4. 代入曲面面積積分並對 $u$ 積分作變數代換：令 $w = u^2 + 4$，則 $dw = 2u\\,du$，即 $8u\\,du = 4\\,dw$。變換上下限：當 $u = 0$ 時，$w = 0^2 + 4 = 4$；當 $u = 2$ 時，$w = 2^2 + 4 = 8$。\n$$A = \\int_0^{2\\pi} \\int_0^2 8u\\sqrt{u^2 + 4}\\,du\\,dv = \\left(\\int_0^{2\\pi} dv\\right)\\left(\\int_4^8 4w^{1/2}\\,dw\\right)$$\n5. 計算定積分並化簡根式：\n$$A = 2\\pi \\cdot 4\\left[\\frac{2}{3}w^{3/2}\\right]_4^8 = \\frac{16\\pi}{3}\\left(8^{3/2} - 4^{3/2}\\right) = \\frac{16\\pi}{3}\\left(16\\sqrt{2} - 8\\right) = \\frac{16\\pi}{3}\\cdot 8(2\\sqrt{2} - 1) = \\frac{128}{3}\\pi(2\\sqrt{2} - 1)$$\n故此拋物面之曲面面積為 $\\frac{128}{3}\\pi(2\\sqrt{2} - 1)$。",
+            "coreFormula": "套用參數曲面面積公式 $A = \\iint \\|\\vec{r}_u \\times \\vec{r}_v\\|\\,du\\,dv$，求得 $\\vec{r}_u \\times \\vec{r}_v = \\langle -8u^2\\cos v, -8u^2\\sin v, 16u \\rangle$ 及其範數 $8u\\sqrt{u^2 + 4}$，再以代換 $w = u^2 + 4$ 在 $u \\in [0,2]$、$v \\in [0, 2\\pi]$ 上積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.17）",
+            "pitfall": "代入上下限時 $8^{3/2} = 8\\sqrt{8} = 16\\sqrt{2}$、$4^{3/2} = 8$，提出公因數 $8$ 後係數為 $\\frac{16\\pi}{3}\\cdot 8 = \\frac{128}{3}\\pi$，切勿在次方根化簡或係數相乘時算錯。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-5-NB-CALC-468",
+            "number": 5,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-468）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 5] Find the area of the surface cut from the paraboloid } x^2 + y^2 - z = 0 \\text{ by the plane } z = 2.$",
+            "options": [],
+            "answer": "$\\frac{13}{3}\\pi$",
+            "acceptableAnswers": [
+              "$\\frac{13}{3}\\pi$",
+              "\\frac{13}{3}\\pi"
+            ],
+            "solution": "1. 求投影區域 $D$ 與曲面積微元 $dS$：將拋物面改寫為 $z = f(x, y) = x^2 + y^2$，其與平面 $z = 2$ 的交線為 $x^2 + y^2 = 2$，故在 $xy$ 平面上的投影區域為圓盤 $D : x^2 + y^2 \\le 2$。計算偏導數 $f_x = 2x$、$f_y = 2y$，得\n$$dS = \\sqrt{1 + f_x^2 + f_y^2}\\,dx\\,dy = \\sqrt{1 + (2x)^2 + (2y)^2}\\,dx\\,dy = \\sqrt{1 + 4(x^2 + y^2)}\\,dx\\,dy$$\n2. 轉極座標建立面積分：令 $x = r\\cos\\theta$、$y = r\\sin\\theta$，其中 $0 \\le r \\le \\sqrt{2}$、$0 \\le \\theta \\le 2\\pi$，且 $dx\\,dy = r\\,dr\\,d\\theta$，則曲面面積為\n$$A = \\iint_D \\sqrt{1 + 4(x^2 + y^2)}\\,dx\\,dy = \\int_0^{2\\pi}\\int_0^{\\sqrt{2}} \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$$\n3. 以變數代換計算內層 $r$ 積分：令 $u = 1 + 4r^2$，則 $du = 8r\\,dr$，即 $r\\,dr = \\frac{1}{8}\\,du$。上下限變換如下：當 $r = 0$ 時，$u = 1 + 4(0)^2 = 1$；當 $r = \\sqrt{2}$ 時，$u = 1 + 4(\\sqrt{2})^2 = 9$。因此\n$$\\int_0^{\\sqrt{2}} \\sqrt{1 + 4r^2}\\,r\\,dr = \\int_1^9 u^{1/2}\\cdot \\frac{1}{8}\\,du = \\frac{1}{8}\\left[\\frac{2}{3}u^{3/2}\\right]_1^9 = \\frac{1}{12}\\left(9^{3/2} - 1^{3/2}\\right) = \\frac{1}{12}(27 - 1) = \\frac{26}{12} = \\frac{13}{6}$$\n4. 對外層 $\\theta$ 積分得出最終答案：\n$$A = \\int_0^{2\\pi} \\frac{13}{6}\\,d\\theta = \\left[\\frac{13}{6}\\theta\\right]_0^{2\\pi} = 2\\pi \\cdot \\frac{13}{6} = \\frac{13}{3}\\pi$$",
+            "coreFormula": "由拋物面 $z = x^2 + y^2$ 與平面 $z = 2$ 求得投影圓盤 $x^2 + y^2 \\le 2$（$0 \\le r \\le \\sqrt{2}$），利用 $dS = \\sqrt{1 + 4x^2 + 4y^2}\\,dx\\,dy = \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta$ 並以 $u = 1 + 4r^2$ 積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.5）",
+            "pitfall": "變數代換 $u = 1 + 4r^2$ 時 $du = 8r\\,dr$，係數 $\\frac{1}{8}$ 容易算錯，且上限 $r = \\sqrt{2}$ 對應 $u = 9$、$9^{3/2} = 27$，勿將圓盤半徑誤寫成 $2$。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-6-NB-CALC-469",
+            "number": 6,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-469）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 6] Find the area of the cap cut from the sphere } x^2 + y^2 + z^2 = 2 \\text{ by the cone } z = \\sqrt{x^2 + y^2}.$",
+            "options": [],
+            "answer": "$4\\pi - 2\\sqrt{2}\\pi$",
+            "acceptableAnswers": [
+              "$4\\pi - 2\\sqrt{2}\\pi$",
+              "4\\pi - 2\\sqrt{2}\\pi"
+            ],
+            "solution": "1. 聯立球面與圓錐求投影區域 $D$：將圓錐 $z = \\sqrt{x^2 + y^2}$（$z \\ge 0$）代入球面 $x^2 + y^2 + z^2 = 2$，得 $x^2 + y^2 + (x^2 + y^2) = 2$，即 $x^2 + y^2 = 1$（對應 $z = 1$）。故圓錐所截球帽在 $xy$ 平面上的投影區域為單位圓盤 $D : x^2 + y^2 \\le 1$。\n2. 計算上半球面的偏導數與面積微元 $dS$：球帽位於上半球 $z = f(x, y) = \\sqrt{2 - x^2 - y^2}$，其偏導數為\n$$f_x = \\frac{-x}{\\sqrt{2 - x^2 - y^2}}, \\qquad f_y = \\frac{-y}{\\sqrt{2 - x^2 - y^2}}$$\n代入面積微元公式化簡：\n$$dS = \\sqrt{1 + f_x^2 + f_y^2}\\,dx\\,dy = \\sqrt{1 + \\frac{x^2 + y^2}{2 - x^2 - y^2}}\\,dx\\,dy = \\sqrt{\\frac{2}{2 - x^2 - y^2}}\\,dx\\,dy = \\frac{\\sqrt{2}}{\\sqrt{2 - x^2 - y^2}}\\,dx\\,dy$$\n3. 轉為極座標並對內層做變數代換：在 $D$ 上取 $0 \\le r \\le 1$、$0 \\le \\theta \\le 2\\pi$，代入 $dx\\,dy = r\\,dr\\,d\\theta$ 得\n$$A = \\iint_D \\frac{\\sqrt{2}}{\\sqrt{2 - x^2 - y^2}}\\,dx\\,dy = \\int_0^{2\\pi}\\int_0^1 \\frac{\\sqrt{2}\\,r}{\\sqrt{2 - r^2}}\\,dr\\,d\\theta$$\n對內層積分令 $u = 2 - r^2$，則 $du = -2r\\,dr$，即 $r\\,dr = -\\frac{1}{2}\\,du$。上下限變換：當 $r = 0$ 時，$u = 2$；當 $r = 1$ 時，$u = 2 - 1 = 1$。計算內層積分：\n$$\\int_0^1 \\frac{\\sqrt{2}\\,r}{\\sqrt{2 - r^2}}\\,dr = \\sqrt{2}\\int_2^1 u^{-1/2}\\left(-\\frac{1}{2}\\right)du = \\frac{\\sqrt{2}}{2}\\int_1^2 u^{-1/2}\\,du = \\frac{\\sqrt{2}}{2}\\left[2u^{1/2}\\right]_1^2 = \\sqrt{2}\\left(\\sqrt{2} - 1\\right) = 2 - \\sqrt{2}$$\n4. 對外層 $\\theta$ 積分求得最終答案：\n$$A = \\int_0^{2\\pi}\\left(2 - \\sqrt{2}\\right)d\\theta = \\left[\\left(2 - \\sqrt{2}\\right)\\theta\\right]_0^{2\\pi} = 2\\pi\\left(2 - \\sqrt{2}\\right) = 4\\pi - 2\\sqrt{2}\\pi$$\n（驗算：改用球座標 $\\rho = \\sqrt{2}$、$\\phi \\in \\left[0, \\frac{\\pi}{4}\\right]$，得 $A = \\int_0^{2\\pi}\\int_0^{\\pi/4} 2\\sin\\phi\\,d\\phi\\,d\\theta = 4\\pi\\left[-\\cos\\phi\\right]_0^{\\pi/4} = 4\\pi\\left(1 - \\frac{\\sqrt{2}}{2}\\right) = 4\\pi - 2\\sqrt{2}\\pi$，答案一致。）",
+            "coreFormula": "聯立球面與圓錐得投影圓盤 $x^2 + y^2 \\le 1$，對上半球面 $z = \\sqrt{2 - x^2 - y^2}$ 求 $dS = \\frac{\\sqrt{2}}{\\sqrt{2 - r^2}}\\,r\\,dr\\,d\\theta$，再於 $r \\in [0, 1]$ 上積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.6）",
+            "pitfall": "球面 $x^2 + y^2 + z^2 = 2$ 的半徑為 $\\sqrt{2}$（而非 $2$），故 $dS$ 分子為 $\\sqrt{2}$；亦可用球座標 $dS = 2\\sin\\phi\\,d\\phi\\,d\\theta$ 在 $\\phi \\in \\left[0, \\frac{\\pi}{4}\\right]$ 上快速驗算。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-7-NB-CALC-484",
+            "number": 7,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-484）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 21] 求半球 } z = \\sqrt{1 - x^2 - y^2} \\text{ 被圓錐 } z = \\sqrt{x^2 + y^2} \\text{ 切開的上半部曲面面積。}$",
+            "options": [],
+            "answer": "$\\pi(2 - \\sqrt{2})$",
+            "acceptableAnswers": [
+              "$\\pi(2 - \\sqrt{2})$",
+              "\\pi(2 - \\sqrt{2})"
+            ],
+            "solution": "1. 聯立半球 $z = \\sqrt{1 - x^2 - y^2}$（即 $x^2 + y^2 + z^2 = 1$、$z \\ge 0$）與圓錐 $z = \\sqrt{x^2 + y^2}$ 求交線：\n$$\\sqrt{1 - x^2 - y^2} = \\sqrt{x^2 + y^2} \\implies 1 - (x^2 + y^2) = x^2 + y^2 \\implies x^2 + y^2 = \\frac{1}{2}$$\n交線位於高度 $z = \\frac{\\sqrt{2}}{2}$。\n2. 對單位球面（半徑 $R = 1$）採用球座標參數化：\n$$\\vec{r}(\\phi,\\theta) = (\\sin\\phi\\cos\\theta,\\; \\sin\\phi\\sin\\theta,\\; \\cos\\phi)$$\n將其代入圓錐方程式 $z = \\sqrt{x^2 + y^2}$ 得 $\\cos\\phi = \\sin\\phi$（$\\phi \\in \\left[0, \\frac{\\pi}{2}\\right]$），即 $\\tan\\phi = 1 \\implies \\phi = \\frac{\\pi}{4}$。故被圓錐切開的上半部曲面對應 $0 \\le \\phi \\le \\frac{\\pi}{4}$、$0 \\le \\theta \\le 2\\pi$。\n3. 計算切向量 $\\vec{r}_\\phi$、$\\vec{r}_\\theta$ 並展開外積：\n$$\\vec{r}_\\phi = (\\cos\\phi\\cos\\theta,\\; \\cos\\phi\\sin\\theta,\\; -\\sin\\phi), \\quad \\vec{r}_\\theta = (-\\sin\\phi\\sin\\theta,\\; \\sin\\phi\\cos\\theta,\\; 0)$$\n$$\\vec{r}_\\phi \\times \\vec{r}_\\theta = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ \\cos\\phi\\cos\\theta & \\cos\\phi\\sin\\theta & -\\sin\\phi \\\\ -\\sin\\phi\\sin\\theta & \\sin\\phi\\cos\\theta & 0 \\end{vmatrix} = \\left(\\sin^2\\phi\\cos\\theta,\\; \\sin^2\\phi\\sin\\theta,\\; \\sin\\phi\\cos\\phi(\\cos^2\\theta + \\sin^2\\theta)\\right)$$\n$$= (\\sin^2\\phi\\cos\\theta,\\; \\sin^2\\phi\\sin\\theta,\\; \\sin\\phi\\cos\\phi)$$\n4. 計算外積範數得球面面積微元（因 $0 \\le \\phi \\le \\frac{\\pi}{4}$，故 $\\sin\\phi \\ge 0$）：\n$$\\|\\vec{r}_\\phi \\times \\vec{r}_\\theta\\| = \\sqrt{\\sin^4\\phi(\\cos^2\\theta + \\sin^2\\theta) + \\sin^2\\phi\\cos^2\\phi} = \\sqrt{\\sin^2\\phi(\\sin^2\\phi + \\cos^2\\phi)} = \\sin\\phi$$\n即 $dA = \\sin\\phi\\,d\\phi\\,d\\theta$。\n5. 計算重積分並化簡至最終答案：\n$$A = \\int_0^{2\\pi} \\int_0^{\\pi/4} \\sin\\phi\\,d\\phi\\,d\\theta = \\left(\\int_0^{2\\pi} d\\theta\\right)\\left[-\\cos\\phi\\right]_0^{\\pi/4} = 2\\pi\\left(-\\cos\\frac{\\pi}{4} - (-\\cos 0)\\right) = 2\\pi\\left(1 - \\frac{\\sqrt{2}}{2}\\right) = \\pi(2 - \\sqrt{2})$$\n故上半部曲面面積為 $\\pi(2 - \\sqrt{2})$。",
+            "coreFormula": "以單位球面參數化 $\\vec{r}(\\phi,\\theta) = (\\sin\\phi\\cos\\theta, \\sin\\phi\\sin\\theta, \\cos\\phi)$ 推出球面面積微元 $dA = \\sin\\phi\\,d\\phi\\,d\\theta$，由圓錐 $z = \\sqrt{x^2 + y^2}$ 得極角上限 $\\phi = \\frac{\\pi}{4}$，對 $0 \\le \\phi \\le \\frac{\\pi}{4}$、$0 \\le \\theta \\le 2\\pi$ 積分求解。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.15）",
+            "pitfall": "球座標中 $\\phi$ 是與正 $z$ 軸的夾角，圓錐內側（上半部球冠）對應 $\\phi \\in \\left[0, \\frac{\\pi}{4}\\right]$，切勿誤寫為 $\\left[\\frac{\\pi}{4}, \\frac{\\pi}{2}\\right]$。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-8-NB-CALC-475",
+            "number": 8,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-475）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 12] Evaluate } \\iint_S z^2 \\, dS \\text{ over the hemisphere } z = \\sqrt{1 - x^2 - y^2}.$",
+            "options": [],
+            "answer": "$\\frac{2}{3}\\pi$",
+            "acceptableAnswers": [
+              "$\\frac{2}{3}\\pi$",
+              "\\frac{2}{3}\\pi"
+            ],
+            "solution": "1. 求上半球面的偏導數與面積微元 $dS$：已知曲面為 $z = f(x, y) = \\sqrt{1 - x^2 - y^2}$，在 $xy$ 平面上的投影為單位圓盤 $D : x^2 + y^2 \\le 1$。偏導數為\n$$f_x = \\frac{-x}{\\sqrt{1 - x^2 - y^2}}, \\qquad f_y = \\frac{-y}{\\sqrt{1 - x^2 - y^2}}$$\n代入面積微元公式：\n$$dS = \\sqrt{1 + f_x^2 + f_y^2}\\,dx\\,dy = \\sqrt{1 + \\frac{x^2 + y^2}{1 - x^2 - y^2}}\\,dx\\,dy = \\frac{1}{\\sqrt{1 - x^2 - y^2}}\\,dx\\,dy$$\n2. 代入被積函數 $z^2$ 並轉為極座標：在球面上 $z^2 = 1 - x^2 - y^2$，與 $dS$ 相乘化簡得\n$$\\iint_S z^2\\,dS = \\iint_D (1 - x^2 - y^2)\\cdot \\frac{1}{\\sqrt{1 - x^2 - y^2}}\\,dx\\,dy = \\iint_D \\sqrt{1 - x^2 - y^2}\\,dx\\,dy$$\n取極座標 $x = r\\cos\\theta$、$y = r\\sin\\theta$（$0 \\le r \\le 1$、$0 \\le \\theta \\le 2\\pi$，$dx\\,dy = r\\,dr\\,d\\theta$），得\n$$\\iint_S z^2\\,dS = \\int_0^{2\\pi}\\int_0^1 \\sqrt{1 - r^2}\\,r\\,dr\\,d\\theta$$\n3. 以變數代換計算內層 $r$ 積分：令 $u = 1 - r^2$，則 $du = -2r\\,dr$，即 $r\\,dr = -\\frac{1}{2}\\,du$。上下限變換：當 $r = 0$ 時，$u = 1$；當 $r = 1$ 時，$u = 0$。故\n$$\\int_0^1 \\sqrt{1 - r^2}\\,r\\,dr = \\int_1^0 u^{1/2}\\left(-\\frac{1}{2}\\right)du = \\frac{1}{2}\\int_0^1 u^{1/2}\\,du = \\frac{1}{2}\\left[\\frac{2}{3}u^{3/2}\\right]_0^1 = \\frac{1}{3}(1 - 0) = \\frac{1}{3}$$\n4. 對外層 $\\theta$ 積分得出最終答案：\n$$\\iint_S z^2\\,dS = \\int_0^{2\\pi} \\frac{1}{3}\\,d\\theta = \\left[\\frac{1}{3}\\theta\\right]_0^{2\\pi} = \\frac{2}{3}\\pi$$",
+            "coreFormula": "對上半球面求得 $dS = \\frac{1}{\\sqrt{1 - x^2 - y^2}}\\,dx\\,dy$，與被積函數 $z^2 = 1 - x^2 - y^2$ 相乘化簡為 $\\sqrt{1 - r^2}\\,r\\,dr\\,d\\theta$，再於單位圓盤上以 $u = 1 - r^2$ 代換積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.9）",
+            "pitfall": "本題所求為帶權重的純量面積分 $\\iint_S z^2\\,dS$ 而非單純求半球面積 $\\iint_S 1\\,dS$（部分教材題幹易誤植為求面積），且 $u = 1 - r^2$ 代換時須留意負號與上下限互換。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-9-NB-CALC-486",
+            "number": 9,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-486）",
+            "difficulty": "Medium",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 23] } C \\text{ is the curve in } \\mathbb{R}^3 \\text{ parametrized by } \\gamma: [0,2\\pi] \\to \\mathbb{R}^3,\\; \\gamma(t) = (\\cos t, \\sin t, t),\\; t \\in [0,2\\pi]. \\text{ Find (a) Arc-length of } C; \\text{ (b) } \\int_C (x+y+z)\\,ds.$",
+            "options": [],
+            "answer": "$\\text{(a) } 2\\sqrt{2}\\pi, \\quad \\text{(b) } 2\\sqrt{2}\\pi^2$",
+            "acceptableAnswers": [
+              "$\\text{(a) } 2\\sqrt{2}\\pi, \\quad \\text{(b) } 2\\sqrt{2}\\pi^2$",
+              "\\text{(a) } 2\\sqrt{2}\\pi, \\quad \\text{(b) } 2\\sqrt{2}\\pi^2"
+            ],
+            "solution": "1. 曲線 $C$ 的參數化為 $\\gamma(t) = (x(t), y(t), z(t)) = (\\cos t, \\sin t, t)$，$t \\in [0, 2\\pi]$。求切向量（速度向量）$\\gamma'(t)$ 與速率 $\\|\\gamma'(t)\\|$：\n$$\\gamma'(t) = (-\\sin t,\\; \\cos t,\\; 1)$$\n$$\\|\\gamma'(t)\\| = \\sqrt{(-\\sin t)^2 + (\\cos t)^2 + 1^2} = \\sqrt{\\sin^2 t + \\cos^2 t + 1} = \\sqrt{1 + 1} = \\sqrt{2}$$\n故弧長微元為 $ds = \\|\\gamma'(t)\\|\\,dt = \\sqrt{2}\\,dt$。\n2. 計算 (a) 曲線 $C$ 的弧長 $L$：\n$$L = \\int_C ds = \\int_0^{2\\pi} \\sqrt{2}\\,dt = \\left[\\sqrt{2}\\,t\\right]_0^{2\\pi} = \\sqrt{2}(2\\pi - 0) = 2\\sqrt{2}\\pi$$\n3. 計算 (b) 純量線積分 $\\int_C (x + y + z)\\,ds$，代入 $x = \\cos t$、$y = \\sin t$、$z = t$ 與 $ds = \\sqrt{2}\\,dt$：\n$$\\int_C (x + y + z)\\,ds = \\int_0^{2\\pi} (\\cos t + \\sin t + t)\\sqrt{2}\\,dt = \\sqrt{2}\\left[\\sin t - \\cos t + \\frac{t^2}{2}\\right]_0^{2\\pi}$$\n4. 代入上下限展開並化簡：\n$$\\sqrt{2}\\left[\\left(\\sin 2\\pi - \\cos 2\\pi + \\frac{(2\\pi)^2}{2}\\right) - \\left(\\sin 0 - \\cos 0 + \\frac{0^2}{2}\\right)\\right] = \\sqrt{2}\\left[(0 - 1 + 2\\pi^2) - (0 - 1 + 0)\\right] = \\sqrt{2}(2\\pi^2) = 2\\sqrt{2}\\pi^2$$\n5. 綜上，最終答案為 (a) $2\\sqrt{2}\\pi$，(b) $2\\sqrt{2}\\pi^2$。",
+            "coreFormula": "先對螺旋線 $\\gamma(t) = (\\cos t, \\sin t, t)$ 求導得常數速率 $\\|\\gamma'(t)\\| = \\sqrt{2}$ 與弧長微元 $ds = \\sqrt{2}\\,dt$，再分別對 $1$ 與 $\\cos t + \\sin t + t$ 在 $t \\in [0, 2\\pi]$ 上定積分。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.15）",
+            "pitfall": "計算 (b) 時需注意三角函數在完整週期 $[0, 2\\pi]$ 上的積分皆為 $0$，特別是 $\\int_0^{2\\pi} \\sin t\\,dt = \\left[-\\cos t\\right]_0^{2\\pi} = (-1) - (-1) = 0$，僅剩 $t$ 項貢獻 $\\frac{(2\\pi)^2}{2} = 2\\pi^2$。",
+            "mnemonic": ""
+          },
+          {
+            "id": "drill-q-10-NB-CALC-480",
+            "number": 10,
+            "sectionId": "drill-sec-1",
+            "passageId": null,
+            "type": "fill",
+            "points": 10,
+            "chapter": "11. 向量微積分 (Line/Surface Integrals, Green/Stokes/Div)",
+            "subtopic": "純量線積分與曲面面積分（NB-CALC-480）",
+            "difficulty": "Hard",
+            "isSpacedRecall": true,
+            "prompt": "$\\text{[例 17] 求 } f(x,y) = 1 - x^2 + y \\text{ 在以 } (1,0,0),\\, (0,-1,0),\\, (0,1,0) \\text{ 為頂點的三角形區域內的曲面面積。}$",
+            "options": [],
+            "answer": "$\\frac{\\sqrt{2}}{3} + \\ln(\\sqrt{3}+\\sqrt{2})$",
+            "acceptableAnswers": [
+              "$\\frac{\\sqrt{2}}{3} + \\ln(\\sqrt{3}+\\sqrt{2})$",
+              "\\frac{\\sqrt{2}}{3} + \\ln(\\sqrt{3}+\\sqrt{2})"
+            ],
+            "solution": "1. 寫出三角形投影區域 $D$ 與曲面積微元 $dS$：在 $xy$ 平面上，以 $(1, 0)$、$(0, -1)$、$(0, 1)$ 為頂點的三角形上邊界為 $y = 1 - x$、下邊界為 $y = x - 1$，故\n$$D = \\{(x, y) \\mid 0 \\le x \\le 1,\\; x - 1 \\le y \\le 1 - x\\}$$\n對 $z = f(x, y) = 1 - x^2 + y$ 求偏導數得 $f_x = -2x$、$f_y = 1$，因此\n$$dS = \\sqrt{1 + f_x^2 + f_y^2}\\,dy\\,dx = \\sqrt{1 + (-2x)^2 + 1^2}\\,dy\\,dx = \\sqrt{2 + 4x^2}\\,dy\\,dx = \\sqrt{2}\\sqrt{1 + 2x^2}\\,dy\\,dx$$\n2. 先對 $y$ 積分並將單變數積分拆為兩項：\n$$A = \\int_0^1\\int_{x-1}^{1-x} \\sqrt{2}\\sqrt{1 + 2x^2}\\,dy\\,dx = \\int_0^1 \\sqrt{2}\\sqrt{1 + 2x^2}\\left[y\\right]_{x-1}^{1-x} dx$$\n代入上下限得 $(1 - x) - (x - 1) = 2(1 - x)$，展開拆分如下：\n$$A = \\int_0^1 2\\sqrt{2}(1 - x)\\sqrt{1 + 2x^2}\\,dx = \\underbrace{2\\sqrt{2}\\int_0^1 \\sqrt{1 + 2x^2}\\,dx}_{I_1} - \\underbrace{2\\sqrt{2}\\int_0^1 x\\sqrt{1 + 2x^2}\\,dx}_{I_2}$$\n3. 以三角代換計算 $I_1$：令 $x = \\frac{1}{\\sqrt{2}}\\tan\\theta$，則 $dx = \\frac{1}{\\sqrt{2}}\\sec^2\\theta\\,d\\theta$，且 $\\sqrt{1 + 2x^2} = \\sqrt{1 + \\tan^2\\theta} = \\sec\\theta$。上下限變換：當 $x = 0$ 時，$\\theta = 0$；當 $x = 1$ 時，$\\tan\\theta = \\sqrt{2}$，記此銳角為 $\\alpha$，則 $\\sec\\alpha = \\sqrt{1 + (\\sqrt{2})^2} = \\sqrt{3}$。代入得\n$$I_1 = 2\\sqrt{2}\\int_0^\\alpha \\sec\\theta \\cdot \\frac{1}{\\sqrt{2}}\\sec^2\\theta\\,d\\theta = 2\\int_0^\\alpha \\sec^3\\theta\\,d\\theta$$\n由分部積分 $\\int \\sec^3\\theta\\,d\\theta = \\sec\\theta\\tan\\theta - \\int \\sec\\theta\\tan^2\\theta\\,d\\theta = \\sec\\theta\\tan\\theta - \\int (\\sec^3\\theta - \\sec\\theta)\\,d\\theta$，移項整理得反導函數 $\\frac{1}{2}\\left(\\sec\\theta\\tan\\theta + \\ln\\left|\\sec\\theta + \\tan\\theta\\right|\\right)$，故\n$$I_1 = 2\\cdot\\frac{1}{2}\\left[\\sec\\theta\\tan\\theta + \\ln\\left|\\sec\\theta + \\tan\\theta\\right|\\right]_0^\\alpha = \\left(\\sec\\alpha\\tan\\alpha + \\ln(\\sec\\alpha + \\tan\\alpha)\\right) - \\left(1\\cdot 0 + \\ln(1 + 0)\\right)$$\n$$= \\sqrt{3}\\cdot\\sqrt{2} + \\ln\\left(\\sqrt{3} + \\sqrt{2}\\right) - 0 = \\sqrt{6} + \\ln\\left(\\sqrt{3} + \\sqrt{2}\\right)$$\n4. 以變數代換計算 $I_2$：令 $u = 1 + 2x^2$，則 $du = 4x\\,dx$，即 $x\\,dx = \\frac{1}{4}\\,du$。上下限變換：當 $x = 0$ 時，$u = 1$；當 $x = 1$ 時，$u = 1 + 2(1)^2 = 3$。因此\n$$I_2 = 2\\sqrt{2}\\int_1^3 u^{1/2}\\cdot \\frac{1}{4}\\,du = \\frac{\\sqrt{2}}{2}\\left[\\frac{2}{3}u^{3/2}\\right]_1^3 = \\frac{\\sqrt{2}}{3}\\left(3^{3/2} - 1^{3/2}\\right) = \\frac{\\sqrt{2}}{3}\\left(3\\sqrt{3} - 1\\right) = \\sqrt{6} - \\frac{\\sqrt{2}}{3}$$\n5. 合併兩項求得最終答案：\n$$A = I_1 - I_2 = \\left(\\sqrt{6} + \\ln\\left(\\sqrt{3} + \\sqrt{2}\\right)\\right) - \\left(\\sqrt{6} - \\frac{\\sqrt{2}}{3}\\right) = \\frac{\\sqrt{2}}{3} + \\ln\\left(\\sqrt{3} + \\sqrt{2}\\right)$$",
+            "coreFormula": "由三角形頂點寫出投影區域 $0 \\le x \\le 1$、$x - 1 \\le y \\le 1 - x$ 並求 $dS = \\sqrt{2(1 + 2x^2)}\\,dy\\,dx$，先對 $y$ 積分後拆分為三角代換 $x = \\frac{1}{\\sqrt{2}}\\tan\\theta$ 與 $u = 1 + 2x^2$ 代換兩項計算。\n\n題源：`題型一 純量線積分 & 面積分.pdf`（p.11）",
+            "pitfall": "套用公式 $\\int \\sec^3\\theta\\,d\\theta = \\frac{1}{2}\\left(\\sec\\theta\\tan\\theta + \\ln\\left|\\sec\\theta + \\tan\\theta\\right|\\right) + C$ 時，係數 $\\frac{1}{2}$ 不可遺漏，否則最後的 $\\sqrt{6}$ 項將無法恰好相消。",
+            "mnemonic": ""
+          }
+        ]
+      },
+      "responses": {
+        "drill-q-1-NB-CALC-473": {
+          "confidence": "confident",
+          "answer": "\\frac{13}{3} \\pi",
+          "selfGrade": "correct"
+        },
+        "drill-q-2-NB-CALC-492": {
+          "answer": "\\frac{49}{3}\\pi",
+          "confidence": "confident",
+          "selfGrade": "correct"
+        },
+        "drill-q-3-NB-CALC-483": {
+          "confidence": "confident",
+          "answer": "2\\pi t^2",
+          "selfGrade": "correct"
+        },
+        "drill-q-4-NB-CALC-489": {
+          "confidence": "confident",
+          "answer": "2^{15}\\pi",
+          "selfGrade": "wrong"
+        },
+        "drill-q-5-NB-CALC-468": {
+          "answer": "\\frac{13}{3} \\pi",
+          "confidence": "confident",
+          "selfGrade": "correct"
+        },
+        "drill-q-6-NB-CALC-469": {
+          "confidence": "confident",
+          "answer": "8\\pi-4\\sqrt{2\\pi}",
+          "selfGrade": "wrong"
+        },
+        "drill-q-7-NB-CALC-484": {
+          "confidence": "confident",
+          "answer": "\\pi(2-\\sqrt{2})",
+          "selfGrade": "correct"
+        },
+        "drill-q-8-NB-CALC-475": {
+          "confidence": "confident",
+          "answer": "\\frac{2}{3}\\pi",
+          "selfGrade": "correct"
+        },
+        "drill-q-9-NB-CALC-486": {
+          "answer": "(a)2\\sqrt{2}\\pi(b)2\\sqrt{2}\\pi^2",
+          "confidence": "forgot",
+          "selfGrade": "correct"
+        },
+        "drill-q-10-NB-CALC-480": {
+          "confidence": "guessed",
+          "answer": "2\\int_{0}^{\\pi/2}\\frac{1}{(sinx+cosx)^4}dx"
+        }
+      },
+      "flaggedIds": [],
+      "eliminated": {},
+      "elapsedSeconds": 3758,
+      "reviewFilter": "all",
+      "pendingCount": 1,
+      "savedAt": "2027-01-01T08:56:52.958Z"
+    }
+  },
   "deletedDrafts": {
-    "bank-drill-微積分-1798345493802": "2026-12-27T07:43:33.022Z"
+    "bank-drill-微積分-1798345493802": "2026-12-27T07:43:33.022Z",
+    "bank-drill-微積分-1798790025474": "2027-01-01T08:56:24.753Z"
   },
   "deletedReviewDrafts": {
     "rev-ncu-os-115-1-final-mock-01": "2026-12-30T05:47:34.763Z",

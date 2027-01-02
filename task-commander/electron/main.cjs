@@ -239,6 +239,9 @@ function saveAppConfig(nextConfig) {
     mergedInput.nukeCounterDir = appConfig.nukeCounterDir;
   }
   appConfig = mergeConfig(mergedInput);
+  if (!isDev) {
+    appConfig.autoLaunch = getAutoLaunchEnabled();
+  }
   writeJsonSafe(getUserDataFile('app-config.json'), appConfig);
   setupAutoSyncTimer();
   setupDeliverablesWatcher();
@@ -540,32 +543,88 @@ function createWindow(initiallyHidden = startHidden) {
 // ==========================================
 // 6. 系統匣 (System Tray) 與開機自啟
 // ==========================================
+const AUTO_LAUNCH_ARGS = ['--hidden'];
+
+function getLoginItemQueryOptions() {
+  const exePath = app.getPath('exe');
+  // Windows 上執行檔路徑含空白（Task Commander.exe），必須加上雙引號寫入 Registry，
+  // 並於 getLoginItemSettings 傳入完全一致的 path 與 args 才能正確判讀。
+  const normalizedPath = process.platform === 'win32' && !exePath.startsWith('"')
+    ? `"${exePath}"`
+    : exePath;
+  return {
+    path: normalizedPath,
+    args: AUTO_LAUNCH_ARGS,
+  };
+}
+
+function getLegacyStartupShortcutPath() {
+  try {
+    const appDataDir = process.env.APPDATA || app.getPath('appData');
+    if (!appDataDir) return '';
+    return path.join(appDataDir, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', 'Task Commander.lnk');
+  } catch {
+    return '';
+  }
+}
+
+function removeLegacyStartupShortcut() {
+  if (process.platform !== 'win32') return false;
+  try {
+    const lnkPath = getLegacyStartupShortcutPath();
+    if (lnkPath && fs.existsSync(lnkPath)) {
+      fs.unlinkSync(lnkPath);
+      return true;
+    }
+  } catch (err) {
+    console.error('Failed to remove legacy startup shortcut:', err);
+  }
+  return false;
+}
+
 function getAutoLaunchEnabled() {
   if (isDev) return !!appConfig.autoLaunch;
   try {
-    const settings = app.getLoginItemSettings();
-    return !!settings.openAtLogin;
+    const queryOpts = getLoginItemQueryOptions();
+    const settings = app.getLoginItemSettings(queryOpts);
+    if (settings.openAtLogin) return true;
+    // 相容舊版未加雙引號的 Registry 項目與 Startup 資料夾捷徑
+    if (process.platform === 'win32') {
+      const unquotedSettings = app.getLoginItemSettings({
+        path: app.getPath('exe'),
+        args: AUTO_LAUNCH_ARGS,
+      });
+      if (unquotedSettings.openAtLogin) return true;
+      const lnkPath = getLegacyStartupShortcutPath();
+      if (lnkPath && fs.existsSync(lnkPath)) return true;
+    }
+    return false;
   } catch {
     return !!appConfig.autoLaunch;
   }
 }
 
 function setAutoLaunchEnabled(enabled) {
-  appConfig.autoLaunch = !!enabled;
-  writeJsonSafe(getUserDataFile('app-config.json'), appConfig);
+  const desired = !!enabled;
+  appConfig.autoLaunch = desired;
   if (!isDev) {
     try {
+      // 清除舊版 deploy.cjs 遺留的 Startup 資料夾捷徑，統一由 HKCU\...\Run 管理
+      removeLegacyStartupShortcut();
       app.setLoginItemSettings({
-        openAtLogin: !!enabled,
-        path: app.getPath('exe'),
-        args: ['--hidden'],
+        openAtLogin: desired,
+        ...(desired ? { enabled: true } : {}),
+        ...getLoginItemQueryOptions(),
       });
     } catch (err) {
       console.error('Failed to update login item settings:', err);
     }
   }
+  const actual = getAutoLaunchEnabled();
+  appConfig.autoLaunch = actual;
+  writeJsonSafe(getUserDataFile('app-config.json'), appConfig);
   refreshTrayMenu();
-  return !!enabled;
+  return actual;
 }
 
 function createTray() {
@@ -2275,7 +2334,10 @@ ipcMain.handle('list-arena-reference-files', async () => {
 });
 
 // App Config & Auto Launch IPC
-ipcMain.handle('get-app-config', () => appConfig);
+ipcMain.handle('get-app-config', () => ({
+  ...appConfig,
+  autoLaunch: getAutoLaunchEnabled(),
+}));
 ipcMain.handle('save-app-config', (_event, nextCfg) => saveAppConfig(nextCfg));
 ipcMain.handle('get-auto-launch', () => getAutoLaunchEnabled());
 ipcMain.handle('set-auto-launch', (_event, enabled) => setAutoLaunchEnabled(enabled));
@@ -2808,6 +2870,14 @@ app.on('before-quit', () => {
 });
 
 app.whenReady().then(() => {
+  // 若存在舊版 deploy.cjs 遺留的 Startup 資料夾捷徑，遷移至 Registry Run 避免雙重啟動或開關失效
+  if (!isDev && process.platform === 'win32') {
+    const legacyLnk = getLegacyStartupShortcutPath();
+    if (legacyLnk && fs.existsSync(legacyLnk)) {
+      setAutoLaunchEnabled(true);
+    }
+  }
+
   createTray();
   createWindow(startHidden);
   setupAlertScheduler();

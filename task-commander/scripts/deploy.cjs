@@ -63,6 +63,7 @@ function stopRunningInstances() {
 function createShortcuts() {
   const psScript = `
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 $shell = New-Object -ComObject WScript.Shell
 $desktopDir = [Environment]::GetFolderPath('Desktop')
 $programsDir = [Environment]::GetFolderPath('Programs')
@@ -86,23 +87,25 @@ $work = '${installDir.replace(/'/g, "''")}'
 
 Ensure-Shortcut (Join-Path $desktopDir "Task Commander.lnk") $exe "" $work "Task Commander 學業任務指揮中心"
 Ensure-Shortcut (Join-Path $programsDir "Task Commander.lnk") $exe "" $work "Task Commander 學業任務指揮中心"
-Ensure-Shortcut (Join-Path $startupDir "Task Commander.lnk") $exe "--hidden" $work "Task Commander 開機靜默常駐"
 
-# 清理舊版指向 release\\TaskCommander.exe 的過時開機捷徑，避免重複啟動
+# 清理舊版 Startup 資料夾捷徑（開機自動啟動改統一由 App 內設定與 HKCU\\...\\Run 管理，避免雙重啟動或關閉無效）
 Get-ChildItem $startupDir -Filter "*.lnk" -ErrorAction SilentlyContinue | ForEach-Object {
-  if ($_.Name -ne "Task Commander.lnk") {
-    $oldSc = $shell.CreateShortcut($_.FullName)
-    if ($_.Name -like "TaskCommander.exe*" -or $oldSc.TargetPath -like "*TaskCommander.exe") {
-      Remove-Item $_.FullName -Force
-      Write-Output "  🧹 已移除舊版開機捷徑: $($_.FullName)"
-    }
+  $oldSc = $shell.CreateShortcut($_.FullName)
+  if (
+    $_.Name -eq "Task Commander.lnk" -or
+    $_.Name -like "TaskCommander.exe*" -or
+    $oldSc.TargetPath -like "*TaskCommander.exe" -or
+    $oldSc.TargetPath -like "*Task Commander.exe"
+  ) {
+    Remove-Item $_.FullName -Force
+    Write-Output "  🧹 已移除舊版開機捷徑（改由設定頁 Registry 管理）: $($_.FullName)"
   }
 }
 `;
 
-  execSync('powershell -NoProfile -ExecutionPolicy Bypass -Command -', {
-    input: psScript,
-    stdio: ['pipe', 'inherit', 'inherit'],
+  const encoded = Buffer.from(psScript, 'utf16le').toString('base64');
+  execSync(`powershell -NoProfile -ExecutionPolicy Bypass -EncodedCommand ${encoded}`, {
+    stdio: 'inherit',
   });
 }
 

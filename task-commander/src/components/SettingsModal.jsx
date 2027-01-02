@@ -370,10 +370,15 @@ export default function SettingsModal({
   const handleSave = async () => {
     stopPreviewSound();
     saveAiConfig(aiDraft);
-    await onSaveAppConfig?.(draft);
+    const nextDraft = { ...draft };
     if (isElectron && window.electronAPI?.setAutoLaunch) {
-      await window.electronAPI.setAutoLaunch(draft.autoLaunch);
+      const appliedAutoLaunch = await window.electronAPI.setAutoLaunch(draft.autoLaunch);
+      if (typeof appliedAutoLaunch === 'boolean') {
+        nextDraft.autoLaunch = appliedAutoLaunch;
+        setDraft((prev) => ({ ...prev, autoLaunch: appliedAutoLaunch }));
+      }
     }
+    await onSaveAppConfig?.(nextDraft);
     setSavedFeedback(true);
     setTimeout(() => {
       setSavedFeedback(false);

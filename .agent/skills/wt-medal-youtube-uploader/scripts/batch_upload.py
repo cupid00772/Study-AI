@@ -429,7 +429,10 @@ def upload_one_item(context, page: Page, item: dict[str, Any], shots_dir: pathli
 
     shots_dir.mkdir(parents=True, exist_ok=True)
     shot = shots_dir / f"scheduled_{sched_date}_{sched_time.replace(':', '')}_{idx:02d}.png"
-    page.screenshot(path=str(shot))
+    try:
+        page.screenshot(path=str(shot), timeout=12000, animations="disabled")
+    except Exception as shot_exc:
+        print(f"  [WARN] #{idx:02d} post-schedule screenshot skipped: {shot_exc}", flush=True)
 
     dismiss_modals(page)
     try:
